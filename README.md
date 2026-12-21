@@ -1,4 +1,4 @@
-# Game Night Platform — v0.9.12
+# Game Night Platform — v0.9.26
 
 Your laptop runs the game. Phones are the controllers, your phone is the host console, a TV (or any browser) shows the big screen.
 
