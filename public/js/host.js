@@ -1,0 +1,377 @@
+import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt } from './lib.js';
+import { Library, ScoringEditor } from './host-library.js';
+
+const TOKEN_KEY = 'gn-host-token';
+const token = () => localStorage.getItem(TOKEN_KEY) || '';
+const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)' };
+const PHASE = { lobby: 'Lobby', ready: 'Ready', intro: 'Game intro', playing: 'Playing', paused: 'Paused', closed: 'Closed', revealed: 'Revealed', ended: 'Game over' };
+
+function Login({ onOk }) {
+  const [pin, setPin] = useState(''); const [err, setErr] = useState('');
+  const go = async e => {
+    e.preventDefault(); setErr('');
+    const r = await fetch('/api/host/login', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin }) });
+    const d = await r.json(); if (!r.ok) return setErr('Wrong PIN');
+    localStorage.setItem(TOKEN_KEY, d.token); onOk();
+  };
+  return html`<div class="wrap nonav"><form class="card" onSubmit=${go}><h1>Host login</h1><p class="muted">Enter the host PIN shown in the laptop's terminal.</p>
+    <input type="password" inputmode="numeric" autofocus value=${pin} onInput=${e => setPin(e.target.value)} placeholder="PIN" />
+    ${err && html`<div class="err">${err}</div>`}<button class="block mt">Open host controls</button></form></div>`;
+}
+
+function Picker({ s, act }) {
+  const [q, setQ] = useState(''); const lib = s.library;
+  const [pl, setPl] = useState(lib.playlists[0]?.id || '');
+  const items = lib.items.filter(i => !q || (i.title + i.category + i.tags.join(' ')).toLowerCase().includes(q.toLowerCase()));
+  return html`<div class="card"><h3>Pick the next round</h3>
+    ${lib.playlists.length > 0 && html`<div class="row gap"><select value=${pl} onChange=${e => setPl(e.target.value)}>${lib.playlists.map(p => html`<option value=${p.id}>▶ ${p.name} (${p.itemIds.length})</option>`)}</select><button class="sm" disabled=${!pl} onClick=${() => act('playlist.play', { playlistId: pl, index: 0 })}>Start</button></div>`}
+    <input class="mt" placeholder="Search the library…" value=${q} onInput=${e => setQ(e.target.value)} />
+    <div class="list mt" style="max-height:340px;overflow:auto">${items.length === 0 && html`<p class="muted">Nothing yet — add questions in the Library tab.</p>`}
+      ${items.map(i => html`<div class="row" key=${i.id}><div class="grow"><b>${i.title}</b><div class="small muted">${tt(KIND[i.kind])}${i.category ? ' · ' + i.category : ''}${i.mediaId ? ' · 🎞' : ''}</div></div><button class="sm" onClick=${() => act('round.load', { itemId: i.id })}>Load</button></div>`)}</div></div>`;
+}
+
+function RoundSetup({ s, act }) {
+  const r = s.round; const [sc, setSc] = useState(r.scoring); const [dirty, setDirty] = useState(false);
+  useEffect(() => { setSc(r.scoring); setDirty(false); }, [r.id]);
+  return html`<details class="card"><summary>Scoring & rules <span class="muted small">· ${r.presetName}</span></summary>
+    <${ScoringEditor} value=${sc} reaction=${r.kind === 'reaction'} onChange=${v => { setSc(v); setDirty(true); }} />
+    ${r.kind === 'guess' && html`<p class="small muted mt">Closest guess gets max points; each place after loses "points lost per drop". Ties share a place. Scored when the round closes.</p>`}
+    <div class="grid2 mt"><div><label>Typo tolerance</label><select value=${r.strictness} onChange=${e => act('round.update', { strictness: e.target.value })}>
+      <option value="strict">Strict spelling</option><option value="normal">Normal</option><option value="generous">Generous</option><option value="manual">Approve everything manually</option></select></div>
+      <div><label>Countdown (sec)</label><input type="number" value=${r.countdownSec} onChange=${e => act('round.update', { countdownSec: e.target.value })} /></div></div>
+    <label class="inl"><input type="checkbox" checked=${r.firstWins} onChange=${e => act('round.update', { firstWins: e.target.checked })} /> First correct answer ends the round for everyone</label>
+    <label class="inl"><input type="checkbox" checked=${r.autoClose} onChange=${e => act('round.update', { autoClose: e.target.checked })} /> Close automatically when everyone has answered</label>
+    <label class="inl"><input type="checkbox" checked=${r.videoOnPhones} onChange=${e => act('round.update', { videoOnPhones: e.target.checked })} /> Also show the clip on phones</label>
+    <button class="block mt" disabled=${!dirty} onClick=${async () => { await act('round.update', { scoring: sc }, 'Scoring applied'); setDirty(false); }}>Apply scoring to this round</button></details>`;
+}
+
+function Answers({ s, act }) {
+  const r = s.round, byId = Object.fromEntries(s.players.map(p => [p.id, p]));
+  const answered = new Set(r.answers.filter(a => a.status !== 'voided').map(a => a.playerId));
+  const waiting = s.players.filter(p => !answered.has(p.id));
+  const list = [...r.answers].filter(a => a.status !== 'voided').sort((a, b) => (a.status === 'review' ? -1 : 0) - (b.status === 'review' ? -1 : 0) || a.submittedAt - b.submittedAt);
+  const team = id => s.teams.find(t => t.id === byId[id]?.teamId);
+  return html`<div class="card"><div class="row"><h3 class="grow mb0">Answers <span class="muted small">${answered.size}/${s.players.length}</span></h3>${s.pendingReviews > 0 && html`<span class="pill warn">${s.pendingReviews} to review</span>`}</div>
+    <div class="list mt">${list.map(a => html`<div key=${a.id}>
+      <div class="row"><${Avatar} p=${byId[a.playerId]} size=${32} ring=${team(a.playerId)?.color} /><div class="grow"><b>${byId[a.playerId]?.name || '?'}</b> <span class=${'badge b-' + a.status}>${tt(a.status)}</span>
+        <div>${a.text ?? (r.kind === 'reaction' ? 'reaction' : '')}${a.matched && a.matched !== a.text ? html` <span class="muted small">→ ${a.matched}</span>` : ''}</div>
+        <div class="small muted">${fmtSec(Math.max(0, a.elapsedMs))}s${a.rank && a.diff !== undefined ? ' · place ' + a.rank + ' (off by ' + +a.diff.toFixed(3) + ')' : ''}${a.method ? ' · ' + a.method : ''}${a.note ? ' · ' + a.note : ''} · ${a.points ? '+' + fmtPts(a.points) : '0'} pts</div></div></div>
+      ${a.items && html`<div class="chips mt">${a.items.map((it, k) => html`<span key=${k} class=${'chip ' + (it.status === 'correct' ? 'ok' : it.status === 'review' ? 'warn' : 'no')} style="cursor:pointer" title="Tap to switch right/wrong" onClick=${() => act('answer.reviewItem', { answerId: a.id, index: k, correct: it.status !== 'correct' })}>${it.status === 'correct' ? '✓' : it.status === 'duplicate' ? '=' : it.status === 'review' ? '?' : '✗'} ${it.text}</span>`)}</div><p class="small muted">Tap an item to switch it between right and wrong.</p>`}
+      ${['text', 'choice', 'reaction'].includes(r.kind) && html`<div class="row gap mt" style="justify-content:flex-end">
+        <button class=${'sm ' + (a.status === 'correct' ? 'good' : 'sec')} onClick=${() => act('answer.review', { answerId: a.id, correct: true })}>✓ Correct</button>
+        <button class=${'sm ' + (a.status === 'incorrect' ? 'bad' : 'sec')} onClick=${() => act('answer.review', { answerId: a.id, correct: false })}>✗ Wrong</button>
+        ${['playing'].includes(s.phase) && html`<button class="sm ghost" onClick=${() => act('answer.reset', { playerId: a.playerId }, 'Player can answer again')}>↺</button>`}</div>`}</div>`)}</div>
+    ${waiting.length > 0 && html`<p class="small muted mt">Waiting for: ${waiting.map(p => p.name).join(', ')}</p>`}</div>`;
+}
+
+function ManualPanel({ s, act }) {
+  const r = s.round, byTeam = s.settings.teamsEnabled && s.teams.length > 0;
+  const [mode, setMode] = useState(byTeam ? 'team' : 'player'); const [vals, setVals] = useState({});
+  useEffect(() => setVals({}), [r.id, mode]);
+  const timedMode = !!(r.timed || r.lower);
+  const [run, setRun] = useState(null), [, tick] = useState(0);
+  useEffect(() => { if (!run) return; const i = setInterval(() => tick(x => x + 1), 50); return () => clearInterval(i); }, [run]);
+  useEffect(() => setRun(null), [r.id, mode]);
+  const targets = mode === 'team' ? s.teams.map(t => ({ ...t, key: 't:' + t.id })) : s.players.map(p => ({ ...p, key: 'p:' + p.id }));
+  const sofar = k => { const [kind, id] = k.split(':'); return Math.round(s.ledger.filter(e => e.roundNo === r.no && !e.placement && (kind === 'p' ? e.playerId === id : !e.playerId && e.teamId === id)).reduce((a, e) => a + e.points, 0) * 100) / 100; };
+  const toScore = (k, v) => ({ [k[0] === 'p' ? 'playerId' : 'teamId']: k.slice(2), points: timedMode ? Math.round((Number(v) - sofar(k)) * 100) / 100 : Number(v) });
+  const stopRun = async () => { const k = run.key, sec = Math.round((performance.now() - run.t0) / 10) / 100; setRun(null); await act('round.manualScores', { scores: [toScore(k, sec)] }, sec.toFixed(2) + ' s saved'); };
+  const save = async () => {
+    const scores = Object.entries(vals).filter(([, v]) => Number(v)).map(([k, v]) => toScore(k, v)).filter(x => x.points);
+    if (await act('round.manualScores', { scores }, 'Scores saved') !== undefined) setVals({});
+  };
+  return html`<div class="card"><h3>Enter the results</h3>
+    ${r.inGame && s.settings.placementMode ? html`<p class="small"><b>${r.lower ? '⏱ Timed game: enter each ' + (byTeam && mode === 'team' ? 'team' : 'player') + '\'s time in seconds — the fastest gets the most points.' : 'Enter each result as points (e.g. darts total). A team\'s result is the sum of its members\'. The best result gets the 10 placement points.'}</b> The placement points are added automatically when the game ends.</p>` : html`<p class="small muted">Points you enter are added on top of what's already there (use a minus to take points away). Everything shows up in the Scores ledger.</p>`}
+    ${byTeam && html`<div class="seg"><button class=${mode === 'team' ? 'on' : ''} onClick=${() => setMode('team')}>Per team</button><button class=${mode === 'player' ? 'on' : ''} onClick=${() => setMode('player')}>Per player</button></div>`}
+    ${timedMode && html`<p class="small muted mt">One stopwatch per ${byTeam && mode === 'team' ? 'team' : 'player'}, one after another: tap ▶ Start when they go and ⏹ Stop when they finish — the time is saved right away. Tap Start again to redo a time.</p>`}
+    <div class="list mt">${targets.map(t => { const mine = run?.key === t.key, saved = sofar(t.key); return html`<div class="row gap" key=${t.key}><${Avatar} p=${t} size=${34} ring=${t.color} /><div class="grow"><b>${t.name}</b><div class="small muted">${timedMode ? (saved ? 'saved: ' + fmtPts(saved) + ' s' : 'no time yet') : 'this round: ' + fmtPts(saved)}</div></div>
+      ${timedMode && html`${mine && html`<b style="font-size:1.5rem;font-variant-numeric:tabular-nums">${((performance.now() - run.t0) / 1000).toFixed(2)}</b>`}<button class=${mine ? 'bad' : 'good'} style="min-width:92px;min-height:48px" disabled=${!!run && !mine} onClick=${() => mine ? stopRun() : setRun({ key: t.key, t0: performance.now() })}>${mine ? '⏹ Stop' : saved ? '↺ Again' : '▶ Start'}</button>`}
+      <input type="number" step="any" inputmode="decimal" style="width:112px" placeholder=${timedMode ? 'seconds' : '+ pts'} value=${vals[t.key] ?? ''} onInput=${e => setVals({ ...vals, [t.key]: e.target.value })} /></div>`; })}</div>
+    <button class="block good mt" disabled=${!Object.values(vals).some(v => Number(v))} onClick=${save}>Save scores</button></div>`;
+}
+
+
+function Planner({ s, act }) {
+  const [ask, setAsk] = useState(false);
+  const pr = s.programme || [], ev = s.evening;
+  const on = pr.filter(g => g.enabled && g.rounds > 0), short = pr.filter(g => g.enabled && g.played > 0 && ((g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) || g.rounds === 0)), rounds = on.reduce((a, g) => a + (g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds), 0);
+  const Step = g => html`<span class="step"><input type="number" min="1" max=${g.rounds} style="width:64px;min-height:36px;padding:4px;text-align:center" value=${g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds} title="Rounds to play (random pick from ${g.rounds})"
+    onChange=${e => { const n = Math.max(1, Math.round(Number(e.target.value) || 1)); act('game.configure', { id: g.id, roundsToPlay: n >= g.rounds ? 0 : n }); }} /><span class="small muted">/ ${g.rounds}</span></span>`;
+  const active = ev && !ev.done;
+  return html`<div class="card planner"><div class="row"><h3 class="grow mb0">🎲 Tonight's programme</h3>${active && html`<span class="pill acc">Game ${ev.gi + 1}/${ev.total}</span>`}</div>
+    ${active ? html`<div class="mt">${ev.games.map((g, i) => html`<div class=${'gm ' + (i < ev.gi ? 'off' : '')} key=${i}><span class="ico">${g.icon}</span><div class="grow"><b>${g.name}</b>${i === ev.gi ? html` <span class="pill good">now</span>` : ''}<div class="small muted">${g.rounds} round${g.rounds === 1 ? '' : 's'}</div></div>
+        ${i !== ev.gi && !['playing', 'paused'].includes(s.phase) && html`<button class="xs sec" onClick=${() => act('evening.jump', { index: i })}>Jump here</button>`}</div>`)}</div>
+      <button class="block ghost mt" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => confirm('Leave the programme? Points are kept.') && act('evening.stop')}>Leave programme</button>`
+    : html`<p class="small muted">Switch games on or off and set how many rounds each should have. ${ev?.done ? 'The last programme is finished — pick again to start a new one.' : ''}</p>
+      <div class="mt">${pr.map((g, i) => html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')} key=${g.id}>
+        <label class="switch"><input type="checkbox" checked=${g.enabled && g.rounds > 0} disabled=${g.rounds === 0} onChange=${e => act('game.configure', { id: g.id, enabled: e.target.checked })} /><i></i></label>
+        <span class="ico">${g.icon}</span><div class="grow"><b>${g.name}</b><div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : 'No questions yet — add media or questions in the Library') : `${g.rounds} unplayed`}${g.played > 0 && g.rounds > 0 ? ` · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
+        ${g.enabled && g.rounds > 0 && Step(g)}${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}
+        <span class="step"><button class="xs ghost" disabled=${i === 0} onClick=${() => act('game.move', { id: g.id, dir: -1 })}>▲</button><button class="xs ghost" disabled=${i === pr.length - 1} onClick=${() => act('game.move', { id: g.id, dir: 1 })}>▼</button></span></div>`)}</div>
+      <div class="row gap mt">${s.quickTest ? html`<button class="sm warn grow" onClick=${() => act('game.quickTestOff', {}, 'Normal lengths restored')}>↩ Back to normal lengths</button>` : html`<button class="sm sec grow" title="Every game plays only 2 rounds, for a test run" onClick=${() => act('game.quickTest', { rounds: 2 }, 'Quick test: 2 rounds per game')}>⚡ Quick test: 2 rounds per game</button>`}</div>
+      ${short.length > 0 && html`<div class="banner">⚠ Not enough unplayed questions left: ${short.map(g => `${g.icon} ${g.name} (${g.rounds} left${g.roundsToPlay > 0 ? ', ' + g.roundsToPlay + ' needed' : ''})`).join(' · ')}. Add questions in the Library, lower the rounds, or move the played ones back with the ↩ button.</div>`}
+      <div class="row gap mt"><span class="grow small muted">${on.length} game${on.length === 1 ? '' : 's'} · ${rounds} rounds · roughly ${Math.round(rounds * 1.5)} min of quiz time</span>
+        <button class="good" disabled=${!on.length || ['playing', 'paused'].includes(s.phase) || s.phase === 'ended'} onClick=${() => (s.spotifySongs > 0 ? setAsk(true) : act('evening.start'))}>▶ Start the evening</button></div>
+      ${ask && html`<div class="card mt" style="border:1px solid var(--accent,#7c6cff)"><b>Where does the music come from tonight?</b><div class="row gap mt">
+        <button class="grow" onClick=${() => { setAsk(false); act('evening.start', { source: 'folder' }); }}>🎵 Music from the folders<div class="small">Music quiz + reverse quiz</div></button>
+        <button class="grow" disabled=${!s.info?.spotify?.connected} onClick=${() => { setAsk(false); act('evening.start', { source: 'spotify' }); }}>🟢 Spotify<div class="small">${s.info?.spotify?.connected ? 'No reverse quiz, same start place' : 'not connected'}</div></button></div>
+        <button class="xs ghost mt" onClick=${() => setAsk(false)}>Cancel</button></div>`}`}</div>`;
+}
+
+function GameResult({ s, act }) {
+  const g = s.gameResult;
+  return html`<div class="card"><div class="row"><h3 class="grow mb0">🏁 ${g.name}: placement points</h3><button class="xs sec" onClick=${() => act('game.settle', {}, 'Recalculated')}>Recalculate</button></div>
+    <div class="list mt">${g.rows.map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${30} ring=${r.color} /><span class="grow">${r.name} <span class="muted small">${r.raw === null ? '–' : fmtPts(r.raw) + (g.lower ? ' s' : ' pts')}</span></span><span class="sc">+${fmtPts(r.points)}</span></div>`)}</div>
+    <p class="small muted mt">Ties share the better place; the next one skips ahead. Fix a result and these update by themselves (the ledger shows the difference).</p></div>`;
+}
+
+function Ceremony({ s, act }) {
+  const f = s.final, done = f && f.step >= f.total;
+  const label = !f ? '' : done ? '🏆 All revealed' : f.next === 'winner' ? '🥁 Reveal the winner!' : f.next === 'table' ? '📋 Show the rest of the table' : '▶ Reveal ' + f.next;
+  return html`<div><p class="muted">Reveal the podium one place at a time: 3rd, 2nd, then the winner. Then one more tap shows the whole table. The TV and phones show only what you've revealed.</p>
+    <button class="block good mt" style="min-height:64px;font-size:1.15rem" disabled=${done} onClick=${() => act('game.revealNext')}>${label}</button>
+    <div class="grid2 mt"><button class=${f?.auto ? 'warn' : 'sec'} disabled=${done && !f?.auto} onClick=${() => act('game.autoReveal')}>🎬 Play automatically</button><button class="sec" onClick=${() => act('game.revealReset')}>Hide all / restart</button></div>
+    <p class="small muted">Put the TV on the display page first and click it once so the fanfare can play.</p>
+    ${f && html`<p class="small muted mt">${f.step}/${f.total} steps</p><div class="list">${f.revealed.map(r => html`<div class="row" key=${r.id}><b>${r.rank}.</b><span class="grow">${r.name}</span><b>${fmtPts(r.score)}</b></div>`)}</div>`}</div>`;
+}
+
+function Intro({ s, act }) {
+  const c = s.evening?.current; if (!c) return null;
+  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><p>${c.rules}</p><p class="small muted">${c.rounds} round${c.rounds === 1 ? '' : 's'} · everyone sees the text above on the TV and their phone</p>
+    ${c.hostNote && html`<div class="card" style="background:var(--bg);text-align:left;border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read aloud (only you see this)</b><p style="font-size:1.05rem;line-height:1.5;margin:6px 0 0">${c.hostNote}</p></div>`}
+    <button class="block good mt" style="min-height:60px;font-size:1.2rem" onClick=${() => act('evening.next')}>▶ Start ${c.name}</button></div>`;
+}
+
+function Tiebreak({ s, act }) {
+  if (s.phase !== 'ended') return null;
+  if (!(s.tied?.length > 1) && !s.tiebreak) return null;
+  return html`<div class="card"><h3>🍌 Tie for first place</h3>
+    ${s.tied?.length > 1 && html`<p>${s.tied.join(' & ')} have the same score. Decider: <b>banana in the box</b>. Flip a coin to decide who starts.</p>`}
+    ${s.tiebreak ? html`<div class="result good">🪙 ${s.tiebreak.starter} starts!</div><p class="small muted">Tied: ${s.tiebreak.names.join(', ')}. Add the winner's bonus point in the Scores tab afterwards if you like.</p>
+      <div class="grid2 mt"><button class="sec" onClick=${() => act('tiebreak.flip')} disabled=${!(s.tied?.length > 1)}>Flip again</button><button class="ghost" onClick=${() => act('tiebreak.clear')}>Clear</button></div>`
+      : html`<button class="block mt" onClick=${() => act('tiebreak.flip')}>🪙 Flip the coin</button>`}</div>`;
+}
+
+function QuipControls({ s, act }) {
+  const r = s.round, q = r.quip, by = Object.fromEntries(s.players.map(p => [p.id, p.name])), byA = Object.fromEntries((r.answers || []).map(a => [a.id, a]));
+  const list = q.order || [];
+  return html`<div class="card" style="background:var(--bg)"><b>${r.draw ? '🎨 Drawings' : '😂 Funniest answer'}</b>
+    ${q.stage === 'show' && html`<p class="small muted">Answer ${q.shown} of ${q.total} is on the TV.</p>
+      <button class="block good" style="min-height:60px;font-size:1.1rem" onClick=${() => act('quip.next')}>${q.shown < q.total ? `▶ Show ${r.draw ? 'drawing' : 'answer'} ${q.shown + 1} of ${q.total}` : '🗳 Open voting'}</button>
+      ${q.shown < q.total && html`<button class="block ghost mt" onClick=${() => act('quip.open')}>Skip: show all and open voting</button>`}`}
+    ${q.stage === 'vote' && html`<p class="small">🗳 Voting is open · <b>${q.votedIds.length} of ${s.players.length}</b> have voted</p>`}
+    <div class="list mt">${list.map((id, k) => html`<div class="small" key=${id}>${k < q.shown || q.stage !== 'show' ? '📺' : '⬜'} <b>${by[byA[id]?.playerId] || '?'}</b>: ${byA[id]?.image ? '🎨' : byA[id]?.text}</div>`)}</div></div>`;
+}
+
+function Live({ s, act }) {
+  useTick(200);
+  const r = s.round, ph = s.phase, c = r ? clock(r) : null;
+  const pl = s.playlist.id ? s.library.playlists.find(p => p.id === s.playlist.id) : null;
+  const nextItem = pl && s.library.items.find(i => i.id === pl.itemIds[s.playlist.index + 1]);
+  const ev = s.evening, evNext = ev && !ev.done ? (ev.ii + 1 < ev.games[ev.gi].rounds ? `Next round (${ev.ii + 2}/${ev.games[ev.gi].rounds})` : ev.gi + 1 < ev.total ? `Next game: ${ev.games[ev.gi + 1].name}` : 'Finish the programme') : null;
+  const gr = s.gameResult, needTable = ph === 'revealed' && !!gr && !!r && gr.roundNo === r.no && !gr.shown;
+  return html`<div>
+    ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>🧪 Practice round — no points are awarded.</b><p class="small muted">Use the normal buttons below (start, close, reveal). When everybody has seen that their phone works:</p>
+      <div class="grid2"><button class="sec" onClick=${() => act('practice.start')}>🔁 Another practice round</button><button class="good" onClick=${() => act('practice.end', {}, 'Practice finished — points count again')}>✔ Finish practice</button></div></div>`}
+    ${!s.practice && !s.evening && ['lobby', 'revealed'].includes(ph) && html`<div class="card"><b>🧪 Practice round</b><p class="small muted">Let everybody test their phone before the real game starts. Nothing is scored.</p><button class="block sec" onClick=${() => act('practice.start')}>▶ Play a practice round (no points)</button></div>`}
+    ${ph === 'intro' && html`<${Intro} s=${s} act=${act} />`}
+    <div class="card">
+      <div class="row"><span class=${'pill ' + (ph === 'playing' ? 'good' : ph === 'paused' ? 'warn' : 'acc')}>${PHASE[ph]}</span><span class="grow"></span><span class="muted small">${s.players.length} players${s.settings.lobbyLocked ? ' · 🔒 locked' : ''}</span></div>
+      ${r && ph !== 'lobby' && ph !== 'ended' && html`<div class="mt"><div class="muted small">Round ${r.no} · ${tt(KIND[r.kind])}</div><h2>${r.title}</h2>
+        ${r.prompt && html`<${AfterFlash} round=${r} phase=${ph}><p>${r.prompt}</p><//>`}
+        ${r.flashSec > 0 && ['ready', 'playing', 'paused'].includes(ph) && html`<div class="small muted">🖼️ The picture is shown to the players only (not on this screen). The question appears after ${r.flashSec} seconds.</div>`}
+        ${r.readAloud && html`<div class="card" style="background:var(--bg);border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read this out loud (players don't see it)</b><p style="font-size:1.5rem;font-weight:700;margin:6px 0 0">${r.readAloud}</p></div>`}
+        ${r.spotify && html`<div class="small muted">🟢 The music plays from Spotify on this laptop.</div>`}
+        ${s.musicError && html`<div class="banner">⚠ Spotify: ${s.musicError}</div>`}
+        ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} />`}
+        ${r.kind !== 'manual' && r.kind !== 'quip' && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
+        ${['playing', 'paused'].includes(ph) && r.kind !== 'manual' && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
+        ${r.note && html`<p class="small muted">${r.note}</p>`}</div>`}
+      <div class="stack mt">
+        ${ph === 'ready' && html`<button class="block good" style="min-height:60px;font-size:1.2rem" onClick=${() => act('round.start')}>▶ Start round</button>`}
+        ${s.canBack && html`<button class="block ghost" onClick=${() => act('step.back', {}, 'Went back one step')}>◀ Back one step (undo)</button>`}
+        ${ph === 'playing' && html`<div class="grid2">${r.kind !== 'reaction' && r.kind !== 'manual' ? html`<button class="warn" onClick=${() => act('round.pause')}>⏸ Pause</button>` : html`<span></span>`}<button class="bad" onClick=${() => act('round.close')}>■ ${r.kind === 'manual' ? 'Finish game' : 'Close round'}</button></div>`}
+        ${(ph === 'playing' || ph === 'paused') && r.timeLimitSec > 0 && r.kind !== 'reaction' && r.kind !== 'manual' && html`<button class="block sec mt" onClick=${() => act('round.extend', { sec: 30 })}>⏱ +30 s more time${r.mediaType === 'audio' || r.mediaType === 'video' ? ' (the music keeps playing)' : ''}</button>`}
+        ${ph === 'paused' && html`<div class="grid2"><button class="good" onClick=${() => act('round.resume')}>▶ Resume</button><button class="bad" onClick=${() => act('round.close')}>■ Close round</button></div>`}
+        ${ph === 'closed' && r.kind === 'quip' && r.quip && html`<${QuipControls} s=${s} act=${act} />`}
+        ${ph === 'closed' && !(r.kind === 'quip' && r.quip?.stage === 'show') && html`<button class="block" style="min-height:60px;font-size:1.1rem" onClick=${() => act('round.reveal')}>📺 ${r.kind === 'manual' ? 'Show results' : r.kind === 'quip' ? 'Reveal votes & results' : 'Reveal answer & results'}${s.pendingReviews ? ` (${s.pendingReviews} unreviewed)` : ''}</button>`}
+        ${ph === 'ready' && ev && html`<button class="block ghost" onClick=${() => act('evening.next')}>Skip this round</button>`}
+        ${needTable && html`<button class="block good" style="min-height:60px;font-size:1.15rem" onClick=${() => act('game.showResult')}>🏁 Show the game table on TV & phones</button>`}
+        ${ph === 'revealed' && !needTable && s.autoContinueAt && html`<${AutoNext} at=${s.autoContinueAt} act=${act} />`}
+        ${ph === 'revealed' && !needTable && ev && !ev.done && html`<button class="block good" style="min-height:56px" onClick=${() => act('evening.next')}>${evNext} →</button>`}
+        ${ph === 'revealed' && ev?.done && html`<p class="muted center">🎉 Programme finished — go to the Game tab to end the game.</p>`}
+        ${ph === 'revealed' && !needTable && !ev && nextItem && html`<button class="block good" onClick=${() => act('playlist.next')}>Next: ${nextItem.title} →</button>`}
+        ${ph === 'revealed' && !ev && pl && !nextItem && html`<p class="muted center">End of "${pl.name}"</p>`}
+        ${ph === 'ended' && html`<h3>🏆 Final ceremony</h3><${Ceremony} s=${s} act=${act} />`}
+      </div>
+    </div>
+    ${(!ev || ev.done || ['lobby', 'ended'].includes(ph)) && html`<${Planner} s=${s} act=${act} />`}
+    ${ev && !ev.done && !['lobby', 'ended'].includes(ph) && html`<details class="card"><summary>Programme (${ev.gi + 1}/${ev.total})</summary><${Planner} s=${s} act=${act} /></details>`}
+    <${Tiebreak} s=${s} act=${act} />
+    ${s.gameResult && ['revealed', 'intro', 'ended'].includes(ph) && html`<${GameResult} s=${s} act=${act} />`}
+    ${ph === 'ready' && r && r.kind !== 'manual' && html`<${RoundSetup} s=${s} act=${act} />`}
+    ${r && r.kind === 'manual' && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${ManualPanel} s=${s} act=${act} />`}
+    ${r && r.kind !== 'manual' && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${Answers} s=${s} act=${act} />`}
+    ${['lobby', 'ready', 'revealed', 'closed', 'intro'].includes(ph) && html`<details class="card"><summary>Pick a single round by hand</summary><${Picker} s=${s} act=${act} /></details>`}
+  </div>`;
+}
+
+function People({ s, act, toast }) {
+  const [n, setN] = useState(2), [edit, setEdit] = useState(null), [name, setName] = useState('');
+  const unassigned = s.players.filter(p => !p.teamId);
+  const teamPhoto = async (teamId, f) => { if (!f) return; const fd = new FormData(); fd.append('file', f); fd.append('teamId', teamId); const r = await fetch('/api/host/team-photo', { method: 'POST', headers: { 'x-host-token': token() }, body: fd }); if (!r.ok) toast('Upload failed'); };
+  const PRow = p => html`<div class="row gap" key=${p.id}><${Avatar} p=${p} size=${36} /><div class="grow">${edit === p.id
+      ? html`<input value=${name} onInput=${e => setName(e.target.value)} onKeyDown=${e => e.key === 'Enter' && (act('player.rename', { playerId: p.id, name }), setEdit(null))} />`
+      : html`<b>${p.name}</b> ${!p.connected && !p.bot && html`<span class="muted small">offline</span>`}`}</div>
+    ${s.teams.length > 0 && html`<select style="width:auto;min-height:36px;padding:4px" value=${p.teamId || ''} onChange=${e => act('team.assign', { playerId: p.id, teamId: e.target.value || null })}><option value="">No team</option>${s.teams.map(t => html`<option value=${t.id}>${t.name}</option>`)}</select>`}
+    ${edit === p.id ? html`<button class="xs" onClick=${() => { act('player.rename', { playerId: p.id, name }); setEdit(null); }}>Save</button>` : html`<button class="xs sec" onClick=${() => { setEdit(p.id); setName(p.name); }}>✎</button>`}
+    <button class="xs ghost" onClick=${() => confirm(`Remove ${p.name}?`) && act('player.remove', { playerId: p.id })}>✕</button></div>`;
+  return html`<div>
+    <div class="card center"><h3>Join the game</h3>
+      <img class="qr" src=${'/api/qr.png?u=' + encodeURIComponent(s.info.joinUrl)} alt="QR" /><p class="mt"><b>${s.info.joinUrl}</b></p>
+      <p class="small muted">TV: <b>${s.info.base}/?view=display</b></p>
+      <p class="small muted">Host from a tablet or another phone: open <b>${s.info.base}/?view=host</b> there and enter the PIN. Several devices can host at the same time — the laptop can stay in the background.</p>
+      <div class="grid2 mt"><button class=${s.settings.lobbyLocked ? 'warn' : 'sec'} onClick=${() => act('settings.set', { lobbyLocked: !s.settings.lobbyLocked })}>${s.settings.lobbyLocked ? '🔒 Lobby locked' : '🔓 Lobby open'}</button>
+        <button class="sec" onClick=${() => act('settings.set', { joinCode: s.joinCode ? '' : String(Math.floor(1000 + Math.random() * 9000)) })}>${s.joinCode ? `Code ${s.joinCode} ✕` : 'Require join code'}</button></div></div>
+    <div class="card"><div class="row"><h3 class="grow mb0">Teams</h3><label class="inl" style="margin:0"><input type="checkbox" checked=${s.settings.teamsEnabled} onChange=${e => act('settings.set', { teamsEnabled: e.target.checked })} />Team mode</label></div>
+      ${s.settings.teamsEnabled && html`<div class="stack mt"><label class="small">Team result<select value=${s.settings.teamScoring} onChange=${e => act('settings.set', { teamScoring: e.target.value })}><option value="avg">Average of its members (fair for different team sizes)</option><option value="sum">Sum of its members</option></select></label>
+        <label class="inl small" style="margin:0"><input type="checkbox" checked=${s.settings.blockTeamVotes} onChange=${e => act('settings.set', { blockTeamVotes: e.target.checked })} />Funniest answer: block votes for teammates' answers</label></div>`}
+      ${s.settings.teamsEnabled && html`<div class="row gap mt"><input type="number" min="1" max="20" value=${n} onInput=${e => setN(+e.target.value)} style="width:80px" />
+        <button class="sm grow" onClick=${() => act('team.create', { count: 1 })}>+ Add team</button>
+        <button class="sm sec grow" onClick=${() => confirm(`Shuffle all players into ${n} teams?`) && act('team.random', { teamCount: n })}>🎲 Random ${n}</button></div>
+        <div class="list mt">${s.teams.map(t => html`<div key=${t.id}><div class="row gap"><${Avatar} p=${t} size=${36} ring=${t.color} />
+          <div class="grow">${edit === t.id ? html`<input value=${name} onInput=${e => setName(e.target.value)} />` : html`<b style=${'color:' + t.color}>${t.name}</b> <span class="muted small">${s.players.filter(p => p.teamId === t.id).length} players</span>`}</div>
+          ${edit === t.id ? html`<button class="xs" onClick=${() => { act('team.update', { teamId: t.id, name }); setEdit(null); }}>Save</button>` : html`<button class="xs sec" onClick=${() => { setEdit(t.id); setName(t.name); }}>✎</button>`}
+          <label class="btn xs sec" style="margin:0;color:var(--text)">📷<input hidden type="file" accept="image/*" onChange=${e => teamPhoto(t.id, e.target.files[0])} /></label>
+          <button class="xs ghost" onClick=${() => confirm(`Delete ${t.name}?`) && act('team.delete', { teamId: t.id })}>✕</button></div>
+          <div class="chips mt">${s.players.filter(p => p.teamId === t.id).map(p => html`<span class="chip" key=${p.id}><${Avatar} p=${p} size=${22} />${p.name}</span>`)}</div></div>`)}</div>`}</div>
+    <div class="card"><h3>Language</h3><p class="small muted">Interface and all questions use this language. It can only be changed between programmes.</p>
+      <div class="grid3 mt">${[['en', '🇬🇧 English'], ['de', '🇩🇪 Deutsch'], ['sv', '🇸🇪 Svenska']].map(([k, n]) => html`<button key=${k} class=${s.settings.lang === k ? '' : 'sec'} onClick=${() => act('settings.set', { lang: k })}>${n}</button>`)}</div></div>
+    <div class="card"><h3>Rehearsal mode</h3><p class="small muted">Practice alone: test players join and answer by themselves (and never show a photo). Remove them before the real evening.</p>
+      <div class="grid2"><button class="sec" onClick=${() => act('bots.add', { count: 4 }, '4 test players added')}>🤖 Add 4 test players</button><button class="sec" disabled=${!s.players.some(p => p.bot)} onClick=${() => act('bots.remove', {}, 'Test players removed')}>Remove test players</button></div></div>
+    <div class="card"><h3>Players (${s.players.length})</h3>${s.players.length === 0 && html`<p class="muted">Nobody yet — show the QR code.</p>`}
+      <div class="list">${s.settings.teamsEnabled ? [...unassigned, ...s.players.filter(p => p.teamId)].map(PRow) : s.players.map(PRow)}</div></div></div>`;
+}
+
+function AutoNext({ at, act }) {
+  useTick(500);
+  const left = Math.max(0, Math.ceil((at - Date.now() - conn.offset) / 1000));
+  return html`<div class="card" style="border-color:var(--warn,#f5b942)"><div class="row"><div class="grow">Next question starts in <b>${left}</b> s</div><button class="warn" onClick=${() => act('round.hold')}>✋ Dispute / hold</button></div></div>`;
+}
+
+function ReviewAnswers({ s, act }) {
+  const [onlyOpen, setOnlyOpen] = useState(false), [vals, setVals] = useState({});
+  const byId = Object.fromEntries(s.players.map(p => [p.id, p]));
+  const rounds = (s.reviewRounds || []).map(r => ({ ...r, shown: r.answers.filter(a => !onlyOpen || !a.points) })).filter(r => r.shown.length);
+  return html`<div class="card"><div class="row"><h3 class="grow mb0">Review all answers</h3><label class="inl small"><input type="checkbox" checked=${onlyOpen} onChange=${e => setOnlyOpen(e.target.checked)} /> only answers without points</label></div>
+    <p class="small muted">Every answer of this game, newest round first. Misspelled or misunderstood? Accept it, or award any number of points yourself. Earlier points are corrected in the ledger and the placement points update by themselves.</p>
+    ${rounds.length === 0 && html`<p class="muted mt">No answers yet.</p>`}
+    ${rounds.map(r => html`<details key=${r.no} class="mt"><summary><b>Round ${r.no}</b> ${r.game ? '· ' + r.game : ''} <span class="muted small">· ${r.shown.length} answers</span></summary>
+      <div class="small muted mt">${r.prompt || r.title}</div><div class="small mb0">Correct: <b>${r.kind === 'list' ? (r.answerList || []).join(', ') : (r.answer ?? '–')}</b></div>
+      <div class="list mt">${r.shown.map(a => { const k = r.no + ':' + a.id, v = vals[k] ?? ''; return html`<div key=${a.id}>
+        <div><b>${byId[a.playerId]?.name || '?'}</b> <span class=${'badge b-' + a.status}>${tt(a.status)}</span> <span class="muted small">${a.points ? '+' + fmtPts(a.points) : '0'} pts</span>
+ ${a.items ? html`<div class="chips mt">${a.items.map((it, k) => html`<button key=${k} class=${'chip ' + (it.status === 'correct' ? 'ok' : it.status === 'review' ? 'warn' : 'no')} onClick=${() => act('answer.reviewItem', { roundNo: r.no, answerId: a.id, index: k, correct: it.status !== 'correct' })}>${it.status === 'correct' ? '✓' : it.status === 'review' ? '?' : '✗'} ${it.text}</button>`)}</div><div class="small muted">Tap an item to switch it between right and wrong.</div>` : html`<div>${a.text ?? ''}${a.matched && a.matched !== a.text ? html` <span class="muted small">→ ${a.matched}</span>` : ''}</div>`}</div>
+        <div class="row gap mt" style="justify-content:flex-end">${r.kind !== 'list' && html`<button class="sm good" onClick=${() => act('answer.review', { roundNo: r.no, answerId: a.id, correct: true }, 'Accepted')}>✓ Accept</button>`}
+        <input type="number" step="any" style="width:70px" placeholder=${r.max ?? 'pts'} value=${v} onInput=${e => setVals({ ...vals, [k]: e.target.value })} />
+        <button class="sm" disabled=${v === ''} onClick=${async () => { await act('answer.award', { roundNo: r.no, answerId: a.id, points: v }, 'Points set'); setVals({ ...vals, [k]: '' }); }}>Award</button>
+        <button class="sm bad" onClick=${() => act('answer.review', { roundNo: r.no, answerId: a.id, correct: false }, 'Set to 0')}>✗ 0</button></div></div>`; })}</div></details>`)}</div>`;
+}
+
+function Scores({ s, act, toast }) {
+  const [target, setTarget] = useState(''), [pts, setPts] = useState(''), [why, setWhy] = useState(''), [rn, setRn] = useState('');
+  const byTeam = s.settings.teamsEnabled && s.teams.length > 0;
+  const teams = rankTeams(s), players = rankPlayers(s);
+  const groups = useMemo(() => { const g = {}; for (const e of s.ledger) (g[e.roundNo] ||= []).push(e); return Object.entries(g).sort((a, b) => b[0] - a[0]); }, [s.ledger]);
+  const submit = async e => {
+    e.preventDefault(); const [kind, id] = target.split(':'); if (!id) return toast('Pick who gets the points');
+    await act('score.adjust', { [kind === 'team' ? 'teamId' : 'playerId']: id, points: pts, reason: why, roundNo: rn === '' ? undefined : Number(rn) }, 'Recorded'); setPts(''); setWhy('');
+  };
+  const nameOf = e => e.playerId ? (s.players.find(p => p.id === e.playerId)?.name || e.playerName + ' (removed)') : (s.teams.find(t => t.id === e.teamId)?.name || 'Team');
+  const Row = (r, i) => html`<div class="rank" key=${r.id}><span class="n">${i + 1}</span><${Avatar} p=${r} size=${34} ring=${r.color} /><span class="grow">${r.name}${r.teamId && !byTeam ? '' : ''}</span><span class="sc">${fmtPts(r.score)}</span></div>`;
+  return html`<div>
+    <div class="card"><h3>Scoreboard <span class="muted small">(host view)</span></h3>
+      ${byTeam && html`<div class="list">${teams.map(Row)}</div><details class="mt"><summary class="muted small">Individual scores</summary><div class="list mt">${players.map((p, i) => html`<div class="rank" key=${p.id}><span class="n">${i + 1}</span><${Avatar} p=${p} size=${30} /><span class="grow">${p.name} <span class="muted small">${s.teams.find(t => t.id === p.teamId)?.name || ''}</span></span><span class="sc">${fmtPts(p.score)}${s.settings.placementMode && p.raw !== p.score ? html` <span class="muted small">(raw ${fmtPts(p.raw)})</span>` : ''}</span></div>`)}</div></details>`}
+      ${!byTeam && html`<div class="list">${players.map(Row)}</div>`}${!players.length && html`<p class="muted">No players yet.</p>`}</div>
+    <${ReviewAnswers} s=${s} act=${act} />
+    <form class="card" onSubmit=${submit}><h3>Adjust points</h3>
+      <select value=${target} onChange=${e => setTarget(e.target.value)}><option value="">Who?</option>${byTeam && html`<optgroup label="Teams">${s.teams.map(t => html`<option value=${'team:' + t.id}>${t.name} (whole team)</option>`)}</optgroup>`}<optgroup label="Players">${s.players.map(p => html`<option value=${'player:' + p.id}>${p.name}</option>`)}</optgroup></select>
+      <div class="row gap mt">${[-5, -1, 1, 5].map(n => html`<button type="button" class="sm sec grow" onClick=${() => setPts(String((Number(pts) || 0) + n))}>${n > 0 ? '+' : ''}${n}</button>`)}</div>
+      <div class="grid2"><div><label>Points (+ or −)</label><input type="number" step="any" inputmode="decimal" value=${pts} onInput=${e => setPts(e.target.value)} /></div>
+        <div><label>Round</label><select value=${rn} onChange=${e => setRn(e.target.value)}><option value="">Current (${s.roundNo})</option>${s.rounds.map(r => html`<option value=${r.no}>${r.no}. ${r.title}</option>`)}</select></div></div>
+      <label>Reason</label><input value=${why} onInput=${e => setWhy(e.target.value)} placeholder="Bonus, penalty, correction…" />
+      <button class="block mt" disabled=${!target || !Number(pts)}>Record</button></form>
+    <div class="card"><h3>Ledger</h3><p class="small muted">Nothing is ever overwritten. Undo adds a correcting entry.</p>
+      ${groups.length === 0 && html`<p class="muted">No points yet.</p>`}
+      ${groups.map(([no, es]) => html`<details open=${Number(no) === s.roundNo} key=${no} class="card" style="background:var(--bg)"><summary>Round ${no} ${es[0].roundTitle && '· ' + es[0].roundTitle} <span class="muted small">(${fmtPts(es.reduce((a, e) => a + e.points, 0))})</span></summary>
+        ${[...es].reverse().map(e => html`<div key=${e.id} class=${'led ' + (e.reversed ? 'rev' : '')}><div><b>${nameOf(e)}</b> <span class="badge b-voided">${e.kind}</span><div class="small muted">${e.reason}</div></div>
+          <div class=${'pts ' + (e.points >= 0 ? 'pos' : 'neg')}>${sgn(e.points)}</div>
+          ${!e.reversed && !e.reverses && html`<div></div><div class="right"><button class="xs ghost" onClick=${() => confirm('Undo this entry?') && act('score.reverse', { entryId: e.id })}>Undo</button></div>`}</div>`)}</details>`)}</div></div>`;
+}
+
+function Game({ s, act, toast }) {
+  const [nm, setNm] = useState(s.gameName); const [open, setOpen] = useState(null);
+  useEffect(() => setNm(s.gameName), [s.gameName]);
+  const exportAll = async () => { const r = await fetch('/api/host/export', { headers: { 'x-host-token': token() } }); const b = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'game-night-export.json'; a.click(); };
+  return html`<div>
+    <div class="card"><h3>This game</h3><label>Name</label><div class="row gap"><input value=${nm} onInput=${e => setNm(e.target.value)} /><button class="sm" onClick=${() => act('settings.set', { name: nm })}>Save</button></div></div>
+    <div class="card"><h3>Points per game</h3>
+      <label class="inl"><input type="checkbox" checked=${s.settings.placementMode} onChange=${e => act('settings.set', { placementMode: e.target.checked })} /> Placement points: every game gives the winner 10 points, 2nd place 9 …</label>
+      <p class="small muted">${s.settings.placementMode ? 'Round points only decide each game\'s ranking; the placement points are what counts in the total. Ties share the better place. Winner always gets 10 (or as many points as there are entries when more than 10); last place always gets at least 1.' : 'Off: all round points are simply added up.'}</p>
+      ${s.placementTable?.length > 0 && html`<p class="small">With ${s.placementTable.length} ${s.placementWho}: <b>${s.placementTable.join(' · ')}</b></p>`}</div>
+    <div class="card"><h3>Finish the evening</h3>
+      ${s.phase !== 'ended' ? html`<button class="block bad" onClick=${() => confirm('End the game and archive the results?') && act('game.end')}>End game</button>`
+        : html`<${Ceremony} s=${s} act=${act} />`}
+      <button class="block sec mt" onClick=${() => confirm('Start a new game? Players and teams are kept, scores reset.') && act('game.new', { keepPlayers: true })}>New game (keep players & teams)</button>
+      <button class="block ghost mt" onClick=${() => confirm('Start a new game and remove everyone?') && act('game.new', { keepPlayers: false })}>New game (empty lobby)</button></div>
+    <div class="card"><h3>History</h3>${s.history.length === 0 && html`<p class="muted">Finished games are saved here.</p>`}
+      <div class="list">${s.history.map(h => html`<div key=${h.id}><div class="row" onClick=${() => setOpen(open === h.id ? null : h.id)}><div class="grow"><b>${h.name}</b><div class="small muted">${new Date(h.endedAt).toLocaleString()} · ${h.rounds} rounds · winner: ${(h.teams.length ? h.teams : h.players)[0]?.name || '–'}</div></div><span class="muted">▾</span></div>
+        ${open === h.id && html`<div class="mt">${(h.teams.length ? h.teams : []).map((t, i) => html`<div class="row" key=${t.id}><b>${i + 1}.</b><span class="grow">${t.name}</span><b>${fmtPts(t.score)}</b></div>`)}${h.players.map((p, i) => html`<div class="row small muted" key=${p.id}><span>${i + 1}.</span><span class="grow">${p.name} ${p.team ? '· ' + p.team : ''}</span><span>${fmtPts(p.score)}</span></div>`)}</div>`}</div>`)}</div></div>
+    <div class="card"><h3>Automatic flow</h3><p class="small muted">Answers are always scored automatically. Show the correct answer this many seconds after the last answer, and carry on to the next question after this many seconds unless you press “Dispute / hold” or an answer needs your judgement. 0 = off.</p>
+      <label class="inl" style="margin:8px 0"><input type="checkbox" checked=${s.settings.hostBlind !== false} onChange=${e => act('settings.set', { hostBlind: e.target.checked })} /> 🙈 Game master plays along: hide answers and upcoming questions on this screen until the round is revealed</label>
+      <div class="grid2 mt"><label class="small">Show the answer after (s)<input type="number" min="0" max="60" value=${s.settings.autoRevealSec} onChange=${e => act('settings.set', { autoRevealSec: e.target.value })} /></label>
+      <label class="small">Wait after the last answer (s)<input type="number" min="0" max="30" value=${s.settings.changeGraceSec} onChange=${e => act('settings.set', { changeGraceSec: e.target.value })} /></label>
+      <label class="small">Next question after (s)<input type="number" min="0" max="120" value=${s.settings.autoContinueSec} onChange=${e => act('settings.set', { autoContinueSec: e.target.value })} /></label></div></div>
+    <div class="card"><h3>Safety</h3><p class="small muted">Everything saves automatically. ${s.backups} automatic backups are kept on the laptop.</p>
+      <div class="grid2"><button class="sec" onClick=${() => act('backup.now', {}, 'Backup saved')}>Back up now</button><button class="sec" onClick=${exportAll}>Download export</button></div></div></div>`;
+}
+
+// Notepad for the game master: saved on the laptop (survives closing the program).
+function Notes({ s, onClose }) {
+  const [text, setText] = useState(s.library?.notes || ''), [saved, setSaved] = useState(true), timer = useRef(null), first = useRef(true);
+  useEffect(() => { if (first.current) { first.current = false; return; } setSaved(false); clearTimeout(timer.current); timer.current = setTimeout(async () => { try { await rpc('notes.save', { text }); setSaved(true); } catch { /* retried at the next keystroke */ } }, 600); return () => clearTimeout(timer.current); }, [text]);
+  const copy = async () => { try { await navigator.clipboard.writeText(text); } catch { const t = document.querySelector('.notes-box'); t?.select(); document.execCommand?.('copy'); } };
+  const stamp = () => setText(t => (t && !t.endsWith('\n') ? t + '\n' : t) + '• ' + new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) + (s.round ? ` (round ${s.roundNo})` : '') + ' — ');
+  return html`<div class="notes-wrap"><div class="notes-card"><div class="row"><h3 class="grow">📝 Notes</h3><span class="small muted">${saved ? 'saved ✓' : 'saving…'}</span><button class="xs" onClick=${onClose}>✕</button></div>
+    <textarea class="notes-box" placeholder="Things to fix, ideas, who won what… (saved on this laptop)" value=${text} onInput=${e => setText(e.target.value)}></textarea>
+    <div class="grid2 mt"><button class="sec" onClick=${stamp}>🕒 New note with time</button><button class="sec" onClick=${copy}>📋 Copy all</button></div></div></div>`;
+}
+
+function HostApp({ onLogout }) {
+  const s = useGame(); const [tab, setTab] = useState(() => { try { return sessionStorage.getItem('gn-tab') || 'live'; } catch { return 'live'; } });
+  const [msg, toast] = useToast(); const [notes, setNotes] = useState(false);
+  const go = t => { setTab(t); try { sessionStorage.setItem('gn-tab', t); } catch {} window.scrollTo(0, 0); };
+  const act = async (op, args = {}, ok) => { try { const r = await rpc(op, args); if (ok) toast(ok); return r; } catch (e) { toast(e.message); } };
+  useEffect(() => { if (s?.gameResult?.key) toast('🏁 Game finished: ' + s.gameResult.name + ' — see the results on the Live tab'); }, [s?.gameResult?.key]);
+  if (!s || s.role !== 'host') return html`<p class="boot">${conn.status === 'denied' ? 'Session expired' : 'Connecting…'}</p>`;
+  const tabs = [['live', '🎮', 'Live'], ['people', '👥', 'People'], ['library', '📚', 'Library'], ['scores', '🏆', 'Scores'], ['game', '⚙️', 'Game']];
+  const props = { s, act, toast };
+  return html`<div class="host-wide"><div class="wrap">
+    <div class="top sticky"><${ConnBadge} /><div class="grow"><b>${s.gameName}</b><span class="muted small">Round ${s.roundNo} · ${tt(PHASE[s.phase])} · v${s.info?.version || '?'}</span></div>
+      <button class=${'xs ' + (notes ? 'warn' : 'sec')} title="Notepad (saved on this laptop)" onClick=${() => setNotes(!notes)}>📝</button>
+      <button class=${'xs ' + (s.settings.showTotals ? 'warn' : 'sec')} title="Totals are hidden from players and the TV until you show them" onClick=${() => act('settings.set', { showTotals: !s.settings.showTotals }, s.settings.showTotals ? 'Totals hidden' : 'Totals visible to everyone')}>${s.settings.showTotals ? '🙈 Hide totals' : '👁 Show totals'}</button><button class="xs ghost" onClick=${onLogout}>Log out</button></div>
+    ${notes && html`<${Notes} s=${s} onClose=${() => setNotes(false)} />`}
+    ${conn.status === 'offline' && html`<div class="banner">Reconnecting to the laptop…</div>`}
+    ${tab === 'live' && html`<${Live} ...${props} />`}${tab === 'people' && html`<${People} ...${props} />`}${tab === 'library' && html`<${Library} ...${props} token=${token} />`}
+    ${tab === 'scores' && html`<${Scores} ...${props} />`}${tab === 'game' && html`<${Game} ...${props} />`}
+  </div>
+  ${s.closeCall && html`<div class="card" style="border:2px solid var(--warn,#f5b942);margin:8px"><b>⚠ Close call in "${s.closeCall.game}"</b><p class="small"><span>${s.closeCall.names.join(' / ')}</span> <span>finished within</span> <span>${s.closeCall.gap}</span> <span>s of each other.</span><br/><span>Consider a decider round (e.g. banana in the box). Then add a bonus point in Scores → Adjust points if you like.</span></p><button class="sm" onClick=${() => act('closecall.dismiss')}>OK, no decider</button></div>`}
+  <nav class="tabs">${tabs.map(([k, i, l]) => html`<button key=${k} class=${tab === k ? 'on' : ''} onClick=${() => go(k)}><b>${i}</b>${tt(l)}${k === 'live' && s.pendingReviews > 0 ? ' •' : ''}</button>`)}</nav><${Toast} msg=${msg} /></div>`;
+}
+
+function Root() {
+  const [ok, setOk] = useState(!!token()); const started = useRef(false);
+  useEffect(() => { if (ok && !started.current) { started.current = true; connect({ role: 'host', token: token() }, () => { localStorage.removeItem(TOKEN_KEY); started.current = false; setOk(false); }); } }, [ok]);
+  if (!ok) return html`<${Login} onOk=${() => setOk(true)} />`;
+  return html`<${HostApp} onLogout=${() => { localStorage.removeItem(TOKEN_KEY); location.reload(); }} />`;
+}
+export function start() { render(html`<${Root} />`, document.getElementById('app')); }
