@@ -223,4 +223,7 @@ npm test          # unit + end-to-end tests
 npm start         # server on http://localhost:3000  (host PIN 2468)
 npx electron-builder --win --x64 --dir -c.win.signAndEditExecutable=false   # Windows build into dist/win-unpacked
 ```
-The finished Windows build is **not** stored in git (the .exe is over GitHub's 100 MB limit) — attach the zip to a GitHub Release instead.
+The latest ready-to-run Windows build is in `windows/` (see below).
+
+### Windows version
+GitHub files may not exceed 100 MB, so the latest Windows build is stored in `windows/` as two parts (`GameNight-Windows.zip.000`, `.001`). Download both into one folder, double-click `Join parts.bat` (or run `copy /b GameNight-Windows.zip.000 + GameNight-Windows.zip.001 GameNight-Windows.zip`), then unzip the result into a NEW folder and run `Install shortcuts.bat`. It is replaced with every new version.
