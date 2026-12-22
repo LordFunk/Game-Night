@@ -1,5 +1,5 @@
 import { DrawingPad } from './draw.js';
-import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, OPT_SHAPES, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt } from './lib.js';
+import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt } from './lib.js';
 import { SouvenirCard } from './souvenir.js';
 
 const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
@@ -87,9 +87,9 @@ function Thinking({ s }) {
 // What everybody else answered.
 function Others({ s }) {
   const r = s.round, byId = Object.fromEntries(s.players.map(p => [p.id, p])), guess = r.kind === 'guess' || r.kind === 'stopclock';
-  if (!['text', 'choice', 'guess', 'stopclock', 'reaction'].includes(r.kind) || (r.results || []).length < 2) return null;
-  const rows = [...r.results].sort((a, b) => guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
-  return html`<div class="card"><h3>What the others said</h3>${rows.map(a => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'orow' + (a.playerId === s.me.id ? ' me' : '')} key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${30} /><b>${byId[a.playerId]?.name}${n >= 3 && ok ? ` 🔥${n}` : ''}</b><span>${r.kind === 'reaction' ? (a.status === 'correct' ? (a.elapsedMs / 1000).toFixed(2) + ' s' : '') : a.text}</span><i class=${ok ? 'pos' : 'neg'}>${a.points > 0 ? '+' + fmtPts(a.points) : ok ? '✓' : '✗'}</i></div>`; })}</div>`;
+  if (!['text', 'choice', 'guess', 'stopclock', 'reaction', 'order'].includes(r.kind) || (r.results || []).length < 2) return null;
+  const rows = [...r.results].sort((a, b) => r.kind === 'order' ? (b.points || 0) - (a.points || 0) : guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
+  return html`<div class="card"><h3>What the others said</h3>${rows.map(a => { const ok = a.status === 'correct' || a.points > 0, n = r.streaks?.[a.playerId] || 0; return html`<div class=${'orow' + (a.playerId === s.me.id ? ' me' : '')} key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${30} /><b>${byId[a.playerId]?.name}${n >= 3 && ok ? ` 🔥${n}` : ''}</b><span>${r.kind === 'reaction' ? (a.status === 'correct' ? (a.elapsedMs / 1000).toFixed(2) + ' s' : '') : r.kind === 'order' ? html`<span class="tl-dots">${a.order.map((o, k) => html`<i key=${k} class=${r.order[k] === o ? 'y' : 'n'} style=${'--c:' + OC[o % 6]}></i>`)}</span>` : a.text}</span><i class=${ok ? 'pos' : 'neg'}>${a.points > 0 ? '+' + fmtPts(a.points) : ok ? '✓' : '✗'}</i></div>`; })}</div>`;
 }
 
 // Emojis that fly across the TV (never while a question is running).
@@ -140,8 +140,8 @@ function Round({ s }) {
   const submit = e => { e.preventDefault(); if (text.trim()) send({ text }); };
   const flashLeft = r.flashSec && c.sinceStart < r.flashSec * 1000;
   const lock = before || paused || flashLeft;
-  const flashHide = !!(r.flashSec && s.phase === 'playing' && c.sinceStart < r.flashSec * 1000);   // 3-second quiz: no question until the picture is gone
-  const compact = !!r.revealStyle;   // picture-reveal rounds: picture + 4 answers must fit on the screen without scrolling
+  const flashHide = !!(r.flashSec && s.phase === 'playing' && c.sinceStart < r.flashSec * 1000);   // blink quiz: no question until the picture is gone
+  const compact = !!r.revealStyle || r.mediaType === 'doodle';   // picture-reveal rounds: picture + 4 answers must fit on the screen without scrolling
   const buzzed = useRef('');
   useEffect(() => { if (mine.length && buzzed.current !== r.id) { buzzed.current = r.id; vibrate(40); } }, [mine.length, r.id]);
   useEffect(() => { vibrate(25); }, [r.id]);
@@ -153,7 +153,7 @@ function Round({ s }) {
     <div class=${'card' + (compact ? ' tight' : '')}>
       ${!compact && html`<div class="row"><span class="pill acc">Round ${r.no}</span><span class="grow"></span>${paused && html`<span class="pill warn">Paused</span>`}</div>`}
       ${r.prompt && !flashHide && html`<h2 class=${compact ? '' : 'mt'} style=${EMOJI_ONLY.test(r.prompt) ? 'font-size:2.1rem;line-height:1.35;letter-spacing:.04em' : compact ? 'font-size:1.15rem;margin:0' : ''}>${r.prompt}${compact && paused ? ' ⏸' : ''}</h2>`}
-      ${!flashHide && !compact && r.kind !== 'quip' && r.kind !== 'manual' && taskText(r) && taskText(r) !== r.prompt && html`<p class="task">${tt(taskText(r))}</p>`}
+      ${!flashHide && !compact && r.kind !== 'quip' && !['manual', 'order'].includes(r.kind) && taskText(r) && taskText(r) !== r.prompt && html`<p class="task">${tt(taskText(r))}</p>`}
       ${flashHide && !before && html`<h2 class="mt">Look carefully!</h2>`}
       ${!compact && html`<${TimerBar} round=${r} />`}
     </div>
@@ -167,9 +167,10 @@ function Round({ s }) {
       ${r.canAnswer && mine.length > 0 && html`<div class="result good mt">Answer received ✓</div><p class="small muted mt">You can still change it until time is up. Your latest answer counts.</p>`}
     </form>`}
     ${r.kind === 'manual' && html`<div class="card center"><div class="mid">🎲 Playing live!</div><p class="muted">Look up — no phone needed. The host will enter the scores.</p></div>`}
-    ${r.kind === 'choice' && html`<div class=${'answers' + (compact ? ' compact' : '')}>${r.options.map((o, i) => html`<button key=${i} style=${'background:' + OPT_COLORS[i]} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span>${OPT_SHAPES[i]}</span>${o}</button>`)}</div>
+    ${r.kind === 'choice' && html`<div class=${'answers' + (compact ? ' compact' : '')}>${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span>${OPT_SHAPES[i]}</span>${o}</button>`)}</div>
       ${(mine.length > 0 || sent !== null) && html`<div class="result neutral mt">Answer received ✓ — you can still change it until time is up</div>`}`}
-    ${r.kind === 'majority' && html`<div class="answers">${r.options.map((o, i) => html`<button key=${i} style=${'background:' + OPT_COLORS[i]} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span>${OPT_SHAPES[i]}</span>${o}</button>`)}</div>
+    ${r.kind === 'order' && html`<${OrderPad} key=${r.id} r=${r} paused=${paused} before=${before} mine=${mine[0]} send=${send} remaining=${c.remaining} />`}
+    ${r.kind === 'majority' && html`<div class="answers">${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span>${OPT_SHAPES[i]}</span>${o}</button>`)}</div>
       ${(mine.length > 0 || sent !== null) ? html`<div class="result neutral mt">Vote received 🤫 — you can still change it until time is up</div>` : null}`}
     ${r.kind === 'stopclock' && html`<div class="card center"><${StopClock} round=${r} />
       ${r.canAnswer ? html`<button class="buzz go stop" disabled=${before || paused} onPointerDown=${e => { e.preventDefault(); send({}); }}>STOP</button>` : mine.length > 0 ? html`<div class="result good mt">Stopped at ${mine[0].text} s ✓</div>` : html`<div class="result neutral mt">You're out for this round</div>`}</div>`}
@@ -185,6 +186,34 @@ function Round({ s }) {
     ${err && html`<div class="err center">${err}</div>`}
     ${(answered || falseStart) && !(r.kind === 'quip' && r.draw && r.canAnswer) && html`<${Thinking} s=${s} />`}
   </div>`;
+}
+
+// Timeline: drag the events into order (or use the arrows). Whatever is on the screen when time runs out is sent by itself.
+function OrderPad({ r, paused, before, mine, send, remaining }) {
+  const [list, setList] = useState(() => mine?.order || r.options.map((_, i) => i)), [drag, setDrag] = useState(null), [touched, setTouched] = useState(false), box = useRef(null), ref = useRef({});
+  const lock = paused || before || !r.canAnswer, sent = !!mine?.order && mine.order.join() === list.join();
+  const move = (from, to) => { if (to < 0 || to >= list.length) return; const l = [...list]; l.splice(to, 0, l.splice(from, 1)[0]); setList(l); setTouched(true); vibrate(12); };
+  const down = (e, i) => { if (lock || e.target.closest('button')) return; e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); const c = box.current.children; ref.current = { y: e.clientY, h: c.length > 1 ? c[1].offsetTop - c[0].offsetTop : 70 }; setDrag({ id: list[i], dy: 0 }); };
+  const go = e => {
+    if (!drag) return; const R = ref.current; let dy = e.clientY - R.y; const i = list.indexOf(drag.id), step = Math.round(dy / R.h), to = Math.max(0, Math.min(list.length - 1, i + step));
+    if (to !== i) { move(i, to); R.y += (to - i) * R.h; dy = e.clientY - R.y; }
+    setDrag({ id: drag.id, dy });
+  };
+  const up = () => setDrag(null);
+  useEffect(() => { if (touched && !sent && !lock && remaining != null && remaining < 900 && !ref.current.auto) { ref.current.auto = true; send({ order: list }); } });
+  return html`<div class="card tl-pad"><div class="tl-end">⬆ <span>oldest</span></div><div class="tl-list" ref=${box}>${list.map((o, i) => html`<div key=${o} class=${'tl-item' + (drag?.id === o ? ' drag' : '')} style=${`--c:${OC[o % 6]};` + (drag?.id === o ? `transform:translateY(${drag.dy}px) scale(1.03)` : '')} onPointerDown=${e => down(e, i)} onPointerMove=${go} onPointerUp=${up} onPointerCancel=${up}>
+      <span class="grip">⠿</span><span class="grow">${r.options[o]}</span><span class="arrows"><button type="button" aria-label="Up" disabled=${lock || i === 0} onClick=${() => move(i, i - 1)}>▲</button><button type="button" aria-label="Down" disabled=${lock || i === list.length - 1} onClick=${() => move(i, i + 1)}>▼</button></span></div>`)}</div><div class="tl-end">⬇ <span>newest</span></div>
+    <button class=${'block mt' + (sent ? ' sec' : ' good')} disabled=${lock || sent} onClick=${() => { ref.current.auto = false; send({ order: list }); }}>${sent ? 'Order received ✓' : mine?.order ? 'Send the new order' : 'Send my order'}</button>
+    ${sent && html`<p class="small muted center mt">You can still move the events until time is up.</p>`}</div>`;
+}
+
+// My order with the right years, then the right order.
+function OrderResult({ s }) {
+  const r = s.round, m = (r.results || []).find(x => x.playerId === s.me.id);
+  useEffect(() => { vibrate(m?.perfect ? [50, 50, 50, 50, 120] : m ? 80 : 0); }, [r.id]);
+  return html`<div class="card"><div class=${'result pop ' + (!m ? 'neutral' : m.perfect ? 'good' : m.points > 0 ? 'neutral' : 'bad')}>${!m ? 'No answer' : m.perfect ? 'Perfect order! 🎉' : html`<span>Swapped pairs:</span> ${m.bad}`}</div>
+    ${m?.perfect && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt center">${m.points ? '+' : ''}${fmtPts(m.points || 0)} points</p>`}
+    <div class="tl-res mt">${r.order.map((o, k) => html`<div key=${o} class=${m ? (m.order[k] === o ? 'y' : 'n') : ''} style=${'--c:' + OC[o % 6]}><b>${yearText(r.years[o])}</b><span class="grow">${r.options[o]}</span>${m && html`<i>${m.order[k] === o ? '✓' : html`<span>your place:</span> ${m.order.indexOf(o) + 1}`}</i>`}</div>`)}</div></div>`;
 }
 
 function QuipVote({ s }) {
@@ -215,7 +244,7 @@ function GameResultCard({ s }) {
 function Results({ s }) {
   useTick(200);
   // the TV shows the answer first, the phones follow
-  if (s.displays > 0 && hasSuspense(s.round) && s.round.revealedAt && now() - s.round.revealedAt < REVEAL_ANSWER_MS) return html`<div class="card center"><div class="look-tv">📺</div><h2>Look at the TV!</h2><p class="muted">The answer is coming…</p></div>`;
+  if (s.displays > 0 && s.round.revealedAt && now() - s.round.revealedAt < answerAfterMs(s.round)) return html`<div class="card center"><div class="look-tv">📺</div><h2>Look at the TV!</h2><p class="muted">The answer is coming…</p></div>`;
   return html`<div><${GameResultCard} s=${s} /><${RoundResults} s=${s} /><${Others} s=${s} /></div>`;
 }
 
@@ -246,6 +275,7 @@ function RoundResults({ s }) {
       ${m && html`<div class="chips mt" style="justify-content:center">${m.items.map((i, k) => html`<span key=${k} class=${'chip ' + (i.status === 'correct' ? 'ok' : i.status === 'review' ? 'warn' : 'no')}>${i.status === 'correct' ? '✓' : i.status === 'duplicate' ? '=' : i.status === 'review' ? '?' : '✗'} ${i.text}</span>`)}</div>`}
       <p class="mt muted small">Possible answers</p><p class="small">${(r.answerList || []).join(', ')}</p></div>`;
   }
+  if (r.kind === 'order') return html`<${OrderResult} s=${s} />`;
   const good = guess ? !!(last && last.points > 0) : last?.status === 'correct';
   const mineRes = (r.results || []).find(x => x.playerId === s.me.id);
   const right = guess ? [] : (r.results || []).filter(a => a.status === 'correct').sort((a, b) => a.elapsedMs - b.elapsedMs), place = right.findIndex(a => a.playerId === s.me.id) + 1, streak = r.streaks?.[s.me.id] || 0;
@@ -257,8 +287,11 @@ function RoundResults({ s }) {
     ${good && (place === 1 || streak >= 3 || (guess && mineRes?.rank === 1)) && html`<${Confetti} power=${1} />`}
     ${last && last.points !== undefined && !(guess && !last.points && !mineRes?.rank) && html`<p class="mid mt">${last.points > 0 ? '+' : ''}${fmtPts(last.points)} points</p>`}
     ${guess && last && html`<p class="muted">${r.kind === 'stopclock' ? 'You stopped at' : 'You guessed'} ${last.text}${mineRes?.diff !== undefined ? ` — off by ${+mineRes.diff.toFixed(3)}` : ''}</p>`}
+    ${r.icon && html`<div class="snd-icon">${r.icon}</div>`}
     ${r.kind !== 'reaction' && html`<p class="mt muted">${r.kind === 'stopclock' ? 'The target was' : 'The answer was'}</p><h2>${r.kind === 'choice' ? r.options[r.correctIndex] : r.answer}${r.kind === 'stopclock' ? ' s' : ''}</h2>`}
     ${r.explanation && html`<p class="muted">${r.explanation}</p>`}
+    ${r.mediaType === 'doodle' && html`<${Doodle} round=${r} className="small" caption=${true} />`}
+    ${r.flashSec > 0 && r.mediaType === 'image' && r.mediaUrl && html`<img src=${r.mediaUrl} class="souvenir mt" alt="" />`}
   </div>`;
 }
 
@@ -287,9 +320,9 @@ function PlayerApp({ onLeave }) {
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting… your answers are safe.</div>`}
     <${ScoreStrip} s=${s} />
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
-    ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><p>${s.evening.current.rules}</p><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} round${s.evening.current.rounds === 1 ? '' : 's'}</p></div>`}
+    ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><p>${s.evening.current.rules}</p><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.practice && html`<div class="banner">🧪 Practice round — no points count. Try your phone!</div>`}
-    ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2><p class="muted">Get ready!</p></div>`}
+    ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p></div>`}
     ${live && ['playing', 'paused'].includes(s.phase) && html`<${Round} s=${s} />`}
     ${live && s.phase === 'closed' && (s.round.kind === 'quip' ? html`<${QuipVote} s=${s} />` : html`<div class="card center"><h2>Time's up</h2><p class="muted">Waiting for the host to reveal the answer…</p></div>`)}
     ${live && s.phase === 'revealed' && html`<${Results} s=${s} />`}

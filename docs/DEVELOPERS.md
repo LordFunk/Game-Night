@@ -24,8 +24,10 @@ On Windows without the command line: double-click `start.bat`.
 | `public/js/host*.js` | Host screen |
 | `public/js/display.js` | TV screen |
 | `public/js/player.js` | Phones |
-| `public/js/sounds.js`, `buzz-synth.js` | Sound effects and buzzers |
+| `public/js/sounds.js`, `public/sounds/buzzers/` | Sound effects and buzzers ([credits](SOUND-CREDITS.md)) |
 | `public/js/i18n-*.js` | Interface texts in German and Swedish |
+| `public/pictures/`, `public/doodles.json`, `public/sounds/quiz/` | Pictures, drawings and sounds for the games |
+| `tools/` | Makes the pictures and the timeline rounds; word lists in `tools/data/` |
 | `electron/main.js` | The Windows program around it |
 | `test/` | Automatic tests |
 | `windows/` | The latest Windows build |

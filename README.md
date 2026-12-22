@@ -1,6 +1,6 @@
 # 🎲 Game Night
 
-A party game for your living room. The laptop runs the game, the TV is the big screen, and everybody plays on their own phone. Quizzes, drawing, funniest answers, darts with the weak hand and more, in **English, German and Swedish**.
+A party game for your living room. The laptop runs the game, the TV is the big screen, and everybody plays on their own phone. Quizzes, guess the sound, guess the doodle, drawing, funniest answers, darts with the weak hand and more, in **English, German and Swedish**.
 
 ![Everybody joins with a QR code](docs/images/tv-lobby.jpg)
 
@@ -35,6 +35,7 @@ More help: **[the host guide](docs/HOST-GUIDE.md)**
 
 | | |
 |---|---|
+| ![Guess the doodle](docs/images/tv-doodle.jpg) | ![Timeline](docs/images/tv-timeline.jpg) |
 | ![The right answer is revealed](docs/images/tv-answer.jpg) | ![The scoreboard](docs/images/tv-scoreboard.jpg) |
 
 ![The winner](docs/images/tv-winner.jpg)
@@ -47,4 +48,5 @@ On the phones (left) and on the host's phone (right):
 
 - [Host guide](docs/HOST-GUIDE.md): songs, own questions, teams, points, problems
 - [What's new](docs/CHANGELOG.md): the changes in each version
+- [Credits](docs/SOUND-CREDITS.md): where the sounds and drawings come from
 - [For friends who help with the code](docs/DEVELOPERS.md)

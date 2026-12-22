@@ -45,9 +45,11 @@ test('emoji reactions: never while a question runs, only known emojis, not too f
   const it = e.lib.items.find(i => i.kind === 'choice' && !i.needsMedia); e.loadItem(it.id); e.startRound(); assert.throws(() => e.react(ids[0], { e: REACTIONS[0] }, 9000)); e.closeRound(); assert.ok(e.react(ids[0], { e: REACTIONS[0] }, 9500));
   e.setSettings({ reactions: false }); assert.throws(() => e.react(ids[0], { e: REACTIONS[0] }, 19000));
 });
-test('every noise has a sound and stays within limits; new texts exist in German and Swedish', async () => {
-  const load = f => import('data:text/javascript;base64,' + fs.readFileSync(path.join(__dirname, '../public/js', f)).toString('base64')); const { makeBuzz, BUZZ_IDS, SR } = await load('buzz-synth.js'), list = require('../public/js/buzzer-list.json');
-  assert.deepEqual(BUZZ_IDS, list.map(b => b.id));
-  for (const id of BUZZ_IDS) { const a = makeBuzz(id); let peak = 0; for (const x of a) { assert.ok(Number.isFinite(x)); peak = Math.max(peak, Math.abs(x)); } assert.ok(peak > 0.25 && peak <= 0.86, id + ' ' + peak); assert.ok(a.length < SR * 2); }
-  const { NEW } = await load('i18n-new.js'), have = new Set(NEW.map(x => x[0])); for (const t of NEW) assert.ok(t.length === 3 && t.every(Boolean), t[0]); for (const b of list) assert.ok(have.has(b.name), b.name);
+test('every noise has a recording; new texts exist in German and Swedish; old buzzers are replaced', async () => {
+  const list = require('../public/js/buzzer-list.json'), dir = path.join(__dirname, '../public/sounds/buzzers');
+  assert.deepEqual(fs.readdirSync(dir).sort(), list.map(b => b.id + '.mp3').sort()); for (const b of list) { const n = fs.statSync(path.join(dir, b.id + '.mp3')).size; assert.ok(n > 5000 && n < 100000, b.id + ' ' + n); }
+  const { NEW } = await import('data:text/javascript;base64,' + fs.readFileSync(path.join(__dirname, '../public/js/i18n-new.js')).toString('base64')), have = new Set(NEW.map(x => x[0]));
+  for (const t of NEW) assert.ok(t.length === 3 && t.every(Boolean), t[0]); for (const b of list) assert.ok(have.has(b.name), b.name);
+  const { e, ids } = fresh(3); e.g.players[0].buzzer = 'ahooga'; e.g.players[1].buzzer = 'cow'; e.g.players[2].buzzer = 'boing'; e.recover();
+  assert.equal(e.g.players[1].buzzer, 'cow'); assert.equal(new Set(ids.map((_, i) => e.g.players[i].buzzer)).size, 3); for (const p of e.g.players) assert.ok(list.some(b => b.id === p.buzzer));
 });

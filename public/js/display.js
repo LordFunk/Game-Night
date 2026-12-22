@@ -1,5 +1,5 @@
 import { ruleText } from './draw.js';
-import { html, render, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, OPT_SHAPES, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt } from './lib.js';
+import { html, render, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt } from './lib.js';
 import { makeDirector, probeSound } from './sounds.js';
 
 function Lobby({ s }) {
@@ -44,14 +44,15 @@ function Playing({ s }) {
   if (r.kind === 'stopclock') return html`<div class="tv-main">${r.gameName && html`<div class="tv-sub">${r.gameName}</div>`}<${StopClock} round=${r} big=${true} />
     ${s.phase === 'paused' && html`<div class="tv-title" style="color:var(--warn)">⏸ Paused</div>`}
     <div class="tv-players">${s.players.map(p => html`<div class="tv-pl" key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}${r.answeredIds.includes(p.id) ? ' ⏹' : ''}</div>`)}</div></div>`;
-  return html`<div class="tv-main">
-    ${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} />`}
+  return html`<div class=${'tv-main' + (r.mediaType === 'doodle' ? ' doodle-play' : '')}>
+    ${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className=${'tv-media' + (r.flashSec ? ' blink-media' : '')} reversible=${true} />`}
     ${r.spotify && html`<div class="tv-title">🎵</div>`}
-    ${r.mediaType === 'audio' && html`<${Media} round=${r} phase=${s.phase} reversible=${true} /><div class="tv-title">${r.reverse ? '⏪' : '🎵'}</div>`}
+    ${r.mediaType === 'audio' && html`<${Media} round=${r} phase=${s.phase} reversible=${true} /><div class="tv-title">${r.reverse ? '⏪' : r.gameId === 'game-sound' ? html`<span class="listen"><i></i><i></i><i></i>👂</span>` : '🎵'}</div>`}
     ${r.prompt && html`<${AfterFlash} round=${r} phase=${s.phase}><div class="tv-prompt">${r.prompt}</div><//>`}
     ${r.kind === 'quip' && html`<div class="tv-sub">${r.draw ? '🎨 Draw it on your phone!' + (r.drawRule ? ' · ' + ruleText(r.drawRule) : '') : 'Write your funniest answer on your phone!'}</div>`}
     ${r.kind === 'list' && r.listSize && html`<div class="tv-sub">${r.listSize} correct answers exist — write them down on your phone!</div>`}
-    ${(r.kind === 'choice' || r.kind === 'majority') && html`<div class="tv-opts">${r.options.map((o, i) => html`<div style=${'background:' + OPT_COLORS[i]}>${OPT_SHAPES[i]}  ${o}</div>`)}</div>`}
+    ${(r.kind === 'choice' || r.kind === 'majority') && html`<div class="tv-opts">${r.options.map((o, i) => html`<div style=${optStyle(r, i)}>${OPT_SHAPES[i]}  ${o}</div>`)}</div>`}
+    ${r.kind === 'order' && html`<div class="tl-mix">${r.options.map((o, i) => html`<div key=${i} style=${'--c:' + OPT_COLORS[i % 6]}>${o}</div>`)}</div>`}
     ${r.kind !== 'quip' && !(r.kind === 'list' && r.listSize) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
     <div style="width:min(900px,80vw)"><${TimerBar} round=${r} /></div>
     ${s.phase === 'paused' && html`<div class="tv-title" style="color:var(--warn)">⏸ Paused</div>`}
@@ -61,7 +62,7 @@ function Playing({ s }) {
 
 const two = n => (n > 6 ? { class: 'tv-board two', style: `grid-template-rows:repeat(${Math.ceil(n / 2)},auto)` } : { class: 'tv-board' });   // many rows: two columns, read from top to bottom
 function Revealed({ s }) {
-  const g0 = s.gameResult; useEffect(() => { if (!hasSuspense(s.round) && s.round.kind !== 'reaction' && !(g0?.shown && g0.roundNo === s.round.no)) sounds.reveal(); }, [s.round.id]);
+  const g0 = s.gameResult; useEffect(() => { if (!hasSuspense(s.round) && s.round.kind !== 'order' && s.round.kind !== 'reaction' && !(g0?.shown && g0.roundNo === s.round.no)) sounds.reveal(); }, [s.round.id]);
   const r = s.round, byId = Object.fromEntries(s.players.map(p => [p.id, p])), tById = Object.fromEntries(s.teams.map(t => [t.id, t]));
   if (s.gameResult && s.gameResult.shown && s.gameResult.roundNo === r.no) {
     const g = s.gameResult;
@@ -92,9 +93,25 @@ function Revealed({ s }) {
     return html`<div class="tv-main"><div class="tv-sub">Possible answers</div><div class="tv-prompt" style="font-size:clamp(14px,1.8vw,30px)">${(r.answerList || []).join(' · ')}</div>
       <div ...${two(rows.length)}>${rows.map(a => html`<div class="rank" key=${a.playerId} style="font-size:clamp(16px,2.2vw,36px)"><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="grow">${byId[a.playerId]?.name}</span><span>${a.n} ✓</span></div>`)}</div></div>`;
   }
+  if (r.kind === 'order') return html`<${TimelineTV} key=${r.id} s=${s} />`;
   return html`<${Suspense} key=${r.id} s=${s} />`;
 }
 
+// Timeline: the events appear one after the other, oldest first; then everybody's result.
+function TimelineTV({ s }) {
+  useTick(120);
+  const r = s.round, n = r.order.length, t = r.revealedAt ? now() - r.revealedAt : 1e9, shown = Math.min(n, Math.floor((t - 300) / EVENT_MS) + 1), done = t > 700 + n * EVENT_MS, byId = Object.fromEntries(s.players.map(p => [p.id, p]));
+  useEffect(() => { if (shown > 0 && !done) sounds.ding(); }, [shown]);
+  useEffect(() => { if (done) { if (r.results.some(a => a.perfect)) sounds.reveal(); else sounds.points(); } }, [done]);
+  const rows = [...r.results].sort((a, b) => (b.points || 0) - (a.points || 0) || a.elapsedMs - b.elapsedMs);
+  // how many players had this event in the right place
+  const hit = k => r.results.filter(a => a.order?.[k] === r.order[k]).length;
+  return html`<div class="tv-main"><div class="tl-line">${r.order.map((o, k) => html`<div key=${o} class=${'tl-ev' + (k < shown ? ' in' : '')} style=${'--c:' + OPT_COLORS[o % 6]}><b>${k < shown ? yearText(r.years[o]) : '?'}</b><i></i><div>${k < shown ? r.options[o] : ''}</div><small>${done && r.results.length ? `${hit(k)}/${r.results.length} ✓` : ''}</small></div>`)}</div>
+    ${done && html`<div class=${'tv-rows c' + (rows.length > 12 ? 3 : rows.length > 4 ? 2 : 1)}>${rows.map((a, i) => html`<div class=${'trow' + (a.perfect ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.perfect ? ' ⭐' : ''}</span><span class="tx tl-dots">${(a.order || []).map((o, k) => html`<i key=${k} class=${r.order[k] === o ? 'y' : 'n'} style=${'--c:' + OPT_COLORS[o % 6]}></i>`)}</span><b>${a.points ? '+' + fmtPts(a.points) : 0}</b></div>`)}</div>`}
+    ${done && !rows.length && html`<div class="tv-sub">Nobody sent an order</div>`}</div>`;
+}
+
+const Pic = ({ r, className, caption }) => (r.mediaType === 'doodle' ? html`<${Doodle} round=${r} className=${className} caption=${caption} />` : html`<img class=${className} src=${r.mediaUrl} alt="" />`);
 // 1. what everybody picked  2. the right answer  3. the points
 function Suspense({ s }) {
   useTick(120);
@@ -103,19 +120,23 @@ function Suspense({ s }) {
   useEffect(() => { if (last.current === st) return; const first = last.current < 0; last.current = st;
     if (st === 0) sounds.suspense(2.4); else if (st === 1 || (first && r.kind !== 'reaction')) { if (nobody && r.results.length > 1) sounds.nobody(); else sounds.reveal(); } else if (!nobody) sounds.points(); }, [st]);
   const faces = list => html`<span class="faces">${list.map(a => html`<${Avatar} key=${a.playerId} p=${byId[a.playerId]} size=${44} />`)}</span>`;
-  const right = r.kind === 'choice' ? r.options[r.correctIndex] : r.answer;
+  const right = r.kind === 'choice' ? r.options[r.correctIndex] : r.answer, pic = (r.flashSec > 0 && r.mediaType === 'image') || r.mediaType === 'doodle' ? r.mediaUrl : '';   // blink quiz: the picture comes back with the answer
   if (st < 2) {
     const groups = r.kind === 'choice' ? null : Object.values(r.results.reduce((o, a) => { const k = String(a.text || '').toLowerCase(); (o[k] ||= { text: a.text, list: [], ok: false }).list.push(a); if (a.status === 'correct') o[k].ok = true; return o; }, {})).sort((a, b) => (guess ? parseFloat(a.text) - parseFloat(b.text) : b.list.length - a.list.length));
     return html`<div class="tv-main">${r.prompt && html`<div class="tv-prompt">${r.prompt}</div>`}
+      ${pic && (st > 0 || r.mediaType === 'doodle') && html`<${Pic} r=${r} className="blink-pic" />`}
+      ${r.icon && st > 0 && html`<div class="snd-icon">${r.icon}</div>`}
       ${r.kind !== 'choice' && html`<div class=${'tv-title answer-line ' + (st ? 'show' : '')}>${st ? html`${right}${unit}` : '? ? ?'}</div>`}
-      ${r.kind === 'choice' ? html`<div class="tv-opts reveal">${r.options.map((o, i) => { const v = r.results.filter(a => a.optionIndex === i); return html`<div key=${i} class=${st ? (i === r.correctIndex ? 'ok' : 'dim') : ''} style=${'background:' + OPT_COLORS[i]}><span class="grow">${OPT_SHAPES[i]}  ${o}</span>${faces(v)}<b class="cnt">${v.length}</b></div>`; })}</div>`
+      ${r.kind === 'choice' ? html`<div class="tv-opts reveal">${r.options.map((o, i) => { const v = r.results.filter(a => a.optionIndex === i); return html`<div key=${i} class=${st ? (i === r.correctIndex ? 'ok' : 'dim') : ''} style=${optStyle(r, i)}><span class="grow">${OPT_SHAPES[i]}  ${o}</span>${faces(v)}<b class="cnt">${v.length}</b></div>`; })}</div>`
         : html`<div class="picks">${groups.map((g, i) => html`<div key=${g.text} class=${'pick ' + (st && !guess ? (g.ok ? 'ok' : 'dim') : '')} style=${`animation-delay:${Math.min(i * 0.09, 1)}s`}><b>${g.text}${unit}</b>${faces(g.list)}</div>`)}</div>`}
     </div>`;
   }
   const all = [...r.results, ...s.players.filter(p => !r.results.some(x => x.playerId === p.id)).map(p => ({ playerId: p.id, text: tt('no answer'), status: 'none', elapsedMs: 1e12 }))];
   const rows = [...all].sort((a, b) => guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
   const fast = !guess && rows.filter(a => a.status === 'correct').length > 1 ? rows[0].playerId : null;
-  return html`<div class="tv-main">
+  return html`<div class=${'tv-main' + (pic ? ' with-pic' : '')}>
+    ${pic && html`<div class="pic-side"><${Pic} r=${r} caption=${true} /><div class="tv-sub">${r.prompt}</div></div>`}
+    ${r.icon && html`<div class="snd-icon">${r.icon}</div>`}
     ${r.kind !== 'reaction' && html`<div class="tv-sub">${r.kind === 'stopclock' ? 'The target' : 'The answer'}</div><div class="tv-title" style="color:var(--good)">${right}${unit}</div>`}
     ${r.explanation && html`<div class="tv-sub" style="max-width:80vw;font-size:clamp(14px,1.7vw,30px)">${r.explanation}</div>`}
     <div class=${'tv-rows c' + (rows.length > 14 ? 3 : rows.length > 5 ? 2 : 1)}>${rows.map((a, i) => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'trow' + (ok ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}>
@@ -182,7 +203,7 @@ function Flying() {
 }
 const director = makeDirector();
 function TickSound({ s }) { useTick(100); const r = s.round; if (r && s.phase === 'playing') director.clock(s, clock(r).remaining); return null; }
-const IntroTV = ({ s }) => { const c = s.evening.current; return html`<div class="tv-main intro-in" key=${c.id + s.evening.gi}><div class="tv-sub"><span>Game</span> ${s.evening.gi + 1} <span>of</span> ${s.evening.total}</div><div class="intro-icon">${c.icon}</div><div class="tv-title">${c.name}</div><div class="tv-prompt" style="font-size:clamp(18px,2.6vw,46px);max-width:70vw">${c.rules}</div><div class="tv-sub">${c.rounds} round${c.rounds === 1 ? '' : 's'}</div></div>`; };
+const IntroTV = ({ s }) => { const c = s.evening.current; return html`<div class="tv-main intro-in" key=${c.id + s.evening.gi}><div class="tv-sub"><span>Game</span> ${s.evening.gi + 1} <span>of</span> ${s.evening.total}</div><div class="intro-icon">${c.icon}</div><div class="tv-title">${c.name}</div><div class="tv-prompt" style="font-size:clamp(18px,2.6vw,46px);max-width:70vw">${c.rules}</div><div class="tv-sub">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span></div></div>`; };
 
 function Display() {
   const s = useGame();
@@ -199,7 +220,8 @@ function Display() {
     <${Fit}>${showBoard ? html`<${Board} s=${s} />`
       : s.phase === 'lobby' ? html`<${Lobby} s=${s} />`
       : s.phase === 'intro' && s.evening?.current ? html`<${IntroTV} s=${s} />`
-      : s.phase === 'ready' ? html`<div class="tv-main"><div class="tv-sub">Up next</div><div class="tv-title">Round ${s.round?.no}</div><div class="tv-sub">${({ text: 'Type your answer', quip: 'Write the funniest answer', choice: 'Pick the right answer', reaction: 'Tap as fast as you can', guess: 'Guess the number — closest wins', manual: 'A live game!', majority: 'Choose secretly — only the majority scores', list: 'Write down as many as you can', stopclock: 'Stop the clock at the target time' })[s.round?.kind]}</div></div>`
+      : s.phase === 'ready' && s.round?.flashSec > 0 ? html`<div class="tv-main"><div class="tv-sub">Round ${s.round.no}</div><div class="blink-tv">👀</div><div class="tv-title">${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></div><div class="tv-sub">That is how long you will see the picture!</div></div>`
+      : s.phase === 'ready' ? html`<div class="tv-main"><div class="tv-sub">Up next</div><div class="tv-title">Round ${s.round?.no}</div><div class="tv-sub">${({ text: 'Type your answer', quip: 'Write the funniest answer', choice: 'Pick the right answer', reaction: 'Tap as fast as you can', guess: 'Guess the number — closest wins', manual: 'A live game!', majority: 'Choose secretly — only the majority scores', list: 'Write down as many as you can', order: 'Put five events in the right order', stopclock: 'Stop the clock at the target time' })[s.round?.kind]}</div></div>`
       : ['playing', 'paused'].includes(s.phase) ? html`<${Playing} s=${s} />`
       : s.phase === 'closed' ? (s.round?.kind === 'quip' && s.round.quip ? html`<${QuipTV} s=${s} />` : html`<div class="tv-main"><div class="tv-title">Time's up!</div><div class="tv-sub">Checking the answers…</div></div>`)
       : s.phase === 'revealed' ? html`<${Revealed} s=${s} />`

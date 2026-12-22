@@ -4,6 +4,20 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.30
+- **New game: Guess the sound** 👂 52 noises with 186 real recordings. Many wrong answers sound almost the same.
+- **New game: Guess the doodle** ✏️ 142 things, 403 real drawings from Google's Quick, Draw! that draw themselves on the TV and the phones. After the round you see which country the drawing comes from.
+- **New game: Timeline** ⏳ 60 rounds from 122 events. Drag five events into the right order on the phone. Hosts can write their own.
+- Where everything comes from: [credits](SOUND-CREDITS.md).
+
+## v0.9.29
+- **Blink quiz** (was: 3-second quiz): before every round the host sets with a slider whether the picture is shown for 1, 2 or 3 seconds. **50 new drawn pictures** with about 200 questions in English, German and Swedish are built in; the picture is shown again with the answer.
+- **1,000 trivia questions in English and 1,000 in German** are always there, without internet. They come from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank) (public domain).
+- Buzzers: one fart instead of three, and two new noises.
+
+## v0.9.28
+- **New buzzer sounds:** 20 real recordings replace the computer-made ones. Where they come from: [sound credits](SOUND-CREDITS.md).
+
 ## v0.9.27
 - **Host:** one big button at the bottom of the Live tab is always the next step. Mute, totals and a small menu are at the top.
 - **Sound effects** on the TV (Game tab: volume, mute, buzzers on/off) and **20 buzzer noises**. Every player picks one on the phone.

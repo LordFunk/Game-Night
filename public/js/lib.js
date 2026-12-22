@@ -138,11 +138,11 @@ const withRank = rows => rows.map(r => ({ ...r, rank: 1 + rows.filter(o => o.sco
 export const rankPlayers = state => withRank(state.players.filter(p => p.score !== undefined).sort((a, b) => b.score - a.score));
 export const rankTeams = state => withRank(state.teams.filter(t => t.score !== undefined).sort((a, b) => b.score - a.score));
 // What to do in this round, in one line (some games show nothing but emojis or letters).
-const TASK = { 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 Which word do these letters make?', 'game-music': '🎵 What is the name of this song?', 'game-spotify': '🎵 What is the name of this song?', 'game-reverse': '⏪ Which song is playing backwards?', 'game-lying': '🤥 Tap the lie!', 'game-intruder': '🧩 Tap the word that does not belong!', 'game-first': '📜 Tap what came first!', 'game-blur': '🖼️ What is in the picture? Faster = more points!', 'game-majority': '🤫 Pick what you think most people will pick!', 'game-stop': '⏱️ Press STOP at the target time!', 'game-countries': '📝 Write down as many as you can!' };
-const TASK_KIND = { text: '⌨️ Type your answer on your phone!', choice: '👆 Tap the right answer on your phone!', guess: '🎯 Type a number — the closest wins!', majority: TASK['game-majority'], list: TASK['game-countries'], stopclock: TASK['game-stop'], reaction: '⚡ Tap as soon as the screen turns green!' };
+const TASK = { 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 Which word do these letters make?', 'game-music': '🎵 What is the name of this song?', 'game-spotify': '🎵 What is the name of this song?', 'game-reverse': '⏪ Which song is playing backwards?', 'game-lying': '🤥 Tap the lie!', 'game-intruder': '🧩 Tap the word that does not belong!', 'game-first': '📜 Tap what came first!', 'game-blur': '🖼️ What is in the picture? Faster = more points!', 'game-majority': '🤫 Pick what you think most people will pick!', 'game-sound': '👂 Listen closely! Faster = more points!', 'game-doodle': '✏️ Faster = more points!', 'game-timeline': '⏳ Oldest at the top, newest at the bottom!', 'game-stop': '⏱️ Press STOP at the target time!', 'game-countries': '📝 Write down as many as you can!' };
+const TASK_KIND = { text: '⌨️ Type your answer on your phone!', choice: '👆 Tap the right answer on your phone!', guess: '🎯 Type a number — the closest wins!', majority: TASK['game-majority'], list: TASK['game-countries'], stopclock: TASK['game-stop'], reaction: '⚡ Tap as soon as the screen turns green!', order: '⏳ Oldest at the top, newest at the bottom!' };
 export const taskText = r => (r ? TASK[r.gameId] || TASK_KIND[r.kind] || '' : '');
 // Every game has its own colours.
-const HUES = { 'game-music': 285, 'game-spotify': 145, 'game-darts': 355, 'game-countries': 195, 'game-anagram': 38, 'game-relay': 20, 'game-padel': 75, 'game-blur': 215, 'game-reverse': 310, 'game-emoji': 48, 'game-stop': 175, 'game-lying': 340, 'game-cups': 12, 'game-intruder': 128, 'game-first': 30, 'game-flash': 205, 'game-majority': 255, 'game-gk': 225, 'game-chop': 5, 'game-quip': 52, 'game-draw': 325 };
+const HUES = { 'game-music': 285, 'game-spotify': 145, 'game-darts': 355, 'game-countries': 195, 'game-anagram': 38, 'game-relay': 20, 'game-padel': 75, 'game-blur': 215, 'game-reverse': 310, 'game-emoji': 48, 'game-stop': 175, 'game-lying': 340, 'game-cups': 12, 'game-intruder': 128, 'game-first': 30, 'game-flash': 205, 'game-sound': 165, 'game-doodle': 45, 'game-timeline': 265, 'game-majority': 255, 'game-gk': 225, 'game-chop': 5, 'game-quip': 52, 'game-draw': 325 };
 export const gameHue = id => (id ? HUES[id] ?? hue(id) : 250);
 export const vibrate = p => { try { navigator.vibrate?.(p); } catch { /* iPhones cannot do this in the browser */ } };
 export const AWARDS = {
@@ -192,7 +192,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
   const rev = !!(reversible && round?.reverse && round?.mediaType !== 'image');
   useReverse(round, phase, rev);
   useEffect(() => {
-    if (!round?.mediaUrl || round.mediaType === 'image' || rev) return;
+    if (!round?.mediaUrl || ['image', 'doodle'].includes(round.mediaType) || rev) return;
     const off = round.mediaOffsetSec || 0;
     const loop = () => {
       const v = ref.current; if (!v) return;
@@ -208,6 +208,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
     loop(); const t = setInterval(loop, 250); return () => clearInterval(t);
   }, [round?.id, round?.startAt, round?.pausedAt, round?.pausedTotalMs, phase, rev]);
   if (!round?.mediaUrl) return null;
+  if (round.mediaType === 'doodle') return html`<${Doodle} round=${round} live=${['playing', 'paused'].includes(phase)} className=${className} />`;
   if (round.mediaType === 'image') {
     const c = clock(round), live = phase === 'playing' || phase === 'paused';
     if (live && round.flashSec) {
@@ -279,7 +280,38 @@ function RevealImage({ round, className }) {
   return html`<div class=${'media reveal-wrap ' + className} style=${im.current ? `aspect-ratio:${im.current.naturalWidth}/${im.current.naturalHeight};--ar:${(im.current.naturalWidth / im.current.naturalHeight).toFixed(3)}` : '--ar:1.5'}><canvas ref=${cv} class="reveal-cv"></canvas>${clock(round).sinceStart < 0 && html`<div class="reveal-get">Get ready… ${Math.ceil(-clock(round).sinceStart / 1000)}</div>`}${pts !== null && clock(round).sinceStart >= 0 && html`<div class="reveal-pts"><b>${pts}</b><small>points</small></div>`}</div>`;
 }
 
-// 3-second quiz: the question only appears once the picture is gone.
+// ---- Guess the doodle: a real Quick, Draw! drawing (public/doodles.json) that draws itself in DOODLE_SEC seconds ----
+const DOODLE_SEC = 12; let doodles = null, doodlesP = null;
+const loadDoodles = () => (doodlesP ||= fetch('/doodles.json').then(r => r.json()).then(d => { doodles = Object.fromEntries(Object.entries(d).map(([k, [country, strokes]]) => [k, prepDoodle(country, strokes)])); }).catch(() => { doodlesP = null; }));
+function prepDoodle(country, raw) {
+  let total = 0; const strokes = raw.map(q => {
+    const p = []; for (let i = 0; i < q.length; i += 2) p.push([q[i], q[i + 1]]);
+    let len = 0; const at = p.map((b, i) => (len += i ? Math.hypot(b[0] - p[i - 1][0], b[1] - p[i - 1][1]) : 0));
+    let d = `M${p[0]}`; if (p.length === 1) d += 'l.1 .1'; else { for (let i = 1; i < p.length - 1; i++) d += `Q${p[i]} ${(p[i][0] + p[i + 1][0]) / 2} ${(p[i][1] + p[i + 1][1]) / 2}`; d += `L${p[p.length - 1]}`; }
+    const s = { d, p, at, len: Math.max(len, 8), from: total }; total += s.len + 14; return s;   // 14: the pen moves to the next line
+  });
+  return { country, strokes, total };
+}
+export const countryName = c => { try { return !c || c === 'ZZ' ? '' : new Intl.DisplayNames([LANG], { type: 'region', fallback: 'none' }).of(c) || ''; } catch { return ''; } };
+export function Doodle({ round, live, className = '', caption = false }) {
+  const [, redraw] = useState(0); useEffect(() => { if (!doodles) loadDoodles().then(() => redraw(x => x + 1)); }, []);
+  useTick(live ? 45 : 1000);
+  const D = doodles?.[round.mediaUrl.split('#')[1]], t = live ? Math.max(0, clock(round).sinceStart / 1000) / DOODLE_SEC : 1, pos = D ? D.total * Math.min(1, t) : 0;
+  let tip = null;
+  const lines = D && D.strokes.map((s, i) => {
+    const done = Math.min(1, (pos - s.from) / s.len); if (done <= 0) return null;
+    if (done < 1) { const want = done * s.at[s.at.length - 1], k = Math.max(1, s.at.findIndex(a => a >= want)), a = s.p[k - 1], b = s.p[k] || a, f = (want - s.at[k - 1]) / Math.max(0.01, s.at[k] - s.at[k - 1]); tip = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; }
+    return html`<path key=${i} d=${s.d} pathLength="1" stroke-dasharray=${done < 1 ? `${done} 2` : 'none'} />`;
+  });
+  const land = caption && D ? countryName(D.country) : '';
+  return html`<div class=${'media doodle ' + className}><svg viewBox="-14 -14 284 284">${lines}${tip && live && html`<g transform=${`translate(${tip[0]} ${tip[1]})`}><g transform="rotate(35)"><rect x="-6" y="-52" width="12" height="38" rx="2" fill="#f6b73c" /><rect x="-6" y="-60" width="12" height="10" rx="3" fill="#ef7d8e" /><path class="nib" d="M-6 -14 L6 -14 L0 0 Z" /></g></g>`}</svg>
+    ${land && html`<div class="doodle-by"><span>Drawn by somebody in:</span> <b>${land}</b></div>`}</div>`;
+}
+
+// ---- Timeline ----
+export const yearText = y => (y < 0 ? `${-y} ${tt('BC')}` : String(y));
+
+// Blink quiz: the question only appears once the picture is gone.
 export function AfterFlash({ round, phase, children }) {
   useTick(150); const c = clock(round);
   return round.flashSec && phase === 'playing' && c.sinceStart < round.flashSec * 1000 ? null : children;
@@ -303,6 +335,8 @@ export function StopClock({ round, big }) {
 }
 
 export const OPT_COLORS = ['#e5484d', '#3e63dd', '#f5b324', '#30a46c', '#8e4ec6', '#12a594'];
+// Answer button colours; if the answers are colours themselves, every button has its own colour (dark text on light ones).
+export const optStyle = (r, i) => { const t = r.tints?.[i]; if (!t) return 'background:' + OPT_COLORS[i]; const n = parseInt(t.slice(1), 16), light = (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 150; return `background:${t};color:${light ? '#1b1d2a' : '#fff'}${light ? ';text-shadow:none' : ''}`; };
 export const OPT_SHAPES = ['▲', '◆', '●', '■', '★', '⬟'];
 export async function resizeImage(file, max = 480) {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
@@ -384,6 +418,9 @@ export function PhotoCropper({ file, onDone, onCancel }) {
 // Reveal on the TV: first what everybody picked, then the right answer, then the points. The phones wait until the TV shows the right answer.
 export const REVEAL_ANSWER_MS = 2600, REVEAL_POINTS_MS = 4400;
 export const hasSuspense = r => !!r && ['text', 'choice', 'guess', 'stopclock'].includes(r.kind) && (r.results || []).length > 0;
+// The phones wait until the TV has shown the answer (the timeline shows one event after the other).
+export const EVENT_MS = 1300;
+export const answerAfterMs = r => (r?.kind === 'order' ? 700 + r.options.length * EVENT_MS : hasSuspense(r) ? REVEAL_ANSWER_MS : 0);
 export function revealStage(r) { if (!hasSuspense(r) || !r.revealedAt) return 2; const t = now() - r.revealedAt; return t < REVEAL_ANSWER_MS ? 0 : t < REVEAL_POINTS_MS ? 1 : 2; }
 // Shrinks its content just enough to fit the space, so nothing is ever cut off with many players or a small TV.
 export function Fit({ children, className = '' }) {

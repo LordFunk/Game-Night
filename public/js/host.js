@@ -5,7 +5,7 @@ import { Library, ScoringEditor } from './host-library.js';
 
 const TOKEN_KEY = 'gn-host-token';
 const token = () => localStorage.getItem(TOKEN_KEY) || '';
-const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)' };
+const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)' };
 const PHASE = { lobby: 'Lobby', ready: 'Ready', intro: 'Game intro', playing: 'Playing', paused: 'Paused', closed: 'Closed', revealed: 'Revealed', ended: 'Game over' };
 
 function Login({ onOk }) {
@@ -29,7 +29,7 @@ function Picker({ s, act }) {
     ${lib.playlists.length > 0 && html`<div class="row gap"><select value=${pl} onChange=${e => setPl(e.target.value)}>${lib.playlists.map(p => html`<option value=${p.id}>▶ ${p.name} (${p.itemIds.length})</option>`)}</select><button class="sm" disabled=${!pl} onClick=${() => act('playlist.play', { playlistId: pl, index: 0 })}>Start</button></div>`}
     <input class="mt" placeholder="Search the library…" value=${q} onInput=${e => setQ(e.target.value)} />
     <div class="list mt" style="max-height:340px;overflow:auto">${items.length === 0 && html`<p class="muted">Nothing yet — add questions in the Library tab.</p>`}
-      ${items.map(i => html`<div class="row" key=${i.id}><div class="grow"><b>${i.title}</b><div class="small muted">${tt(KIND[i.kind])}${i.category ? ' · ' + i.category : ''}${i.mediaId ? ' · 🎞' : ''}</div></div><button class="sm" onClick=${() => act('round.load', { itemId: i.id })}>Load</button></div>`)}</div></div>`;
+      ${items.slice(0, 60).map(i => html`<div class="row" key=${i.id}><div class="grow"><b>${i.title}</b><div class="small muted">${tt(KIND[i.kind])}${i.category ? ' · ' + i.category : ''}${i.mediaId ? ' · 🎞' : ''}</div></div><button class="sm" onClick=${() => act('round.load', { itemId: i.id })}>Load</button></div>`)}</div></div>`;
 }
 
 function RoundSetup({ s, act }) {
@@ -141,7 +141,7 @@ function Ceremony({ s, act }) {
 
 function Intro({ s, act }) {
   const c = s.evening?.current; if (!c) return null;
-  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><p>${c.rules}</p><p class="small muted">${c.rounds} round${c.rounds === 1 ? '' : 's'} · everyone sees the text above on the TV and their phone</p>
+  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><p>${c.rules}</p><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · everyone sees the text above on the TV and their phone</p>
     ${c.hostNote && html`<div class="card" style="background:var(--bg);text-align:left;border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read aloud (only you see this)</b><p style="font-size:1.05rem;line-height:1.5;margin:6px 0 0">${c.hostNote}</p></div>`}
     ${s.canBack && html`<button class="block ghost mt" onClick=${() => act('step.back', {}, 'Went back one step')}>◀ Back one step (undo)</button>`}</div>`;
 }
@@ -199,6 +199,15 @@ function ActionBar({ s, act, openAsk }) {
   return html`<div class="action"><button class=${'block ' + (sure ? 'warn' : a.cls)} disabled=${block} onClick=${() => { if (a.sure && !sure) { setSure(true); return; } a.run(); }}>${sure ? 'Not everybody has answered. Tap again to close' : a.label}</button></div>`;
 }
 
+// Blink quiz: how long the picture is shown, decided before every round.
+function BlinkSlider({ r, act }) {
+  const [v, setV] = useState(r.flashSec); useEffect(() => setV(r.flashSec), [r.flashSec, r.id]);
+  const set = n => { setV(n); act('round.update', { flashSec: n }); };
+  return html`<div class="blink"><b>👀 How long is the picture shown?</b><div class="blink-now">${v} <small>${v === 1 ? 'second' : 'seconds'}</small></div>
+    <input type="range" min="1" max="3" step="1" value=${v} aria-label="Seconds" onInput=${e => setV(Number(e.target.value))} onChange=${e => set(Number(e.target.value))} />
+    <div class="blink-marks">${[[1, 'hard'], [2, 'medium'], [3, 'easy']].map(([n, t]) => html`<button type="button" key=${n} class=${v === n ? 'on' : ''} onClick=${() => set(n)}><b>${n} s</b> <span>${t}</span></button>`)}</div></div>`;
+}
+
 function Live({ s, act }) {
   useTick(200); const [ask, setAsk] = useState(false);
   const r = s.round, ph = s.phase, c = r ? clock(r) : null;
@@ -212,13 +221,14 @@ function Live({ s, act }) {
     ${ph === 'intro' && html`<${Intro} s=${s} act=${act} />`}
     ${!['intro', 'lobby'].includes(ph) && html`<div class="card">
       <div class="row"><span class=${'pill ' + (ph === 'playing' ? 'good' : ph === 'paused' ? 'warn' : 'acc')}>${PHASE[ph]}</span><span class="grow"></span><span class="muted small">${s.players.length} players${s.settings.lobbyLocked ? ' · 🔒 locked' : ''}</span></div>
-      ${r && ph !== 'lobby' && ph !== 'ended' && html`<div class="mt"><div class="muted small">Round ${r.no} · ${tt(KIND[r.kind])}</div><h2>${r.title}</h2>
+      ${r && ph !== 'lobby' && ph !== 'ended' && html`<div class="mt"><div class="muted small">Round ${r.no} · ${tt(KIND[r.kind])}</div><h2>${/^Round \d+$/.test(r.title) ? html`Round ${r.no}` : r.title}</h2>
         ${r.prompt && html`<${AfterFlash} round=${r} phase=${ph}><p>${r.prompt}</p><//>`}
-        ${r.flashSec > 0 && ['ready', 'playing', 'paused'].includes(ph) && html`<div class="small muted">🖼️ The picture is shown to the players only (not on this screen). The question appears after ${r.flashSec} seconds.</div>`}
+        ${r.flashSec > 0 && ph === 'ready' && html`<${BlinkSlider} r=${r} act=${act} />`}
+        ${r.flashSec > 0 && ['playing', 'paused'].includes(ph) && html`<div class="small muted">🖼️ The picture is shown to the players only (not on this screen). The question appears after ${r.flashSec} seconds.</div>`}
         ${r.readAloud && html`<div class="card" style="background:var(--bg);border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read this out loud (players don't see it)</b><p style="font-size:1.5rem;font-weight:700;margin:6px 0 0">${r.readAloud}</p></div>`}
         ${r.spotify && html`<div class="small muted">🟢 The music plays from Spotify on this laptop.</div>`}
         ${s.musicError && html`<div class="banner">⚠ Spotify: ${s.musicError}</div>`}
-        ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} />`}
+        ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image', 'doodle'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} />`}
         ${r.kind !== 'manual' && r.kind !== 'quip' && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
         ${['playing', 'paused'].includes(ph) && r.kind !== 'manual' && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
         ${r.note && html`<p class="small muted">${r.note}</p>`}</div>`}

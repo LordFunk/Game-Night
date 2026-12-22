@@ -1,5 +1,5 @@
 // All sound effects. They come from the TV (or from the host's device when no TV is connected). Volume and mute are set by the host.
-import { makeBuzz, SR } from './buzz-synth.js';
+// The buzzers are real recordings in /sounds/buzzers (sources: docs/SOUND-CREDITS.md).
 let ctx = null, master = null, volume = 0.7, muted = false, tapped = false;
 function ac() {
   if (!ctx) {
@@ -31,13 +31,20 @@ const safe = fn => (...a) => { if (!soundUnlocked()) return; try { fn(...a); } c
 const N = { G4: 392, C5: 523, D5: 587, E5: 659, G5: 784, C6: 1047, E6: 1319 };
 
 // ---- buzzers: when several people answer at once they queue up, so every noise can be heard ----
-const cache = new Map(); let nextFree = 0;
-function buffer(id) { if (!cache.has(id)) { const d = makeBuzz(id), b = ac().createBuffer(1, d.length, SR); b.copyToChannel(d, 0); cache.set(id, b); } return cache.get(id); }
-function buzz(id, { vol = 0.8, queue = true } = {}) {
-  const c = ac(), b = buffer(id), t = queue ? Math.max(c.currentTime, nextFree) : c.currentTime;
+const cache = new Map(), ready = new Map(); let nextFree = 0;
+function load(id) {
+  if (!cache.has(id)) cache.set(id, fetch(`/sounds/buzzers/${encodeURIComponent(id)}.mp3`).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(a => new Promise((ok, no) => ac().decodeAudioData(a, ok, no))).then(b => { ready.set(id, b); return b; }).catch(() => { cache.delete(id); return null; }));
+  return cache.get(id);
+}
+// The TV fetches the noises of everybody in the game early, so they start without a delay.
+export function preload(ids) { for (const id of ids) if (id && !cache.has(id)) { try { load(id); } catch { /* tried again when it is needed */ } } }
+function buzz(id, opt) { const b = ready.get(id); if (b) return ring(b, opt); const asked = performance.now(); load(id).then(x => { if (x && performance.now() - asked < 1500) try { ring(x, opt); } catch { /* ignore */ } }); }
+function ring(b, { vol = 0.9, queue = true } = {}) {
+  const c = ac(), t = queue ? Math.max(c.currentTime, nextFree) : c.currentTime;
   if (queue && t - c.currentTime > 2.5) return;   // too many at once: skip instead of lagging behind
   if (queue) nextFree = t + Math.min(0.55, b.duration);
   const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(master); s.start(t);
+  return s;
 }
 let lastPop = 0;
 const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
@@ -77,7 +84,7 @@ export function makeDirector() {
   let prev = null, tickKey = ''; const settle = new Map();
   return {
     state(s) {
-      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); if (!p) return;
+      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); preload(['trombone', ...s.players.map(x => x.buzzer)]); if (!p) return;
       const old = new Map(p.players.map(x => [x.id, x])), byId = new Map(s.players.map(x => [x.id, x]));
       if (['lobby', 'intro', 'ready'].includes(s.phase)) for (const q of s.players) {
         const o = old.get(q.id);

@@ -43,7 +43,10 @@ Good to know:
 | 😂 Funniest answer | Write something funny, then everybody votes. |
 | 🎨 Draw it! | Draw on the phone, then everybody votes. |
 | 🖼️ Blurry reveal | The picture slowly becomes clear. *Needs pictures.* |
-| 🖼️ 3-second quiz | See a picture for 3 seconds, then answer a question. *Needs pictures.* |
+| 👂 Guess the sound | The TV plays a noise. Pick the right one of 4 answers. Faster = more points. *Needs sound on the TV.* |
+| ✏️ Guess the doodle | A doodle draws itself, line by line. Pick what it is. Faster = more points. |
+| ⏳ Timeline | Drag 5 events into the right order. Perfect = 10 points, every pair the wrong way round costs 2. |
+| 👀 Blink quiz | See a picture for 1, 2 or 3 seconds, then answer a question about it. You set the time before every round. |
 | 🎵 Music quiz | Name the song. *Needs songs.* |
 | ⏪ Reverse music quiz | The song plays backwards. *Needs songs.* |
 | 🟢 Music quiz (Spotify) | The music comes from Spotify. *Needs Premium.* |
@@ -59,9 +62,10 @@ Games that need songs or pictures stay off until you add some.
 
 ## Pictures and own questions
 
+- **Trivia:** 1,000 questions in English and 1,000 in German are built in and work without internet (from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank), public domain). Swedish has about 100. More English questions: Library → Questions → *More questions*.
 - **Pictures for Blurry reveal:** Library → *Pictures for the Blurry reveal game: download*. The laptop needs internet.
-- **Pictures for the 3-second quiz:** Library → Questions → *3-second quiz: create picture scenes*. This works offline.
 - **More quiz questions:** Library → Questions → *More questions*. This downloads free questions in English.
+- **Your own timeline:** Library → Questions → New question → ⏳. Write one event per line, for example `1969 | The first people on the Moon`.
 - **Your own questions:** Library → Questions. You can also paste many at once, one per line:
 
 ```

@@ -206,17 +206,6 @@ app.post('/api/host/spotify/logout', hostAuth, spWrap(() => { spotify.logout(); 
 app.post('/api/host/spotify/import', hostAuth, spWrap(async b => { const t = await spotify.playlistTracks(b.playlist); if (!t.length) throw new SpotifyError('That playlist has no playable songs.'); return { found: t.length, ...engine.addSpotifyTracks(t) }; }));
 app.post('/api/host/spotify/clear', hostAuth, spWrap(() => engine.clearSpotifySongs()));
 app.post('/api/host/spotify/test', hostAuth, spWrap(async b => { if (b.action === 'stop') { await spotify.pause(); return { ok: true }; } const it = engine.lib.items.find(i => i.spotifyUri); if (!it) throw new SpotifyError('Import a playlist first.'); await spotify.play(it.spotifyUri, (it.startSec || 0) * 1000); scheduleBroadcast(); return { ok: true, device: spotify.deviceName }; }));
-app.post('/api/host/scenes', hostAuth, (req, res) => {
-  try {
-    const { makeScene } = require('./lib/scenes'), n = Math.min(100, Math.max(1, Number(req.body?.count) || 30)), have = new Set(engine.lib.items.map(i => i.id)), rows = [];
-    for (let seed = 1; rows.length < n && seed < 5000; seed++) {
-      const s = makeScene(seed * 13 + 1); if (have.has(s.id)) continue; have.add(s.id);
-      const name = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}.svg`; fs.writeFileSync(path.join(UPLOAD_DIR, name), s.svg);
-      rows.push({ id: s.id, url: `/uploads/${name}`, size: Buffer.byteLength(s.svg), text: s.text });
-    }
-    res.json(engine.importScenes(rows));
-  } catch (e) { res.status(e instanceof GameError ? 400 : 500).json({ error: e.message }); }
-});
 app.post('/api/host/pictures', hostAuth, async (req, res) => {
   try {
     const { CATEGORIES, fetchPictures } = require('./lib/pictures');

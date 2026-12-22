@@ -1,6 +1,6 @@
 import { html, useState, useEffect, useRef, rpc, fmtPts, Toast, mediaDuration } from './lib.js';
 
-const KIND = { text: '⌨️ Written answer', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)' };
+const KIND = { text: '⌨️ Written answer', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)' };
 export function ScoringEditor({ value, onChange, reaction }) {
   const v = value; const set = (k, x) => onChange({ ...v, [k]: x });
   const [bands, setBands] = useState([]);
@@ -33,6 +33,7 @@ function ItemEditor({ s, act, item, onDone }) {
     ${d.mediaId && d.kind !== 'reaction' && html`<label class="inl"><input type="checkbox" checked=${d.videoOnPhones} onChange=${e => set('videoOnPhones', e.target.checked)} /> Also play on phones (default: TV only)</label>`}
     ${d.kind === 'stopclock' && html`<label>Target time (seconds)</label><input value=${d.answer} onInput=${e => set('answer', e.target.value)} required inputmode="decimal" placeholder="10" />
       <label>Hide the running clock after (seconds)</label><input type="number" min="0" step="any" value=${d.hideAfterSec} onInput=${e => set('hideAfterSec', e.target.value)} /><p class="small muted">Players see the clock for the first seconds, then must feel the time. Closest to the target wins.</p>`}
+    ${d.kind === 'order' && html`<label>Events, one per line: year | event</label><textarea style="min-height:140px" value=${d.answer} onInput=${e => set('answer', e.target.value)} required placeholder=${'1969 | The first people on the Moon\n1989 | The Berlin Wall falls\n2007 | The first iPhone'}></textarea><p class="small muted">3 to 8 events. The players get them mixed up. Years before Christ get a minus, for example -776.</p>`}
     ${d.kind === 'list' && html`<label>All correct answers (comma separated)</label><textarea value=${d.answer} onInput=${e => set('answer', e.target.value)} required placeholder="Sweden, Norway, Denmark"></textarea>
       <p class="small muted">Use / for alternatives, e.g. <code>Czechia/Czech Republic</code>. Each correct entry earns "Max points" (set in the scoring preset); wrong ones can cost the "wrong answer penalty". You can approve or reject unclear entries on the Live tab.</p>
       <label class="inl"><input type="checkbox" checked=${d.country} onChange=${e => set('country', e.target.checked)} /> Entries are countries — accept Swedish, English and German names</label>`}
@@ -126,31 +127,18 @@ function Spotify({ s, token }) {
     ${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
-function Scenes({ token }) {
-  const [n, setN] = useState(30), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
-  const go = async () => {
-    setBusy(true); setMsg('');
-    try { const r = await fetch('/api/host/scenes', { method: 'POST', headers: { 'content-type': 'application/json', 'x-host-token': token() }, body: JSON.stringify({ count: Number(n) }) }); const d = await r.json(); setMsg(r.ok ? `✅ ${d.added} scene questions added to the 3-second quiz` : '⚠ ' + d.error); }
-    catch (e) { setMsg('Failed: ' + e.message); }
-    setBusy(false);
-  };
-  return html`<details class="card mt"><summary>3-second quiz: create picture scenes</summary>
-    <p class="small muted">Draws random scenes (living room, street, beach, laid table, garden) with random objects and asks one exact question about each — a colour (typed answer) or a number of things. Works offline; each press adds new scenes. Photos would need someone to write the questions by hand: add them with a picture under Questions.</p>
-    <label>How many scenes</label><input type="number" min="1" max="100" value=${n} onInput=${e => setN(e.target.value)} />
-    <button class="block mt" disabled=${busy} onClick=${go}>${busy ? 'Creating…' : '🎨 Create scenes'}</button>${msg && html`<p class="small mt">${msg}</p>`}</details>`;
-}
-
 function Items({ s, act, token }) {
   const [edit, setEdit] = useState(null); const [q, setQ] = useState('');
   if (s.libraryLocked) return html`<div class="card"><h3>🙈 Questions are hidden</h3><p>The game master plays along: while the programme runs, the host screen does not show questions or answers. Leave the programme (Live tab) or finish the evening to see and edit them again. Media, scoring and the other Library tabs still work.</p></div>`;
   if (edit) return html`<${ItemEditor} s=${s} act=${act} item=${edit === 'new' ? null : edit} onDone=${() => setEdit(null)} />`;
   const items = s.library.items.filter(i => !q || (i.title + i.category + i.tags.join(' ')).toLowerCase().includes(q.toLowerCase()));
   return html`<div><button class="block" onClick=${() => setEdit('new')}>+ New question</button>
-    <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} token=${token} /><${Pictures} token=${token} /><${Spotify} s=${s} token=${token} /><${Scenes} token=${token} />
+    <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} token=${token} /><${Pictures} token=${token} /><${Spotify} s=${s} token=${token} />
     <input class="mt" placeholder="Search…" value=${q} onInput=${e => setQ(e.target.value)} />
-    <div class="card mt"><div class="list">${items.map(i => html`<div key=${i.id}><div class="row"><div class="grow"><b>${i.title}</b><div class="small muted">${KIND[i.kind]}${i.category ? ' · ' + i.category : ''}${i.mediaId ? ' · has media' : ''}</div></div></div>
+    <div class="card mt">${items.length > 80 && html`<p class="small muted">Showing 80 of ${items.length} questions. Search to find the others.</p>`}<div class="list">${items.slice(0, 80).map(i => html`<div key=${i.id}><div class="row"><div class="grow"><b>${i.title}</b><div class="small muted">${KIND[i.kind]}${i.category ? ' · ' + i.category : ''}${i.mediaId || i.art || i.sound || i.doodle ? ' · has media' : ''}</div></div></div>
       <div class="row gap mt" style="justify-content:flex-end"><button class="xs" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => act('round.load', { itemId: i.id }, 'Loaded on the Live tab')}>Load</button><button class="xs sec" onClick=${() => setEdit(i)}>Edit</button><button class="xs sec" onClick=${() => act('item.duplicate', { id: i.id })}>Copy</button><button class="xs ghost" onClick=${() => confirm(`Delete "${i.title}"?`) && act('item.delete', { id: i.id })}>Delete</button></div></div>`)}
-      ${items.length === 0 && html`<p class="muted">No questions yet.</p>`}</div></div></div>`;
+      ${items.length === 0 && html`<p class="muted">No questions yet.</p>`}</div></div>
+    <details class="card mt"><summary>Credits</summary><p class="small muted"><b>Guess the doodle:</b> The Quick, Draw! Dataset, made available by Google under CC BY 4.0 (creativecommons.org/licenses/by/4.0). A selection, shown centred and with rounded lines.<br/><b>Guess the sound:</b> public domain recordings from freesound.org, collected in ESC-50 by Karol J. Piczak.<br/><b>General knowledge:</b> open-quiz-bank by Tamino Martinius (public domain); downloads from Open Trivia DB (CC BY-SA 4.0).</p></details></div>`;
 }
 
 function Media({ s, act, toast, token }) {
