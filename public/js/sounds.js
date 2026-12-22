@@ -94,8 +94,8 @@ export function makeDirector() {
       const r = s.round, pr = p.round, same = r && pr && r.id === pr.id;
       if (s.phase === 'intro' && (p.phase !== 'intro' || p.evening?.gi !== s.evening?.gi)) sounds.jingle(s.evening?.current?.id || '');
       if (s.phase === 'playing' && p.phase !== 'playing' && p.phase !== 'paused' && !musicRound(r)) sounds.start();
-      if (same && s.phase !== 'revealed' && r.kind !== 'manual') { const had = new Set(pr.answeredIds); for (const id of r.answeredIds) if (!had.has(id)) { const q = byId.get(id); if (musicRound(r)) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }
-      if (same && s.phase === 'closed' && ['playing', 'paused'].includes(p.phase) && r.kind !== 'manual') sounds.timeUp();
+      if (same && s.phase !== 'revealed' && r.kind !== 'manual') { const had = new Set(pr.answeredIds); for (const id of r.answeredIds) if (!had.has(id)) { const q = byId.get(id); if (musicRound(r) || r.hilo) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }
+      if (same && s.phase === 'closed' && ['playing', 'paused'].includes(p.phase) && r.kind !== 'manual' && !r.hilo) sounds.timeUp();
       if (same && s.phase === 'closed' && r.quip && (r.quip.shown > (pr.quip?.shown || 0))) sounds.pop();
       if (s.gameResult?.shown && !(p.gameResult?.shown && p.gameResult.key === s.gameResult.key)) sounds.fanfare(1);
     },

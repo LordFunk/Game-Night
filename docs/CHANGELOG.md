@@ -4,6 +4,15 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.31
+- **New game: Pin it on the map** 📍 158 places in Europe and the world. Everybody puts a pin on the map on their phone. On the TV the pins drop one by one, then you see the right place and who was closest.
+- **New game: Guess the country** 🏳️ 135 countries. First only the outline, then the neighbours appear one by one. English, German and Swedish names all count.
+- **New game: Higher or lower** 📈 25 topics, a new chain every time. One mistake and you are out. The last one standing wins.
+- **New game: Fill in the blank** 🃏 65 sentences and 227 cards, written for this game. Everybody has seven cards, plays the funniest one and votes. Adult cards are off until you switch them on (Game tab). You can add your own cards about your friends there too.
+- New award at the end: 🧭 **The navigator**, for the best pins on the map.
+- Hosts can make their own map questions: tap the right place on the map in the Library.
+- Where everything comes from: [credits](SOUND-CREDITS.md).
+
 ## v0.9.30
 - **New game: Guess the sound** 👂 52 noises with 186 real recordings. Many wrong answers sound almost the same.
 - **New game: Guess the doodle** ✏️ 142 things, 403 real drawings from Google's Quick, Draw! that draw themselves on the TV and the phones. After the round you see which country the drawing comes from.

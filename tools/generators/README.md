@@ -1,0 +1,1 @@
+These scripts made `public/map.json`, `lib/country-quiz.json`, `lib/hilo.json` and `public/flags/` from the raw data (world-atlas, mledoze/countries, World Bank, flag-icons). They are here for reference: the paths to the raw data at the top must be changed before they run again. The game does not need them.

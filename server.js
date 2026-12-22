@@ -97,13 +97,14 @@ const hostOps = {
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
   'awards.skip': () => engine.skipAwards(),
+  'cards.own': a => engine.setOwnCards(a.text),
   'backup.now': () => store.backup(true),
   'item.save': a => locked() && engine.saveItem(a.item), 'item.delete': a => locked() && engine.deleteItem(a.id), 'item.duplicate': a => locked() && engine.duplicateItem(a.id),
   'practice.start': () => engine.startPractice(), 'practice.end': () => engine.endPractice(), 'round.extend': a => engine.extendRound(a || {}), 'notes.save': a => engine.saveNotes(a.text), 'played.restore': a => engine.restorePlayed(a), 'songs.rescan': () => { rescanSongs(); return null; }, 'media.songs': a => engine.makeSongQuestions(a), 'media.rename': a => engine.renameMedia(a), 'media.delete': a => engine.deleteMedia(a.id),
   'playlist.save': a => engine.savePlaylist(a), 'playlist.delete': a => engine.deletePlaylist(a.id),
   'preset.save': a => engine.savePreset(a), 'preset.delete': a => engine.deletePreset(a.id)
 };
-const playerOps = { profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
+const playerOps = { profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), swapHand: ws => engine.swapHand(ws.playerId), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
 
 const app = express();
 const server = http.createServer(app);

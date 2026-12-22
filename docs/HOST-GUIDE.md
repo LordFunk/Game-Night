@@ -46,6 +46,10 @@ Good to know:
 | 👂 Guess the sound | The TV plays a noise. Pick the right one of 4 answers. Faster = more points. *Needs sound on the TV.* |
 | ✏️ Guess the doodle | A doodle draws itself, line by line. Pick what it is. Faster = more points. |
 | ⏳ Timeline | Drag 5 events into the right order. Perfect = 10 points, every pair the wrong way round costs 2. |
+| 📍 Pin it on the map | Put your pin on the map on the phone. The closer, the more points, up to 10. |
+| 🏳️ Guess the country | You see only the outline, then the neighbours one by one. Type the name. Faster = more points. |
+| 📈 Higher or lower | Is the next number higher or lower? One mistake and you are out. 1 point for every right answer. |
+| 🃏 Fill in the blank | Fill the gap with your funniest card, then everybody votes. Adult cards and your own cards: Game tab. |
 | 👀 Blink quiz | See a picture for 1, 2 or 3 seconds, then answer a question about it. You set the time before every round. |
 | 🎵 Music quiz | Name the song. *Needs songs.* |
 | ⏪ Reverse music quiz | The song plays backwards. *Needs songs.* |

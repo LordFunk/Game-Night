@@ -1,6 +1,6 @@
 # 🎲 Game Night
 
-A party game for your living room. The laptop runs the game, the TV is the big screen, and everybody plays on their own phone. Quizzes, guess the sound, guess the doodle, drawing, funniest answers, darts with the weak hand and more, in **English, German and Swedish**.
+A party game for your living room. The laptop runs the game, the TV is the big screen, and everybody plays on their own phone. Quizzes, guess the sound, guess the doodle, a map game, funny cards, drawing, funniest answers, darts with the weak hand and more, in **English, German and Swedish**.
 
 ![Everybody joins with a QR code](docs/images/tv-lobby.jpg)
 
@@ -35,6 +35,8 @@ More help: **[the host guide](docs/HOST-GUIDE.md)**
 
 | | |
 |---|---|
+| ![Pin it on the map](docs/images/tv-map.jpg) | ![Higher or lower](docs/images/tv-hilo.jpg) |
+| ![Guess the country](docs/images/tv-country.jpg) | ![Fill in the blank](docs/images/tv-cards.jpg) |
 | ![Guess the doodle](docs/images/tv-doodle.jpg) | ![Timeline](docs/images/tv-timeline.jpg) |
 | ![The right answer is revealed](docs/images/tv-answer.jpg) | ![The scoreboard](docs/images/tv-scoreboard.jpg) |
 
@@ -48,5 +50,5 @@ On the phones (left) and on the host's phone (right):
 
 - [Host guide](docs/HOST-GUIDE.md): songs, own questions, teams, points, problems
 - [What's new](docs/CHANGELOG.md): the changes in each version
-- [Credits](docs/SOUND-CREDITS.md): where the sounds and drawings come from
+- [Credits](docs/SOUND-CREDITS.md): where the sounds, drawings, maps and numbers come from
 - [For friends who help with the code](docs/DEVELOPERS.md)

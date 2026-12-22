@@ -1,11 +1,12 @@
 import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS } from './lib.js';
+import { HiloHost } from './newgames.js';
 import { makeDirector } from './sounds.js';
 import { SouvenirCard } from './souvenir.js';
 import { Library, ScoringEditor } from './host-library.js';
 
 const TOKEN_KEY = 'gn-host-token';
 const token = () => localStorage.getItem(TOKEN_KEY) || '';
-const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)' };
+const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)', pin: '📍 Pin on the map', hilo: '📈 Higher or lower' };
 const PHASE = { lobby: 'Lobby', ready: 'Ready', intro: 'Game intro', playing: 'Playing', paused: 'Paused', closed: 'Closed', revealed: 'Revealed', ended: 'Game over' };
 
 function Login({ onOk }) {
@@ -223,14 +224,15 @@ function Live({ s, act }) {
       <div class="row"><span class=${'pill ' + (ph === 'playing' ? 'good' : ph === 'paused' ? 'warn' : 'acc')}>${PHASE[ph]}</span><span class="grow"></span><span class="muted small">${s.players.length} players${s.settings.lobbyLocked ? ' · 🔒 locked' : ''}</span></div>
       ${r && ph !== 'lobby' && ph !== 'ended' && html`<div class="mt"><div class="muted small">Round ${r.no} · ${tt(KIND[r.kind])}</div><h2>${/^Round \d+$/.test(r.title) ? html`Round ${r.no}` : r.title}</h2>
         ${r.prompt && html`<${AfterFlash} round=${r} phase=${ph}><p>${r.prompt}</p><//>`}
+        ${r.hilo && html`<${HiloHost} h=${r.hilo} />`}
         ${r.flashSec > 0 && ph === 'ready' && html`<${BlinkSlider} r=${r} act=${act} />`}
         ${r.flashSec > 0 && ['playing', 'paused'].includes(ph) && html`<div class="small muted">🖼️ The picture is shown to the players only (not on this screen). The question appears after ${r.flashSec} seconds.</div>`}
         ${r.readAloud && html`<div class="card" style="background:var(--bg);border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read this out loud (players don't see it)</b><p style="font-size:1.5rem;font-weight:700;margin:6px 0 0">${r.readAloud}</p></div>`}
         ${r.spotify && html`<div class="small muted">🟢 The music plays from Spotify on this laptop.</div>`}
         ${s.musicError && html`<div class="banner">⚠ Spotify: ${s.musicError}</div>`}
-        ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image', 'doodle'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} />`}
-        ${r.kind !== 'manual' && r.kind !== 'quip' && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
-        ${['playing', 'paused'].includes(ph) && r.kind !== 'manual' && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
+        ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image', 'doodle', 'outline'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} />`}
+        ${!['manual', 'quip', 'hilo'].includes(r.kind) && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
+        ${['playing', 'paused'].includes(ph) && !['manual', 'hilo'].includes(r.kind) && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
         ${r.note && html`<p class="small muted">${r.note}</p>`}</div>`}
       <div class="stack mt">
         ${['playing', 'paused'].includes(ph) && r.kind !== 'reaction' && r.kind !== 'manual' && html`<div class="grid2">${ph === 'playing' ? html`<button class="sec" onClick=${() => act('round.pause')}>⏸ Pause</button>` : html`<button class="sec" onClick=${() => act('round.close')}>■ Close round</button>`}
@@ -252,7 +254,7 @@ function Live({ s, act }) {
     ${s.gameResult && (ph === 'intro' || (ph === 'revealed' && r && s.gameResult.roundNo === r.no)) && html`<${GameResult} s=${s} act=${act} />`}
     ${ph === 'ready' && r && r.kind !== 'manual' && html`<${RoundSetup} s=${s} act=${act} />`}
     ${r && r.kind === 'manual' && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${ManualPanel} s=${s} act=${act} />`}
-    ${r && r.kind !== 'manual' && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${Answers} s=${s} act=${act} />`}
+    ${r && r.kind !== 'manual' && !(r.hilo && ph !== 'revealed') && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${Answers} s=${s} act=${act} />`}
     ${['lobby', 'ready', 'revealed', 'closed', 'intro'].includes(ph) && html`<details class="card"><summary>Pick a single round by hand</summary><${Picker} s=${s} act=${act} /></details>`}
     <${ActionBar} s=${s} act=${act} openAsk=${() => { setAsk(true); setTimeout(() => document.querySelector('.music-ask')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }} />
   </div>`;
@@ -359,6 +361,12 @@ function SoundCard({ s, act }) {
     <label class="inl"><input type="checkbox" checked=${s.settings.reactions} onChange=${e => act('settings.set', { reactions: e.target.checked })} /> Emoji reactions from the phones fly across the TV</label></div>`;
 }
 
+// Cards about your own friends: one per line.
+function OwnCards({ s, act }) {
+  const own = s.library?.ownCards || [], [t, setT] = useState(own.join('\n')), n = t.split('\n').filter(x => x.trim()).length;
+  return html`<details class="mt"><summary class="small">✍️ <span>Your own cards</span> (${own.length})</summary><p class="small muted">One card per line, up to 80 letters. They are mixed in with the others. Things about your friends are always the funniest!</p>
+    <textarea style="min-height:120px" value=${t} onInput=${e => setT(e.target.value)}></textarea><button class="block mt" onClick=${() => act('cards.own', { text: t }, 'Cards saved')}><span>Save cards</span> (${n})</button></details>`;
+}
 function Game({ s, act, toast }) {
   const [nm, setNm] = useState(s.gameName); const [open, setOpen] = useState(null);
   useEffect(() => setNm(s.gameName), [s.gameName]);
@@ -383,6 +391,8 @@ function Game({ s, act, toast }) {
       <div class="grid2 mt"><label class="small">Show the answer after (s)<input type="number" min="0" max="60" value=${s.settings.autoRevealSec} onChange=${e => act('settings.set', { autoRevealSec: e.target.value })} /></label>
       <label class="small">Wait after the last answer (s)<input type="number" min="0" max="30" value=${s.settings.changeGraceSec} onChange=${e => act('settings.set', { changeGraceSec: e.target.value })} /></label>
       <label class="small">Next question after (s)<input type="number" min="0" max="120" value=${s.settings.autoContinueSec} onChange=${e => act('settings.set', { autoContinueSec: e.target.value })} /></label></div></div>
+    <div class="card"><h3>🃏 Fill in the blank</h3><label class="inl"><input type="checkbox" checked=${s.settings.adultCards} onChange=${e => act('settings.set', { adultCards: e.target.checked })} /> 🔞 Also use the adult cards (sex, alcohol, rude words)</label>
+      <${OwnCards} s=${s} act=${act} /></div>
     <div class="card"><h3>Safety</h3><p class="small muted">Everything saves automatically. ${s.backups} automatic backups are kept on the laptop.</p>
       <div class="grid2"><button class="sec" onClick=${() => act('backup.now', {}, 'Backup saved')}>Back up now</button><button class="sec" onClick=${exportAll}>Download export</button></div></div></div>`;
 }

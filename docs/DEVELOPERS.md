@@ -26,6 +26,9 @@ On Windows without the command line: double-click `start.bat`.
 | `public/js/player.js` | Phones |
 | `public/js/sounds.js`, `public/sounds/buzzers/` | Sound effects and buzzers ([credits](SOUND-CREDITS.md)) |
 | `public/js/i18n-*.js` | Interface texts in German and Swedish |
+| `public/map.json`, `public/js/map.js` | The world map and the code that draws it (map game, country outlines) |
+| `lib/hilo.js`, `lib/geo.js`, `public/js/hilo.js`, `public/js/newgames.js` | Rules and screens of the games from v0.9.31 |
+| `tools/data/places.txt`, `tools/data/cards-*.txt` | Places and cards. Change them, then run `node tools/make-data.js` |
 | `public/pictures/`, `public/doodles.json`, `public/sounds/quiz/` | Pictures, drawings and sounds for the games |
 | `tools/` | Makes the pictures and the timeline rounds; word lists in `tools/data/` |
 | `electron/main.js` | The Windows program around it |

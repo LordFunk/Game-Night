@@ -1,10 +1,17 @@
-# Where the sounds and drawings come from
+# Where the sounds, drawings, maps and numbers come from
 
 [← Back to the start page](../README.md)
 
 ## Drawings
 
 **Guess the doodle** uses a selection from [The Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset), made available by Google, Inc. under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). Changes: drawings were selected, centred and get rounded lines.
+
+## Maps, flags and numbers
+
+- **Maps** (Pin it on the map, Guess the country): [Natural Earth](https://www.naturalearthdata.com), public domain, through [world-atlas](https://github.com/topojson/world-atlas). Which countries are neighbours: [mledoze/countries](https://github.com/mledoze/countries), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+- **Country numbers** (Higher or lower): The World Bank, World Development Indicators, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: a selection of countries, latest year, rounded. The other numbers (animals, planets, buildings …) are rounded, commonly quoted values.
+- **Flags:** [flag-icons](https://github.com/lipis/flag-icons) by Panayiotis Lipiridis, MIT licence.
+- **Cards** (Fill in the blank): written for this game.
 
 ## Buzzers
 

@@ -3,6 +3,7 @@ import { DICT } from './i18n-dict.js';
 import { NEW } from './i18n-new.js';
 for (const [en, de, sv] of NEW) { DICT.de[en] ??= de; DICT.sv[en] ??= sv; }
 import { sounds, soundUnlocked } from './sounds.js';
+import { Outline } from './map.js';
 export { sounds, soundUnlocked };
 export { render, useState, useEffect, useRef, useMemo };
 
@@ -138,16 +139,17 @@ const withRank = rows => rows.map(r => ({ ...r, rank: 1 + rows.filter(o => o.sco
 export const rankPlayers = state => withRank(state.players.filter(p => p.score !== undefined).sort((a, b) => b.score - a.score));
 export const rankTeams = state => withRank(state.teams.filter(t => t.score !== undefined).sort((a, b) => b.score - a.score));
 // What to do in this round, in one line (some games show nothing but emojis or letters).
-const TASK = { 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 Which word do these letters make?', 'game-music': '🎵 What is the name of this song?', 'game-spotify': '🎵 What is the name of this song?', 'game-reverse': '⏪ Which song is playing backwards?', 'game-lying': '🤥 Tap the lie!', 'game-intruder': '🧩 Tap the word that does not belong!', 'game-first': '📜 Tap what came first!', 'game-blur': '🖼️ What is in the picture? Faster = more points!', 'game-majority': '🤫 Pick what you think most people will pick!', 'game-sound': '👂 Listen closely! Faster = more points!', 'game-doodle': '✏️ Faster = more points!', 'game-timeline': '⏳ Oldest at the top, newest at the bottom!', 'game-stop': '⏱️ Press STOP at the target time!', 'game-countries': '📝 Write down as many as you can!' };
-const TASK_KIND = { text: '⌨️ Type your answer on your phone!', choice: '👆 Tap the right answer on your phone!', guess: '🎯 Type a number — the closest wins!', majority: TASK['game-majority'], list: TASK['game-countries'], stopclock: TASK['game-stop'], reaction: '⚡ Tap as soon as the screen turns green!', order: '⏳ Oldest at the top, newest at the bottom!' };
+const TASK = { 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 Which word do these letters make?', 'game-music': '🎵 What is the name of this song?', 'game-spotify': '🎵 What is the name of this song?', 'game-reverse': '⏪ Which song is playing backwards?', 'game-lying': '🤥 Tap the lie!', 'game-intruder': '🧩 Tap the word that does not belong!', 'game-first': '📜 Tap what came first!', 'game-blur': '🖼️ What is in the picture? Faster = more points!', 'game-majority': '🤫 Pick what you think most people will pick!', 'game-sound': '👂 Listen closely! Faster = more points!', 'game-doodle': '✏️ Faster = more points!', 'game-timeline': '⏳ Oldest at the top, newest at the bottom!', 'game-outline': '🏳️ Type the name of the country!', 'game-map': '📍 Put your pin on the map on your phone!', 'game-cards': '🃏 Play your funniest card!', 'game-stop': '⏱️ Press STOP at the target time!', 'game-countries': '📝 Write down as many as you can!' };
+const TASK_KIND = { text: '⌨️ Type your answer on your phone!', choice: '👆 Tap the right answer on your phone!', guess: '🎯 Type a number — the closest wins!', majority: TASK['game-majority'], list: TASK['game-countries'], stopclock: TASK['game-stop'], reaction: '⚡ Tap as soon as the screen turns green!', order: '⏳ Oldest at the top, newest at the bottom!', pin: '📍 Put your pin on the map on your phone!' };
 export const taskText = r => (r ? TASK[r.gameId] || TASK_KIND[r.kind] || '' : '');
 // Every game has its own colours.
-const HUES = { 'game-music': 285, 'game-spotify': 145, 'game-darts': 355, 'game-countries': 195, 'game-anagram': 38, 'game-relay': 20, 'game-padel': 75, 'game-blur': 215, 'game-reverse': 310, 'game-emoji': 48, 'game-stop': 175, 'game-lying': 340, 'game-cups': 12, 'game-intruder': 128, 'game-first': 30, 'game-flash': 205, 'game-sound': 165, 'game-doodle': 45, 'game-timeline': 265, 'game-majority': 255, 'game-gk': 225, 'game-chop': 5, 'game-quip': 52, 'game-draw': 325 };
+const HUES = { 'game-music': 285, 'game-spotify': 145, 'game-darts': 355, 'game-countries': 195, 'game-anagram': 38, 'game-relay': 20, 'game-padel': 75, 'game-blur': 215, 'game-reverse': 310, 'game-emoji': 48, 'game-stop': 175, 'game-lying': 340, 'game-cups': 12, 'game-intruder': 128, 'game-first': 30, 'game-flash': 205, 'game-sound': 165, 'game-doodle': 45, 'game-timeline': 265, 'game-map': 185, 'game-outline': 105, 'game-hilo': 155, 'game-cards': 300, 'game-majority': 255, 'game-gk': 225, 'game-chop': 5, 'game-quip': 52, 'game-draw': 325 };
 export const gameHue = id => (id ? HUES[id] ?? hue(id) : 250);
 export const vibrate = p => { try { navigator.vibrate?.(p); } catch { /* iPhones cannot do this in the browser */ } };
 export const AWARDS = {
   fastest: { icon: '⚡', title: 'Fastest finger', text: 'The quickest right answers', unit: 's on average' }, wrong: { icon: '🙈', title: 'Worst guesser', text: 'Very brave. Very wrong.', unit: 'wrong answers' }, comeback: { icon: '🚀', title: 'Biggest comeback', text: 'Climbed the most in the second half', unit: 'places up' },
   streak: { icon: '🔥', title: 'On fire', text: 'The longest winning streak', unit: 'right in a row' }, funny: { icon: '😂', title: 'Comedian of the night', text: 'The funniest answers', unit: 'laugh points' }, artist: { icon: '🎨', title: 'The Picasso', text: 'The best drawings', unit: 'art points' }, clock: { icon: '⏱️', title: 'Human stopwatch', text: 'Closest when stopping the clock', unit: 's off on average' },
+  map: { icon: '🧭', title: 'The navigator', text: 'The best pins on the map', unit: 'km away on average' },
   brain: { icon: '🧠', title: 'The brain', text: 'The most right answers', unit: 'right answers' }, herd: { icon: '🐑', title: 'Herd animal', text: 'Always with the majority', unit: 'times in the majority' }, slow: { icon: '🐌', title: 'Sleepyhead', text: 'Took the longest to answer', unit: 's on average' }
 };
 
@@ -192,7 +194,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
   const rev = !!(reversible && round?.reverse && round?.mediaType !== 'image');
   useReverse(round, phase, rev);
   useEffect(() => {
-    if (!round?.mediaUrl || ['image', 'doodle'].includes(round.mediaType) || rev) return;
+    if (!round?.mediaUrl || ['image', 'doodle', 'outline'].includes(round.mediaType) || rev) return;
     const off = round.mediaOffsetSec || 0;
     const loop = () => {
       const v = ref.current; if (!v) return;
@@ -209,6 +211,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
   }, [round?.id, round?.startAt, round?.pausedAt, round?.pausedTotalMs, phase, rev]);
   if (!round?.mediaUrl) return null;
   if (round.mediaType === 'doodle') return html`<${Doodle} round=${round} live=${['playing', 'paused'].includes(phase)} className=${className} />`;
+  if (round.mediaType === 'outline') return html`<${Outline} round=${round} live=${['playing', 'paused'].includes(phase)} className=${'media ' + className} />`;
   if (round.mediaType === 'image') {
     const c = clock(round), live = phase === 'playing' || phase === 'paused';
     if (live && round.flashSec) {
@@ -420,7 +423,8 @@ export const REVEAL_ANSWER_MS = 2600, REVEAL_POINTS_MS = 4400;
 export const hasSuspense = r => !!r && ['text', 'choice', 'guess', 'stopclock'].includes(r.kind) && (r.results || []).length > 0;
 // The phones wait until the TV has shown the answer (the timeline shows one event after the other).
 export const EVENT_MS = 1300;
-export const answerAfterMs = r => (r?.kind === 'order' ? 700 + r.options.length * EVENT_MS : hasSuspense(r) ? REVEAL_ANSWER_MS : 0);
+export const pinGap = n => Math.min(700, 5200 / Math.max(1, n));   // map: time between two pins
+export const answerAfterMs = r => (r?.kind === 'pin' ? 1700 + (r.results?.length || 0) * pinGap(r.results?.length || 0) : r?.kind === 'order' ? 700 + r.options.length * EVENT_MS : hasSuspense(r) ? REVEAL_ANSWER_MS : 0);
 export function revealStage(r) { if (!hasSuspense(r) || !r.revealedAt) return 2; const t = now() - r.revealedAt; return t < REVEAL_ANSWER_MS ? 0 : t < REVEAL_POINTS_MS ? 1 : 2; }
 // Shrinks its content just enough to fit the space, so nothing is ever cut off with many players or a small TV.
 export function Fit({ children, className = '' }) {
