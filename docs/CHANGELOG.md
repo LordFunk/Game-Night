@@ -4,6 +4,12 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.32
+- **New game: What is it called?** 🖼️ 133 strange old pictures from a museum. Everybody invents a title, then all look for the real one among the fakes. 3 points for finding it, 2 points for everybody who falls for your title. Titles in English, German and Swedish.
+- New award at the end: **the best liar** of the night.
+- Hosts can add their own pictures with their real title in the Library.
+- Where the pictures come from: [credits](SOUND-CREDITS.md).
+
 ## v0.9.31
 - **New game: Pin it on the map** 📍 158 places in Europe and the world. Everybody puts a pin on the map on their phone. On the TV the pins drop one by one, then you see the right place and who was closest.
 - **New game: Guess the country** 🏳️ 135 countries. First only the outline, then the neighbours appear one by one. English, German and Swedish names all count.

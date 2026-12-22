@@ -104,7 +104,7 @@ const hostOps = {
   'playlist.save': a => engine.savePlaylist(a), 'playlist.delete': a => engine.deletePlaylist(a.id),
   'preset.save': a => engine.savePreset(a), 'preset.delete': a => engine.deletePreset(a.id)
 };
-const playerOps = { profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), swapHand: ws => engine.swapHand(ws.playerId), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
+const playerOps = { profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), swapHand: ws => engine.swapHand(ws.playerId), bluffVote: (ws, a) => engine.bluffVote(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
 
 const app = express();
 const server = http.createServer(app);

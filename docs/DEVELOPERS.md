@@ -29,6 +29,7 @@ On Windows without the command line: double-click `start.bat`.
 | `public/map.json`, `public/js/map.js` | The world map and the code that draws it (map game, country outlines) |
 | `lib/hilo.js`, `lib/geo.js`, `public/js/hilo.js`, `public/js/newgames.js` | Rules and screens of the games from v0.9.31 |
 | `tools/data/places.txt`, `tools/data/cards-*.txt` | Places and cards. Change them, then run `node tools/make-data.js` |
+| `public/js/bluff.js`, `tools/data/paintings.txt` | Screens and titles of "What is it called?" (v0.9.32) |
 | `public/pictures/`, `public/doodles.json`, `public/sounds/quiz/` | Pictures, drawings and sounds for the games |
 | `tools/` | Makes the pictures and the timeline rounds; word lists in `tools/data/` |
 | `electron/main.js` | The Windows program around it |
@@ -39,6 +40,6 @@ The game's data is in `data/` (with the Windows program: in the Windows user pro
 
 ## The Windows build in `windows/`
 
-GitHub doesn't allow files over 100 MB, so the build is split in two. `Join parts.bat` puts them together. Replace both parts with every new version.
+GitHub doesn't allow files over 100 MB, so the build is split in three. `Join parts.bat` puts them together. Replace all parts with every new version.
 
 The game is made for the home network. Don't open its port to the internet.

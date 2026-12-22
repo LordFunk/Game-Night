@@ -143,12 +143,13 @@ const TASK = { 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 
 const TASK_KIND = { text: '⌨️ Type your answer on your phone!', choice: '👆 Tap the right answer on your phone!', guess: '🎯 Type a number — the closest wins!', majority: TASK['game-majority'], list: TASK['game-countries'], stopclock: TASK['game-stop'], reaction: '⚡ Tap as soon as the screen turns green!', order: '⏳ Oldest at the top, newest at the bottom!', pin: '📍 Put your pin on the map on your phone!' };
 export const taskText = r => (r ? TASK[r.gameId] || TASK_KIND[r.kind] || '' : '');
 // Every game has its own colours.
-const HUES = { 'game-music': 285, 'game-spotify': 145, 'game-darts': 355, 'game-countries': 195, 'game-anagram': 38, 'game-relay': 20, 'game-padel': 75, 'game-blur': 215, 'game-reverse': 310, 'game-emoji': 48, 'game-stop': 175, 'game-lying': 340, 'game-cups': 12, 'game-intruder': 128, 'game-first': 30, 'game-flash': 205, 'game-sound': 165, 'game-doodle': 45, 'game-timeline': 265, 'game-map': 185, 'game-outline': 105, 'game-hilo': 155, 'game-cards': 300, 'game-majority': 255, 'game-gk': 225, 'game-chop': 5, 'game-quip': 52, 'game-draw': 325 };
+const HUES = { 'game-music': 285, 'game-spotify': 145, 'game-darts': 355, 'game-countries': 195, 'game-anagram': 38, 'game-relay': 20, 'game-padel': 75, 'game-blur': 215, 'game-reverse': 310, 'game-emoji': 48, 'game-stop': 175, 'game-lying': 340, 'game-cups': 12, 'game-intruder': 128, 'game-first': 30, 'game-flash': 205, 'game-sound': 165, 'game-doodle': 45, 'game-timeline': 265, 'game-art': 18, 'game-map': 185, 'game-outline': 105, 'game-hilo': 155, 'game-cards': 300, 'game-majority': 255, 'game-gk': 225, 'game-chop': 5, 'game-quip': 52, 'game-draw': 325 };
 export const gameHue = id => (id ? HUES[id] ?? hue(id) : 250);
 export const vibrate = p => { try { navigator.vibrate?.(p); } catch { /* iPhones cannot do this in the browser */ } };
 export const AWARDS = {
   fastest: { icon: '⚡', title: 'Fastest finger', text: 'The quickest right answers', unit: 's on average' }, wrong: { icon: '🙈', title: 'Worst guesser', text: 'Very brave. Very wrong.', unit: 'wrong answers' }, comeback: { icon: '🚀', title: 'Biggest comeback', text: 'Climbed the most in the second half', unit: 'places up' },
   streak: { icon: '🔥', title: 'On fire', text: 'The longest winning streak', unit: 'right in a row' }, funny: { icon: '😂', title: 'Comedian of the night', text: 'The funniest answers', unit: 'laugh points' }, artist: { icon: '🎨', title: 'The Picasso', text: 'The best drawings', unit: 'art points' }, clock: { icon: '⏱️', title: 'Human stopwatch', text: 'Closest when stopping the clock', unit: 's off on average' },
+  liar: { icon: '🦊', title: 'The master liar', text: 'Fooled the most people with invented titles', unit: 'people fooled' },
   map: { icon: '🧭', title: 'The navigator', text: 'The best pins on the map', unit: 'km away on average' },
   brain: { icon: '🧠', title: 'The brain', text: 'The most right answers', unit: 'right answers' }, herd: { icon: '🐑', title: 'Herd animal', text: 'Always with the majority', unit: 'times in the majority' }, slow: { icon: '🐌', title: 'Sleepyhead', text: 'Took the longest to answer', unit: 's on average' }
 };
@@ -424,7 +425,12 @@ export const hasSuspense = r => !!r && ['text', 'choice', 'guess', 'stopclock'].
 // The phones wait until the TV has shown the answer (the timeline shows one event after the other).
 export const EVENT_MS = 1300;
 export const pinGap = n => Math.min(700, 5200 / Math.max(1, n));   // map: time between two pins
-export const answerAfterMs = r => (r?.kind === 'pin' ? 1700 + (r.results?.length || 0) * pinGap(r.results?.length || 0) : r?.kind === 'order' ? 700 + r.options.length * EVENT_MS : hasSuspense(r) ? REVEAL_ANSWER_MS : 0);
+// What is it called?: titles are opened in steps: each fake that fooled somebody, then all other fakes together, then the real one
+export const BLUFF_MS = 2600;
+export const bluffPlan = r => { const o = r.bluff?.opts || [], hit = o.filter(x => !x.truth && x.votes?.length).sort((a, b) => a.votes.length - b.votes.length).map(x => [x.id]), rest = o.filter(x => !x.truth && !x.votes?.length).map(x => x.id); return [...hit, ...(rest.length ? [rest] : []), o.filter(x => x.truth).map(x => x.id)]; };
+// Many exposed fakes go faster, so the reveal never drags on.
+export const bluffMs = r => Math.min(BLUFF_MS, 14000 / Math.max(1, bluffPlan(r).length - 1));
+export const answerAfterMs = r => (r?.kind === 'bluff' ? 900 + (bluffPlan(r).length - 1) * bluffMs(r) + 1200 : r?.kind === 'pin' ? 1700 + (r.results?.length || 0) * pinGap(r.results?.length || 0) : r?.kind === 'order' ? 700 + r.options.length * EVENT_MS : hasSuspense(r) ? REVEAL_ANSWER_MS : 0);
 export function revealStage(r) { if (!hasSuspense(r) || !r.revealedAt) return 2; const t = now() - r.revealedAt; return t < REVEAL_ANSWER_MS ? 0 : t < REVEAL_POINTS_MS ? 1 : 2; }
 // Shrinks its content just enough to fit the space, so nothing is ever cut off with many players or a small TV.
 export function Fit({ children, className = '' }) {

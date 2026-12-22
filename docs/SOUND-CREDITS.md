@@ -1,10 +1,14 @@
-# Where the sounds, drawings, maps and numbers come from
+# Where the sounds, pictures, maps and numbers come from
 
 [← Back to the start page](../README.md)
 
 ## Drawings
 
 **Guess the doodle** uses a selection from [The Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset), made available by Google, Inc. under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). Changes: drawings were selected, centred and get rounded lines.
+
+## Paintings
+
+**What is it called?** uses 133 public domain pictures from [The Metropolitan Museum of Art](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) (Open Access, CC0). Changes: cut to size, printed titles removed, dark ones made brighter. A few long titles are shortened; the German and Swedish titles are our own translations. The full list with the museum's numbers: [`tools/data/paintings.txt`](../tools/data/paintings.txt).
 
 ## Maps, flags and numbers
 

@@ -35,12 +35,11 @@ More help: **[the host guide](docs/HOST-GUIDE.md)**
 
 | | |
 |---|---|
+| ![What is it called?](docs/images/tv-art.jpg) | ![The right answer is revealed](docs/images/tv-answer.jpg) |
 | ![Pin it on the map](docs/images/tv-map.jpg) | ![Higher or lower](docs/images/tv-hilo.jpg) |
 | ![Guess the country](docs/images/tv-country.jpg) | ![Fill in the blank](docs/images/tv-cards.jpg) |
 | ![Guess the doodle](docs/images/tv-doodle.jpg) | ![Timeline](docs/images/tv-timeline.jpg) |
-| ![The right answer is revealed](docs/images/tv-answer.jpg) | ![The scoreboard](docs/images/tv-scoreboard.jpg) |
-
-![The winner](docs/images/tv-winner.jpg)
+| ![The scoreboard](docs/images/tv-scoreboard.jpg) | ![The winner](docs/images/tv-winner.jpg) |
 
 On the phones (left) and on the host's phone (right):
 

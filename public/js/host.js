@@ -1,4 +1,5 @@
 import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS } from './lib.js';
+import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
 import { makeDirector } from './sounds.js';
 import { SouvenirCard } from './souvenir.js';
@@ -6,7 +7,7 @@ import { Library, ScoringEditor } from './host-library.js';
 
 const TOKEN_KEY = 'gn-host-token';
 const token = () => localStorage.getItem(TOKEN_KEY) || '';
-const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)', pin: '📍 Pin on the map', hilo: '📈 Higher or lower' };
+const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)', pin: '📍 Pin on the map', hilo: '📈 Higher or lower', bluff: '🖼 Invent a title' };
 const PHASE = { lobby: 'Lobby', ready: 'Ready', intro: 'Game intro', playing: 'Playing', paused: 'Paused', closed: 'Closed', revealed: 'Revealed', ended: 'Game over' };
 
 function Login({ onOk }) {
@@ -61,7 +62,7 @@ function Answers({ s, act }) {
     <div class="list mt">${list.map(a => html`<div key=${a.id}>
       <div class="row"><${Avatar} p=${byId[a.playerId]} size=${32} ring=${team(a.playerId)?.color} /><div class="grow"><b>${byId[a.playerId]?.name || '?'}</b> <span class=${'badge b-' + a.status}>${tt(a.status)}</span>
         <div>${a.text ?? (r.kind === 'reaction' ? 'reaction' : '')}${a.matched && a.matched !== a.text ? html` <span class="muted small">→ ${a.matched}</span>` : ''}</div>
-        <div class="small muted">${fmtSec(Math.max(0, a.elapsedMs))}s${a.rank && a.diff !== undefined ? ' · place ' + a.rank + ' (off by ' + +a.diff.toFixed(3) + ')' : ''}${a.method ? ' · ' + a.method : ''}${a.note ? ' · ' + a.note : ''} · ${a.points ? '+' + fmtPts(a.points) : '0'} pts</div></div></div>
+        <div class="small muted">${fmtSec(Math.max(0, a.elapsedMs))}s${a.rank && a.diff !== undefined ? ' · place ' + a.rank + ' (off by ' + +a.diff.toFixed(3) + ')' : ''}${a.method && a.method !== 'bluff' ? ' · ' + a.method : ''}${a.note ? ' · ' + a.note : ''} · ${a.points ? '+' + fmtPts(a.points) : '0'} pts</div></div></div>
       ${a.items && html`<div class="chips mt">${a.items.map((it, k) => html`<span key=${k} class=${'chip ' + (it.status === 'correct' ? 'ok' : it.status === 'review' ? 'warn' : 'no')} style="cursor:pointer" title="Tap to switch right/wrong" onClick=${() => act('answer.reviewItem', { answerId: a.id, index: k, correct: it.status !== 'correct' })}>${it.status === 'correct' ? '✓' : it.status === 'duplicate' ? '=' : it.status === 'review' ? '?' : '✗'} ${it.text}</span>`)}</div><p class="small muted">Tap an item to switch it between right and wrong.</p>`}
       ${['text', 'choice', 'reaction'].includes(r.kind) && html`<div class="row gap mt" style="justify-content:flex-end">
         <button class=${'sm ' + (a.status === 'correct' ? 'good' : 'sec')} onClick=${() => act('answer.review', { answerId: a.id, correct: true })}>✓ Correct</button>
@@ -178,7 +179,7 @@ function nextAction(s, act, openAsk) {
   if (ph === 'playing') return { ...go('■ ' + tt(r.kind === 'manual' ? 'Finish game' : 'Close round') + (r.kind !== 'manual' && left > 0 ? ` (${s.players.length - left}/${s.players.length})` : ''), 'round.close', {}, 'bad'), sure: r.kind !== 'manual' && left > 0 };
   if (ph === 'closed') {
     if (r.kind === 'quip' && r.quip?.stage === 'show') return go(r.quip.shown < r.quip.total ? `▶ ${tt(r.draw ? 'Show drawing' : 'Show answer')} ${r.quip.shown + 1}/${r.quip.total}` : '🗳 ' + tt('Open voting'), 'quip.next');
-    return go('📺 ' + tt(r.kind === 'manual' ? 'Show results' : r.kind === 'quip' ? 'Reveal votes & results' : 'Reveal answer & results') + (s.pendingReviews ? ` (${s.pendingReviews} ?)` : ''), 'round.reveal');
+    return go('📺 ' + tt(r.kind === 'manual' ? 'Show results' : r.kind === 'quip' ? 'Reveal votes & results' : r.kind === 'bluff' ? 'Reveal the real title' : 'Reveal answer & results') + (s.pendingReviews ? ` (${s.pendingReviews} ?)` : ''), 'round.reveal');
   }
   if (ph === 'revealed') {
     const gr = s.gameResult;
@@ -237,6 +238,7 @@ function Live({ s, act }) {
       <div class="stack mt">
         ${['playing', 'paused'].includes(ph) && r.kind !== 'reaction' && r.kind !== 'manual' && html`<div class="grid2">${ph === 'playing' ? html`<button class="sec" onClick=${() => act('round.pause')}>⏸ Pause</button>` : html`<button class="sec" onClick=${() => act('round.close')}>■ Close round</button>`}
           ${r.timeLimitSec > 0 && html`<button class="sec" onClick=${() => act('round.extend', { sec: 30 })}>⏱ +30 s</button>`}</div>`}
+        ${ph === 'closed' && r.bluff && html`<${BluffHost} s=${s} />`}
         ${ph === 'closed' && r.kind === 'quip' && r.quip && html`<${QuipControls} s=${s} act=${act} />`}
         ${s.canBack && html`<button class="block ghost" onClick=${() => act('step.back', {}, 'Went back one step')}>◀ Back one step (undo)</button>`}
         ${ph === 'ready' && ev && html`<button class="block ghost" onClick=${() => act('evening.next')}>Skip this round</button>`}

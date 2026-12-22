@@ -1,4 +1,5 @@
 import { DrawingPad } from './draw.js';
+import { BluffPad, BluffVote, BluffResult } from './bluff.js';
 import { HiloPad } from './hilo.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, CardHand, Fill, HiloResult, kmText } from './newgames.js';
@@ -280,6 +281,7 @@ function RoundResults({ s }) {
       ${m && html`<div class="chips mt" style="justify-content:center">${m.items.map((i, k) => html`<span key=${k} class=${'chip ' + (i.status === 'correct' ? 'ok' : i.status === 'review' ? 'warn' : 'no')}>${i.status === 'correct' ? '✓' : i.status === 'duplicate' ? '=' : i.status === 'review' ? '?' : '✗'} ${i.text}</span>`)}</div>`}
       <p class="mt muted small">Possible answers</p><p class="small">${(r.answerList || []).join(', ')}</p></div>`;
   }
+  if (r.bluff) return html`<${BluffResult} s=${s} />`;
   if (r.kind === 'pin') return html`<${PinResult} s=${s} />`;
   if (r.hilo) return html`<${HiloResult} s=${s} />`;
   if (r.kind === 'order') return html`<${OrderResult} s=${s} />`;
@@ -331,8 +333,8 @@ function PlayerApp({ onLeave }) {
     ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><p>${s.evening.current.rules}</p><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.practice && html`<div class="banner">🧪 Practice round — no points count. Try your phone!</div>`}
     ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p></div>`}
-    ${live && ['playing', 'paused'].includes(s.phase) && (s.round.hilo ? html`<${HiloPad} s=${s} />` : html`<${Round} s=${s} />`)}
-    ${live && s.phase === 'closed' && (s.round.kind === 'quip' ? html`<${QuipVote} s=${s} />` : html`<div class="card center"><h2>${s.round.hilo ? 'The round is over' : 'Time\'s up'}</h2><p class="muted">Waiting for the host to reveal the answer…</p></div>`)}
+    ${live && ['playing', 'paused'].includes(s.phase) && (s.round.hilo ? html`<${HiloPad} s=${s} />` : s.round.kind === 'bluff' ? html`<${BluffPad} key=${s.round.id} s=${s} Thinking=${Thinking} />` : html`<${Round} s=${s} />`)}
+    ${live && s.phase === 'closed' && (s.round.kind === 'quip' ? html`<${QuipVote} s=${s} />` : s.round.bluff ? html`<${BluffVote} key=${s.round.id} s=${s} />` : html`<div class="card center"><h2>${s.round.hilo ? 'The round is over' : 'Time\'s up'}</h2><p class="muted">Waiting for the host to reveal the answer…</p></div>`)}
     ${live && s.phase === 'revealed' && html`<${Results} s=${s} />`}
     ${s.phase === 'ended' && html`<${Final} s=${s} />`}
     <${Board} s=${s} />
