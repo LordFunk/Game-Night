@@ -64,8 +64,19 @@ function info() {
 // ---------- websocket protocol ----------
 const wss = new WebSocketServer({ server: null, noServer: true, maxPayload: 256 * 1024 });
 function send(ws, msg) { if (ws.readyState === 1) ws.send(JSON.stringify(msg)); }
-function sendState(ws) { if (ws.role) send(ws, { type: 'state', state: viewFor(engine, ws.role, ws, info()) }); }
-function broadcast() { for (const ws of sockets) sendState(ws); }
+// Big parts of the host's screen (library, points history …) only travel when they really changed; the page keeps its last copy.
+const HEAVY = ['items', 'library', 'programme', 'ledger', 'rounds', 'reviewRounds', 'history'];
+function sendState(ws, nfo = info()) {
+  if (!ws.role || ws.readyState !== 1) return;
+  const state = viewFor(engine, ws.role, ws, { ...nfo, drawUrls: true });
+  if (ws.role !== 'host' || !ws.delta) return send(ws, { type: 'state', state });
+  const { items, ...library } = state.library; Object.assign(state, { items, library });
+  const keep = []; ws.sent ||= {};
+  for (const k of HEAVY) { const s = JSON.stringify(state[k]); if (ws.sent[k] === s) { keep.push(k); delete state[k]; } else ws.sent[k] = s; }
+  send(ws, { type: 'state', state, keep });
+}
+function broadcast() { const n = info(); for (const ws of sockets) sendState(ws, n); }
+function sendFx(msg) { for (const ws of sockets) if (ws.role === 'display' || ws.role === 'host') send(ws, { type: 'fx', ...msg }); }
 
 const locked = () => { if (engine.blindLocked()) throw new GameError('Questions are hidden while the game master plays along (programme running). Leave the programme or finish the evening first.'); return true; };
 const hostOps = {
@@ -85,13 +96,14 @@ const hostOps = {
   'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.move': a => engine.moveGame(a), 'answer.reviewItem': a => engine.reviewItem(a),
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
+  'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),
   'item.save': a => locked() && engine.saveItem(a.item), 'item.delete': a => locked() && engine.deleteItem(a.id), 'item.duplicate': a => locked() && engine.duplicateItem(a.id),
   'practice.start': () => engine.startPractice(), 'practice.end': () => engine.endPractice(), 'round.extend': a => engine.extendRound(a || {}), 'notes.save': a => engine.saveNotes(a.text), 'played.restore': a => engine.restorePlayed(a), 'songs.rescan': () => { rescanSongs(); return null; }, 'media.songs': a => engine.makeSongQuestions(a), 'media.rename': a => engine.renameMedia(a), 'media.delete': a => engine.deleteMedia(a.id),
   'playlist.save': a => engine.savePlaylist(a), 'playlist.delete': a => engine.deletePlaylist(a.id),
   'preset.save': a => engine.savePreset(a), 'preset.delete': a => engine.deletePreset(a.id)
 };
-const playerOps = { answer: (ws, a) => engine.submitAnswer(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
+const playerOps = { profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
 
 const app = express();
 const server = http.createServer(app);
@@ -104,6 +116,7 @@ wss.on('connection', ws => {
   ws.on('message', raw => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (m.type === 'hello') {
+      ws.delta = !!m.delta; ws.sent = {};
       if (m.role === 'host' && m.token === hostToken) ws.role = 'host';
       else if (m.role === 'player' && engine.authPlayer(m.playerId, m.secret)) { ws.role = 'player'; ws.playerId = m.playerId; engine.setConnected(m.playerId, true); }
       else if (m.role === 'display') { ws.role = 'display'; setTimeout(broadcast, 50); }
@@ -152,6 +165,12 @@ const photoUpload = mkUpload(12, ['image/']);
 const mediaUpload = mkUpload(1500, ['image/', 'video/', 'audio/']);
 const typeOf = mime => mime.split('/')[0];
 
+app.get('/drawing/:id', (req, res) => {
+  const all = [engine.g.round, ...engine.g.rounds.map(r => r.snap)]; let a = null;
+  for (const r of all) { a = r?.answers?.find(x => x.id === req.params.id && x.image); if (a) break; }
+  const m = a && /^data:(image\/[\w+.-]+);base64,(.+)$/.exec(a.image); if (!m) return res.status(404).end();
+  res.set({ 'Cache-Control': 'private, max-age=86400', 'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'" }).type(m[1]).send(Buffer.from(m[2], 'base64'));
+});
 app.get('/api/info', (req, res) => res.json(info()));
 app.get('/api/qr.png', async (req, res) => {
   const u = String(req.query.u || '');

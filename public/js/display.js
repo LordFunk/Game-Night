@@ -1,5 +1,6 @@
 import { ruleText } from './draw.js';
-import { html, render, useState, useEffect, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sfxDing, sfxFanfare, sfxDrumroll, rankPlayers, rankTeams, OPT_COLORS, OPT_SHAPES, soundUnlocked, StopClock } from './lib.js';
+import { html, render, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, OPT_SHAPES, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt } from './lib.js';
+import { makeDirector, probeSound } from './sounds.js';
 
 function Lobby({ s }) {
   const info = s.info;
@@ -16,11 +17,18 @@ function Lobby({ s }) {
   </div>`;
 }
 
+// Scoreboard that starts with the places from last time and then moves everybody to the new place.
+let lastBoard = new Map();
 function Board({ s }) {
-  const byTeam = s.settings.teamsEnabled && s.teams.some(t => t.score !== undefined);
-  const rows = byTeam ? rankTeams(s) : rankPlayers(s);
-  return html`<div class="tv-main"><div class="tv-title">Scoreboard</div><div class="tv-board">
-    ${rows.slice(0, 10).map((r, i) => html`<div class="rank" key=${r.id}><span class="n">${i + 1}</span><${Avatar} p=${r} size=${64} /><span class="grow">${r.name}</span><span class="sc">${fmtPts(r.score)}</span></div>`)}</div></div>`;
+  const byTeam = s.settings.teamsEnabled && s.teams.some(t => t.score !== undefined), rows = byTeam ? rankTeams(s) : rankPlayers(s);
+  const before = useRef(new Map(lastBoard)), [moved, setMoved] = useState(false);
+  const changed = rows.some((r, i) => before.current.has(r.id) && (before.current.get(r.id).i !== i || before.current.get(r.id).score !== r.score));
+  useEffect(() => { const t = setTimeout(() => { setMoved(true); if (changed) sounds.climb(); }, changed ? 1300 : 0); return () => clearTimeout(t); }, []);
+  useEffect(() => { if (moved || !changed) lastBoard = new Map(rows.map((r, i) => [r.id, { i, score: r.score }])); });
+  const h = Math.min(11, 68 / Math.max(1, rows.length));   // row height in % of the screen height
+  return html`<div class="tv-main"><div class="tv-title small">Scoreboard</div><div class="board-move" style=${`height:${h * rows.length}vh;--h:${h}vh`}>
+    ${[...rows].map((r, i) => ({ r, i })).sort((x, y) => (x.r.id < y.r.id ? -1 : 1)).map(({ r, i }) => { const o = before.current.get(r.id), old = !moved && o, pos = old ? o.i : i, up = o ? o.i - i : 0;
+      return html`<div class=${'brow' + (moved && up > 0 ? ' up' : '') + (pos === 0 ? ' lead' : '')} key=${r.id} style=${`transform:translateY(${pos * 100}%)`}><span class="n">${old ? '' : r.rank}</span><${Avatar} p=${r} size=${Math.round(innerHeight * h / 100 * 0.78)} /><span class="grow">${r.name}</span>${moved && up !== 0 && html`<span class=${'mv ' + (up > 0 ? 'pos' : 'neg')}>${up > 0 ? '▲' : '▼'} ${Math.abs(up)}</span>`}<span class="sc">${fmtPts(old ? o.score : r.score)}</span></div>`; })}</div></div>`;
 }
 
 function Playing({ s }) {
@@ -44,28 +52,33 @@ function Playing({ s }) {
     ${r.kind === 'quip' && html`<div class="tv-sub">${r.draw ? '🎨 Draw it on your phone!' + (r.drawRule ? ' · ' + ruleText(r.drawRule) : '') : 'Write your funniest answer on your phone!'}</div>`}
     ${r.kind === 'list' && r.listSize && html`<div class="tv-sub">${r.listSize} correct answers exist — write them down on your phone!</div>`}
     ${(r.kind === 'choice' || r.kind === 'majority') && html`<div class="tv-opts">${r.options.map((o, i) => html`<div style=${'background:' + OPT_COLORS[i]}>${OPT_SHAPES[i]}  ${o}</div>`)}</div>`}
+    ${r.kind !== 'quip' && !(r.kind === 'list' && r.listSize) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
     <div style="width:min(900px,80vw)"><${TimerBar} round=${r} /></div>
     ${s.phase === 'paused' && html`<div class="tv-title" style="color:var(--warn)">⏸ Paused</div>`}
     <div class="tv-players">${s.players.map(p => html`<div class=${'tv-pl ' + (r.answeredIds.includes(p.id) ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}</div>`)}</div>
   </div>`;
 }
 
+const two = n => (n > 6 ? { class: 'tv-board two', style: `grid-template-rows:repeat(${Math.ceil(n / 2)},auto)` } : { class: 'tv-board' });   // many rows: two columns, read from top to bottom
 function Revealed({ s }) {
+  const g0 = s.gameResult; useEffect(() => { if (!hasSuspense(s.round) && s.round.kind !== 'reaction' && !(g0?.shown && g0.roundNo === s.round.no)) sounds.reveal(); }, [s.round.id]);
   const r = s.round, byId = Object.fromEntries(s.players.map(p => [p.id, p])), tById = Object.fromEntries(s.teams.map(t => [t.id, t]));
   if (s.gameResult && s.gameResult.shown && s.gameResult.roundNo === r.no) {
     const g = s.gameResult;
-    return html`<div class="tv-main"><div class="tv-sub">Game result</div><div class="tv-title">${g.name}</div>
-      <div class="tv-board">${g.rows.slice(0, 10).map(x => html`<div class="rank" key=${x.id} style="font-size:clamp(18px,2.6vw,44px)"><span class="n">${x.rank}</span><${Avatar} p=${x} size=${56} /><span class="grow">${x.name}</span><span class="muted" style="margin-right:2vw">${x.raw === null ? '' : fmtPts(x.raw) + (g.lower ? ' s' : '')}</span><span class="sc" style="color:var(--good)">+${fmtPts(x.points)}</span></div>`)}</div></div>`;
+    return html`<div class="tv-main table-in"><div class="tv-sub">Game result</div><div class="tv-title">${g.name}</div>
+      <div ...${two(g.rows.length)}>${g.rows.map(x => html`<div class="rank" key=${x.id} style="font-size:clamp(18px,2.6vw,44px)"><span class="n">${x.rank}</span><${Avatar} p=${x} size=${56} /><span class="grow">${x.name}</span><span class="muted" style="margin-right:2vw">${x.raw === null ? '' : fmtPts(x.raw) + (g.lower ? ' s' : '')}</span><span class="sc" style="color:var(--good)">+${fmtPts(x.points)}</span></div>`)}</div></div>`;
   }
   if (r.kind === 'manual') {
     const aw = [...(r.awards || [])].sort((a, b) => b.points - a.points);
-    return html`<div class="tv-main"><div class="tv-sub">Round complete</div><div class="tv-title">${r.title}</div>
-      ${aw.length > 0 && html`<div class="tv-board">${aw.slice(0, 8).map((a, i) => { const x = a.playerId ? byId[a.playerId] : tById[a.teamId]; return html`<div class="rank" key=${i} style="font-size:clamp(18px,2.6vw,44px)"><${Avatar} p=${x} size=${56} /><span class="grow">${x?.name}</span><span class="sc" style=${'color:' + (a.points >= 0 ? 'var(--good)' : 'var(--bad)')}>${a.points > 0 ? '+' : ''}${fmtPts(a.points)}</span></div>`; })}</div>`}</div>`;
+    return html`<div class="tv-main"><div class="tv-sub">Round complete</div><div class="tv-title">${r.gameName || r.title}</div>
+      ${aw.length > 0 && html`<div ...${two(aw.length)}>${aw.map((a, i) => { const x = a.playerId ? byId[a.playerId] : tById[a.teamId]; return html`<div class="rank" key=${i} style="font-size:clamp(18px,2.6vw,44px)"><${Avatar} p=${x} size=${56} /><span class="grow">${x?.name}</span><span class="sc" style=${'color:' + (a.points >= 0 ? 'var(--good)' : 'var(--bad)')}>${a.points > 0 ? '+' : ''}${fmtPts(a.points)}</span></div>`; })}</div>`}</div>`;
   }
   if (r.kind === 'quip') {
     const rows = [...(r.results || [])].sort((a, b) => (a.rank || 99) - (b.rank || 99));
+    if (r.draw) return html`<div class="tv-main"><div class="tv-sub">${r.prompt}</div><div class="tv-title small">The best drawings</div>
+      <div class="gallery">${rows.map((a, i) => html`<div key=${a.playerId} class=${a.rank === 1 ? 'best' : ''} style=${`animation-delay:${Math.min(i * 0.08, 0.9)}s`}><img src=${a.image} alt="" /><b>${a.rank}. ${byId[a.playerId]?.name}</b><span>+${fmtPts(a.points || 0)}</span></div>`)}</div></div>`;
     return html`<div class="tv-main"><div class="tv-sub">${r.prompt}</div><div class="tv-title">${r.draw ? 'The best drawings' : 'The funniest answers'}</div>
-      <div class="tv-board" style="max-height:62vh;overflow:hidden">${rows.slice(0, 7).map(a => html`<div class="rank" key=${a.playerId} style="font-size:clamp(16px,2.1vw,34px);padding:.6vh 0"><span class="n">${a.rank}</span><${Avatar} p=${byId[a.playerId]} size=${48} />
+      <div ...${two(rows.length)}>${rows.map(a => html`<div class="rank" key=${a.playerId} style="font-size:clamp(16px,2.1vw,34px);padding:.6vh 0"><span class="n">${a.rank}</span><${Avatar} p=${byId[a.playerId]} size=${48} />
         <span class="grow"><b>${byId[a.playerId]?.name}</b>${a.image ? html`<img src=${a.image} class="draw-row" />` : html`<div class="quip-text">“${a.text}”</div>`}</span><span style="margin-right:1.5vw">${medals(a.votes)}</span>${a.points !== undefined && html`<span class="sc" style="color:var(--good)">+${fmtPts(a.points)}</span>`}</div>`)}</div></div>`;
   }
   if (r.kind === 'majority') {
@@ -77,18 +90,37 @@ function Revealed({ s }) {
   if (r.kind === 'list') {
     const rows = [...r.results].map(a => ({ ...a, n: (a.items || []).filter(i => i.status === 'correct').length })).sort((a, b) => b.n - a.n);
     return html`<div class="tv-main"><div class="tv-sub">Possible answers</div><div class="tv-prompt" style="font-size:clamp(14px,1.8vw,30px)">${(r.answerList || []).join(' · ')}</div>
-      <div class="tv-board" style=${"max-height:55vh;overflow:hidden;" + (rows.length > 6 ? "columns:2;column-gap:4vw" : "")}>${rows.map(a => html`<div class="rank" key=${a.playerId} style="font-size:clamp(16px,2.2vw,36px)"><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="grow">${byId[a.playerId]?.name}</span><span>${a.n} ✓</span></div>`)}</div></div>`;
+      <div ...${two(rows.length)}>${rows.map(a => html`<div class="rank" key=${a.playerId} style="font-size:clamp(16px,2.2vw,36px)"><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="grow">${byId[a.playerId]?.name}</span><span>${a.n} ✓</span></div>`)}</div></div>`;
   }
-  const guess = r.kind === 'guess' || r.kind === 'stopclock';
-  const results = [...r.results, ...s.players.filter(p => !r.results.some(x => x.playerId === p.id)).map(p => ({ playerId: p.id, text: 'no answer', status: 'none', elapsedMs: 1e12 }))];
-  const rows = [...results].sort((a, b) => guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
+  return html`<${Suspense} key=${r.id} s=${s} />`;
+}
+
+// 1. what everybody picked  2. the right answer  3. the points
+function Suspense({ s }) {
+  useTick(120);
+  const r = s.round, byId = Object.fromEntries(s.players.map(p => [p.id, p])), st = revealStage(r), guess = r.kind === 'guess' || r.kind === 'stopclock', unit = r.kind === 'stopclock' ? ' s' : '';
+  const last = useRef(-1), nobody = !guess && !r.results.some(a => a.status === 'correct');
+  useEffect(() => { if (last.current === st) return; const first = last.current < 0; last.current = st;
+    if (st === 0) sounds.suspense(2.4); else if (st === 1 || (first && r.kind !== 'reaction')) { if (nobody && r.results.length > 1) sounds.nobody(); else sounds.reveal(); } else if (!nobody) sounds.points(); }, [st]);
+  const faces = list => html`<span class="faces">${list.map(a => html`<${Avatar} key=${a.playerId} p=${byId[a.playerId]} size=${44} />`)}</span>`;
+  const right = r.kind === 'choice' ? r.options[r.correctIndex] : r.answer;
+  if (st < 2) {
+    const groups = r.kind === 'choice' ? null : Object.values(r.results.reduce((o, a) => { const k = String(a.text || '').toLowerCase(); (o[k] ||= { text: a.text, list: [], ok: false }).list.push(a); if (a.status === 'correct') o[k].ok = true; return o; }, {})).sort((a, b) => (guess ? parseFloat(a.text) - parseFloat(b.text) : b.list.length - a.list.length));
+    return html`<div class="tv-main">${r.prompt && html`<div class="tv-prompt">${r.prompt}</div>`}
+      ${r.kind !== 'choice' && html`<div class=${'tv-title answer-line ' + (st ? 'show' : '')}>${st ? html`${right}${unit}` : '? ? ?'}</div>`}
+      ${r.kind === 'choice' ? html`<div class="tv-opts reveal">${r.options.map((o, i) => { const v = r.results.filter(a => a.optionIndex === i); return html`<div key=${i} class=${st ? (i === r.correctIndex ? 'ok' : 'dim') : ''} style=${'background:' + OPT_COLORS[i]}><span class="grow">${OPT_SHAPES[i]}  ${o}</span>${faces(v)}<b class="cnt">${v.length}</b></div>`; })}</div>`
+        : html`<div class="picks">${groups.map((g, i) => html`<div key=${g.text} class=${'pick ' + (st && !guess ? (g.ok ? 'ok' : 'dim') : '')} style=${`animation-delay:${Math.min(i * 0.09, 1)}s`}><b>${g.text}${unit}</b>${faces(g.list)}</div>`)}</div>`}
+    </div>`;
+  }
+  const all = [...r.results, ...s.players.filter(p => !r.results.some(x => x.playerId === p.id)).map(p => ({ playerId: p.id, text: tt('no answer'), status: 'none', elapsedMs: 1e12 }))];
+  const rows = [...all].sort((a, b) => guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
+  const fast = !guess && rows.filter(a => a.status === 'correct').length > 1 ? rows[0].playerId : null;
   return html`<div class="tv-main">
-    ${r.kind !== 'reaction' && html`<div class="tv-sub">${r.kind === 'stopclock' ? 'The target' : 'The answer'}</div><div class="tv-title" style="color:var(--good)">${r.kind === 'choice' ? r.options[r.correctIndex] : r.answer}${r.kind === 'stopclock' ? ' s' : ''}</div>`}
-    ${r.kind === 'choice' && html`<div class="tv-opts">${r.options.map((o, i) => html`<div class=${i === r.correctIndex ? 'ok' : 'dim'} style=${'background:' + OPT_COLORS[i]}>${OPT_SHAPES[i]}  ${o}</div>`)}</div>`}
-    ${r.explanation && html`<div class="tv-sub">${r.explanation}</div>`}
-    <div class="tv-board" style=${"max-height:62vh;overflow:hidden;" + (rows.length > 6 ? "columns:2;column-gap:4vw" : "")}>${rows.map(a => html`<div class="rank" key=${a.playerId} style=${'font-size:clamp(16px,2.2vw,36px);padding:.6vh 0'}>
-      <${Avatar} p=${byId[a.playerId]} size=${44} /><span class="grow">${byId[a.playerId]?.name}</span>
-      <span class="muted" style="margin-right:2vw">${a.text || ''}</span><span style=${'min-width:3.5em;text-align:right;color:' + (a.status === 'correct' || a.status === 'scored' ? 'var(--good)' : 'var(--bad)')}>${guess ? '#' + a.rank + (a.points ? '  +' + fmtPts(a.points) : '') : a.status === 'correct' ? (a.points !== undefined ? '+' + fmtPts(a.points) : '✓') : a.status === 'review' ? '…' : '✗'}</span></div>`)}</div>
+    ${r.kind !== 'reaction' && html`<div class="tv-sub">${r.kind === 'stopclock' ? 'The target' : 'The answer'}</div><div class="tv-title" style="color:var(--good)">${right}${unit}</div>`}
+    ${r.explanation && html`<div class="tv-sub" style="max-width:80vw;font-size:clamp(14px,1.7vw,30px)">${r.explanation}</div>`}
+    <div class=${'tv-rows c' + (rows.length > 14 ? 3 : rows.length > 5 ? 2 : 1)}>${rows.map((a, i) => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'trow' + (ok ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}>
+      <${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.playerId === fast ? ' ⚡' : ''}${ok && n >= 3 ? html` <i class="streak">🔥${n}</i>` : ''}</span>
+      <span class="tx">${a.text || ''}${guess && a.text && a.status !== 'none' ? unit : ''}</span><b>${guess ? (a.rank ? '#' + a.rank : '') + (a.points ? '  +' + fmtPts(a.points) : '') : a.status === 'correct' ? '+' + fmtPts(a.points) : a.status === 'review' ? '…' : '✗'}</b></div>`; })}</div>
   </div>`;
 }
 
@@ -103,44 +135,77 @@ function QuipTV({ s }) {
     <div class="tv-sub">${q.votedIds.length} of ${s.players.length} have voted</div></div>`;
 }
 
+function AwardTV({ s, a, no, total }) {
+  const A = AWARDS[a.key] || {}, who = a.ids.map(id => s.players.find(p => p.id === id)).filter(Boolean);
+  useEffect(() => { sounds.fanfare(1); }, [a.key]);
+  return html`<div class="tv-main award" key=${a.key}><div class="tv-sub"><span>Award no.</span> ${no}/${total}</div><div class="aw-icon">${A.icon}</div><div class="tv-title">${tt(A.title)}</div><div class="tv-sub">${tt(A.text)}</div>
+    <div class="aw-who">${who.map(p => html`<div class="spot" key=${p.id}><${Avatar} p=${p} size=${150} ring="#ffd24a" /><div class="spot-name" style="font-size:clamp(28px,4.6vw,84px)">${p.name}</div></div>`)}</div>
+    <div class="aw-val"><b>${a.value}</b> ${tt(A.unit)}</div></div>`;
+}
+
 function Final({ s }) {
   const f = s.final; if (!f) return null;
-  const shown = [...f.revealed].sort((a, b) => a.rank - b.rank), top = shown[0], MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
-  useEffect(() => { if (f.drumroll) sfxDrumroll(5); }, [f.drumroll]);
-  useEffect(() => { if (!top || f.drumroll) return; if (top.rank === 1) sfxFanfare(3); else if (top.rank === 2) sfxFanfare(2); else if (top.rank === 3) sfxFanfare(1); else sfxDing(); }, [top?.id, f.drumroll]);
-  const rest = (list, dim, small) => html`<div class=${'rest ' + (list.length > 5 || small ? 'two' : '') + (dim ? ' dim' : '') + (small ? ' small' : '')}>${list.map(r => html`<div class="rest-row" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${40} /><span class="grow">${r.name}</span><b>${fmtPts(r.score)}</b></div>`)}</div>`;
-  if (!top && !f.drumroll) return html`<div class="tv-main"><div class="trophy">🏆</div><div class="tv-title">The final results</div><div class="tv-sub pulse">Who will it be…?</div></div>`;
+  const shown = [...f.revealed].sort((a, b) => a.rank - b.rank), r = shown[0]?.rank, tops = shown.filter(x => x.rank === r), others = shown.filter(x => x.rank !== r), key = tops.map(t => t.id).join(), MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
+  useEffect(() => { if (f.drumroll) sounds.drumroll(5); }, [f.drumroll]);
+  useEffect(() => { if (!tops.length || f.drumroll) return; if (r === 1) sounds.fanfare(3); else if (r === 2) sounds.fanfare(2); else if (r === 3) sounds.fanfare(1); else sounds.ding(); }, [key, f.drumroll]);
+  const rest = (list, dim, small) => html`<div class=${'rest ' + (list.length > 5 || small ? 'two' : '') + (dim ? ' dim' : '') + (small ? ' small' : '')}>${list.map(x => html`<div class="rest-row" key=${x.id}><span class="n">${x.rank}</span><${Avatar} p=${x} size=${40} /><span class="nm">${x.name}</span><b>${fmtPts(x.score)}</b></div>`)}</div>`;
+  if (!tops.length && !f.drumroll && f.awardStep > 0) { const a = f.awards[f.awardStep - 1]; if (a) return html`<${AwardTV} key=${a.key} s=${s} a=${a} no=${f.awardStep} total=${f.awardsTotal} />`; }
+  if (!tops.length && !f.drumroll) return html`<div class="tv-main"><div class="trophy">🏆</div><div class="tv-title">The final results</div><div class="tv-sub pulse">${f.awardsTotal > 0 ? 'First: the awards of the night!' : 'Who will it be…?'}</div></div>`;
   if (f.drumroll) return html`<div class="tv-main drum"><div class="tv-sub">And the winner is…</div><div class="drum-box"><span>🥁</span><span>🥁</span><span>🥁</span></div>${rest(shown, true)}</div>`;
-  const r = top.rank, big = r === 1;
-  return html`<div class=${'tv-main ceremony c' + Math.min(r, 4)}>
-    ${r <= 3 && html`<${Confetti} key=${top.id} power=${4 - r} />`}${big && html`<div class="rays"></div>`}
-    <div class="spot" key=${top.id}>
+  const big = r === 1, many = tops.length > 1;
+  return html`<div class=${'tv-main ceremony c' + Math.min(r, 4)}>${big && html`<div class="rays"></div>`}
+    <div class="spot" key=${key}>
       ${big && html`<div class="trophy bounce">🏆</div>`}
-      <div class="spot-place">${MEDAL[r] && !big ? MEDAL[r] + ' ' : ''}${big ? 'WINNER' : r + (r === 2 ? 'nd' : r === 3 ? 'rd' : 'th') + ' place'}</div>
-      <${Avatar} p=${top} size=${big ? 150 : r <= 3 ? 170 : 120} ring=${top.color} />
-      <div class="spot-name">${top.name}</div>
-      <div class="spot-pts"><${CountUp} to=${top.score} /> <small>points</small></div>
+      <div class="spot-place">${MEDAL[r] && !big ? MEDAL[r] + ' ' : ''}${big ? (many ? 'WINNERS' : 'WINNER') : r + (r === 2 ? 'nd' : r === 3 ? 'rd' : 'th') + ' place'}</div>
+      <div class="tops">${tops.map(t => html`<div class="spot-one" key=${t.id}><${Avatar} p=${t} size=${many ? 120 : big ? 150 : 170} ring=${t.color} /><div class=${'spot-name' + (many ? ' many' : '')}>${t.name}</div></div>`)}</div>
+      <div class="spot-pts"><${CountUp} to=${tops[0].score} /> <small>points</small></div>
       ${big && f.topTied && html`<div class="tv-sub" style="color:var(--warn)">🍌 Tie for first! ${s.tiebreak ? html`Banana in the box — <b style="color:#fff">${s.tiebreak.starter}</b> starts` : 'Banana in the box decides'}</div>`}
     </div>
-    ${shown.length > 1 && rest(shown.slice(1), false, big)}</div>`;
+    ${others.length > 0 && rest(others, false, big)}${f.souvenir && html`<div class="tv-sub" style="font-size:clamp(14px,1.8vw,32px)">📸 Get the picture of the night on your phone!</div>`}</div>`;
 }
+
+// ---- things that lie on top of everything: joining players, flying emojis ----
+function JoinSplash({ s }) {
+  const seen = useRef(null), [q, setQ] = useState([]);
+  useEffect(() => {
+    const ids = new Set(s.players.map(p => p.id)); if (!seen.current) { seen.current = ids; return; }
+    const fresh = s.players.filter(p => !seen.current.has(p.id)); seen.current = ids; if (fresh.length) setQ(x => [...x, ...fresh.map(p => p.id)].slice(-6));
+  });
+  useEffect(() => { if (!q.length) return; const t = setTimeout(() => setQ(x => x.slice(1)), q.length > 3 ? 900 : 1900); return () => clearTimeout(t); }, [q[0], q.length > 3]);
+  const p = q.length && s.players.find(x => x.id === q[0]); if (!p || !['lobby', 'intro', 'ready'].includes(s.phase)) return null;
+  return html`<div class="splash" key=${p.id}><${Avatar} p=${p} size=${Math.round(innerHeight * 0.3)} ring="#fff" /><div class="tv-title">${p.name}</div><div class="tv-sub">is in the game!</div></div>`;
+}
+function Flying() {
+  const [list, setList] = useState([]);
+  useEffect(() => { let n = 0; const f = m => { if (m.fx !== 'react') return; const id = ++n; sounds.pop(); setList(l => [...l.slice(-40), { id, e: m.e, name: m.name, x: 4 + Math.random() * 88, d: 3 + Math.random() * 1.4, w: (Math.random() - 0.5) * 14 }]); setTimeout(() => setList(l => l.filter(x => x.id !== id)), 4600); }; conn.fx.add(f); return () => conn.fx.delete(f); }, []);
+  return html`<div class="flying">${list.map(x => html`<div key=${x.id} style=${`left:${x.x}vw;--w:${x.w}vw;animation-duration:${x.d}s`}><span>${x.e}</span><small>${x.name}</small></div>`)}</div>`;
+}
+const director = makeDirector();
+function TickSound({ s }) { useTick(100); const r = s.round; if (r && s.phase === 'playing') director.clock(s, clock(r).remaining); return null; }
+const IntroTV = ({ s }) => { const c = s.evening.current; return html`<div class="tv-main intro-in" key=${c.id + s.evening.gi}><div class="tv-sub"><span>Game</span> ${s.evening.gi + 1} <span>of</span> ${s.evening.total}</div><div class="intro-icon">${c.icon}</div><div class="tv-title">${c.name}</div><div class="tv-prompt" style="font-size:clamp(18px,2.6vw,46px);max-width:70vw">${c.rules}</div><div class="tv-sub">${c.rounds} round${c.rounds === 1 ? '' : 's'}</div></div>`; };
 
 function Display() {
   const s = useGame();
   const [, setSnd] = useState(0);
-  useEffect(() => { document.body.classList.add('tv'); const f = () => setSnd(x => x + 1); addEventListener('pointerdown', f, { once: true }); }, []);
+  useEffect(() => { document.body.classList.add('tv'); probeSound(); const f = () => setSnd(x => x + 1); addEventListener('pointerdown', f, { once: true }); }, []);
+  useEffect(() => { if (s) director.state(s); }, [s]);
   if (!s) return html`<p class="boot">Connecting to the game…</p>`;
+  const inGame = !['lobby', 'ended'].includes(s.phase), gid = inGame ? (s.phase !== 'intro' && s.round?.gameId) || s.evening?.current?.id || '' : '', icon = inGame ? s.evening?.current?.icon : s.phase === 'ended' ? '🏆' : '🎲';
+  const f = s.final, winTop = f && !f.drumroll && f.revealed.length ? Math.min(...f.revealed.map(r => r.rank)) : 0, party = winTop > 0 && winTop <= 3 ? 4 - winTop : 0;
   const showBoard = s.settings.showTotals && !['playing', 'paused', 'ended', 'intro'].includes(s.phase);
-  return html`<div class="tv-stage">
+  return html`<div class="tv-stage" style=${`--hue:${gameHue(gid)}`}>
+    <div class="backdrop" key=${gid + icon}>${Array.from({ length: 14 }, (_, i) => html`<span key=${i} style=${`left:${(i * 37 + 5) % 96}%;font-size:${4 + (i * 7) % 7}vh;animation-duration:${26 + (i * 11) % 22}s;animation-delay:-${(i * 17) % 40}s`}>${icon || '🎲'}</span>`)}</div>
     <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${s.gameName}</span><span class="grow"></span>${s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
-    ${showBoard ? html`<${Board} s=${s} />`
+    <${Fit}>${showBoard ? html`<${Board} s=${s} />`
       : s.phase === 'lobby' ? html`<${Lobby} s=${s} />`
-      : s.phase === 'intro' && s.evening?.current ? html`<div class="tv-main"><div class="tv-sub">Game ${s.evening.gi + 1} of ${s.evening.total}</div><div style="font-size:14vh;line-height:1">${s.evening.current.icon}</div><div class="tv-title">${s.evening.current.name}</div><div class="tv-prompt" style="font-size:clamp(18px,2.6vw,46px);max-width:70vw">${s.evening.current.rules}</div><div class="tv-sub">${s.evening.current.rounds} round${s.evening.current.rounds === 1 ? '' : 's'}</div></div>`
+      : s.phase === 'intro' && s.evening?.current ? html`<${IntroTV} s=${s} />`
       : s.phase === 'ready' ? html`<div class="tv-main"><div class="tv-sub">Up next</div><div class="tv-title">Round ${s.round?.no}</div><div class="tv-sub">${({ text: 'Type your answer', quip: 'Write the funniest answer', choice: 'Pick the right answer', reaction: 'Tap as fast as you can', guess: 'Guess the number — closest wins', manual: 'A live game!', majority: 'Choose secretly — only the majority scores', list: 'Write down as many as you can', stopclock: 'Stop the clock at the target time' })[s.round?.kind]}</div></div>`
       : ['playing', 'paused'].includes(s.phase) ? html`<${Playing} s=${s} />`
       : s.phase === 'closed' ? (s.round?.kind === 'quip' && s.round.quip ? html`<${QuipTV} s=${s} />` : html`<div class="tv-main"><div class="tv-title">Time's up!</div><div class="tv-sub">Checking the answers…</div></div>`)
       : s.phase === 'revealed' ? html`<${Revealed} s=${s} />`
-      : s.phase === 'ended' ? html`<${Final} s=${s} />` : null}
+      : s.phase === 'ended' ? html`<${Final} s=${s} />` : null}<//>
+    ${s.phase === 'ended' && party > 0 && html`<${Confetti} key=${winTop} power=${party} />`}
+    <${JoinSplash} s=${s} /><${Flying} /><${TickSound} s=${s} />
     ${!soundUnlocked() && html`<div class="tv-sound">Click once anywhere to enable sound</div>`}
   </div>`;
 }

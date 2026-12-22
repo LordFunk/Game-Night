@@ -25,7 +25,7 @@ class Client {
     this.ws = new WebSocket(`ws://127.0.0.1:${PORT}`);
     this.ws.on('message', d => {
       const m = JSON.parse(d);
-      if (m.type === 'state') { this.state = m.state; this.raw = d.toString(); }
+      if (m.type === 'state') { this.first ??= m.state; this.state = m.state; this.raw = d.toString(); }
       if (m.type === 'res') { const p = this.pend.get(m.id); this.pend.delete(m.id); m.ok ? p.res(m.data) : p.rej(new Error(m.error)); }
     });
     await new Promise(r => this.ws.on('open', r));
@@ -245,9 +245,21 @@ test('server restart mid-round recovers state, scores and uploads', async () => 
   await h2.rpc('game.end'); await h2.settle();
   assert.equal(h2.state.phase, 'ended'); assert.equal(h2.state.history.length, 1);
   await h2.rpc('game.revealNext'); await h2.settle();
+  while (pl.state.final.next === 'award') { assert.equal(pl.state.final.revealed.length, 0, 'awards come before the podium'); await h2.rpc('game.revealNext'); await h2.settle(); }
+  if (!pl.state.final.revealed.length) { await h2.rpc('game.revealNext'); await h2.settle(); }
   assert.equal(pl.state.final.revealed.length, 1, 'players only see the places the host revealed');
   assert.equal(pl.state.final.revealed[0].rank, pl.state.final.total, 'reveal starts from last place');
   h2.close(); pl.close();
+});
+
+test('host gets big lists only when they change; reactions reach the TV; drawings have an address', async () => {
+  const { body } = await post('/api/host/login', { pin: '1111' });
+  const h = await new Client({ role: 'host', token: body.token, delta: true }).open(); assert.ok(h.first.items.length > 100);
+  await h.rpc('settings.set', { sfxVolume: 40 }); await h.settle(); assert.equal(h.state.items, undefined); assert.ok(h.raw.length < 60000, 'small update: ' + h.raw.length); assert.equal(h.state.settings.sfxVolume, 40);
+  await h.rpc('notes.save', { text: 'x' }); await h.rpc('game.new', { keepPlayers: true }); await h.settle();
+  const tv = await new Client({ role: 'display' }).open(); let fx = null; tv.ws.on('message', d => { const m = JSON.parse(d); if (m.type === 'fx') fx = m; });
+  const pl = await new Client({ role: 'player', playerId: players[1].hello.playerId, secret: players[1].hello.secret }).open(); await pl.rpc('react', { e: '🔥' }); await pl.settle(); assert.equal(fx.e, '🔥'); assert.equal(fx.name, 'Bo');
+  assert.equal((await fetch(base + '/drawing/nope')).status, 404); h.close(); tv.close(); pl.close();
 });
 
 test.after(async () => { try { await stop(); } catch {} fs.rmSync(DATA, { recursive: true, force: true }); });

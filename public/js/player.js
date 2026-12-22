@@ -1,5 +1,11 @@
 import { DrawingPad } from './draw.js';
-import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, OPT_SHAPES, resizeImage, StopClock, PhotoCropper } from './lib.js';
+import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, OPT_SHAPES, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt } from './lib.js';
+import { SouvenirCard } from './souvenir.js';
+
+const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
+const COLORS = ['#e5484d', '#f76b15', '#f5b324', '#7cb518', '#30a46c', '#12a594', '#0ea5e9', '#3e63dd', '#7c6cff', '#8e4ec6', '#d6409f', '#a16b4a'];
+const FACES = ['🦊', '🐼', '🐸', '🐙', '🦄', '🐷', '🐔', '🦖', '🦈', '🐝', '🐵', '🦉', '👻', '🤖', '👽', '💀', '🤡', '😎', '🥳', '🤠', '🧙', '🦸', '🧟', '🍕', '🍌', '🥑', '🌶️', '🍺', '🚀', '⚡'];
+const REACT = ['😂', '🔥', '👏', '😱', '❤️', '💩', '🤔', '🎉'];
 
 const KEY = 'gn-player';
 const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
@@ -56,7 +62,42 @@ function Board({ s }) {
   const teams = s.settings.teamsEnabled && s.teams.some(t => t.score !== undefined);
   const rows = teams ? rankTeams(s) : rankPlayers(s);
   if (!rows.length || !s.settings.showTotals) return null;
-  return html`<div class="card"><h3>Scoreboard</h3>${rows.map((r, i) => html`<div class="rank" key=${r.id}><span class="n">${i + 1}</span><${Avatar} p=${r} size=${34} /><span class="grow">${r.name}</span><span class="sc">${fmtPts(r.score)}</span></div>`)}</div>`;
+  return html`<div class="card"><h3>Scoreboard</h3>${rows.map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${34} /><span class="grow">${r.name}</span><span class="sc">${fmtPts(r.score)}</span></div>`)}</div>`;
+}
+
+// Own colour, picture and buzzer noise.
+function Look({ s }) {
+  const me = s.players.find(p => p.id === s.me.id) || {}, [err, setErr] = useState('');
+  const set = async patch => { try { setErr(''); await rpc('profile', patch); } catch (e) { setErr(e.message); } };
+  const taken = Object.fromEntries(s.players.filter(p => p.id !== me.id && !p.bot).map(p => [p.buzzer, p.name]));
+  return html`<div class="card"><h3>🔊 Your buzzer</h3><p class="small muted">Tap to listen. The TV plays it when you answer.</p>
+      <div class="buzzers">${BUZZERS.map(b => html`<button type="button" key=${b.id} class=${me.buzzer === b.id ? 'on' : ''} disabled=${!!taken[b.id]} onClick=${() => { sounds.buzz(b.id, { queue: false }); vibrate(30); set({ buzzer: b.id }); }}><span>${b.icon}</span><small>${taken[b.id] || tt(b.name)}</small></button>`)}</div>${err && html`<div class="err">${err}</div>`}
+      <p class="small muted mt">No sound? Turn off silent mode on your phone.</p></div>
+    <div class="card"><h3>🎨 Your look</h3><div class="swatches">${COLORS.map(c => html`<button type="button" key=${c} aria-label="Colour" class=${me.color === c ? 'on' : ''} style=${'background:' + c} onClick=${() => set({ color: c })}></button>`)}</div>
+      <p class="small muted mt">No photo? Pick a character:</p><div class="faces-pick">${FACES.map(e => html`<button type="button" key=${e} class=${me.emoji === e ? 'on' : ''} onClick=${() => set({ emoji: me.emoji === e ? '' : e })}>${e}</button>`)}</div>
+      ${s.me.photo && html`<p class="small muted mt">Picking a character replaces your photo.</p>`}</div>`;
+}
+
+// Who has answered and who is still thinking.
+function Thinking({ s }) {
+  const done = new Set(s.round.answeredIds), wait = s.players.filter(p => !done.has(p.id));
+  return html`<div class="card center thinking"><div class="small muted">${wait.length ? 'Still thinking…' : 'Everybody has answered!'}</div><div class="who">${s.players.map(p => html`<span key=${p.id} class=${done.has(p.id) ? 'done' : 'wait'}><${Avatar} p=${p} size=${44} /><small>${p.name}</small></span>`)}</div></div>`;
+}
+
+// What everybody else answered.
+function Others({ s }) {
+  const r = s.round, byId = Object.fromEntries(s.players.map(p => [p.id, p])), guess = r.kind === 'guess' || r.kind === 'stopclock';
+  if (!['text', 'choice', 'guess', 'stopclock', 'reaction'].includes(r.kind) || (r.results || []).length < 2) return null;
+  const rows = [...r.results].sort((a, b) => guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
+  return html`<div class="card"><h3>What the others said</h3>${rows.map(a => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'orow' + (a.playerId === s.me.id ? ' me' : '')} key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${30} /><b>${byId[a.playerId]?.name}${n >= 3 && ok ? ` 🔥${n}` : ''}</b><span>${r.kind === 'reaction' ? (a.status === 'correct' ? (a.elapsedMs / 1000).toFixed(2) + ' s' : '') : a.text}</span><i class=${ok ? 'pos' : 'neg'}>${a.points > 0 ? '+' + fmtPts(a.points) : ok ? '✓' : '✗'}</i></div>`; })}</div>`;
+}
+
+// Emojis that fly across the TV (never while a question is running).
+function ReactBar({ s }) {
+  const [hit, setHit] = useState(null);
+  if (!s.settings.reactions || ['playing', 'paused'].includes(s.phase)) return null;
+  const go = e => { vibrate(15); setHit({ e, k: Math.random() }); rpc('react', { e }).catch(() => {}); };
+  return html`<div class="react-bar">${REACT.map(e => html`<button type="button" key=${e} onClick=${() => go(e)}>${e}${hit?.e === e && html`<i key=${hit.k}>${e}</i>`}</button>`)}</div>`;
 }
 
 function Lobby({ s }) {
@@ -75,9 +116,9 @@ function Lobby({ s }) {
     ${team ? html`<p>Team <b style=${'color:' + team.color}>${team.name}</b></p>` : s.settings.teamsEnabled ? html`<p class="muted">Waiting for a team…</p>` : null}
     <p class="muted">You're in! Waiting for the host to start.</p>
     <label class="btn sec sm" style="display:inline-flex;margin:8px 0 0;color:var(--text)">${busy ? 'Uploading…' : 'Change photo'}<input hidden type="file" accept="image/*" capture="user" onChange=${e => change(e.target.files[0])} /></label>
-    <p class="mt small muted">${s.players.length} player${s.players.length === 1 ? '' : 's'} in the lobby</p>
+    <p class="mt small muted">${s.players.length} <span>${s.players.length === 1 ? 'player' : 'players'}</span> <span>in the lobby</span></p>
     <div class="chips" style="justify-content:center">${s.players.map(p => html`<span class="chip" key=${p.id}><${Avatar} p=${p} size=${24} />${p.name}</span>`)}</div>
-  </div>`;
+  </div><${Look} s=${s} />`;
 }
 
 const EMOJI_ONLY = /^[\p{Extended_Pictographic}\p{Regional_Indicator}\u200d\ufe0f\s]+$/u;
@@ -101,6 +142,9 @@ function Round({ s }) {
   const lock = before || paused || flashLeft;
   const flashHide = !!(r.flashSec && s.phase === 'playing' && c.sinceStart < r.flashSec * 1000);   // 3-second quiz: no question until the picture is gone
   const compact = !!r.revealStyle;   // picture-reveal rounds: picture + 4 answers must fit on the screen without scrolling
+  const buzzed = useRef('');
+  useEffect(() => { if (mine.length && buzzed.current !== r.id) { buzzed.current = r.id; vibrate(40); } }, [mine.length, r.id]);
+  useEffect(() => { vibrate(25); }, [r.id]);
   const lines = text.split(/\n/).map(x => x.trim()).filter(Boolean);
 
   return html`<div>
@@ -109,6 +153,7 @@ function Round({ s }) {
     <div class=${'card' + (compact ? ' tight' : '')}>
       ${!compact && html`<div class="row"><span class="pill acc">Round ${r.no}</span><span class="grow"></span>${paused && html`<span class="pill warn">Paused</span>`}</div>`}
       ${r.prompt && !flashHide && html`<h2 class=${compact ? '' : 'mt'} style=${EMOJI_ONLY.test(r.prompt) ? 'font-size:2.1rem;line-height:1.35;letter-spacing:.04em' : compact ? 'font-size:1.15rem;margin:0' : ''}>${r.prompt}${compact && paused ? ' ⏸' : ''}</h2>`}
+      ${!flashHide && !compact && r.kind !== 'quip' && r.kind !== 'manual' && taskText(r) && taskText(r) !== r.prompt && html`<p class="task">${tt(taskText(r))}</p>`}
       ${flashHide && !before && html`<h2 class="mt">Look carefully!</h2>`}
       ${!compact && html`<${TimerBar} round=${r} />`}
     </div>
@@ -125,7 +170,7 @@ function Round({ s }) {
     ${r.kind === 'choice' && html`<div class=${'answers' + (compact ? ' compact' : '')}>${r.options.map((o, i) => html`<button key=${i} style=${'background:' + OPT_COLORS[i]} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span>${OPT_SHAPES[i]}</span>${o}</button>`)}</div>
       ${(mine.length > 0 || sent !== null) && html`<div class="result neutral mt">Answer received ✓ — you can still change it until time is up</div>`}`}
     ${r.kind === 'majority' && html`<div class="answers">${r.options.map((o, i) => html`<button key=${i} style=${'background:' + OPT_COLORS[i]} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span>${OPT_SHAPES[i]}</span>${o}</button>`)}</div>
-      ${(mine.length > 0 || sent !== null) ? html`<div class="result neutral mt">Vote received 🤫 — you can still change it until time is up</div>` : html`<p class="center small muted mt">Pick what you think most people will pick!</p>`}`}
+      ${(mine.length > 0 || sent !== null) ? html`<div class="result neutral mt">Vote received 🤫 — you can still change it until time is up</div>` : null}`}
     ${r.kind === 'stopclock' && html`<div class="card center"><${StopClock} round=${r} />
       ${r.canAnswer ? html`<button class="buzz go stop" disabled=${before || paused} onPointerDown=${e => { e.preventDefault(); send({}); }}>STOP</button>` : mine.length > 0 ? html`<div class="result good mt">Stopped at ${mine[0].text} s ✓</div>` : html`<div class="result neutral mt">You're out for this round</div>`}</div>`}
     ${r.kind === 'list' && html`<form class="card" onSubmit=${e => { e.preventDefault(); if (lines.length) send({ items: lines }); }}>
@@ -138,6 +183,7 @@ function Round({ s }) {
     ${r.kind === 'reaction' && html`<button class=${'buzz ' + (r.zeroAt ? 'go' : 'wait')} disabled=${paused} onPointerDown=${e => { e.preventDefault(); if (r.canAnswer) send({}); }}>
       ${falseStart ? 'TOO EARLY ✗' : answered ? 'GOT IT ✓' : before ? 'READY…' : r.zeroAt ? 'TAP!' : 'WAIT…'}</button>`}
     ${err && html`<div class="err center">${err}</div>`}
+    ${(answered || falseStart) && !(r.kind === 'quip' && r.draw && r.canAnswer) && html`<${Thinking} s=${s} />`}
   </div>`;
 }
 
@@ -152,7 +198,7 @@ function QuipVote({ s }) {
   const send = async () => { setBusy(true); setErr(''); try { await rpc('quipVote', { picks }); } catch (e) { setErr(e.message); } finally { setBusy(false); } };
   return html`<div class="card"><h3 class="mb0">🗳 Vote!</h3><p class="small muted">${r.prompt}</p>
     ${r.draw && html`<p class="small"><b>Vote for the best IDEA and the funniest picture — not just the prettiest one!</b></p>`}
-    <p class="small">Rank <b>all ${q.need}</b> entries: tap the ${r.draw ? 'best' : 'funniest'} first, then the next best … the weakest last. Tap again to undo.</p>
+    <p class="small">Rank <b><span>all</span> ${q.need}</b> entries: tap the ${r.draw ? 'best' : 'funniest'} first, then the next best … the weakest last. Tap again to undo.</p>
     <div class="stack">${q.items.map(i => { const k = picks.indexOf(i.id); return html`<button key=${i.id} type="button" disabled=${i.own} class=${'quip-opt ' + (k >= 0 ? 'picked' : '') + (i.own ? ' own' : '')} onClick=${() => toggle(i.id)}><span class="medal">${k >= 0 ? (['🥇', '🥈', '🥉'][k] || (k + 1) + '.') : i.own ? '✍️' : '○'}</span>${i.image ? html`<span style="flex:1"><img src=${i.image} class="draw-thumb" />${i.own ? html`<span class="small muted"> (yours or your team's)</span>` : ''}</span>` : html`<span>${i.text}${i.own ? ' (yours or your team\'s)' : ''}</span>`}</button>`; })}</div>
     <button class="block good mt" disabled=${busy || picks.length !== q.need} onClick=${send}>Lock in my ranking (${picks.length}/${q.need})</button>
     ${err && html`<div class="err center">${err}</div>`}</div>`;
@@ -167,7 +213,10 @@ function GameResultCard({ s }) {
 }
 
 function Results({ s }) {
-  return html`<div><${GameResultCard} s=${s} /><${RoundResults} s=${s} /></div>`;
+  useTick(200);
+  // the TV shows the answer first, the phones follow
+  if (s.displays > 0 && hasSuspense(s.round) && s.round.revealedAt && now() - s.round.revealedAt < REVEAL_ANSWER_MS) return html`<div class="card center"><div class="look-tv">📺</div><h2>Look at the TV!</h2><p class="muted">The answer is coming…</p></div>`;
+  return html`<div><${GameResultCard} s=${s} /><${RoundResults} s=${s} /><${Others} s=${s} /></div>`;
 }
 
 function RoundResults({ s }) {
@@ -181,7 +230,7 @@ function RoundResults({ s }) {
   }
   if (r.kind === 'quip') {
     const rows = [...(r.results || [])].sort((a, b) => (a.rank || 99) - (b.rank || 99)), byId = Object.fromEntries(s.players.map(p => [p.id, p])), me = rows.find(x => x.playerId === s.me.id);
-    return html`<div class="card"><div class=${'result ' + (me ? 'good' : 'neutral')}>${me ? (me.votes?.some(Boolean) ? 'Your answer got votes: ' + medals(me.votes) : 'No votes this time 😅') : 'You did not answer'}</div>
+    return html`<div class="card"><div class=${'result ' + (me ? 'good' : 'neutral')}>${me ? (me.votes?.some(Boolean) ? tt('Your answer got votes:') + ' ' + medals(me.votes) : 'No votes this time 😅') : 'You did not answer'}</div>
       <div class="stack mt">${rows.map(a => html`<div class=${'quip-res ' + (a.playerId === s.me.id ? 'me' : '')} key=${a.playerId}><div class="small muted">${byId[a.playerId]?.name} · ${medals(a.votes)}</div><div>${a.image ? html`<img src=${a.image} class="draw-thumb" />` : a.text}</div></div>`)}</div></div>`;
   }
   if (r.kind === 'majority') {
@@ -199,8 +248,13 @@ function RoundResults({ s }) {
   }
   const good = guess ? !!(last && last.points > 0) : last?.status === 'correct';
   const mineRes = (r.results || []).find(x => x.playerId === s.me.id);
+  const right = guess ? [] : (r.results || []).filter(a => a.status === 'correct').sort((a, b) => a.elapsedMs - b.elapsedMs), place = right.findIndex(a => a.playerId === s.me.id) + 1, streak = r.streaks?.[s.me.id] || 0;
+  useEffect(() => { vibrate(good ? [50, 50, 50, 50, 120] : last ? 220 : 0); }, [r.id]);
   return html`<div class="card center">
-    <div class=${'result ' + (!last ? 'neutral' : good ? 'good' : guess ? 'neutral' : 'bad')}>${!last ? 'No answer' : guess ? (mineRes?.rank ? `You were #${mineRes.rank}` : 'Guess in') : good ? 'Correct! 🎉' : last.status === 'review' ? 'Waiting for the host…' : last.status === 'falsestart' ? 'False start' : 'Not this time'}</div>
+    <div class=${'result pop ' + (!last ? 'neutral' : good ? 'good' : guess ? 'neutral' : 'bad')}>${!last ? 'No answer' : guess ? (mineRes?.rank ? `You were #${mineRes.rank}` : 'Guess in') : good ? 'Correct! 🎉' : last.status === 'review' ? 'Waiting for the host…' : last.status === 'falsestart' ? 'False start' : 'Not this time'}</div>
+    ${good && place > 0 && right.length > 1 && html`<div class="fast">${place === 1 ? '⚡ You were the fastest!' : place === 2 ? 'You were the 2nd fastest' : place === 3 ? 'You were the 3rd fastest' : html`<span>You were number</span> ${place}`}</div>`}
+    ${good && streak >= 2 && html`<div class="streak-card">🔥 <b>${streak}</b> <span>right in a row!</span></div>`}
+    ${good && (place === 1 || streak >= 3 || (guess && mineRes?.rank === 1)) && html`<${Confetti} power=${1} />`}
     ${last && last.points !== undefined && !(guess && !last.points && !mineRes?.rank) && html`<p class="mid mt">${last.points > 0 ? '+' : ''}${fmtPts(last.points)} points</p>`}
     ${guess && last && html`<p class="muted">${r.kind === 'stopclock' ? 'You stopped at' : 'You guessed'} ${last.text}${mineRes?.diff !== undefined ? ` — off by ${+mineRes.diff.toFixed(3)}` : ''}</p>`}
     ${r.kind !== 'reaction' && html`<p class="mt muted">${r.kind === 'stopclock' ? 'The target was' : 'The answer was'}</p><h2>${r.kind === 'choice' ? r.options[r.correctIndex] : r.answer}${r.kind === 'stopclock' ? ' s' : ''}</h2>`}
@@ -210,20 +264,26 @@ function RoundResults({ s }) {
 
 function Final({ s }) {
   const f = s.final; if (!f) return null;
-  const won = f.revealed.some(r => r.rank === 1);
-  return html`<div class="card center">${won && html`<${Confetti} power=${2} />`}<h2>${won ? '🏆 ' : ''}Final results</h2>${f.drumroll && html`<div class="banner">🥁 And the winner is…</div>`}
+  const won = f.revealed.some(r => r.rank === 1), aw = f.awards?.length && !f.revealed.length ? f.awards[f.awards.length - 1] : null, A = aw && (AWARDS[aw.key] || {}), mine = !!aw?.ids.includes(s.me.id);
+  useEffect(() => { if (mine) vibrate([80, 60, 80, 60, 200]); }, [aw?.key]);
+  if (aw) return html`<div class=${'card center award-ph' + (mine ? ' mine' : '')} key=${aw.key}>${mine && html`<${Confetti} power=${1} />`}<div style="font-size:72px;line-height:1.1">${A.icon}</div><h2>${tt(A.title)}</h2><p class="muted">${tt(A.text)}</p><div class="mid mt">${mine ? 'That is you! 🎉' : aw.ids.map(id => s.players.find(p => p.id === id)?.name).filter(Boolean).join(' & ')}</div><p class="small muted"><b>${aw.value}</b> ${tt(A.unit)}</p></div>`;
+  return html`<div><${SouvenirCard} s=${s} /><div class="card center">${won && html`<${Confetti} power=${2} />`}<h2>${won ? '🏆 ' : ''}Final results</h2>${f.drumroll && html`<div class="banner">🥁 And the winner is…</div>`}
     ${s.tiebreak && html`<div class="banner">🍌 Tie-break: banana in the box! <b>${s.tiebreak.starter}</b> starts.</div>`}
     ${f.revealed.length === 0 && html`<p class="muted">The host is about to reveal the results…</p>`}
-    ${[...f.revealed].sort((a, b) => a.rank - b.rank).map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${36} /><span class="grow" style="text-align:left">${r.name}</span><span class="sc">${fmtPts(r.score)}</span></div>`)}</div>`;
+    ${[...f.revealed].sort((a, b) => a.rank - b.rank).map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${36} /><span class="grow" style="text-align:left">${r.name}</span><span class="sc">${fmtPts(r.score)}</span></div>`)}</div></div>`;
 }
 
 function PlayerApp({ onLeave }) {
-  const s = useGame();
+  const s = useGame(), [look, setLook] = useState(false), busy = ['playing', 'paused'].includes(s?.phase);
+  useEffect(() => { if (busy || s?.phase === 'lobby') setLook(false); }, [busy, s?.phase]);
   if (!s) return html`<p class="boot">${conn.status === 'denied' ? 'Session not found' : 'Connecting…'}</p>`;
   if (!s.me) return html`<p class="boot">Connecting…</p>`;
   const live = ['playing', 'paused', 'closed', 'revealed'].includes(s.phase) && s.round;
-  return html`<div class="wrap nonav">
-    <div class="top"><${ConnBadge} /><div class="grow"><b>${s.me.name}</b></div><span class="pill">${s.gameName.slice(0, 18)}</span></div>
+  return html`<div class=${"wrap nonav" + (busy || !s.settings.reactions ? "" : " has-react")}>
+    <div class="top"><${Avatar} p=${s.players.find(p => p.id === s.me.id) || s.me} size=${38} /><div class="grow"><b>${s.me.name} <${ConnBadge} /></b></div>
+      ${s.evening?.current && !s.evening.done && s.phase !== 'ended' && html`<span class="pill">${s.evening.current.icon} ${s.evening.gi + 1}/${s.evening.total}</span>`}
+      ${!busy && s.phase !== 'lobby' && html`<button class=${'xs ' + (look ? '' : 'sec')} onClick=${() => setLook(!look)}>${look ? '✕' : '🔊 Buzzer'}</button>`}</div>
+    ${look && html`<${Look} s=${s} />`}
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting… your answers are safe.</div>`}
     <${ScoreStrip} s=${s} />
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
@@ -235,6 +295,7 @@ function PlayerApp({ onLeave }) {
     ${live && s.phase === 'revealed' && html`<${Results} s=${s} />`}
     ${s.phase === 'ended' && html`<${Final} s=${s} />`}
     <${Board} s=${s} />
+    <${ReactBar} s=${s} />
   </div>`;
 }
 

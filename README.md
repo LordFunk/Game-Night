@@ -1,4 +1,4 @@
-# Game Night Platform — v0.9.26
+# Game Night Platform — v0.9.27
 
 Your laptop runs the game. Phones are the controllers, your phone is the host console, a TV (or any browser) shows the big screen.
 
@@ -16,6 +16,14 @@ Stop with Ctrl+C. Everything is saved automatically — just start it again to c
 
 ## Practice alone first (rehearsal mode)
 Host → **People → Rehearsal mode → Add 4 test players**. They answer every round by themselves at random times (right ~60% of the time), so you can run through a whole playlist with just your phone and the TV page. **Remove test players** before the real evening.
+
+## New in v0.9.27
+- **Host:** one big button at the bottom of the Live tab is always the next step. Mute, totals and a small menu are at the top.
+- **Sound effects** on the TV (Game tab: volume, mute, buzzers on/off) and **20 buzzer noises**. Every player picks one on the phone.
+- **TV:** reveal in three steps (picks, right answer, points), own colours and tune per game, moving scoreboard, everything shrinks to fit.
+- **Phones:** colours and characters, who is still thinking, what the others answered, streaks, emoji reactions between questions.
+- **Ceremony:** awards first, shared places are shown together, and a "picture of the night" to save and share.
+- Drawings and the question library are no longer sent again with every update.
 
 ## Running an evening (from your phone)
 1. **Library → Media**: upload clips/pictures/sounds. **Library → Questions**: create questions and pick the media + a scoring preset. **Playlists**: order them.

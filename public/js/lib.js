@@ -1,5 +1,9 @@
 import { html as baseHtml, render, useState, useEffect, useRef, useMemo } from '/vendor/htm/preact/standalone.module.js';
 import { DICT } from './i18n-dict.js';
+import { NEW } from './i18n-new.js';
+for (const [en, de, sv] of NEW) { DICT.de[en] ??= de; DICT.sv[en] ??= sv; }
+import { sounds, soundUnlocked } from './sounds.js';
+export { sounds, soundUnlocked };
 export { render, useState, useEffect, useRef, useMemo };
 
 // ---------- interface language ----------
@@ -9,7 +13,7 @@ if (!DICT[LANG]) LANG = 'en';
 const trCache = { de: new WeakMap(), sv: new WeakMap() };
 function translateStrings(strings, d) {
   let inTag = false, tag = '', buf = '';
-  const out = [];
+  const out = []; out.slot = [];   // slot[i]: may the value after text i be translated? (never class names, ids …)
   const fixRun = run => { const t = run.replace(/\s+/g, ' ').trim(); const tr = t && d[t]; return tr ? run.replace(t, tr) : run; };
   const fixTag = tg => tg.replace(/((?:placeholder|title|aria-label|alt)=")([^"]*)(")/g, (m, a, v, b) => (d[v.trim()] ? a + d[v.trim()] + b : m));
   for (const s of strings) {
@@ -19,6 +23,7 @@ function translateStrings(strings, d) {
       if (!inTag) { if (c === '<') { flush(); inTag = true; tag = '<'; } else buf += c; }
       else { tag += c; if (c === '>') { inTag = false; res += fixTag(tag); tag = ''; } }
     }
+    out.slot.push(!inTag || /(?:placeholder|title|aria-label|alt)=["']?$/.test(tag));
     if (!inTag) flush(); else { res += tag; tag = ''; }
     out.push(res);
   }
@@ -29,7 +34,7 @@ export function html(strings, ...vals) {
   if (!d) return baseHtml(strings, ...vals);
   let t = trCache[LANG].get(strings);
   if (!t) { t = translateStrings(strings, d); t.raw = t; trCache[LANG].set(strings, t); }
-  return baseHtml(t, ...vals.map(v => (typeof v === 'string' && d[v]) || v));
+  return baseHtml(t, ...vals.map((v, i) => (typeof v === 'string' && t.slot[i] && d[v]) || v));
 }
 export const getLang = () => LANG;
 export const tt = s => DICT[LANG]?.[s] || s;   // for texts that are not inside an html template
@@ -42,7 +47,7 @@ export function setLang(l) {
 
 // ---------- connection ----------
 const listeners = new Set();
-export const conn = { state: null, offset: 0, status: 'connecting', ws: null, pending: new Map(), n: 0, hello: null, denied: false, samples: {} };
+export const conn = { state: null, offset: 0, status: 'connecting', ws: null, pending: new Map(), n: 0, hello: null, denied: false, samples: {}, fx: new Set(), lib: null };
 const notify = () => listeners.forEach(f => f());
 export const now = () => Date.now() + conn.offset;
 
@@ -51,10 +56,11 @@ export function connect(hello, onDenied) {
   const open = () => {
     const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
     conn.ws = ws;
-    ws.onopen = () => { ws.send(JSON.stringify({ type: 'hello', ...conn.hello })); syncClock(); };
+    ws.onopen = () => { ws.send(JSON.stringify({ type: 'hello', delta: true, ...conn.hello })); syncClock(); };
     ws.onmessage = e => {
       const m = JSON.parse(e.data);
-      if (m.type === 'state') { conn.state = m.state; conn.status = 'online'; notify(); }
+      if (m.type === 'state') { for (const k of m.keep || []) m.state[k] = conn.state?.[k]; if (m.state.items) { if (!(m.keep || []).includes('library') || !conn.lib || conn.lib.items !== m.state.items) conn.lib = { ...m.state.library, items: m.state.items }; m.state.library = conn.lib; } conn.state = m.state; conn.status = 'online'; notify(); }
+      else if (m.type === 'fx') { for (const f of conn.fx) f(m); }
       else if (m.type === 'res') { const p = conn.pending.get(m.id); conn.pending.delete(m.id); if (p) m.ok ? p.res(m.data) : p.rej(new Error(m.error)); }
       else if (m.type === 'time') {
         const s = conn.samples[m.id]; if (!s) return;
@@ -114,10 +120,11 @@ export const fmtSec = ms => (Math.max(0, ms) / 1000).toFixed(ms < 10000 ? 1 : 0)
 export const fmtPts = n => (n === undefined || n === null ? '–' : (Math.round(n * 100) / 100).toString());
 export const sgn = n => (n > 0 ? '+' : '') + fmtPts(n);
 const hue = s => [...String(s)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 360, 7);
-export function Avatar({ p, size = 40, ring }) {
-  const st = `width:${size}px;height:${size}px;font-size:${size * 0.42}px;${ring ? `box-shadow:0 0 0 3px ${ring}` : ''}`;
+export function Avatar({ p: p0, size = 40, ring }) {
+  const known = p0?.id && p0.emoji === undefined ? conn.state?.players?.find(x => x.id === p0.id) : null, p = known ? { ...known, ...p0, emoji: known.emoji, photo: p0.photo ?? known.photo } : p0;   // result rows only carry name and photo
+  const st = `width:${size}px;height:${size}px;font-size:${size * (p?.emoji ? 0.58 : 0.42)}px;${ring ? `box-shadow:0 0 0 3px ${ring}` : ''}`;
   if (p?.photo) return html`<img class="avatar" style=${st} src=${p.photo} alt="" loading="lazy" />`;
-  return html`<span class="avatar" style=${st + `;background:hsl(${hue(p?.name || '?')} 55% 42%)`}>${(p?.name || '?').trim().slice(0, 1).toUpperCase()}</span>`;
+  return html`<span class="avatar" style=${st + `;background:${p?.color || `hsl(${hue(p?.name || '?')} 55% 42%)`}`}>${p?.emoji || (p?.name || '?').trim().slice(0, 1).toUpperCase()}</span>`;
 }
 export function ConnBadge() { useGame(); return html`<span class=${'dot ' + conn.status} title=${conn.status}></span>`; }
 export function Toast({ msg }) { return msg ? html`<div class="toast">${msg}</div>` : null; }
@@ -126,13 +133,25 @@ export function useToast() {
   const t = useRef();
   return [msg, m => { set(tt(m)); clearTimeout(t.current); t.current = setTimeout(() => set(''), 3000); }];
 }
-export function rankPlayers(state) { return [...state.players].filter(p => p.score !== undefined).sort((a, b) => b.score - a.score); }
-export function rankTeams(state) { return [...state.teams].filter(t => t.score !== undefined).sort((a, b) => b.score - a.score); }
+// Scoreboard rows with shared places: the same score = the same place.
+const withRank = rows => rows.map(r => ({ ...r, rank: 1 + rows.filter(o => o.score > r.score).length }));
+export const rankPlayers = state => withRank(state.players.filter(p => p.score !== undefined).sort((a, b) => b.score - a.score));
+export const rankTeams = state => withRank(state.teams.filter(t => t.score !== undefined).sort((a, b) => b.score - a.score));
+// What to do in this round, in one line (some games show nothing but emojis or letters).
+const TASK = { 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 Which word do these letters make?', 'game-music': '🎵 What is the name of this song?', 'game-spotify': '🎵 What is the name of this song?', 'game-reverse': '⏪ Which song is playing backwards?', 'game-lying': '🤥 Tap the lie!', 'game-intruder': '🧩 Tap the word that does not belong!', 'game-first': '📜 Tap what came first!', 'game-blur': '🖼️ What is in the picture? Faster = more points!', 'game-majority': '🤫 Pick what you think most people will pick!', 'game-stop': '⏱️ Press STOP at the target time!', 'game-countries': '📝 Write down as many as you can!' };
+const TASK_KIND = { text: '⌨️ Type your answer on your phone!', choice: '👆 Tap the right answer on your phone!', guess: '🎯 Type a number — the closest wins!', majority: TASK['game-majority'], list: TASK['game-countries'], stopclock: TASK['game-stop'], reaction: '⚡ Tap as soon as the screen turns green!' };
+export const taskText = r => (r ? TASK[r.gameId] || TASK_KIND[r.kind] || '' : '');
+// Every game has its own colours.
+const HUES = { 'game-music': 285, 'game-spotify': 145, 'game-darts': 355, 'game-countries': 195, 'game-anagram': 38, 'game-relay': 20, 'game-padel': 75, 'game-blur': 215, 'game-reverse': 310, 'game-emoji': 48, 'game-stop': 175, 'game-lying': 340, 'game-cups': 12, 'game-intruder': 128, 'game-first': 30, 'game-flash': 205, 'game-majority': 255, 'game-gk': 225, 'game-chop': 5, 'game-quip': 52, 'game-draw': 325 };
+export const gameHue = id => (id ? HUES[id] ?? hue(id) : 250);
+export const vibrate = p => { try { navigator.vibrate?.(p); } catch { /* iPhones cannot do this in the browser */ } };
+export const AWARDS = {
+  fastest: { icon: '⚡', title: 'Fastest finger', text: 'The quickest right answers', unit: 's on average' }, wrong: { icon: '🙈', title: 'Worst guesser', text: 'Very brave. Very wrong.', unit: 'wrong answers' }, comeback: { icon: '🚀', title: 'Biggest comeback', text: 'Climbed the most in the second half', unit: 'places up' },
+  streak: { icon: '🔥', title: 'On fire', text: 'The longest winning streak', unit: 'right in a row' }, funny: { icon: '😂', title: 'Comedian of the night', text: 'The funniest answers', unit: 'laugh points' }, artist: { icon: '🎨', title: 'The Picasso', text: 'The best drawings', unit: 'art points' }, clock: { icon: '⏱️', title: 'Human stopwatch', text: 'Closest when stopping the clock', unit: 's off on average' },
+  brain: { icon: '🧠', title: 'The brain', text: 'The most right answers', unit: 'right answers' }, herd: { icon: '🐑', title: 'Herd animal', text: 'Always with the majority', unit: 'times in the majority' }, slow: { icon: '🐌', title: 'Sleepyhead', text: 'Took the longest to answer', unit: 's on average' }
+};
 
 // ---------- synchronised media (video / audio / image) ----------
-let soundOn = false;
-addEventListener('pointerdown', () => { soundOn = true; }, { once: true });
-export const soundUnlocked = () => soundOn;
 // Reversed playback: decode once, reverse the samples, start at the matching position.
 const revCache = new Map();
 let actx = null;
@@ -153,7 +172,7 @@ function useReverse(round, phase, on) {
     const stop = () => { try { src.current?.stop(); } catch {} src.current = null; sig.current = ''; };
     const loop = () => {
       const c = clock(round), b = buf.current; if (!b || !actx) return;
-      if (phase === 'playing' && c.sinceStart >= 0 && soundOn) {
+      if (phase === 'playing' && c.sinceStart >= 0 && soundUnlocked()) {
         if (actx.state === 'suspended') actx.resume();
         const key = round.id + ':' + round.startAt + ':' + round.pausedTotalMs;
         if (sig.current !== key) {
@@ -177,7 +196,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
     const off = round.mediaOffsetSec || 0;
     const loop = () => {
       const v = ref.current; if (!v) return;
-      const c = clock(round); v.muted = !soundOn;
+      const c = clock(round); v.muted = !soundUnlocked();
       const target = Math.max(0, c.sinceStart / 1000) + off;
       if (phase === 'playing' && c.sinceStart >= 0) {
         if (v.paused) v.play().catch(() => {});
@@ -307,39 +326,7 @@ export function mediaDuration(file) {
 
 export const medals = v => v ? ['🥇', '🥈', '🥉'].map((m, k) => (v[k] ? `${v[k]}×${m}` : '')).filter(Boolean).join('  ') || '–' : '–';
 
-// ---------- ceremony: sounds, confetti, count-up ----------
-let sctx = null;
-const sc = () => { sctx = sctx || new (window.AudioContext || window.webkitAudioContext)(); if (sctx.state === 'suspended') sctx.resume(); return sctx; };
-function tone(freq, at, dur, { type = 'sawtooth', vol = 0.12, attack = 0.02 } = {}) {
-  const c = sc(), o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter();
-  o.type = type; o.frequency.value = freq; f.type = 'lowpass'; f.frequency.value = 2600;
-  const t = c.currentTime + at; g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.setValueAtTime(vol, t + Math.max(attack, dur - 0.12)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-  o.connect(f); f.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
-}
-function noise(at, dur, vol, hp = 800) {
-  const c = sc(), len = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
-  const s = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; g.gain.value = vol;
-  s.buffer = b; s.connect(f); f.connect(g); g.connect(c.destination); s.start(c.currentTime + at);
-}
-const N = { C4: 262, E4: 330, G4: 392, C5: 523, D5: 587, E5: 659, G5: 784, C6: 1047, E6: 1319 };
-export function sfxDing() { if (!soundOn) return; try { tone(N.E5, 0, 0.25, { type: 'triangle', vol: 0.18 }); tone(N.C6, 0.12, 0.45, { type: 'triangle', vol: 0.16 }); } catch {} }
-// level 1 = 3rd place, 2 = 2nd place, 3 = the winner
-export function sfxFanfare(level) {
-  if (!soundOn) return;
-  try {
-    const seq = level === 1 ? [[N.G4, 0, .18], [N.C5, .18, .18], [N.E5, .36, .6]]
-      : level === 2 ? [[N.G4, 0, .16], [N.C5, .16, .16], [N.E5, .32, .16], [N.G5, .48, .8]]
-      : [[N.G4, 0, .15], [N.G4, .15, .15], [N.G4, .3, .15], [N.C5, .45, .5], [N.E5, .95, .22], [N.D5, 1.2, .22], [N.G5, 1.45, 1.4]];
-    for (const [f, t, d] of seq) tone(f, t, d, { vol: 0.14 });
-    if (level >= 2) { const t0 = level === 3 ? 1.45 : 0.48; for (const f of [N.C5, N.E5, N.G5, N.C6]) tone(f, t0, 1.3, { vol: 0.07, type: 'square' }); noise(t0, 1.2, 0.25, 4000); }
-    if (level === 3) { noise(1.5, 3.5, 0.12, 1500); }
-  } catch {}
-}
-export function sfxDrumroll(sec = 5) {
-  if (!soundOn) return;
-  try { for (let t = 0; t < sec; t += 0.06) noise(t, 0.09, 0.05 + 0.3 * (t / sec) ** 1.5, 200); noise(sec, 0.6, 0.35, 3000); tone(110, sec, 0.5, { type: 'sine', vol: 0.3 }); } catch {}
-}
+// ---------- ceremony: confetti, count-up ----------
 export function Confetti({ power = 1 }) {
   const ref = useRef(null);
   useEffect(() => {
@@ -391,4 +378,24 @@ export function PhotoCropper({ file, onDone, onCancel }) {
       <input type="range" min="1" max="3" step="0.01" value=${zoom} onInput=${e => setZ(Number(e.target.value))} style="width:100%;margin-top:12px" aria-label="Zoom" />
       <div class="grid2 mt"><button type="button" class="ghost" onClick=${onCancel}>Cancel</button><button type="button" class="good" onClick=${ok} disabled=${!ready}>Use this photo</button></div>
     </div></div>`;
+}
+
+// ---------- TV helpers ----------
+// Reveal on the TV: first what everybody picked, then the right answer, then the points. The phones wait until the TV shows the right answer.
+export const REVEAL_ANSWER_MS = 2600, REVEAL_POINTS_MS = 4400;
+export const hasSuspense = r => !!r && ['text', 'choice', 'guess', 'stopclock'].includes(r.kind) && (r.results || []).length > 0;
+export function revealStage(r) { if (!hasSuspense(r) || !r.revealedAt) return 2; const t = now() - r.revealedAt; return t < REVEAL_ANSWER_MS ? 0 : t < REVEAL_POINTS_MS ? 1 : 2; }
+// Shrinks its content just enough to fit the space, so nothing is ever cut off with many players or a small TV.
+export function Fit({ children, className = '' }) {
+  const out = useRef(null), inn = useRef(null);
+  useEffect(() => {
+    const fit = () => {
+      const o = out.current, i = inn.current; if (!o || !i) return; const was = i.style.zoom; i.style.zoom = 1;
+      const z = Math.min(1, o.clientHeight / Math.max(1, i.scrollHeight), o.clientWidth / Math.max(1, i.scrollWidth));
+      let v = z > 0.995 ? 1 : Math.max(0.3, z); if (was && Math.abs(Number(was) - v) < 0.012 && Number(was) <= v) v = Number(was); i.style.zoom = v;
+      if (v < 1 && v > 0.3) { const rest = i.getBoundingClientRect().height / Math.max(1, o.getBoundingClientRect().height); if (rest > 1.01) i.style.zoom = Math.max(0.3, v / rest); }
+    };
+    fit(); const t = setInterval(fit, 350); addEventListener('resize', fit); return () => { clearInterval(t); removeEventListener('resize', fit); };
+  }, []);
+  return html`<div class=${'tv-fit ' + className} ref=${out}><div class="tv-fit-in" ref=${inn}>${children}</div></div>`;
 }

@@ -1,11 +1,11 @@
 {
   "name": "game-night-platform",
-  "version": "0.9.26",
+  "version": "0.9.27",
   "private": true,
   "description": "Local-network multiplayer game-night platform",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/core.test.js test/games.test.js test/e2e.test.js",
+    "test": "node --test test/core.test.js test/games.test.js test/e2e.test.js test/show.test.js",
     "app": "electron .",
     "dist:win": "electron-builder --win --x64"
   },

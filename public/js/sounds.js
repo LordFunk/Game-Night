@@ -1,0 +1,101 @@
+// All sound effects. They come from the TV (or from the host's device when no TV is connected). Volume and mute are set by the host.
+import { makeBuzz, SR } from './buzz-synth.js';
+let ctx = null, master = null, volume = 0.7, muted = false, tapped = false;
+function ac() {
+  if (!ctx) {
+    ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = muted ? 0 : volume;
+    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 12; master.connect(lim); lim.connect(ctx.destination);
+  }
+  if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+  return ctx;
+}
+addEventListener('pointerdown', () => { tapped = true; try { ac(); } catch {} }, { once: true });
+// The TV window of the Windows program may play sound at once; a browser needs one click first.
+export const soundUnlocked = () => tapped || ctx?.state === 'running';
+export function probeSound() { try { ac(); } catch {} }
+export function setSfx(vol, mute) { volume = Math.max(0, Math.min(1, (vol ?? 70) / 100)); muted = !!mute; if (master) master.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02); }
+
+function tone(freq, at, dur, { type = 'sawtooth', vol = 0.12, attack = 0.02, to = 0, cut = 2600 } = {}) {
+  const c = ac(), o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(), t = c.currentTime + at;
+  o.type = type; o.frequency.setValueAtTime(freq, t); if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur); f.type = 'lowpass'; f.frequency.value = cut;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + attack); g.gain.setValueAtTime(vol, t + Math.max(attack, dur * 0.5)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.05);
+}
+function noise(at, dur, vol, hp = 800) {
+  const c = ac(), len = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+  const s = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp; g.gain.value = vol;
+  s.buffer = b; s.connect(f); f.connect(g); g.connect(master); s.start(c.currentTime + at);
+}
+const safe = fn => (...a) => { if (!soundUnlocked()) return; try { fn(...a); } catch { /* never let a sound stop the game */ } };
+const N = { G4: 392, C5: 523, D5: 587, E5: 659, G5: 784, C6: 1047, E6: 1319 };
+
+// ---- buzzers: when several people answer at once they queue up, so every noise can be heard ----
+const cache = new Map(); let nextFree = 0;
+function buffer(id) { if (!cache.has(id)) { const d = makeBuzz(id), b = ac().createBuffer(1, d.length, SR); b.copyToChannel(d, 0); cache.set(id, b); } return cache.get(id); }
+function buzz(id, { vol = 0.8, queue = true } = {}) {
+  const c = ac(), b = buffer(id), t = queue ? Math.max(c.currentTime, nextFree) : c.currentTime;
+  if (queue && t - c.currentTime > 2.5) return;   // too many at once: skip instead of lagging behind
+  if (queue) nextFree = t + Math.min(0.55, b.duration);
+  const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(master); s.start(t);
+}
+let lastPop = 0;
+const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
+export const sounds = {
+  buzz: safe(buzz),
+  pling: safe((quiet) => tone(N.E6, 0, 0.14, { type: 'sine', vol: quiet ? 0.05 : 0.16 })),
+  tick: safe(last => tone(last ? 1500 : 1050, 0, 0.06, { type: 'square', vol: last ? 0.12 : 0.07, attack: 0.003, cut: 5000 })),
+  start: safe(() => { tone(260, 0, 0.28, { type: 'triangle', vol: 0.18, to: 1040 }); noise(0, 0.25, 0.05, 2500); }),
+  timeUp: safe(() => { tone(330, 0, 0.22, { type: 'triangle', vol: 0.25 }); tone(220, 0.2, 0.55, { type: 'triangle', vol: 0.25 }); }),
+  suspense: safe((sec = 2.2) => { for (let t = 0; t < sec; t += 0.075) noise(t, 0.08, 0.03 + 0.12 * (t / sec) ** 2, 250); tone(98, 0, sec, { type: 'sawtooth', vol: 0.05, to: 196, cut: 700 }); }),
+  reveal: safe(() => { [N.C5, N.E5, N.G5, N.C6].forEach((f, i) => tone(f, i * 0.05, 0.75, { type: 'triangle', vol: 0.13 })); noise(0, 0.5, 0.1, 4500); }),
+  points: safe(() => [N.G5, N.C6].forEach((f, i) => tone(f, i * 0.09, 0.22, { type: 'triangle', vol: 0.13 }))),
+  nobody: safe(() => buzz('trombone', { vol: 0.5, queue: false })),
+  climb: safe(() => tone(420, 0, 0.7, { type: 'triangle', vol: 0.12, to: 1250 })),
+  ding: safe(() => { tone(N.E5, 0, 0.25, { type: 'triangle', vol: 0.18 }); tone(N.C6, 0.12, 0.45, { type: 'triangle', vol: 0.16 }); }),
+  pop: safe(() => { const t = performance.now(); if (t - lastPop < 90) return; lastPop = t; tone(500 + Math.random() * 500, 0, 0.09, { type: 'sine', vol: 0.1, to: 1500, attack: 0.004 }); }),
+  // A short tune per game, always the same one for the same game.
+  jingle: safe(id => {
+    let h = 2166136261; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; const R = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
+    const root = 262 * 2 ** (Math.floor(R() * 6) / 12), beat = 0.12 + R() * 0.05, type = ['square', 'triangle', 'sawtooth'][Math.floor(R() * 3)], vol = type === 'triangle' ? 0.2 : 0.07; let t = 0;
+    for (let i = 0; i < 7; i++) { const d = i < 6 ? (R() < 0.3 ? 2 : 1) * beat : 0.7, n = i === 6 ? 12 : SCALE[Math.floor(R() * SCALE.length)]; tone(root * 2 ** (n / 12), t, d * 0.95, { type, vol }); if (i % 2 === 0) tone(root / 2, t, 0.14, { type: 'triangle', vol: 0.2 }); t += d; }
+    for (const n of [0, 4, 7]) tone(root * 2 ** (n / 12), t - 0.7, 0.8, { type: 'triangle', vol: 0.07 });
+  }),
+  // level 1 = 3rd place, 2 = 2nd place, 3 = the winner
+  fanfare: safe(level => {
+    const seq = level === 1 ? [[N.G4, 0, .18], [N.C5, .18, .18], [N.E5, .36, .6]] : level === 2 ? [[N.G4, 0, .16], [N.C5, .16, .16], [N.E5, .32, .16], [N.G5, .48, .8]] : [[N.G4, 0, .15], [N.G4, .15, .15], [N.G4, .3, .15], [N.C5, .45, .5], [N.E5, .95, .22], [N.D5, 1.2, .22], [N.G5, 1.45, 1.4]];
+    for (const [f, t, d] of seq) tone(f, t, d, { vol: 0.14 });
+    if (level >= 2) { const t0 = level === 3 ? 1.45 : 0.48; for (const f of [N.C5, N.E5, N.G5, N.C6]) tone(f, t0, 1.3, { vol: 0.07, type: 'square' }); noise(t0, 1.2, 0.25, 4000); }
+    if (level === 3) noise(1.5, 3.5, 0.12, 1500);
+  }),
+  drumroll: safe((sec = 5) => { for (let t = 0; t < sec; t += 0.06) noise(t, 0.09, 0.05 + 0.3 * (t / sec) ** 1.5, 200); noise(sec, 0.6, 0.35, 3000); tone(110, sec, 0.5, { type: 'sine', vol: 0.3 }); })
+};
+
+// ---- the director: compares the last screen with the new one and plays what happened ----
+const musicRound = r => r && (r.spotify || ['audio', 'video'].includes(r.mediaType));
+export function makeDirector() {
+  let prev = null, tickKey = ''; const settle = new Map();
+  return {
+    state(s) {
+      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); if (!p) return;
+      const old = new Map(p.players.map(x => [x.id, x])), byId = new Map(s.players.map(x => [x.id, x]));
+      if (['lobby', 'intro', 'ready'].includes(s.phase)) for (const q of s.players) {
+        const o = old.get(q.id);
+        if (!o) { if (q.buzzer) sounds.buzz(q.buzzer); }
+        else if (s.phase === 'lobby' && o.buzzer !== q.buzzer && !q.bot) { clearTimeout(settle.get(q.id)); settle.set(q.id, setTimeout(() => sounds.buzz(q.buzzer), 900)); }   // somebody is trying buzzers: only the last pick is heard
+      }
+      const r = s.round, pr = p.round, same = r && pr && r.id === pr.id;
+      if (s.phase === 'intro' && (p.phase !== 'intro' || p.evening?.gi !== s.evening?.gi)) sounds.jingle(s.evening?.current?.id || '');
+      if (s.phase === 'playing' && p.phase !== 'playing' && p.phase !== 'paused' && !musicRound(r)) sounds.start();
+      if (same && s.phase !== 'revealed' && r.kind !== 'manual') { const had = new Set(pr.answeredIds); for (const id of r.answeredIds) if (!had.has(id)) { const q = byId.get(id); if (musicRound(r)) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }
+      if (same && s.phase === 'closed' && ['playing', 'paused'].includes(p.phase) && r.kind !== 'manual') sounds.timeUp();
+      if (same && s.phase === 'closed' && r.quip && (r.quip.shown > (pr.quip?.shown || 0))) sounds.pop();
+      if (s.gameResult?.shown && !(p.gameResult?.shown && p.gameResult.key === s.gameResult.key)) sounds.fanfare(1);
+    },
+    // last five seconds of a round (not while a song or clip is playing, and never in stop-the-clock)
+    clock(s, remaining) {
+      const r = s?.round; if (!r || s.phase !== 'playing' || remaining == null || remaining <= 0 || remaining > 5000 || r.kind === 'stopclock' || musicRound(r)) return;
+      const n = Math.ceil(remaining / 1000), key = r.id + ':' + n; if (key === tickKey) return; tickKey = key; sounds.tick(n === 1);
+    }
+  };
+}
