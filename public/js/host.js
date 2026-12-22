@@ -179,7 +179,7 @@ function QuipControls({ s, act }) {
 // The one big button: always at the same place, always the next step.
 function nextAction(s, act, openAsk) {
   const r = s.round, ph = s.phase, ev = s.evening, left = r ? s.players.length - new Set(r.answeredIds).size : 0, go = (label, op, args, cls = 'good') => ({ label, cls, run: () => act(op, args || {}) });
-  const pl = s.playlist.id ? s.library.playlists.find(p => p.id === s.playlist.id) : null, nextItem = pl && s.library.items.find(i => i.id === pl.itemIds[s.playlist.index + 1]);
+  const pl = s.playlist.id ? s.library.playlists.find(p => p.id === s.playlist.id) : null, nextItem = pl && s.library.items.find(i => i.id === (s.playlist.order || pl.itemIds)[s.playlist.index + 1]);
   const start = () => { const on = (s.programme || []).some(g => g.enabled && g.rounds > 0); return on ? { label: '▶ ' + tt('Start the evening'), cls: 'good', run: () => (s.spotifySongs > 0 ? openAsk() : act('evening.start')) } : null; };
   if (ph === 'intro') return go('▶ ' + tt('Start') + ' ' + (ev?.current?.name || ''), 'evening.next');
   if (ph === 'ready') return go('▶ ' + tt('Start round'), 'round.start');
@@ -194,7 +194,7 @@ function nextAction(s, act, openAsk) {
     if (s.practice) return go('✔ ' + tt(ev && !ev.done ? 'Test done, now for real' : 'Finish practice'), 'practice.end');
     if (gr && r && gr.roundNo === r.no && !gr.shown) return go('🏁 ' + tt('Show the game table'), 'game.showResult');
     if (ev && !ev.done) return go((ev.ii + 1 < ev.games[ev.gi].rounds ? `${tt('Next round')} (${ev.ii + 2}/${ev.games[ev.gi].rounds})` : ev.gi + 1 < ev.total ? `${tt('Next game')}: ${ev.games[ev.gi + 1].name}` : tt('Finish the programme')) + ' →', 'evening.next');
-    if (!ev && nextItem) return go(tt('Next') + ': ' + nextItem.title + ' →', 'playlist.next');
+    if (!ev && nextItem) return go(tt('Next round') + ' →', 'playlist.next');
     return start();
   }
   if (ph === 'ended') { const f = s.final; if (!f || !f.next) return null; return go(f.next === 'award' ? `🏅 ${tt('Next award')} (${f.awardStep + 1}/${f.awardsTotal})` : f.next === 'winner' ? '🥁 ' + tt('Reveal the winner!') : f.next === 'table' ? '📋 ' + tt('Show the rest of the table') : `▶ ${tt('Reveal')} ${tt(f.next)}`, 'game.revealNext'); }
@@ -206,7 +206,8 @@ function ActionBar({ s, act, openAsk }) {
   useEffect(() => { setBlock(true); setSure(false); const t = setTimeout(() => setBlock(false), s.phase === 'playing' ? 1500 : 600); return () => clearTimeout(t); }, [key]);
   useEffect(() => { if (!sure) return; const t = setTimeout(() => setSure(false), 3000); return () => clearTimeout(t); }, [sure]);
   if (!a) return null;
-  return html`<div class="action"><button class=${'block ' + (sure ? 'warn' : a.cls)} disabled=${block} onClick=${() => { if (a.sure && !sure) { setSure(true); return; } a.run(); }}>${sure ? 'Not everybody has answered. Tap again to close' : a.label}</button></div>`;
+  const pause = s.phase === 'playing' && !['reaction', 'manual'].includes(s.round?.kind);
+  return html`<div class=${'action' + (pause ? ' two' : '')}>${pause && html`<button class="warn pause" onClick=${() => act('round.pause')}>⏸ <span>Pause</span></button>`}<button class=${'block ' + (sure ? 'warn' : a.cls)} disabled=${block} onClick=${() => { if (a.sure && !sure) { setSure(true); return; } a.run(); }}>${sure ? 'Not everybody has answered. Tap again to close' : a.label}</button></div>`;
 }
 
 // Blink quiz: how long the picture is shown, decided before every round.
@@ -222,7 +223,7 @@ function Live({ s, act }) {
   useTick(200); const [ask, setAsk] = useState(false);
   const r = s.round, ph = s.phase, c = r ? clock(r) : null;
   const pl = s.playlist.id ? s.library.playlists.find(p => p.id === s.playlist.id) : null;
-  const nextItem = pl && s.library.items.find(i => i.id === pl.itemIds[s.playlist.index + 1]);
+  const nextItem = pl && s.library.items.find(i => i.id === (s.playlist.order || pl.itemIds)[s.playlist.index + 1]);
   const ev = s.evening, gr = s.gameResult, needTable = ph === 'revealed' && !!gr && !!r && gr.roundNo === r.no && !gr.shown;
   return html`<div>
     ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>${s.evening && !s.evening.done ? '🧪 Test round — no points are awarded.' : '🧪 Practice round — no points are awarded.'}</b><p class="small muted">Use the big button at the bottom (start, close, reveal). When everybody knows how it works:</p>
@@ -244,7 +245,7 @@ function Live({ s, act }) {
         ${['playing', 'paused'].includes(ph) && !['manual', 'hilo'].includes(r.kind) && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
         ${r.note && html`<p class="small muted">${r.note}</p>`}</div>`}
       <div class="stack mt">
-        ${['playing', 'paused'].includes(ph) && r.kind !== 'reaction' && r.kind !== 'manual' && html`<div class="grid2">${ph === 'playing' ? html`<button class="sec" onClick=${() => act('round.pause')}>⏸ Pause</button>` : html`<button class="sec" onClick=${() => act('round.close')}>■ Close round</button>`}
+        ${['playing', 'paused'].includes(ph) && r.kind !== 'reaction' && r.kind !== 'manual' && html`<div class="grid2">${ph === 'paused' && html`<button class="sec" onClick=${() => act('round.close')}>■ Close round</button>`}
           ${r.timeLimitSec > 0 && html`<button class="sec" onClick=${() => act('round.extend', { sec: 30 })}>⏱ +30 s</button>`}</div>`}
         ${ph === 'closed' && r.bluff && html`<${BluffHost} s=${s} />`}
         ${ph === 'closed' && r.kind === 'quip' && r.quip && html`<${QuipControls} s=${s} act=${act} />`}

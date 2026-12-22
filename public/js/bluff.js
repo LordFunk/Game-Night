@@ -7,7 +7,7 @@ const LET = i => String.fromCharCode(65 + i);
 export function BluffTV({ s }) {
   const r = s.round;
   return html`<div class="tv-main art-tv"><${Art} r=${r} /><div class="art-side"><div class="tv-prompt">${r.prompt}</div><div class="tv-sub">${tt('✍️ Invent a title that sounds real. Fool the others!')}</div>
-    ${s.phase === 'paused' ? html`<div class="tv-title" style="color:var(--warn)">⏸ Paused</div>` : html`<${TimerBar} round=${r} />`}
+    <div style="width:100%"><${TimerBar} round=${r} /></div>
     <div class="tv-players">${s.players.map(p => { const d = r.answeredIds.includes(p.id); return html`<div class=${'tv-pl ' + (d ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.3vw,22px)' + (d ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${s.players.length > 10 ? 38 : 48} />${p.name}</div>`; })}</div></div></div>`;
 }
 export function BluffVoteTV({ s }) {
@@ -32,9 +32,9 @@ export function BluffPad({ s, Thinking }) {
   const r = s.round, mine = r.myAnswers?.[0], [t, setT] = useState(r.draft?.text || ''), [edit, setEdit] = useState(false), [err, setErr] = useState(''), [busy, setBusy] = useState(false); useTick(250);
   const wait = clock(r).sinceStart < 0, lock = s.phase === 'paused' || wait || !r.canAnswer;
   const send = async e => { e.preventDefault(); if (!t.trim() || busy || lock) return; setBusy(true); setErr(''); try { await rpc('answer', { text: t }); vibrate(30); setEdit(false); } catch (x) { setErr(x.message); } finally { setBusy(false); } };
-  const form = !mine || edit; useDraft(r, form && t.trim() ? { text: t } : null); const el = useKeyboard(form && !!r.canAnswer ? r.id : '');
+  const form = !mine || edit; useDraft(r, form && t.trim() ? { text: t } : null); const el = useKeyboard(form && !!r.canAnswer && s.phase !== 'paused' ? r.id : '');
   return html`<div class="card art-ph"><${Art} r=${r} /><h2 class="mt" style="font-size:1.15rem">${r.prompt}</h2><${TimerBar} round=${r} />
-      ${form ? html`<form class="mt" onSubmit=${send}><input ref=${el} value=${t} onInput=${e => { setT(e.target.value); setErr(''); }} maxlength="60" placeholder=${tt('Your invented title')} autocomplete="off" enterkeyhint="send" />
+      ${form ? html`<form class="mt" onSubmit=${send}><input ref=${el} value=${t} onInput=${e => { setT(e.target.value); setErr(''); }} maxlength="60" placeholder=${tt('Your invented title')} readonly=${s.phase === 'paused'} autocomplete="off" enterkeyhint="send" />
         <button class="block good mt" disabled=${lock || busy || !t.trim()}>Send my title</button></form><p class="small muted center mt">Make it sound real. You get 2 points for everybody who falls for it.</p>`
         : html`<div class="result good mt">“${mine.text}”</div>${r.canAnswer && html`<button class="block ghost mt" onClick=${() => { setT(mine.text); setEdit(true); }}>Change my title</button>`}`}
       ${err && html`<div class="err center">${err}</div>`}</div>

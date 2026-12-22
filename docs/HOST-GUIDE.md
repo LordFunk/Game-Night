@@ -57,13 +57,17 @@ Good to know:
 | 🟢 Music quiz (Spotify) | The music comes from Spotify. *Needs Premium.* |
 | 🎯 Darts, 🏃 relay, 🎾 padel, 🥤 cup pyramid, 🥢 chopsticks | Real games in the room. You enter the points or use the stopwatch. |
 
+**Pause:** something is unclear? Tap ⏸ *Pause* next to the big button. The clock and the music stop until you tap *Resume*.
+
 **Test round:** on the intro screen of every game, tap 🧪 *Play a test round first*. Nothing counts, and it uses a question that is not planned for tonight.
 
 Games that need songs or pictures stay off until you add some.
 
 ## Songs
 
-**The easy way:** copy your songs into the `Songs` folder next to the game, into *Music quiz* or *Reverse music quiz*. They become questions by themselves. Name the files like `Queen - Bohemian Rhapsody.mp3`, because the file name is the answer.
+**The easy way:** copy your songs into the `Songs` folder next to the game, into *Music quiz* or *Reverse music quiz*. They become questions by themselves. Name the files like `Queen - Bohemian Rhapsody.mp3`, because the file name is the answer. New songs appear after a few seconds, without a restart.
+
+**New version of the game?** The songs belong to the game folder. Copy your `Songs` folder into the new one.
 
 **Spelling is forgiven:** "skater boy" counts for *Sk8er Boi*. Years and everything in (brackets) can be left out. If an answer is only close, you decide on the host screen. Want it stricter? Change *Typo tolerance* before the round.
 

@@ -4,6 +4,12 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.36
+- **Pause button** next to the big button on the host's phone. The clock, the music and the timer on every phone stop, and everything goes on at the same place. The TV and the phones show that there is a break.
+- **Everything comes in a random order**, also your own games and games that you start by hand.
+- During a pause the players keep their text field. Before, it disappeared and the phone said "You're out for this round".
+- Blink quiz: the picture is hidden during a pause.
+
 ## v0.9.35
 **Fixes and wishes from a real game night.**
 - **A call or a locked phone no longer costs you the round.** The phone reconnects by itself and you can go on writing. What you write is sent to the laptop all the time, so it counts when the time is up, even without "Send".

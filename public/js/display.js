@@ -47,9 +47,9 @@ function Playing({ s }) {
   if (r.kind === 'pin') return html`<${PinTV} s=${s} />`;
   if (r.kind === 'bluff') return html`<${BluffTV} s=${s} />`;
   if (r.hilo) return html`<${HiloTV} s=${s} />`;
-  if (r.kind === 'manual') return html`<div class="tv-main"><div class="tv-sub">Live game</div>${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className="tv-media" />`}<div class="tv-prompt">${r.prompt || 'Get ready!'}</div>${s.phase === 'paused' && html`<div class="tv-title" style="color:var(--warn)">⏸ Paused</div>`}</div>`;
+  if (r.kind === 'manual') return html`<div class="tv-main"><div class="tv-sub">Live game</div>${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className="tv-media" />`}<div class="tv-prompt">${r.prompt || 'Get ready!'}</div></div>`;
   if (r.kind === 'stopclock') return html`<div class="tv-main">${r.gameName && html`<div class="tv-sub">${r.gameName}</div>`}<${StopClock} round=${r} big=${true} />
-    ${s.phase === 'paused' && html`<div class="tv-title" style="color:var(--warn)">⏸ Paused</div>`}
+    
     <div class="tv-players">${s.players.map(p => html`<div class="tv-pl" key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}${r.answeredIds.includes(p.id) ? ' ⏹' : ''}</div>`)}</div></div>`;
   return html`<div class=${'tv-main' + (r.mediaType === 'doodle' ? ' doodle-play' : '')}>
     ${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className=${'tv-media' + (r.flashSec ? ' blink-media' : '')} reversible=${true} />`}
@@ -63,7 +63,7 @@ function Playing({ s }) {
     ${r.kind === 'order' && html`<div class="tl-mix">${r.options.map((o, i) => html`<div key=${i} style=${'--c:' + OPT_COLORS[i % 6]}>${o}</div>`)}</div>`}
     ${r.kind !== 'quip' && !(r.kind === 'list' && r.listSize) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
     <div style="width:min(900px,80vw)"><${TimerBar} round=${r} /></div>
-    ${s.phase === 'paused' && html`<div class="tv-title" style="color:var(--warn)">⏸ Paused</div>`}
+    
     <div class="tv-players">${s.players.map(p => html`<div class=${'tv-pl ' + (r.answeredIds.includes(p.id) ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}</div>`)}</div>
   </div>`;
 }
@@ -228,6 +228,7 @@ function Display() {
   return html`<div class="tv-stage" style=${`--hue:${gameHue(gid)}`}>
     <div class="backdrop" key=${gid + icon}>${Array.from({ length: 14 }, (_, i) => html`<span key=${i} style=${`left:${(i * 37 + 5) % 96}%;font-size:${4 + (i * 7) % 7}vh;animation-duration:${26 + (i * 11) % 22}s;animation-delay:-${(i * 17) % 40}s`}>${icon || '🎲'}</span>`)}</div>
     <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${s.gameName}</span><span class="grow"></span>${s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
+    ${s.phase === 'paused' && html`<div class="tv-paused">${tt('⏸ Paused')}</div>`}
     <${Fit}>${showBoard ? html`<${Board} s=${s} />`
       : s.phase === 'lobby' ? html`<${Lobby} s=${s} />`
       : s.phase === 'intro' && s.evening?.current ? html`<${IntroTV} s=${s} />`

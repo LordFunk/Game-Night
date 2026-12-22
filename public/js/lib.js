@@ -238,6 +238,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
     const c = clock(round), live = phase === 'playing' || phase === 'paused';
     if (live && round.flashSec) {
       if (c.sinceStart < 0) return html`<div class=${'media flashgap ' + className}>Get ready…</div>`;
+      if (phase === 'paused' && c.sinceStart < round.flashSec * 1000) return html`<div class=${'media flashgap ' + className}>⏸</div>`;   // nobody studies the picture during a break
       if (c.sinceStart >= round.flashSec * 1000) return html`<div class=${'media flashgap ' + className}>🙈 It's gone — now answer!</div>`;
     }
     if (live && round.revealStyle) return html`<${RevealImage} round=${round} className=${className} />`;
@@ -339,7 +340,7 @@ export const yearText = y => (y < 0 ? `${-y} ${tt('BC')}` : String(y));
 // Blink quiz: the question only appears once the picture is gone.
 export function AfterFlash({ round, phase, children }) {
   useTick(150); const c = clock(round);
-  return round.flashSec && phase === 'playing' && c.sinceStart < round.flashSec * 1000 ? null : children;
+  return round.flashSec && ['playing', 'paused'].includes(phase) && c.sinceStart < round.flashSec * 1000 ? null : children;
 }
 
 export function TimerBar({ round }) {

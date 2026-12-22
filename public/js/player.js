@@ -169,7 +169,7 @@ function Round({ s }) {
     ${r.kind === 'quip' && r.draw && html`<${DrawingPad} round=${r} canAnswer=${r.canAnswer} sentCount=${mine.length} lock=${lock} setErr=${setErr} />`}
     ${!flashHide && (r.kind === 'text' || r.kind === 'guess' || (r.kind === 'quip' && !r.draw && !r.cards)) && html`<form class="card" onSubmit=${submit}>
       ${r.canAnswer
-        ? html`<input ref=${el} value=${text} onInput=${e => setText(e.target.value)} maxlength=${r.kind === 'quip' ? 120 : undefined} placeholder=${before ? 'Get ready…' : r.kind === 'guess' ? 'Your guess (a number)' : r.kind === 'quip' ? 'Your funniest answer' : 'Type your answer'} inputmode=${r.kind === 'guess' ? 'decimal' : 'text'} autocomplete="off" enterkeyhint="send" />
+        ? html`<input ref=${el} value=${text} onInput=${e => setText(e.target.value)} maxlength=${r.kind === 'quip' ? 120 : undefined} placeholder=${before ? 'Get ready…' : r.kind === 'guess' ? 'Your guess (a number)' : r.kind === 'quip' ? 'Your funniest answer' : 'Type your answer'} inputmode=${r.kind === 'guess' ? 'decimal' : 'text'} readonly=${paused} autocomplete="off" enterkeyhint="send" />
           <button class="block mt" disabled=${lock || !text.trim()}>${mine.length > 0 ? 'Change my answer' : 'Send answer'}</button>`
         : mine.length > 0 ? html`<div class="result good">Answer received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}
       ${r.canAnswer && mine.length > 0 && html`<div class="result good mt">Answer received ✓</div><p class="small muted mt">You can still change it until time is up. Your latest answer counts.</p>`}
@@ -177,7 +177,7 @@ function Round({ s }) {
     ${r.kind === 'manual' && html`<div class="card center"><div class="mid">🎲 Playing live!</div><p class="muted">Look up — no phone needed. The host will enter the scores.</p></div>`}
     ${r.kind === 'choice' && html`<div class=${'answers' + (compact ? ' compact' : '')}>${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span>${OPT_SHAPES[i]}</span>${o}</button>`)}</div>
       ${(mine.length > 0 || sent !== null) && html`<div class="result neutral mt">Answer received ✓ — you can still change it until time is up</div>`}`}
-    ${r.cards && html`<${FillPad} r=${r} text=${text} setText=${setText} submit=${submit} mine=${mine[0]} lock=${lock} el=${el} />`}
+    ${r.cards && html`<${FillPad} r=${r} text=${text} setText=${setText} submit=${submit} mine=${mine[0]} lock=${lock} paused=${paused} el=${el} />`}
     ${r.kind === 'pin' && html`<${PinPad} key=${r.id} r=${r} paused=${paused} before=${before} mine=${mine[0]} send=${send} remaining=${c.remaining} />`}
     ${r.kind === 'order' && html`<${OrderPad} key=${r.id} r=${r} paused=${paused} before=${before} mine=${mine[0]} send=${send} remaining=${c.remaining} />`}
     ${r.kind === 'majority' && html`<div class="answers">${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span>${OPT_SHAPES[i]}</span>${o}</button>`)}</div>
@@ -186,7 +186,7 @@ function Round({ s }) {
       ${r.canAnswer ? html`<button class="buzz go stop" disabled=${before || paused} onPointerDown=${e => { e.preventDefault(); send({}); }}>STOP</button>` : mine.length > 0 ? html`<div class="result good mt">Stopped at ${mine[0].text} s ✓</div>` : html`<div class="result neutral mt">You're out for this round</div>`}</div>`}
     ${r.kind === 'list' && html`<form class="card" onSubmit=${e => { e.preventDefault(); if (lines.length) send({ items: lines }); }}>
       ${r.canAnswer ? html`<p class="small muted"><span>Separate your answers with Enter, a space or a comma.</span>${r.listSize ? html` <b>${r.listSize}</b> <span>are right.</span>` : ''}</p>
-        <textarea ref=${el} rows="8" value=${text} onInput=${e => setText(e.target.value)} autocapitalize="words" autocomplete="off" spellcheck="false" style="width:100%"></textarea>
+        <textarea ref=${el} rows="8" readonly=${paused} value=${text} onInput=${e => setText(e.target.value)} autocapitalize="words" autocomplete="off" spellcheck="false" style="width:100%"></textarea>
         <button class="block mt" disabled=${lock || !lines.length}>${mine.length > 0 ? 'Change my list' : 'Send my list'}</button>${mine.length > 0 && html`<div class="result good mt">List received ✓ — you can still change it until time is up</div>`}`
         : mine.length > 0 ? html`<div class="result good">List received ✓ (${mine[0].text.split(',').length} answers)</div>` : html`<div class="result neutral">You're out for this round</div>`}
     </form>`}
@@ -334,6 +334,7 @@ function PlayerApp({ onLeave }) {
     <${ScoreStrip} s=${s} />
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
     ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><p>${s.evening.current.rules}</p><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
+    ${s.phase === 'paused' && html`<div class="ph-paused">⏸ <span>Short break. The clock has stopped.</span></div>`}
     ${s.practice && html`<div class="banner">🧪 <span>Test round: no points yet!</span></div>`}
     ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>Look at the TV! You see the country only there.</b></div>`}${TYPED(s.round) && html`<button type="button" class="block sec mt" onClick=${() => document.getElementById('kb')?.focus()}>⌨️ <span>Open my keyboard already</span></button>`}</div>`}
     <input id="kb" class="kb" aria-hidden="true" tabindex="-1" autocomplete="off" inputmode=${s.round?.kind === 'guess' ? 'decimal' : 'text'} />

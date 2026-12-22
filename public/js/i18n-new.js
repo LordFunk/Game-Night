@@ -104,6 +104,9 @@ export const NEW = [
 ["What is it called?","Wie heißt das Bild?","Vad heter tavlan?"],
 ["What is it called? (invent a title in 75 s, then vote)","Wie heißt das Bild? (Titel erfinden in 75 s, dann abstimmen)","Vad heter tavlan? (hitta på en titel på 75 s, rösta sedan)"],
 ["Enter the real title.","Gib den echten Titel ein.","Skriv den riktiga titeln."],
+// v0.9.36
+["Which song is this?","Welches Lied ist das?","Vilken låt är det?"],["Which song is playing backwards?","Welches Lied läuft hier rückwärts?","Vilken låt spelas baklänges?"],
+["Short break. The clock has stopped.","Kurze Pause. Die Uhr steht.","Kort paus. Klockan har stannat."],["The questions always come in a random order.","Die Fragen kommen immer in zufälliger Reihenfolge.","Frågorna kommer alltid i slumpmässig ordning."],["Questions","Fragen","Frågor"],
 // v0.9.35
 ["Remember this number!","Merkt euch diese Zahl!","Kom ihåg siffran!"],["higher or lower than","höher oder tiefer als","högre eller lägre än"],["higher","höher","högre"],["lower","tiefer","lägre"],
 ["Your funniest words","Deine lustigsten Worte","Dina roligaste ord"],["✍️ Write your funniest words on your phone!","✍️ Schreib deine lustigsten Worte aufs Handy!","✍️ Skriv dina roligaste ord i mobilen!"],["Fill the gap with your funniest words","Fülle die Lücke mit den lustigsten Worten","Fyll luckan med de roligaste orden"],

@@ -259,3 +259,7 @@ body.tv{overflow:hidden;cursor:none}
 .tv-only{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.1rem}.tv-only span{font-size:2rem}
 .hl-ask{text-align:center;font-size:1.2rem;font-weight:700;margin:12px 0 8px;min-height:1.4em}.hl-ask b{color:#ffd66b}.hl-ask .nb{white-space:nowrap}.hl-ask.up{color:#6ee7a4}.hl-ask.down{color:#ff8f8f}.tv .hl-ask{font-size:clamp(24px,3.4vw,66px);margin:0}.hl-card.soon{background:transparent!important;border:3px dashed #ffffff30;animation:none}.hl-btns small{font-size:.8rem;font-weight:600;opacity:.9}
 .tv .hl-tv{gap:1.8vh}.tv .hl-tv .hl-card{min-height:28vh}.tv .hl-tv .tv-prompt{font-size:clamp(20px,2.6vw,50px)}
+/* pause */
+.action.two{display:flex;gap:10px}.action.two button{margin:0;flex:1}.action.two .pause{flex:0 0 34%;justify-content:center;gap:6px}
+.tv-paused{position:fixed;left:50%;top:.8vh;transform:translateX(-50%);z-index:30;background:#f5b942;color:#1a1c2b;font-weight:900;font-size:clamp(20px,2.7vw,52px);line-height:1;padding:1.1vh 2.4vw;border-radius:99px;box-shadow:0 10px 40px #000a;animation:pop .3s}
+.ph-paused{background:#f5b942;color:#1a1c2b;font-weight:800;text-align:center;border-radius:14px;padding:12px;margin-bottom:12px;font-size:1.05rem}

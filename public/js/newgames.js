@@ -10,7 +10,7 @@ const goal = (r, show = true) => ({ ...r.pin, show, name: r.answer });
 export function PinTV({ s }) {
   const r = s.round;
   return html`<div class="tv-main pin-tv"><div class="tv-prompt">${r.prompt}</div><${WorldMap} scope=${r.scope} className="tv-map" />
-    ${s.phase === 'paused' ? html`<div class="tv-title" style="color:var(--warn)">⏸ Paused</div>` : html`<div style="width:min(900px,80vw)"><${TimerBar} round=${r} /></div>`}
+    <div style="width:min(900px,80vw)"><${TimerBar} round=${r} /></div>
     <div class="tv-players">${s.players.map(p => html`<div class=${'tv-pl ' + (r.answeredIds.includes(p.id) ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}</div>`)}</div></div>`;
 }
 // The pins drop one after the other, the farthest first. Then the right place, and the distances.
@@ -50,10 +50,10 @@ export function PinResult({ s }) {
 export function Fill({ prompt, card }) { const [a, b] = String(prompt || '').split('____'); return html`<span>${a}<span class=${'gap' + (card ? ' full' : '')}>${card || '\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0'}</span>${b || ''}</span>`; }
 export function CardsTV({ r }) { return html`<div class="fb-tv"><${Fill} prompt=${r.prompt} /></div>`; }
 // Write your own words into the gap; the sentence shows them while you type.
-export function FillPad({ r, text, setText, submit, mine, lock, el }) {
+export function FillPad({ r, text, setText, submit, mine, lock, paused, el }) {
   const sent = !!mine && mine.text === text.trim();
   return html`<form class="fb" onSubmit=${submit}><div class="card fb-prompt"><${Fill} prompt=${r.prompt} card=${text.trim()} /></div>
-    <div class="card"><input ref=${el} value=${text} onInput=${e => setText(e.target.value)} maxlength="80" placeholder=${tt('Your funniest words')} disabled=${!r.canAnswer} autocomplete="off" enterkeyhint="send" />
+    <div class="card"><input ref=${el} value=${text} onInput=${e => setText(e.target.value)} maxlength="80" placeholder=${tt('Your funniest words')} readonly=${paused} disabled=${!r.canAnswer} autocomplete="off" enterkeyhint="send" />
     <button class=${'block mt' + (sent ? ' sec' : ' good')} disabled=${!r.canAnswer || lock || text.trim().length < 2 || sent}>${sent ? 'Answer received ✓' : mine ? 'Change my answer' : 'Send answer'}</button>
     ${mine && html`<p class="small muted center mt">You can still change it until time is up. Your latest answer counts.</p>`}</div></form>`;
 }
