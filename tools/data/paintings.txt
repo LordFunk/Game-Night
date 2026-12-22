@@ -1,0 +1,134 @@
+# The Met Open Access (CC0): picture number (public/pictures/p<n>.jpg) | Met object ID | artist, year | English | German | Swedish
+001|812376|Joseph Vernet, 1754–1809|The Fearful Donkey|Der ängstliche Esel|Den rädda åsnan
+002|736031|José Guadalupe Posada, 1880–1910|A Witch Carrying a Child on Her Broom|Eine Hexe trägt ein Kind auf ihrem Besen|En häxa bär ett barn på sin kvast
+003|811762|Thomas Rowlandson, 1812|Catching an Elephant|Einen Elefanten fangen|Att fånga en elefant
+004|357184|Nathaniel Currier, 1838–48|The Favorite Cat|Die Lieblingskatze|Favoritkatten
+005|416037|Hans Baldung, 1509|Job Tempted by a Demon|Hiob wird von einem Dämon versucht|Job frestas av en demon
+006|391791|James Gillray, 1803|Conjuring Up an Armed Skeleton|Beschwörung eines bewaffneten Skeletts|Frambesvärjning av ett beväpnat skelett
+007|820420|Jacques Dassonville, 1640–70|Cat Concert|Katzenkonzert|Kattkonsert
+008|391047|Albrecht Dürer, 1496|The Monstrous Pig of Landser|Das monströse Schwein von Landser|Det monstruösa svinet från Landser
+009|435738|François Boucher, 1750|The Interrupted Sleep|Der unterbrochene Schlaf|Den avbrutna sömnen
+010|436225|Robert Charles Dudley, 1866|Grappling for the Lost Cable|Die Suche nach dem verlorenen Kabel|Jakten på den förlorade kabeln
+011|354226|Thomas Rowlandson|Beauty and the Beast|Die Schöne und das Biest|Skönheten och odjuret
+012|437950|William Wood, 1806|An Interesting Story|Eine interessante Geschichte|En intressant berättelse
+013|437153|Gustave Moreau, 1864|Oedipus and the Sphinx|Ödipus und die Sphinx|Oidipus och sfinxen
+014|335659|Giovanni Francesco Castiglione, 1641–1710|A Congress of Animals|Ein Kongress der Tiere|En kongress av djur
+015|437051|Ernest Meissonier, 1869|A General and His Aide-de-camp|Ein General und sein Adjutant|En general och hans adjutant
+016|742832|Thomas Rowlandson, 1807|The Dog and the Devil|Der Hund und der Teufel|Hunden och djävulen
+017|435691|Giovanni Boldini, 1873|Gossip|Klatsch|Skvaller
+018|736069|José Guadalupe Posada, 1880–1910|A Skeleton Frightening a Man Holding Newspapers|Ein Skelett erschreckt einen Mann mit Zeitungen|Ett skelett skrämmer en man med tidningar
+019|788023|Thomas Rowlandson, 1790|Frog Hunting|Froschjagd|Grodjakt
+020|436838|Georges de La Tour, 1630s|The Fortune-Teller|Die Wahrsagerin|Spåkvinnan
+021|436201|Christian Wilhelm Ernst Dietrich|Surprised, or Infidelity Found Out|Ertappt, oder die entdeckte Untreue|Överraskade, eller den avslöjade otroheten
+022|76577|Gosōtei Hirosada, 1857|One-Legged Umbrella Monster|Einbeiniges Schirmmonster|Enbent paraplymonster
+023|437142|Monogrammist JG, 1630|Traveling Players|Fahrende Schauspieler|Kringresande skådespelare
+024|436906|Pietro Longhi, 1746|The Temptation|Die Versuchung|Frestelsen
+025|437748|Jan Steen, 1660|The Lovesick Maiden|Das liebeskranke Mädchen|Den kärlekssjuka flickan
+026|203104|Meissen Manufactory, 1745|Quack Doctor, Harlequin and Monkey|Quacksalber, Harlekin und Affe|Kvacksalvare, harlekin och apa
+027|435703|Rosa Bonheur, 1879|Weaning the Calves|Die Kälber werden entwöhnt|Kalvarna avvänjs
+028|437902|José Villegas y Cordero, 1870|Examining Antique Arms|Begutachtung alter Waffen|Granskning av antika vapen
+029|811688|Thomas Rowlandson, 1813|Miss Fubby Fatarmin's Wig Caught Fire|Miss Fubby Fatarmins Perücke fing Feuer|Miss Fubby Fatarmins peruk fattade eld
+030|744161|Thomas Rowlandson, 1808|King Joe on His Spanish Donkey|König Joe auf seinem spanischen Esel|Kung Joe på sin spanska åsna
+031|736564|Thomas Rowlandson, 1785|The Wonderful Pig|Das wunderbare Schwein|Den underbara grisen
+032|338694|Pieter van der Heyden, 1557|Big Fish Eat Little Fish|Große Fische fressen kleine Fische|Stora fiskar äter små fiskar
+033|335913|Jean Charles Delafosse|Caricature of a Printer|Karikatur eines Druckers|Karikatyr av en tryckare
+034|437896|Jean-Georges Vibert, 1883|The Missionary's Adventures|Die Abenteuer des Missionars|Missionärens äventyr
+035|437412|Rembrandt, 1655–60|Old Woman Cutting Her Nails|Alte Frau schneidet sich die Nägel|Gammal kvinna klipper naglarna
+036|437991|Camille Corot, 1860–64|The Curious Little Girl|Das neugierige kleine Mädchen|Den nyfikna lilla flickan
+037|436579|Jean-Baptiste Greuze, 1756|Broken Eggs|Zerbrochene Eier|Krossade ägg
+038|333929|Antoine-Louis Barye, 1810–75|Tiger Rolling on Its Back|Tiger wälzt sich auf dem Rücken|Tiger rullar sig på rygg
+039|436349|Alexandre François Desportes, 1719–20|Panthers of Bacchus Eating Grapes|Die Panther des Bacchus fressen Trauben|Bacchus pantrar äter druvor
+040|435621|Jules Bastien-Lepage, 1879|Joan of Arc|Johanna von Orléans|Jeanne d'Arc
+041|437754|Alfred Stevens, 1874|After the Ball|Nach dem Ball|Efter balen
+042|437071|Gabriël Metsu, 1661|The Visit to the Nursery|Der Besuch im Kinderzimmer|Besöket i barnkammaren
+043|435713|Paulus Bor, 1640|The Disillusioned Medea|Die enttäuschte Medea|Den desillusionerade Medea
+044|437040|Anton Mauve, 1880|Changing Pasture|Weidewechsel|Byte av betesmark
+045|811320|Thomas Rowlandson, 1807|John Bull Making Observations on the Comet|John Bull beobachtet den Kometen|John Bull observerar kometen
+046|435908|Claude Lorrain, 1643|The Trojan Women Setting Fire to Their Fleet|Die Trojanerinnen stecken ihre Flotte in Brand|De trojanska kvinnorna sätter eld på sin flotta
+047|435603|Charles Bargue, 1871|A Footman Sleeping|Schlafender Lakai|Sovande lakej
+048|436017|Gustave Courbet, 1861|Monsieur Suisse|Monsieur Suisse|Monsieur Suisse
+049|654259|Charles Turner, 1807|A Witch Sailing to Aleppo in a Sieve|Eine Hexe segelt in einem Sieb nach Aleppo|En häxa seglar till Aleppo i ett såll
+050|437654|Georges Seurat, 1887–88|Circus Sideshow|Vor der Zirkusbude|Utanför cirkusen
+051|336272|Daniel Hopfer, 1515|Death and the Devil Surprising Two Women|Tod und Teufel überraschen zwei Frauen|Döden och djävulen överraskar två kvinnor
+052|54624|Kawanabe Kyōsai, 1887|Two Children Playing with Goldfish|Zwei Kinder spielen mit Goldfischen|Två barn leker med guldfiskar
+053|334467|Hippolyte Bellangé, 1800–66|Caricature of the Art of Painting|Karikatur auf die Malkunst|Karikatyr av målarkonsten
+054|54307|Totoya Hokkei, 1830|A Man Slaying a Monster Carp with a Sword|Ein Mann erlegt einen Monsterkarpfen mit dem Schwert|En man dödar en monsterkarp med ett svärd
+055|366870|Pieter Bruegel the Elder, 1560|The Rabbit Hunt|Die Kaninchenjagd|Kaninjakten
+056|459210|Rembrandt, 1644|Satire on Art Criticism|Satire auf die Kunstkritik|Satir över konstkritiken
+057|436554|Goya, 1810|Bullfight in a Divided Ring|Stierkampf in einer geteilten Arena|Tjurfäktning i en delad arena
+058|437234|Jean-Baptiste Oudry, 1753|Dog Guarding Dead Game|Hund bewacht erlegtes Wild|Hund vaktar nedlagt vilt
+059|811248|Thomas Rowlandson, 1807|Witches in a Hay Loft|Hexen auf dem Heuboden|Häxor på höskullen
+060|437747|Jan Steen, 1663–64|The Dissolute Household|Der liederliche Haushalt|Det lastbara hushållet
+061|436327|Jean Honoré Fragonard, 1772|Allegory of Vigilance|Allegorie der Wachsamkeit|Allegori över vaksamheten
+062|437793|Giovanni Battista Tiepolo, 1760|Allegorical Figure Representing Arithmetic|Allegorische Figur der Arithmetik|Allegorisk figur för aritmetiken
+063|338703|Pieter van der Heyden, 1570|The Land of Cockaigne|Das Schlaraffenland|Schlaraffenland
+064|393248|The Metropolitan Museum of Art|The Comte de Provence as a Cat|Der Graf der Provence als Katze|Greven av Provence som katt
+065|366818|Pieter Bruegel the Elder, 1559|The Stone Operation or the Witch of Mallegem|Die Steinoperation oder die Hexe von Mallegem|Stenoperationen eller häxan från Mallegem
+066|437588|Salomon van Ruysdael, 1650s|Drawing the Eel|Das Aalziehen|Åldragningen
+067|337843|Paul Gauguin, 1893–94|The Devil Speaks|Der Teufel spricht|Djävulen talar
+068|54184|1825|A Female Musician Charms an Antelope|Eine Musikerin verzaubert eine Antilope|En kvinnlig musiker tjusar en antilop
+069|782304|Edgar Degas, 1875|Young Woman with Her Hand over Her Mouth|Junge Frau mit der Hand vor dem Mund|Ung kvinna med handen för munnen
+070|436548|Goya, 1800–1810|Majas on a Balcony|Majas auf einem Balkon|Majas på en balkong
+071|437895|Jean-Georges Vibert, 1874|The Reprimand|Die Rüge|Tillrättavisningen
+072|54639|Kawanabe Kyōsai, 1887|Owl Mocked by Small Birds|Eule wird von kleinen Vögeln verspottet|Uggla hånas av småfåglar
+073|391863|James Gillray, 1802|Metallic Tractors|Metallische Traktoren|Metalliska traktorer
+074|393246|The Metropolitan Museum of Art|Louis XVI as a Ram|Ludwig XVI. als Widder|Ludvig XVI som bagge
+075|436861|Andreas Altomonte, 1748|A Masked Ball in Bohemia|Ein Maskenball in Böhmen|En maskeradbal i Böhmen
+076|395510|Henry William Bunbury, 1771|The Dog Barber|Der Hundefriseur|Hundfrisören
+077|454816|The Metropolitan Museum of Art|Elephant Trampling a Horse|Elefant zertrampelt ein Pferd|Elefant trampar ner en häst
+078|206102|Mennecy, 1745–50|Monkey Riding a Dog|Affe reitet auf einem Hund|Apa rider på en hund
+079|59171|Rantei|Skeleton Astride a Skull|Skelett reitet auf einem Schädel|Skelett rider på en dödskalle
+080|360025|Carle Vernet, 1818|The Fool Who Sells Wisdom|Der Narr, der Weisheit verkauft|Dåren som säljer visdom
+081|436992|Master of the Annunciation to the Shepherds|The Sense of Sight|Der Sehsinn|Synsinnet
+082|39901|Han Gan|Night-Shining White|Leuchtendes Weiß der Nacht|Nattlysande vit
+083|54626|Kawanabe Kyōsai, 1887|Cat Catching a Frog|Katze fängt einen Frosch|Katt fångar en groda
+084|369402|Jean Claude Richard, Abbé de Saint-Non, 1770|The Stubborn Donkey|Der störrische Esel|Den envisa åsnan
+085|391044|Albrecht Dürer, 1498|The Sea Monster|Das Meerungeheuer|Sjöodjuret
+086|436162|Edgar Degas, 1870|Sulking|Schmollen|På surt humör
+087|436622|Frans Hals, 1616–17|Merrymakers at Shrovetide|Feiernde zu Fastnacht|Festande vid fastlagen
+088|459295|Jacob Jordaens, 1645–50|The King Drinks|Der König trinkt|Kungen dricker
+089|437878|Johannes Vermeer, 1656–57|A Maid Asleep|Schlafendes Dienstmädchen|Sovande tjänsteflicka
+090|789772|Samuel Alken, 1788|Studious Gluttons|Fleißige Vielfraße|Flitiga storätare
+091|60194|The Metropolitan Museum of Art|Blind Men and the Elephant|Die Blinden und der Elefant|De blinda männen och elefanten
+092|337332|Eugène Delacroix, 1822|Watch Your Rear!|Pass auf deinen Hintern auf!|Akta baken!
+093|548564|The Metropolitan Museum of Art|A Cat Killing a Serpent|Eine Katze tötet eine Schlange|En katt dödar en orm
+094|55378|Kawanabe Kyōsai|Raccoon Dog Viewing Its Reflection in Water|Marderhund betrachtet sein Spiegelbild im Wasser|Mårdhund betraktar sin spegelbild i vattnet
+095|437837|Henri de Toulouse-Lautrec, 1894–96|The Sofa|Das Sofa|Soffan
+096|436301|Domenico Fetti, 1619|The Parable of the Mote and the Beam|Das Gleichnis vom Splitter und vom Balken|Liknelsen om grandet och bjälken
+097|336248|Lucas van Leyden, 1525|The Poet Virgil in a Basket|Der Dichter Vergil im Korb|Poeten Vergilius i en korg
+098|435806|Adriaen Brouwer, 1626–27|A Peasant Woman Picking Fleas off a Dog|Eine Bäuerin sucht einem Hund die Flöhe ab|En bondkvinna plockar loppor från en hund
+099|788289|Thomas Rowlandson, 1813|Giving Up the Ghost or One Too Many|Den Geist aufgeben oder einer zu viel|Att ge upp andan eller en för mycket
+100|435807|Adriaen Brouwer, 1636|The Smokers|Die Raucher|Rökarna
+101|437053|Luis Meléndez, 1772|The Afternoon Meal|Die Nachmittagsmahlzeit|Eftermiddagsmålet
+102|45282|Utagawa Kuniyoshi, 1850|The Okazaki Cat Demon|Der Katzendämon von Okazaki|Kattdemonen från Okazaki
+103|811111|Thomas Rowlandson, 1787|Transplanting of Teeth|Das Verpflanzen von Zähnen|Transplantation av tänder
+104|40353|Sesson Shūkei|Mynah Birds Attacking an Owl|Beos greifen eine Eule an|Beostarar anfaller en uggla
+105|402941|Werner van den Valckert|Fool with a Girl Looking Through Her Fingers|Narr mit einem Mädchen, das durch die Finger schaut|Narr med en flicka som tittar genom fingrarna
+106|459187|Giovanni Domenico Tiepolo, 1800|The Burial of Punchinello|Das Begräbnis des Pulcinella|Pulcinellas begravning
+107|742576|Thomas Rowlandson, 1804|Theatrical Leap Frog|Theatralisches Bockspringen|Teatralisk bockhoppning
+108|189656|Joseph Marie Vien, 1775–81|Allegory of Smell|Allegorie des Geruchs|Allegori över luktsinnet
+109|436224|Robert Charles Dudley, 1866|Awaiting the Reply|Warten auf die Antwort|I väntan på svaret
+110|364770|Lucas van Leyden, 1523|The Dentist|Der Zahnarzt|Tandläkaren
+111|459938|Giovanni Domenico Tiepolo|Punchinellos Felling a Tree|Pulcinellas fällen einen Baum|Pulcinellor fäller ett träd
+112|400260|Werner van den Valckert, 1612|Laughing Fool|Lachender Narr|Skrattande narr
+113|437376|Giuseppe Recco, 1660s|A Cat Stealing Fish|Eine Katze stiehlt Fisch|En katt stjäl fisk
+114|788315|Thomas Rowlandson, 1814|An Oily Puff for Soft Heads|Ölige Reklame für weiche Köpfe|Oljig reklam för mjuka huvuden
+115|45222|Matsumura Goshun, 1782|Monk Renshō Riding His Horse Backwards|Mönch Renshō reitet rückwärts auf seinem Pferd|Munken Renshō rider baklänges på sin häst
+116|437467|Briton Riviere, 1876|Pallas Athena and the Herdsman's Dogs|Pallas Athene und die Hunde des Hirten|Pallas Athena och herdens hundar
+117|435888|Jean Siméon Chardin, 1733–34|Soap Bubbles|Seifenblasen|Såpbubblor
+118|437326|Nicolas Poussin, 1658|Blind Orion Searching for the Rising Sun|Der blinde Orion sucht die aufgehende Sonne|Den blinde Orion söker den uppgående solen
+119|437399|Rembrandt, 1660s|Man with a Magnifying Glass|Mann mit Lupe|Man med förstoringsglas
+120|436114|Alexandre-Gabriel Decamps, 1837|The Experts|Die Experten|Experterna
+121|435753|William Bouguereau, 1872|The Proposal|Der Heiratsantrag|Frieriet
+122|436870|Alexandre-Louis Leloir, 1872|Choosing the Dinner|Die Wahl des Abendessens|Valet av middag
+123|393247|The Metropolitan Museum of Art|Marie Antoinette as a Dragon|Marie Antoinette als Drache|Marie Antoinette som drake
+124|11627|William Sidney Mount, 1837|Raffling for the Goose|Die Verlosung der Gans|Utlottning av gåsen
+125|435852|Annibale Carracci|Two Children Teasing a Cat|Zwei Kinder ärgern eine Katze|Två barn retar en katt
+126|54661|Torii Kiyonaga, 1781|Drunk with Flowers|Trunken von Blumen|Berusad av blommor
+127|436935|Alessandro Magnasco, 1707|The Tame Magpie|Die zahme Elster|Den tama skatan
+128|436821|Thomas Frye|Girl Building a House of Cards|Mädchen baut ein Kartenhaus|Flicka bygger ett korthus
+129|436325|Jean Honoré Fragonard, 1760|The Stolen Kiss|Der gestohlene Kuss|Den stulna kyssen
+130|436119|Léonard Defrance|The Rope Dance|Der Seiltanz|Lindansen
+131|203258|Capodimonte Porcelain Manufactory, 1750|The Spaghetti Eaters|Die Spaghetti-Esser|Spagettiätarna
+132|437842|Gaspare Traversi, 1760|Teasing a Sleeping Girl|Ein schlafendes Mädchen wird geneckt|Några retas med en sovande flicka
+133|651624|Thomas Rowlandson, 1811|Rural Sports: Balloon Hunting|Ländlicher Sport: Ballonjagd|Lantlig sport: ballongjakt

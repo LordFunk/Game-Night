@@ -1,0 +1,143 @@
+# word in Quick, Draw! | chosen drawings | en | de | sv | wrong answers (words from this list or key=en/de/sv from doodlewords)
+The Eiffel Tower|0,1,4|The Eiffel Tower|Eiffelturm|Eiffeltornet|tent,pylon,oilrig,ladder
+airplane|0,9,8|Plane|Flugzeug|Flygplan|sword,dolphin,cross,bird
+alarm clock|0,5,9|Alarm clock|Wecker|Väckarklocka|bear,apple,mouse,wristwatch
+angel|1,5,8|Angel|Engel|Ängel|butterfly,ballerina,fairy,scarecrow
+ant|0,4,7|Ant|Ameise|Myra|spider,caterpillar,snowman,grapes
+apple|1,3,7|Apple|Apfel|Äpple|balloon1,cherry,pumpkin,pear
+axe|0,7,9|Axe|Axt|Yxa|hammer,flag,mailbox,signpost
+banana|0,3,7|Banana|Banane|Banan|moon,boomerang,boat,hotpepper
+basketball|3,9,6|Basketball|Basketball|Basketboll|tennisball,globe,watermelon,beachball
+bat|2,4,8|Bat|Fledermaus|Fladdermus|butterfly,vampire,umbrella,moth
+bathtub|1,3|Bathtub|Badewanne|Badkar|sink,sailboat,soup,shower
+bear|8,9|Bear|Bär|Björn|pig,mouse,monkey,cat
+bee|1,4,7|Bee|Biene|Bi|fish,fly,zebra,hedgehog
+bicycle|0,6,5|Bicycle|Fahrrad|Cykel|eyeglasses,sleigh,wheelchair,tractor
+binoculars|2,3,6|Binoculars|Fernglas|Kikare|eyeglasses,camera,rolls,divingmask
+birthday cake|2,3,0|Birthday cake|Geburtstagstorte|Födelsedagstårta|castle,candle,crown,lighthouse
+broccoli|3,4,6|Broccoli|Brokkoli|Broccoli|tree,mushroom,light bulb,cloud
+broom|4,6,7|Broom|Besen|Kvast|paintbrush,rake,fork,toothbrush
+bus|0,3,4|Bus|Bus|Buss|train,truck,caravan,toaster
+butterfly|0,5,9|Butterfly|Schmetterling|Fjäril|flower,bat,bow,bee
+cactus|0,4,5|Cactus|Kaktus|Kaktus|fork,hand,tree,pitchfork
+calculator|3,5,6|Calculator|Taschenrechner|Miniräknare|remote,phonebox,calendar,window
+camel|0,4|Camel|Kamel|Kamel|horse,mountainpic,dinosaur,cow
+camera|5,8,9|Camera|Kamera|Kamera|washingmachine,radio,suitcase,robot
+campfire|1,3,6|Campfire|Lagerfeuer|Lägereld|crown,volcano,cactus,flower
+candle|2,6,1|Candle|Kerze|Ljus|lipstick,lighthouse,match,rocket
+carrot|3,9,2|Carrot|Karotte|Morot|ice cream,rocket,broom,hotpepper
+castle|1,3,4|Castle|Burg|Slott|crown,church,factory,birthday cake
+cat|0,3,9|Cat|Katze|Katt|dog,fox,owl,mouse
+chair|3,1|Chair|Stuhl|Stol|ladder,stairs,toilet,table
+church|1,8,3|Church|Kirche|Kyrka|castle,rocket,school,birdhouse
+cookie|0,4,8|Cookie|Keks|Kaka|ladybird,moon,cheese,button
+couch|1,3,9|Sofa|Sofa|Soffa|bed,chair,hamburger,toaster
+cow|7,9,3|Cow|Kuh|Ko|dog,horse,rabbit,pig
+crab|3,8,2|Crab|Krebs|Krabba|spider,scorpion,octopus,lion
+crocodile|7,4|Crocodile|Krokodil|Krokodil|saw,shark,snake,pliers
+crown|3,4,7|Crown|Krone|Krona|campfire,mountainpic,castle,hat
+cruise ship|3,4,9|Cruise ship|Kreuzfahrtschiff|Kryssningsfartyg|submarine,birthday cake,sailboat,iron
+diamond|3,6,8|Diamond|Diamant|Diamant|kite,ice cream,shield,envelope
+dog|0,2|Dog|Hund|Hund|cow,monkey,rabbit,bear
+dolphin|1,2|Dolphin|Delfin|Delfin|boomerang,banana,hotpepper,airplane
+donut|4,6,7|Donut|Donut|Munk|tyre,friedegg,lifebuoy,record
+dragon|1,9|Dragon|Drache|Drake|crocodile,bat,horse,seahorse
+drums|4,7,1|Drums|Trommeln|Trummor|bucket,pot,birthday cake,bin
+duck|4,7,2|Duck|Ente|Anka|kangaroo,chicken,dinosaur,parrot
+elephant|1,3,2|Elephant|Elefant|Elefant|mouse,octopus,vacuum,tapir
+envelope|1,0,8|Envelope|Briefumschlag|Kuvert|diamond,handbag,book,flag
+eyeglasses|2,6,4|Glasses|Brille|Glasögon|bicycle,scissors,binoculars,handcuffs
+fire hydrant|7,9,5|Fire hydrant|Hydrant|Brandpost|robot,chesspiece,peppermill,lighthouse
+fish|2,7,9|Fish|Fisch|Fisk|sweet,whale,eye,bow
+flamingo|2,3,9|Flamingo|Flamingo|Flamingo|swan,giraffe,flag,umbrella
+flashlight|1,4,6|Torch|Taschenlampe|Ficklampa|hammer,trumpet2,ice cream,comet
+flip flops|3,5|Flip-flops|Flipflops|Flipflops|footprint,mask,peanut2,pill
+flower|3,4,9|Flower|Blume|Blomma|lion,sun,butterfly,windmill
+flying saucer|0,1,6|UFO|Ufo|Ufo|hat,hamburger,planet,friedegg
+frog|4,9,7|Frog|Frosch|Groda|snail,bear,crab,smile
+frying pan|2,3,7|Frying pan|Bratpfanne|Stekpanna|tennis racquet,magnifier,spoon,guitar
+giraffe|0,8,9|Giraffe|Giraffe|Giraff|horse,dinosaur,flamingo,deer
+grapes|2,7,9|Grapes|Weintrauben|Vindruvor|pinecone,eggs,balloons,bubbles
+guitar|1,2,6|Guitar|Gitarre|Gitarr|key,frying pan,spoon,tennis racquet
+hamburger|0,4,5|Hamburger|Hamburger|Hamburgare|flying saucer,hat,birthday cake,jellyfish
+hammer|0,5,1|Hammer|Hammer|Hammare|axe,mushroom,lettert,tap
+hand|0,3,7|Hand|Hand|Hand|cactus,fork,crown,leaf
+hat|1,4,7|Hat|Hut|Hatt|flying saucer,volcano,cookingpot,lampx
+headphones|1,4,7|Headphones|Kopfhörer|Hörlurar|horseshoe,rainbow,magnet,cherry
+hedgehog|1,4,9|Hedgehog|Igel|Igelkott|snail,sun,sea turtle,brush
+helicopter|2,6,7|Helicopter|Hubschrauber|Helikopter|submarine,fly,fish,drone
+horse|0,4|Horse|Pferd|Häst|dog,cow,camel,giraffe
+hot air balloon|0,4,2|Hot-air balloon|Heißluftballon|Luftballong med korg|light bulb,parachute,mushroom,balloon1
+hot dog|0,7|Hot dog|Hotdog|Varmkorv|submarine,banana,canoe,surfboard
+hourglass|1,7,5|Hourglass|Sanduhr|Timglas|bow,letterx,vase,wine glass
+ice cream|3,4,0|Ice cream|Eis|Glass|carrot,microphone,torch2,cupcake
+kangaroo|0,9,3|Kangaroo|Känguru|Känguru|dinosaur,rabbit,squirrel,dog
+key|4,6,5|Key|Schlüssel|Nyckel|saw,spanner,guitar,toothbrush
+ladder|3,4,6|Ladder|Leiter|Stege|railway,fence,bookshelf,comb
+laptop|3,7,0|Laptop|Laptop|Bärbar dator|book,pizzabox,window,suitcase
+light bulb|1,3,5|Light bulb|Glühbirne|Glödlampa|hot air balloon,pear,balloon1,tooth
+lighthouse|0,2,8|Lighthouse|Leuchtturm|Fyr|rocket,windmill,The Eiffel Tower,candle
+lightning|3,1|Lightning|Blitz|Blixt|letterz,snake,stairs,crack
+lion|0,1,7|Lion|Löwe|Lejon|flower,sun,bear,cat
+lipstick|0,3,8|Lipstick|Lippenstift|Läppstift|candle,crayon,rocket,pen
+lollipop|4,5,8|Lollipop|Lutscher|Klubba|snail,treex,match,magnifier
+mermaid|2,1,9|Mermaid|Meerjungfrau|Sjöjungfru|swimmer,ghost,seahorse,fish
+microphone|1,8,3|Microphone|Mikrofon|Mikrofon|ice cream,tennis racquet,torch2,flyswatter
+monkey|5,2,0|Monkey|Affe|Apa|mouse,teddy-bear,bear,koala
+mushroom|2,5,8|Mushroom|Pilz|Svamp|umbrella,jellyfish,hammer,treex
+octopus|5,6,9|Octopus|Krake|Bläckfisk|spider,jellyfish,hand,tree
+owl|0,6,7|Owl|Eule|Uggla|cat,penguin,parrot,robot
+palm tree|1,2,4|Palm tree|Palme|Palm|firework,flower,windmill,fountain
+panda|2,9,8|Panda|Panda|Panda|mouse,pig,skull,monkey
+parachute|0,9,4|Parachute|Fallschirm|Fallskärm|umbrella,jellyfish,hot air balloon,mushroom
+parrot|5,7|Parrot|Papagei|Papegoja|owl,snake,duck,dinosaur
+penguin|3,9,6|Penguin|Pinguin|Pingvin|owl,chicken,parrot,bottle
+piano|3,1,9|Piano|Klavier|Piano|table,barcode,fence,typewriter
+pig|1,6,0|Pig|Schwein|Gris|bear,cow,socket,mouse
+pineapple|0,6,3|Pineapple|Ananas|Ananas|cactus,plant,strawberry,artichoke
+pizza|0,5,9|Pizza|Pizza|Pizza|tent,wheel,watermelon,cookie
+popsicle|1,3,8|Ice lolly|Eis am Stiel|Isglass|paintbrush,tooth,gravestone,microphone
+rabbit|1,9,6|Rabbit|Hase|Kanin|kangaroo,donkey,scissors,mouse
+rainbow|1,7|Rainbow|Regenbogen|Regnbåge|tunnel,wifi,bridge,headphones
+roller coaster|3,7,4|Roller coaster|Achterbahn|Berg-och-dal-bana|bridge,railway,dinosaur,ladder
+rollerskates|6,7,3|Roller skates|Rollschuhe|Rullskridskor|shoe,car,iceskate,sleigh
+sailboat|1,4,7|Sailing boat|Segelboot|Segelbåt|tent,shark,windsurfer,hatx
+saxophone|0,1,2|Saxophone|Saxofon|Saxofon|pipe,hook,snake,trumpet2
+scissors|0,1,6|Scissors|Schere|Sax|rabbit,eyeglasses,cherry,pliers
+scorpion|0,4,2|Scorpion|Skorpion|Skorpion|crab,ant,dinosaur,spider
+sea turtle|6,3,8|Turtle|Schildkröte|Sköldpadda|snail,hedgehog,helmet,ladybird
+shark|2,6,7|Shark|Hai|Haj|airplane,crocodile,submarine,saw
+sheep|2,9,7|Sheep|Schaf|Får|cloud,poodle,pig,bush
+shoe|1,9,0|Shoe|Schuh|Sko|rollerskates,iron,boat,sock
+skateboard|5,1,2|Skateboard|Skateboard|Skateboard|surfboard,bridge,bus,sleigh
+skull|2,7,0|Skull|Totenkopf|Dödskalle|mask,jellyfish,robot,light bulb
+snail|6,0,9|Snail|Schnecke|Snigel|cinnamon,lollipop,sea turtle,wave
+snake|4,0|Snake|Schlange|Orm|letterz,river,rope,pipe
+snowflake|6|Snowflake|Schneeflocke|Snöflinga|spider,clock,wheel,firework
+snowman|3,5|Snowman|Schneemann|Snögubbe|pear,russiandoll,peanut2,cairn
+spider|0,1,6|Spider|Spinne|Spindel|sun,crab,octopus,ant
+strawberry|1,4,2|Strawberry|Erdbeere|Jordgubbe|ice cream,heart,pineapple,carrot
+submarine|4,7|Submarine|U-Boot|Ubåt|fish,whale,cruise ship,teapot
+suitcase|0,4,9|Suitcase|Koffer|Resväska|handbag,toaster,padlock,laptop
+sun|8,3|Sun|Sonne|Sol|flower,lion,spider,virus
+swan|1,3,7|Swan|Schwan|Svan|giraffe,snake,teapot,number2
+sword|1,7,9|Sword|Schwert|Svärd|cross,screwdriver,pencil,airplane
+teapot|1,3,7|Teapot|Teekanne|Tekanna|elephant,snail,swan,fish
+teddy-bear|5,1,9|Teddy bear|Teddybär|Nallebjörn|monkey,astronaut,gingerbread,robot
+telephone|8,6|Telephone|Telefon|Telefon|dumbbell,scales,banana,showerhead
+tennis racquet|3,5,6|Tennis racket|Tennisschläger|Tennisracket|frying pan,flyswatter,magnifier,waffle
+tent|2,3,1|Tent|Zelt|Tält|mountainpic,The Eiffel Tower,sailboat,pyramid
+toilet|8,9,2|Toilet|Toilette|Toalett|chair,mixer2,robot,coffeemachine
+toothbrush|3,5,9|Toothbrush|Zahnbürste|Tandborste|broom,key,comb,hammer
+tornado|0,1,4|Tornado|Tornado|Tornado|beehive,scribble,snail,toiletpaper
+tractor|7,4,5|Tractor|Traktor|Traktor|bicycle,car,train,shoe
+traffic light|1,0,5|Traffic light|Ampel|Trafikljus|domino,remote,button,loudspeaker
+train|4,5,8|Train|Zug|Tåg|bus,cruise ship,factory,tractor
+umbrella|0,4,6|Umbrella|Regenschirm|Paraply|mushroom,jellyfish,parachute,bat
+violin|5|Violin|Geige|Fiol|frying pan,scissors,axe,spoon
+watermelon|8,1,2|Watermelon|Wassermelone|Vattenmelon|bowl,smile,boat,taco
+whale|1,2,3|Whale|Wal|Val|submarine,fish,bird,snail
+windmill|5,1,8|Windmill|Windmühle|Väderkvarn|flower,The Eiffel Tower,fan,church
+wine glass|0,1,4|Wine glass|Weinglas|Vinglas|candle,hourglass,lampx,tulip
+wristwatch|2,5,7|Wristwatch|Armbanduhr|Armbandsur|plaster,sweet,belt,handcuffs
+zebra|3,7,9|Zebra|Zebra|Zebra|horse,cow,tiger,fence

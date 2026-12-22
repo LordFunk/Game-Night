@@ -1,4 +1,4 @@
-import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS } from './lib.js';
+import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate } from './lib.js';
 import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
 import { makeDirector } from './sounds.js';
@@ -98,11 +98,18 @@ function ManualPanel({ s, act }) {
 }
 
 
+// Number of rounds: the screen follows your finger at once, the laptop is told when you are done.
+function Rounds({ g, act }) {
+  const saved = g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds, [v, setV] = useState(String(saved)), ref = useRef({});
+  useEffect(() => { if (!ref.current.busy) setV(String(saved)); }, [saved]);
+  const save = async x => { clearTimeout(ref.current.t); const n = Math.min(g.rounds, Math.max(1, Math.round(Number(x)) || 0)); if (!Number(x)) { ref.current.busy = false; setV(String(saved)); return; } setV(String(n)); if (n !== saved) await act('game.configure', { id: g.id, roundsToPlay: n >= g.rounds ? 0 : n }); ref.current.busy = false; };
+  const set = (x, ms) => { ref.current.busy = true; setV(String(x)); clearTimeout(ref.current.t); ref.current.t = setTimeout(() => save(x), ms); };
+  const step = d => { vibrate(10); set(Math.min(g.rounds, Math.max(1, (Number(v) || saved) + d)), 500); };
+  return html`<span class="step"><button type="button" class="sec" aria-label="Fewer" disabled=${Number(v) <= 1} onClick=${() => step(-1)}>−</button><input inputmode="numeric" pattern="[0-9]*" value=${v} aria-label="Rounds" onFocus=${e => { ref.current.busy = true; e.target.select(); }} onInput=${e => set(e.target.value.replace(/\D/g, '').slice(0, 4), 1500)} onBlur=${() => save(v)} onKeyDown=${e => { if (e.key === 'Enter') e.target.blur(); }} /><button type="button" class="sec" aria-label="More" disabled=${Number(v) >= g.rounds} onClick=${() => step(1)}>+</button></span>`;
+}
 function Planner({ s, act, ask, setAsk }) {
   const pr = s.programme || [], ev = s.evening;
   const on = pr.filter(g => g.enabled && g.rounds > 0), short = pr.filter(g => g.enabled && g.played > 0 && ((g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) || g.rounds === 0)), rounds = on.reduce((a, g) => a + (g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds), 0);
-  const Step = g => html`<span class="step"><input type="number" min="1" max=${g.rounds} style="width:64px;min-height:36px;padding:4px;text-align:center" value=${g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds} title="Rounds to play (random pick from ${g.rounds})"
-    onChange=${e => { const n = Math.max(1, Math.round(Number(e.target.value) || 1)); act('game.configure', { id: g.id, roundsToPlay: n >= g.rounds ? 0 : n }); }} /><span class="small muted">/ ${g.rounds}</span></span>`;
   const active = ev && !ev.done;
   return html`<div class="card planner"><div class="row"><h3 class="grow mb0">🎲 Tonight's programme</h3>${active && html`<span class="pill acc">Game ${ev.gi + 1}/${ev.total}</span>`}</div>
     ${active ? html`<div class="mt">${ev.games.map((g, i) => html`<div class=${'gm ' + (i < ev.gi ? 'off' : '')} key=${i}><span class="ico">${g.icon}</span><div class="grow"><b>${g.name}</b>${i === ev.gi ? html` <span class="pill good">now</span>` : ''}<div class="small muted">${g.rounds} round${g.rounds === 1 ? '' : 's'}</div></div>
@@ -111,8 +118,8 @@ function Planner({ s, act, ask, setAsk }) {
     : html`<p class="small muted">Switch games on or off and set how many rounds each should have. ${ev?.done ? 'The last programme is finished — pick again to start a new one.' : ''}</p>
       <div class="mt">${pr.map((g, i) => html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')} key=${g.id}>
         <label class="switch"><input type="checkbox" checked=${g.enabled && g.rounds > 0} disabled=${g.rounds === 0} onChange=${e => act('game.configure', { id: g.id, enabled: e.target.checked })} /><i></i></label>
-        <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b><div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : 'No questions yet — add media or questions in the Library') : `${g.rounds} unplayed`}${g.played > 0 && g.rounds > 0 ? ` · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
-        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span>${Step(g)}`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}
+        <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b><div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : 'No questions yet — add media or questions in the Library') : html`${g.rounds} <span>unplayed</span>`}${g.played > 0 && g.rounds > 0 ? ` · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
+        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}
         <span class="step"><button class="xs ghost" disabled=${i === 0} onClick=${() => act('game.move', { id: g.id, dir: -1 })}>▲</button><button class="xs ghost" disabled=${i === pr.length - 1} onClick=${() => act('game.move', { id: g.id, dir: 1 })}>▼</button></span></div></div>`)}</div>
       <div class="row gap mt">${s.quickTest ? html`<button class="sm warn grow" onClick=${() => act('game.quickTestOff', {}, 'Normal lengths restored')}>↩ Back to normal lengths</button>` : html`<button class="sm sec grow" title="Every game plays only 2 rounds, for a test run" onClick=${() => act('game.quickTest', { rounds: 2 }, 'Quick test: 2 rounds per game')}>⚡ Quick test: 2 rounds per game</button>`}</div>
       ${short.length > 0 && html`<div class="banner">⚠ Not enough unplayed questions left: ${short.map(g => `${g.icon} ${g.name} (${g.rounds} left${g.roundsToPlay > 0 ? ', ' + g.roundsToPlay + ' needed' : ''})`).join(' · ')}. Add questions in the Library, lower the rounds, or move the played ones back with the ↩ button.</div>`}
@@ -144,6 +151,7 @@ function Ceremony({ s, act }) {
 function Intro({ s, act }) {
   const c = s.evening?.current; if (!c) return null;
   return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><p>${c.rules}</p><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · everyone sees the text above on the TV and their phone</p>
+    ${c.canTest && html`<button class="block sec mt" onClick=${() => act('practice.start')}>🧪 Play a test round first (no points)</button>`}
     ${c.hostNote && html`<div class="card" style="background:var(--bg);text-align:left;border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read aloud (only you see this)</b><p style="font-size:1.05rem;line-height:1.5;margin:6px 0 0">${c.hostNote}</p></div>`}
     ${s.canBack && html`<button class="block ghost mt" onClick=${() => act('step.back', {}, 'Went back one step')}>◀ Back one step (undo)</button>`}</div>`;
 }
@@ -183,7 +191,7 @@ function nextAction(s, act, openAsk) {
   }
   if (ph === 'revealed') {
     const gr = s.gameResult;
-    if (s.practice) return go('✔ ' + tt('Finish practice'), 'practice.end');
+    if (s.practice) return go('✔ ' + tt(ev && !ev.done ? 'Test done, now for real' : 'Finish practice'), 'practice.end');
     if (gr && r && gr.roundNo === r.no && !gr.shown) return go('🏁 ' + tt('Show the game table'), 'game.showResult');
     if (ev && !ev.done) return go((ev.ii + 1 < ev.games[ev.gi].rounds ? `${tt('Next round')} (${ev.ii + 2}/${ev.games[ev.gi].rounds})` : ev.gi + 1 < ev.total ? `${tt('Next game')}: ${ev.games[ev.gi + 1].name}` : tt('Finish the programme')) + ' →', 'evening.next');
     if (!ev && nextItem) return go(tt('Next') + ': ' + nextItem.title + ' →', 'playlist.next');
@@ -217,8 +225,8 @@ function Live({ s, act }) {
   const nextItem = pl && s.library.items.find(i => i.id === pl.itemIds[s.playlist.index + 1]);
   const ev = s.evening, gr = s.gameResult, needTable = ph === 'revealed' && !!gr && !!r && gr.roundNo === r.no && !gr.shown;
   return html`<div>
-    ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>🧪 Practice round — no points are awarded.</b><p class="small muted">Use the big button at the bottom (start, close, reveal). When everybody has seen that their phone works:</p>
-      <div class="grid2"><button class="sec" onClick=${() => act('practice.start')}>🔁 Another practice round</button><button class="good" onClick=${() => act('practice.end', {}, 'Practice finished — points count again')}>✔ Finish practice</button></div></div>`}
+    ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>${s.evening && !s.evening.done ? '🧪 Test round — no points are awarded.' : '🧪 Practice round — no points are awarded.'}</b><p class="small muted">Use the big button at the bottom (start, close, reveal). When everybody knows how it works:</p>
+      <div class="grid2"><button class="sec" onClick=${() => act('practice.start')}>${s.evening && !s.evening.done ? '🔁 Another test round' : '🔁 Another practice round'}</button><button class="good" onClick=${() => act('practice.end', {}, 'Practice finished — points count again')}>✔ <span>${s.evening && !s.evening.done ? 'Test done, now for real' : 'Finish practice'}</span></button></div></div>`}
     ${!s.practice && !s.evening && ['lobby', 'revealed'].includes(ph) && html`<div class="card"><b>🧪 Practice round</b><p class="small muted">Let everybody test their phone before the real game starts. Nothing is scored.</p><button class="block sec" onClick=${() => act('practice.start')}>▶ Play a practice round (no points)</button></div>`}
     ${ph === 'intro' && html`<${Intro} s=${s} act=${act} />`}
     ${!['intro', 'lobby'].includes(ph) && html`<div class="card">
@@ -363,12 +371,6 @@ function SoundCard({ s, act }) {
     <label class="inl"><input type="checkbox" checked=${s.settings.reactions} onChange=${e => act('settings.set', { reactions: e.target.checked })} /> Emoji reactions from the phones fly across the TV</label></div>`;
 }
 
-// Cards about your own friends: one per line.
-function OwnCards({ s, act }) {
-  const own = s.library?.ownCards || [], [t, setT] = useState(own.join('\n')), n = t.split('\n').filter(x => x.trim()).length;
-  return html`<details class="mt"><summary class="small">✍️ <span>Your own cards</span> (${own.length})</summary><p class="small muted">One card per line, up to 80 letters. They are mixed in with the others. Things about your friends are always the funniest!</p>
-    <textarea style="min-height:120px" value=${t} onInput=${e => setT(e.target.value)}></textarea><button class="block mt" onClick=${() => act('cards.own', { text: t }, 'Cards saved')}><span>Save cards</span> (${n})</button></details>`;
-}
 function Game({ s, act, toast }) {
   const [nm, setNm] = useState(s.gameName); const [open, setOpen] = useState(null);
   useEffect(() => setNm(s.gameName), [s.gameName]);
@@ -393,8 +395,7 @@ function Game({ s, act, toast }) {
       <div class="grid2 mt"><label class="small">Show the answer after (s)<input type="number" min="0" max="60" value=${s.settings.autoRevealSec} onChange=${e => act('settings.set', { autoRevealSec: e.target.value })} /></label>
       <label class="small">Wait after the last answer (s)<input type="number" min="0" max="30" value=${s.settings.changeGraceSec} onChange=${e => act('settings.set', { changeGraceSec: e.target.value })} /></label>
       <label class="small">Next question after (s)<input type="number" min="0" max="120" value=${s.settings.autoContinueSec} onChange=${e => act('settings.set', { autoContinueSec: e.target.value })} /></label></div></div>
-    <div class="card"><h3>🃏 Fill in the blank</h3><label class="inl"><input type="checkbox" checked=${s.settings.adultCards} onChange=${e => act('settings.set', { adultCards: e.target.checked })} /> 🔞 Also use the adult cards (sex, alcohol, rude words)</label>
-      <${OwnCards} s=${s} act=${act} /></div>
+    <div class="card"><h3>🃏 Fill in the blank</h3><label class="inl"><input type="checkbox" checked=${s.settings.adultCards} onChange=${e => act('settings.set', { adultCards: e.target.checked })} /> 🔞 Also use the adult sentences (sex, alcohol, rude words)</label></div>
     <div class="card"><h3>Safety</h3><p class="small muted">Everything saves automatically. ${s.backups} automatic backups are kept on the laptop.</p>
       <div class="grid2"><button class="sec" onClick=${() => act('backup.now', {}, 'Backup saved')}>Back up now</button><button class="sec" onClick=${exportAll}>Download export</button></div></div></div>`;
 }

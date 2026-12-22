@@ -1,5 +1,5 @@
 // Screens for "Pin it on the map" and "Fill in the blank" (TV and phones).
-import { html, useState, useEffect, useRef, useTick, now, clock, Avatar, TimerBar, countryName, fmtPts, sounds, vibrate, Confetti, rpc, tt, getLang, pinGap } from './lib.js';
+import { html, useState, useEffect, useRef, useTick, now, clock, Avatar, TimerBar, countryName, fmtPts, sounds, vibrate, Confetti, rpc, tt, getLang, pinGap, useDraft } from './lib.js';
 import { WorldMap, boxAround, viewBox } from './map.js';
 import { hiloName } from './hilo.js';
 
@@ -29,9 +29,9 @@ export function PinReveal({ s }) {
         ${none.map(p => html`<div class="trow off" key=${p.id}><span class="n">–</span><${Avatar} p=${p} size=${36} /><span class="nm">${p.name}</span><span class="tx">${tt('no answer')}</span><b>0</b></div>`)}</div></div></div></div>`;
 }
 export function PinPad({ r, paused, before, mine, send, remaining }) {
-  const [pin, setPin] = useState(mine?.pin || null), ref = useRef({}), same = !!pin && !!mine?.pin && Math.abs(pin.lat - mine.pin.lat) < 0.02 && Math.abs(pin.lon - mine.pin.lon) < 0.02, lock = paused || before || !r.canAnswer;
-  useEffect(() => { if (pin && !same && !lock && remaining != null && remaining < 900 && !ref.current.auto) { ref.current.auto = true; send(pin); } });
-  const put = (lat, lon) => { ref.current.auto = false; setPin({ lat, lon: lon > 180 ? lon - 360 : lon }); vibrate(12); };
+  const [pin, setPin] = useState(r.draft?.pin || mine?.pin || null), same = !!pin && !!mine?.pin && Math.abs(pin.lat - mine.pin.lat) < 0.02 && Math.abs(pin.lon - mine.pin.lon) < 0.02, lock = paused || before || !r.canAnswer;
+  useDraft(r, pin && !before ? { lat: pin.lat, lon: pin.lon } : null);
+  const put = (lat, lon) => { setPin({ lat, lon: lon > 180 ? lon - 360 : lon }); vibrate(12); };
   return html`<div class="pin-pad"><${WorldMap} scope=${r.scope} onPin=${put} pin=${pin} lock=${lock} />
     <button class=${'block mt' + (same ? ' sec' : ' good')} disabled=${lock || !pin || same} onClick=${() => send(pin)}>${same ? 'Pin received ✓' : !pin ? 'Tap on the map 📍' : mine?.pin ? 'Move my pin here' : 'Set my pin here'}</button>
     <p class="small muted center mt">${same ? 'You can still move your pin until time is up.' : 'Zoom with two fingers or with + and −.'}</p></div>`;
@@ -49,14 +49,13 @@ export function PinResult({ s }) {
 // The sentence with the card in the gap.
 export function Fill({ prompt, card }) { const [a, b] = String(prompt || '').split('____'); return html`<span>${a}<span class=${'gap' + (card ? ' full' : '')}>${card || '\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0'}</span>${b || ''}</span>`; }
 export function CardsTV({ r }) { return html`<div class="fb-tv"><${Fill} prompt=${r.prompt} /></div>`; }
-export function CardHand({ r, mine, lock, send, setErr }) {
-  const [pick, setPick] = useState(mine?.card || null), [sure, setSure] = useState(false), sent = !!mine && mine.card === pick, hand = r.hand || [], cur = hand.find(c => c.id === pick), open = r.canAnswer && !lock;
-  useEffect(() => { if (pick && !hand.some(c => c.id === pick)) setPick(mine?.card || null); }, [hand.map(c => c.id).join()]);
-  const swap = async () => { if (!sure) { setSure(true); return setTimeout(() => setSure(false), 2500); } setSure(false); setPick(null); try { setErr(''); await rpc('swapHand'); } catch (e) { setErr(e.message); } };
-  return html`<div class="fb"><div class="card fb-prompt"><${Fill} prompt=${r.prompt} card=${cur?.text} /></div>
-    <div class="fb-hand">${hand.map((c, i) => html`<button type="button" key=${c.id} class=${(pick === c.id ? 'on' : '') + (mine?.card === c.id ? ' sent' : '')} style=${`animation-delay:${i * 0.05}s`} disabled=${!open} onClick=${() => { setPick(c.id); vibrate(12); }}>${c.text}${mine?.card === c.id ? html`<i>✓</i>` : ''}</button>`)}</div>
-    <button class=${'block mt' + (sent ? ' sec' : ' good')} disabled=${!open || !pick || sent} onClick=${() => send({ card: pick })}>${sent ? 'Card played ✓' : !pick ? 'Tap your funniest card' : mine ? 'Play this card instead' : 'Play this card'}</button>
-    ${r.canSwap && !mine && html`<button type="button" class="block ghost mt" disabled=${!open} onClick=${swap}>${sure ? 'Tap again: seven new cards' : '🔄 Swap all my cards (once per game)'}</button>`}</div>`;
+// Write your own words into the gap; the sentence shows them while you type.
+export function FillPad({ r, text, setText, submit, mine, lock, el }) {
+  const sent = !!mine && mine.text === text.trim();
+  return html`<form class="fb" onSubmit=${submit}><div class="card fb-prompt"><${Fill} prompt=${r.prompt} card=${text.trim()} /></div>
+    <div class="card"><input ref=${el} value=${text} onInput=${e => setText(e.target.value)} maxlength="80" placeholder=${tt('Your funniest words')} disabled=${!r.canAnswer} autocomplete="off" enterkeyhint="send" />
+    <button class=${'block mt' + (sent ? ' sec' : ' good')} disabled=${!r.canAnswer || lock || text.trim().length < 2 || sent}>${sent ? 'Answer received ✓' : mine ? 'Change my answer' : 'Send answer'}</button>
+    ${mine && html`<p class="small muted center mt">You can still change it until time is up. Your latest answer counts.</p>`}</div></form>`;
 }
 
 // ---------- Higher or lower: the result ----------

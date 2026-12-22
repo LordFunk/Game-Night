@@ -30,7 +30,7 @@ test('map: every place is on the map it is asked on', () => {
   for (const i of L) { const [la, lo] = i.answer.split(',').map(Number); assert.ok(la > -57 && la < 81, i.title); if (i.scope === 'E') assert.ok(la > 34 && la < 71.4 && lo > -25 && lo < 42, i.title); assert.ok(fs.existsSync(path.join(__dirname, '../public/flags', i.cc.toLowerCase() + '.svg')), i.cc); }
 });
 test('guess the country: outline exists, names in three languages count, the name does not leak', () => {
-  const { e, id } = mk(4), map = JSON.parse(fs.readFileSync(path.join(__dirname, '../public/map.json'))), L = e.lib.items.filter(i => Number.isInteger(i.outline)); assert.equal(L.length, 135);
+  const { e, id } = mk(4), map = JSON.parse(fs.readFileSync(path.join(__dirname, '../public/map.json'))), L = e.lib.items.filter(i => Number.isInteger(i.outline)); assert.equal(L.length, 85);
   for (const i of L) { assert.equal('co-' + map.c[i.outline][0], i.id); assert.ok(map.q[i.outline][1].length); assert.ok(fs.existsSync(path.join(__dirname, '../public/flags', i.id.slice(3).toLowerCase() + '.svg')), i.id); }
   const r = open(e, 'co-BY'); assert.equal(r.mediaUrl.split('#')[0], '/map.json'); assert.ok(!/Belarus|co-BY|"BY"/.test(all(e, id(0))));
   ['Weißrussland', 'belarus', 'Vitryssland', 'Russland'].forEach((t, i) => e.submitAnswer(id(i), { text: t })); e.closeRound();
@@ -59,21 +59,8 @@ test('higher or lower: pause stops the clock; it survives a restart', () => {
   const { e, id, store } = mk(2), r = open(e, 'hl-' + hilo.SETS[3].id), left = r.hilo.until; e.pauseRound(); r.pausedAt -= 5000; assert.throws(() => e.submitAnswer(id(0), { up: true })); e.resumeRound(); assert.ok(r.hilo.until - left >= 5000);
   store.state = JSON.parse(JSON.stringify(store.state)); const e2 = new Engine(store, () => {}); if (e2.g.phase === 'paused') e2.resumeRound(); e2.g.round.startAt = Date.now() - 1; e2.submitAnswer(id(0), { up: true }); e2.submitAnswer(id(1), { up: true }); e2.hiloTick(e2.g.round.hilo.until); assert.equal(e2.g.round.hilo.stage, 'show');
 });
-test('fill in the blank: hands of seven, no card twice, only own cards, played cards are replaced', () => {
-  const { e, ps, id } = mk(4), r = open(e, 'fb-1'), H = () => Object.values(e.g.hands); assert.ok(H().every(h => h.length === 7)); assert.equal(new Set(H().flat()).size, 28);
-  assert.equal(see(e, 'player', id(0)).hand.length, 7); assert.ok(!JSON.stringify([see(e, 'display'), see(e, 'host')]).includes('"hand"'));
-  assert.throws(() => e.submitAnswer(id(0), { card: e.g.hands[id(1)][0] }), /your cards/); assert.throws(() => e.submitAnswer(id(0), { text: 'free text' }), /your cards/);
-  const c = e.g.hands[id(0)][0], old = [...e.g.hands[id(1)]]; e.submitAnswer(id(0), { card: e.g.hands[id(0)][1] }); e.submitAnswer(id(0), { card: c });
-  assert.throws(() => e.swapHand(id(0)), /already played/); e.swapHand(id(1)); assert.ok(!e.g.hands[id(1)].some(x => old.includes(x))); assert.throws(() => e.swapHand(id(1)), /once per game/);
-  e.submitAnswer(id(1), { card: e.g.hands[id(1)][0] }); const late = e.join({ name: 'Late' }); assert.equal(e.g.hands[late.playerId].length, 7);
-  e.closeRound(); assert.equal(e.g.hands[id(0)].length, 6); assert.ok(!e.g.hands[id(0)].includes(c)); assert.equal(r.answers.filter(a => a.status === 'quip').length, 2);
-  e.quipNext(); assert.equal(see(e, 'display').quip.items[0].text.length > 0, true);
-});
-test('fill in the blank: adult cards only when switched on; own cards are mixed in; bots play', () => {
-  const { e, id } = mk(2), A = require('../lib/cards-answers.json'), pl = e.lib.playlists.find(p => p.id === 'game-cards'), adult = () => e.cardIds().filter(c => c[0] === 'c' && A[+c.slice(1)].a).length;
-  assert.equal(adult(), 0); assert.equal(e.availableIds(pl).length, 45); e.setSettings({ adultCards: true }); assert.equal(adult(), 60); assert.equal(e.availableIds(pl).length, 65);
-  e.setOwnCards('Uncle Bob\n\n Uncle Bob \nThe boat trip'); assert.deepEqual(e.lib.ownCards, ['Uncle Bob', 'The boat trip']); assert.equal(e.cardText('o1'), 'The boat trip'); assert.ok(e.cardIds().includes('o0'));
-  open(e, 'fb-2'); assert.equal(e.g.hands[id(0)].length, 7); e.setSettings({ adultCards: false }); assert.equal(e.g.hands[id(0)].length, 7);
+test('fill in the blank: adult sentences only when switched on; every sentence has one gap', () => {
+  const { e } = mk(2), pl = e.lib.playlists.find(p => p.id === 'game-cards'); assert.equal(e.availableIds(pl).length, 45); e.setSettings({ adultCards: true }); assert.equal(e.availableIds(pl).length, 65);
   for (const p of e.lib.items.filter(i => i.cards)) for (const t of [p.prompt, p.i18n.de.prompt, p.i18n.sv.prompt]) assert.equal(t.split('____').length, 2, t);
 });
 test('upgrade from 0.9.30: the four games arrive once and own changes stay', () => {

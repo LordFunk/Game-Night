@@ -15,9 +15,9 @@ function Lobby({ s }) {
       <img class="tv-qr" src=${'/api/qr.png?u=' + encodeURIComponent(info.joinUrl)} alt="" />
       <div style="text-align:left"><div class="tv-sub">Scan to join</div><div class="tv-prompt" style="font-size:clamp(20px,3vw,52px)">${info.base.replace('http://', '')}</div>${info.code && html`<div class="tv-sub">Code <b style="color:#fff">${info.code}</b></div>`}</div></div>`}
     ${s.settings.lobbyLocked && html`<div class="tv-sub">Lobby locked — game starting soon</div>`}
-    ${byTeam ? html`<div class="row" style="gap:3vw;align-items:flex-start;flex-wrap:wrap;justify-content:center">${s.teams.map(t => html`<div key=${t.id}><div class="tv-sub" style=${'color:' + t.color}>${t.name}</div><div class="tv-players" style="max-width:40vw">${s.players.filter(p => p.teamId === t.id).map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${72} />${p.name}</div>`)}</div></div>`)}</div>
-      ${s.players.some(p => !p.teamId) && html`<div class="tv-players">${s.players.filter(p => !p.teamId).map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${72} />${p.name}</div>`)}</div>`}`
-      : html`<div class="tv-players">${s.players.map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${96} />${p.name}</div>`)}</div>`}
+    ${byTeam ? html`<div class="row" style="gap:3vw;align-items:flex-start;flex-wrap:wrap;justify-content:center">${s.teams.map(t => html`<div key=${t.id}><div class="tv-sub" style=${'color:' + t.color}>${t.name}</div><div class="tv-players lob" style="max-width:40vw">${s.players.filter(p => p.teamId === t.id).map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${72} /><span class="nm">${p.name}</span></div>`)}</div></div>`)}</div>
+      ${s.players.some(p => !p.teamId) && html`<div class="tv-players lob">${s.players.filter(p => !p.teamId).map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${72} /><span class="nm">${p.name}</span></div>`)}</div>`}`
+      : html`<div class="tv-players lob">${s.players.map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${96} /><span class="nm">${p.name}</span></div>`)}</div>`}
   </div>`;
 }
 
@@ -56,7 +56,7 @@ function Playing({ s }) {
     ${r.spotify && html`<div class="tv-title">🎵</div>`}
     ${r.mediaType === 'audio' && html`<${Media} round=${r} phase=${s.phase} reversible=${true} /><div class="tv-title">${r.reverse ? '⏪' : r.gameId === 'game-sound' ? html`<span class="listen"><i></i><i></i><i></i>👂</span>` : '🎵'}</div>`}
     ${r.prompt && !r.cards && html`<${AfterFlash} round=${r} phase=${s.phase}><div class="tv-prompt">${r.prompt}</div><//>`}
-    ${r.cards && html`<${CardsTV} r=${r} /><div class="tv-sub">${tt('🃏 Play your funniest card!')}</div>`}
+    ${r.cards && html`<${CardsTV} r=${r} /><div class="tv-sub">${tt('✍️ Write your funniest words on your phone!')}</div>`}
     ${r.kind === 'quip' && !r.cards && html`<div class="tv-sub">${r.draw ? '🎨 Draw it on your phone!' + (r.drawRule ? ' · ' + ruleText(r.drawRule) : '') : 'Write your funniest answer on your phone!'}</div>`}
     ${r.kind === 'list' && r.listSize && html`<div class="tv-sub">${r.listSize} correct answers exist — write them down on your phone!</div>`}
     ${(r.kind === 'choice' || r.kind === 'majority') && html`<div class="tv-opts">${r.options.map((o, i) => html`<div style=${optStyle(r, i)}>${OPT_SHAPES[i]}  ${o}</div>`)}</div>`}
@@ -232,7 +232,7 @@ function Display() {
       : s.phase === 'lobby' ? html`<${Lobby} s=${s} />`
       : s.phase === 'intro' && s.evening?.current ? html`<${IntroTV} s=${s} />`
       : s.phase === 'ready' && s.round?.flashSec > 0 ? html`<div class="tv-main"><div class="tv-sub">Round ${s.round.no}</div><div class="blink-tv">👀</div><div class="tv-title">${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></div><div class="tv-sub">That is how long you will see the picture!</div></div>`
-      : s.phase === 'ready' ? html`<div class="tv-main"><div class="tv-sub">Up next</div><div class="tv-title">Round ${s.round?.no}</div><div class="tv-sub">${({ text: 'Type your answer', cards: 'Fill the gap with your funniest card', quip: 'Write the funniest answer', choice: 'Pick the right answer', reaction: 'Tap as fast as you can', guess: 'Guess the number — closest wins', manual: 'A live game!', majority: 'Choose secretly — only the majority scores', list: 'Write down as many as you can', order: 'Put five events in the right order', pin: 'Find the place on the map', hilo: 'Is the next number higher or lower?', bluff: 'Invent a title for the painting', stopclock: 'Stop the clock at the target time' })[s.round?.cards ? 'cards' : s.round?.kind]}</div></div>`
+      : s.phase === 'ready' ? html`<div class="tv-main"><div class="tv-sub">Up next</div><div class="tv-title">Round ${s.round?.no}</div><div class="tv-sub">${({ text: 'Type your answer', cards: 'Fill the gap with your funniest words', quip: 'Write the funniest answer', choice: 'Pick the right answer', reaction: 'Tap as fast as you can', guess: 'Guess the number — closest wins', manual: 'A live game!', majority: 'Choose secretly — only the majority scores', list: 'Write down as many as you can', order: 'Put five events in the right order', pin: 'Find the place on the map', hilo: 'Is the next number higher or lower?', bluff: 'Invent a title for the painting', stopclock: 'Stop the clock at the target time' })[s.round?.cards ? 'cards' : s.round?.kind]}</div></div>`
       : ['playing', 'paused'].includes(s.phase) ? html`<${Playing} s=${s} />`
       : s.phase === 'closed' ? (s.round?.kind === 'quip' && s.round.quip ? html`<${QuipTV} s=${s} />` : s.round?.bluff ? html`<${BluffVoteTV} s=${s} />` : s.round?.hilo ? html`<div class="tv-main"><div class="tv-title">And the winner is…</div></div>` : html`<div class="tv-main"><div class="tv-title">Time's up!</div><div class="tv-sub">Checking the answers…</div></div>`)
       : s.phase === 'revealed' ? html`<${Revealed} s=${s} />`

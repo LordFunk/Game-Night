@@ -4,6 +4,20 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.35
+**Fixes and wishes from a real game night.**
+- **A call or a locked phone no longer costs you the round.** The phone reconnects by itself and you can go on writing. What you write is sent to the laptop all the time, so it counts when the time is up, even without "Send".
+- **Test round** 🧪 Before every game the host can play a round without points, so that everybody knows how it works.
+- **Higher or lower** asks clearly now: first one country with its number, then "Austria: higher or lower than Sweden?".
+- **Guess the country:** 50 hard countries are gone, 85 are left. The outline is only on the TV, and the game says so before it starts.
+- **Fill in the blank:** no more cards. You write your own words, and everybody votes for places 1 to 3.
+- **Lists:** Enter, space and comma all work. The example countries in the background are gone.
+- **Word scramble:** the first letter is always right.
+- **Sounds:** in rounds of 20 seconds and more you hear a signal at 10 seconds, one at 5, and then every second (only the two signals during songs).
+- The keyboard opens by itself where the phone allows it. Otherwise one tap anywhere is enough.
+- The number of rounds can be typed or changed with + and − without lag.
+- Names and pictures in the lobby are lined up.
+
 ## v0.9.34
 **The music quizzes forgive spelling.** This works in all three (normal, reverse and Spotify), also for songs you added before.
 - What sounds the same is correct: "skater boy" for *Sk8er Boi*, "good for you" for *Good 4 U*.

@@ -52,6 +52,8 @@ export const sounds = {
   buzz: safe(buzz),
   pling: safe((quiet) => tone(N.E6, 0, 0.14, { type: 'sine', vol: quiet ? 0.05 : 0.16 })),
   tick: safe(last => tone(last ? 1500 : 1050, 0, 0.06, { type: 'square', vol: last ? 0.12 : 0.07, attack: 0.003, cut: 5000 })),
+  ten: safe(() => [0, 0.2].forEach(t => tone(880, t, 0.28, { type: 'triangle', vol: 0.26 }))),
+  five: safe(() => [0, 0.13, 0.26].forEach(t => tone(1320, t, 0.16, { type: 'triangle', vol: 0.28 }))),
   start: safe(() => { tone(260, 0, 0.28, { type: 'triangle', vol: 0.18, to: 1040 }); noise(0, 0.25, 0.05, 2500); }),
   timeUp: safe(() => { tone(330, 0, 0.22, { type: 'triangle', vol: 0.25 }); tone(220, 0.2, 0.55, { type: 'triangle', vol: 0.25 }); }),
   suspense: safe((sec = 2.2) => { for (let t = 0; t < sec; t += 0.075) noise(t, 0.08, 0.03 + 0.12 * (t / sec) ** 2, 250); tone(98, 0, sec, { type: 'sawtooth', vol: 0.05, to: 196, cut: 700 }); }),
@@ -99,10 +101,12 @@ export function makeDirector() {
       if (same && s.phase === 'closed' && r.quip && (r.quip.shown > (pr.quip?.shown || 0))) sounds.pop();
       if (s.gameResult?.shown && !(p.gameResult?.shown && p.gameResult.key === s.gameResult.key)) sounds.fanfare(1);
     },
-    // last five seconds of a round (not while a song or clip is playing, and never in stop-the-clock)
+    // Rounds of 20 seconds and more: one signal at 10 seconds, another one at 5, then every second. During songs only the two signals.
     clock(s, remaining) {
-      const r = s?.round; if (!r || s.phase !== 'playing' || remaining == null || remaining <= 0 || remaining > 5000 || r.kind === 'stopclock' || musicRound(r)) return;
-      const n = Math.ceil(remaining / 1000), key = r.id + ':' + n; if (key === tickKey) return; tickKey = key; sounds.tick(n === 1);
+      const r = s?.round; if (!r || s.phase !== 'playing' || remaining == null || remaining <= 0 || remaining > 10000 || r.kind === 'stopclock') return;
+      const long = (r.timeLimitSec || 0) >= 20, n = Math.ceil(remaining / 1000); if (n > 5 && !(long && n === 10)) return;
+      const key = r.id + ':' + n; if (key === tickKey) return; tickKey = key;
+      if (n === 10) sounds.ten(); else if (n === 5 && long) sounds.five(); else if (!musicRound(r)) sounds.tick(n === 1);
     }
   };
 }

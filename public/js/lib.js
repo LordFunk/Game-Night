@@ -53,47 +53,68 @@ const notify = () => listeners.forEach(f => f());
 export const now = () => Date.now() + conn.offset;
 
 export function connect(hello, onDenied) {
-  conn.hello = hello;
+  conn.hello = hello; let timer = 0, hiddenAt = 0;
+  const lost = () => { conn.status = conn.denied ? 'denied' : 'offline'; for (const p of conn.pending.values()) p.rej(new Error('Connection lost')); conn.pending.clear(); notify(); };
   const open = () => {
-    const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
-    conn.ws = ws;
-    ws.onopen = () => { ws.send(JSON.stringify({ type: 'hello', delta: true, ...conn.hello })); syncClock(); };
+    clearTimeout(timer); const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
+    conn.ws = ws; conn.samples = {}; conn.heard = Date.now();   // old clock questions must never be answered on a new connection
+    ws.onopen = () => { if (conn.ws !== ws) return; conn.heard = Date.now(); ws.send(JSON.stringify({ type: 'hello', delta: true, ...conn.hello })); syncClock(); };
     ws.onmessage = e => {
+      if (conn.ws !== ws) return; conn.heard = Date.now();
       const m = JSON.parse(e.data);
       if (m.type === 'state') { for (const k of m.keep || []) m.state[k] = conn.state?.[k]; if (m.state.items) { if (!(m.keep || []).includes('library') || !conn.lib || conn.lib.items !== m.state.items) conn.lib = { ...m.state.library, items: m.state.items }; m.state.library = conn.lib; } conn.state = m.state; conn.status = 'online'; notify(); }
       else if (m.type === 'fx') { for (const f of conn.fx) f(m); }
       else if (m.type === 'res') { const p = conn.pending.get(m.id); conn.pending.delete(m.id); if (p) m.ok ? p.res(m.data) : p.rej(new Error(m.error)); }
       else if (m.type === 'time') {
-        const s = conn.samples[m.id]; if (!s) return;
-        const rtt = performance.now() - s.t0; const off = m.t + rtt / 2 - Date.now();
+        const s = conn.samples[m.id]; if (!s) return; delete conn.samples[m.id];
+        const rtt = Math.max(performance.now() - s.t0, Date.now() - s.d0); if (rtt > 3000) return;   // the phone was asleep in between (a call): this answer is too old to set the clock
+        const off = m.t + rtt / 2 - Date.now();
         if (!conn.best || rtt < conn.best.rtt) { conn.best = { rtt, off }; conn.offset = off; }
       } else if (m.type === 'denied') { conn.denied = true; conn.status = 'denied'; ws.close(); notify(); onDenied && onDenied(); }
     };
-    ws.onclose = () => {
-      conn.status = conn.denied ? 'denied' : 'offline'; notify();
-      for (const p of conn.pending.values()) p.rej(new Error('Connection lost'));
-      conn.pending.clear();
-      if (!conn.denied) setTimeout(open, 1200);
-    };
+    ws.onclose = () => { if (conn.ws !== ws) return; lost(); if (!conn.denied) timer = setTimeout(open, 800); };
   };
+  // After a call or a locked screen the old connection often looks alive but is dead: always start a fresh one.
+  const again = () => { if (conn.denied) return; const old = conn.ws; conn.ws = null; try { old?.close(); } catch { /* gone */ } lost(); open(); };
   open();
-  setInterval(() => conn.ws?.readyState === 1 && syncClock(), 30000);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; } if (conn.ws?.readyState !== 1 || (hiddenAt && Date.now() - hiddenAt > 2500)) again(); hiddenAt = 0; });
+  addEventListener('pageshow', e => { if (e.persisted) again(); });
+  addEventListener('online', () => { if (conn.ws?.readyState !== 1) again(); });
+  let n = 0;
+  setInterval(() => {
+    if (document.visibilityState === 'hidden') { conn.heard = Date.now(); return; }
+    if (Date.now() - conn.heard > 12000) return again();
+    if (conn.ws?.readyState === 1) { if (++n % 8 === 0) syncClock(); else ask(); }
+  }, 4000);
 }
-function syncClock() {
-  conn.best = null;
-  for (let i = 0; i < 6; i++) setTimeout(() => {
-    if (conn.ws?.readyState !== 1) return;
-    const id = 't' + Math.random(); conn.samples[id] = { t0: performance.now() };
-    conn.ws.send(JSON.stringify({ type: 'time', id }));
-  }, i * 120);
-}
-export function rpc(op, args = {}) {
+function ask() { if (conn.ws?.readyState !== 1) return; const id = 't' + Math.random(); conn.samples[id] = { t0: performance.now(), d0: Date.now() }; conn.ws.send(JSON.stringify({ type: 'time', id })); }
+function syncClock() { conn.best = null; for (let i = 0; i < 6; i++) setTimeout(ask, i * 120); }
+export async function rpc(op, args = {}) {
+  // a phone that is just reconnecting: wait a moment instead of losing the answer
+  if (conn.hello?.role === 'player') for (let i = 0; i < 80 && (conn.ws?.readyState !== 1 || conn.status !== 'online'); i++) await new Promise(r => setTimeout(r, 100));
   return new Promise((res, rej) => {
     if (conn.ws?.readyState !== 1) return rej(new Error('Not connected'));
     const id = ++conn.n; conn.pending.set(id, { res, rej });
     conn.ws.send(JSON.stringify({ type: 'rpc', id, op, args }));
     setTimeout(() => { if (conn.pending.has(id)) { conn.pending.delete(id); rej(new Error('Timed out')); } }, 15000);
   });
+}
+// Sends what is on the screen to the laptop all the time. If a call comes in or the time runs out, it still counts.
+export function useDraft(r, payload) {
+  const key = payload ? JSON.stringify(payload) : '', ref = useRef({ sent: '' }); ref.current.key = key; ref.current.id = r.id;
+  const push = () => { const R = ref.current, k = R.key; if (R.sent === k || conn.ws?.readyState !== 1) return; R.sent = k; rpc('draft', { roundId: R.id, ...(k ? JSON.parse(k) : { text: '' }) }).catch(() => { if (R.sent === k) R.sent = null; }); };
+  useEffect(() => { const t = setTimeout(push, 250); return () => clearTimeout(t); }, [key, r.id, conn.status]);
+  useEffect(() => { const f = () => { if (document.visibilityState === 'hidden') push(); }; document.addEventListener('visibilitychange', f); addEventListener('pagehide', push); return () => { document.removeEventListener('visibilitychange', f); removeEventListener('pagehide', push); }; }, []);
+}
+// Opens the keyboard by itself where the phone allows it; otherwise the first tap anywhere does it.
+export function useKeyboard(on) {
+  const el = useRef(null);
+  useEffect(() => {
+    if (!on) return; const go = () => el.current?.focus({ preventScroll: true }); go(); let y = 0;
+    const down = e => { y = e.touches?.[0]?.clientY || 0; }, up = e => { if (document.activeElement === el.current || e.target.closest?.('button,input,textarea,a,label') || Math.abs((e.changedTouches?.[0]?.clientY || 0) - y) > 12) return; go(); };
+    document.addEventListener('touchstart', down, { passive: true }); document.addEventListener('touchend', up); return () => { document.removeEventListener('touchstart', down); document.removeEventListener('touchend', up); };
+  }, [on]);
+  return el;
 }
 export function useGame() {
   const [, set] = useState(0);

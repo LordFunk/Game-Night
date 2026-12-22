@@ -1,0 +1,159 @@
+# scope (E = map of Europe, W = world map) | lat | lon | country | en | de | sv
+E|48.858|2.294|FR|the Eiffel Tower|der Eiffelturm|Eiffeltornet
+E|41.890|12.492|IT|the Colosseum|das Kolosseum|Colosseum
+E|41.404|2.174|ES|the Sagrada Família|die Sagrada Família|Sagrada Família
+E|51.179|-1.826|GB|Stonehenge|Stonehenge|Stonehenge
+E|47.558|10.750|DE|Neuschwanstein Castle|Schloss Neuschwanstein|slottet Neuschwanstein
+E|37.971|23.726|GR|the Acropolis|die Akropolis|Akropolis
+E|43.723|10.397|IT|the Leaning Tower of Pisa|der Schiefe Turm von Pisa|lutande tornet i Pisa
+E|40.749|14.485|IT|Pompeii|Pompeji|Pompeji
+E|37.751|14.994|IT|Mount Etna|der Ätna|Etna
+E|45.833|6.865|FR|Mont Blanc|der Mont Blanc|Mont Blanc
+E|45.977|7.658|CH|the Matterhorn|das Matterhorn|Matterhorn
+E|51.478|0.0|GB|Greenwich, home of the zero meridian|Greenwich, der Ort des Nullmeridians|Greenwich, nollmeridianens hem
+E|57.323|-4.424|GB|Loch Ness|Loch Ness|Loch Ness
+E|55.241|-6.512|GB|the Giant's Causeway|der Giant's Causeway|Giant's Causeway
+E|71.169|25.784|NO|the North Cape|das Nordkap|Nordkap
+E|36.140|-5.346|GI|Gibraltar|Gibraltar|Gibraltar
+E|64.147|-21.942|IS|Reykjavík|Reykjavík|Reykjavik
+E|59.329|18.069|SE|Stockholm|Stockholm|Stockholm
+E|57.709|11.975|SE|Gothenburg|Göteborg|Göteborg
+E|55.605|13.004|SE|Malmö|Malmö|Malmö
+E|67.856|20.225|SE|Kiruna|Kiruna|Kiruna
+E|57.638|18.296|SE|Visby|Visby|Visby
+E|62.391|17.307|SE|Sundsvall|Sundsvall|Sundsvall
+E|59.913|10.752|NO|Oslo|Oslo|Oslo
+E|60.392|5.322|NO|Bergen|Bergen|Bergen
+E|69.649|18.956|NO|Tromsø|Tromsø|Tromsø
+E|55.676|12.568|DK|Copenhagen|Kopenhagen|Köpenhamn
+E|55.735|9.126|DK|Legoland Billund|das Legoland Billund|Legoland i Billund
+E|60.170|24.938|FI|Helsinki|Helsinki|Helsingfors
+E|66.543|25.847|FI|Santa Claus Village|das Weihnachtsmanndorf|Jultomtens by
+E|59.437|24.753|EE|Tallinn|Tallinn|Tallinn
+E|56.950|24.105|LV|Riga|Riga|Riga
+E|54.687|25.280|LT|Vilnius|Vilnius|Vilnius
+E|52.520|13.405|DE|Berlin|Berlin|Berlin
+E|53.551|9.994|DE|Hamburg|Hamburg|Hamburg
+E|48.137|11.575|DE|Munich|München|München
+E|50.941|6.958|DE|Cologne Cathedral|der Kölner Dom|Kölnerdomen
+E|51.050|13.738|DE|Dresden|Dresden|Dresden
+E|48.775|9.183|DE|Stuttgart|Stuttgart|Stuttgart
+E|54.906|8.309|DE|the island of Sylt|die Insel Sylt|ön Sylt
+E|47.421|10.985|DE|the Zugspitze|die Zugspitze|Zugspitze
+E|51.507|-0.128|GB|London|London|London
+E|55.953|-3.188|GB|Edinburgh|Edinburgh|Edinburgh
+E|53.408|-2.992|GB|Liverpool|Liverpool|Liverpool
+E|53.350|-6.260|IE|Dublin|Dublin|Dublin
+E|52.368|4.904|NL|Amsterdam|Amsterdam|Amsterdam
+E|50.847|4.357|BE|Brussels|Brüssel|Bryssel
+E|49.611|6.130|LU|Luxembourg City|die Stadt Luxemburg|staden Luxemburg
+E|48.573|7.752|FR|Strasbourg|Straßburg|Strasbourg
+E|43.296|5.370|FR|Marseille|Marseille|Marseille
+E|44.838|-0.579|FR|Bordeaux|Bordeaux|Bordeaux
+E|43.738|7.425|MC|Monaco|Monaco|Monaco
+E|40.417|-3.704|ES|Madrid|Madrid|Madrid
+E|38.907|1.421|ES|Ibiza|Ibiza|Ibiza
+E|39.570|2.650|ES|Palma de Mallorca|Palma de Mallorca|Palma de Mallorca
+E|37.389|-5.984|ES|Seville|Sevilla|Sevilla
+E|38.722|-9.139|PT|Lisbon|Lissabon|Lissabon
+E|41.158|-8.629|PT|Porto|Porto|Porto
+E|45.464|9.190|IT|Milan|Mailand|Milano
+E|45.438|12.336|IT|Venice|Venedig|Venedig
+E|40.852|14.268|IT|Naples|Neapel|Neapel
+E|35.899|14.514|MT|Valletta, the capital of Malta|Valletta, die Hauptstadt von Malta|Valletta, Maltas huvudstad
+E|46.948|7.447|CH|Bern|Bern|Bern
+E|48.208|16.373|AT|Vienna|Wien|Wien
+E|47.269|11.404|AT|Innsbruck|Innsbruck|Innsbruck
+E|50.075|14.437|CZ|Prague|Prag|Prag
+E|47.498|19.040|HU|Budapest|Budapest|Budapest
+E|52.230|21.012|PL|Warsaw|Warschau|Warszawa
+E|50.065|19.945|PL|Kraków|Krakau|Krakow
+E|42.650|18.094|HR|Dubrovnik|Dubrovnik|Dubrovnik
+E|44.787|20.457|RS|Belgrade|Belgrad|Belgrad
+E|44.427|26.103|RO|Bucharest|Bukarest|Bukarest
+E|45.515|25.367|RO|Bran Castle, "Dracula's castle"|Schloss Bran, das „Dracula-Schloss“|slottet Bran, "Draculas slott"
+E|42.698|23.322|BG|Sofia|Sofia|Sofia
+E|41.328|19.818|AL|Tirana|Tirana|Tirana
+E|36.393|25.461|GR|Santorini|Santorin|Santorini
+E|35.339|25.144|GR|Heraklion on Crete|Heraklion auf Kreta|Heraklion på Kreta
+E|50.450|30.524|UA|Kyiv|Kyjiw (Kiew)|Kyiv
+E|51.389|30.099|UA|the Chernobyl power plant|das Kernkraftwerk Tschernobyl|kärnkraftverket i Tjernobyl
+E|41.009|28.980|TR|Istanbul|Istanbul|Istanbul
+W|29.979|31.134|EG|the pyramids of Giza|die Pyramiden von Gizeh|pyramiderna i Giza
+W|-13.163|-72.545|PE|Machu Picchu|Machu Picchu|Machu Picchu
+W|27.175|78.042|IN|the Taj Mahal|das Taj Mahal|Taj Mahal
+W|40.689|-74.045|US|the Statue of Liberty|die Freiheitsstatue|Frihetsgudinnan
+W|37.820|-122.478|US|the Golden Gate Bridge|die Golden Gate Bridge|Golden Gate-bron
+W|36.107|-112.113|US|the Grand Canyon|der Grand Canyon|Grand Canyon
+W|43.879|-103.459|US|Mount Rushmore|der Mount Rushmore|Mount Rushmore
+W|34.134|-118.322|US|the Hollywood Sign|das Hollywood-Schild|Hollywoodskylten
+W|36.115|-115.173|US|Las Vegas|Las Vegas|Las Vegas
+W|28.573|-80.649|US|the Kennedy Space Center|das Kennedy Space Center|Kennedy Space Center
+W|21.307|-157.858|US|Honolulu, Hawaii|Honolulu, Hawaii|Honolulu, Hawaii
+W|61.218|-149.900|US|Anchorage, Alaska|Anchorage, Alaska|Anchorage, Alaska
+W|41.878|-87.630|US|Chicago|Chicago|Chicago
+W|25.762|-80.192|US|Miami|Miami|Miami
+W|44.460|-110.828|US|Yellowstone's Old Faithful geyser|der Geysir Old Faithful im Yellowstone|gejsern Old Faithful i Yellowstone
+W|43.083|-79.074|CA|the Niagara Falls|die Niagarafälle|Niagarafallen
+W|49.283|-123.121|CA|Vancouver|Vancouver|Vancouver
+W|45.502|-73.567|CA|Montreal|Montreal|Montréal
+W|20.683|-88.568|MX|the Maya pyramid Chichén Itzá|die Maya-Pyramide Chichén Itzá|mayapyramiden Chichén Itzá
+W|19.433|-99.133|MX|Mexico City|Mexiko-Stadt|Mexico City
+W|23.113|-82.366|CU|Havana|Havanna|Havanna
+W|9.080|-79.680|PA|the Panama Canal|der Panamakanal|Panamakanalen
+W|-22.952|-43.210|BR|the Christ the Redeemer statue|die Christusstatue von Rio|Kristusstatyn i Rio
+W|-3.119|-60.022|BR|Manaus in the Amazon|Manaus am Amazonas|Manaus i Amazonas
+W|-25.695|-54.437|AR|the Iguazú Falls|die Iguazú-Wasserfälle|Iguazúfallen
+W|-34.604|-58.382|AR|Buenos Aires|Buenos Aires|Buenos Aires
+W|-54.802|-68.303|AR|Ushuaia, the "end of the world"|Ushuaia, das „Ende der Welt“|Ushuaia, "världens ände"
+W|-33.449|-70.669|CL|Santiago de Chile|Santiago de Chile|Santiago de Chile
+W|-27.113|-109.350|CL|Easter Island|die Osterinsel|Påskön
+W|-0.829|-90.982|EC|the Galápagos Islands|die Galápagos-Inseln|Galápagosöarna
+W|4.711|-74.072|CO|Bogotá|Bogotá|Bogotá
+W|64.176|-51.736|GL|Nuuk, the capital of Greenland|Nuuk, die Hauptstadt von Grönland|Nuuk, Grönlands huvudstad
+W|78.223|15.647|SJ|Longyearbyen on Svalbard|Longyearbyen auf Spitzbergen|Longyearbyen på Svalbard
+W|28.272|-16.642|ES|the volcano Teide on Tenerife|der Vulkan Teide auf Teneriffa|vulkanen Teide på Teneriffa
+W|32.650|-16.908|PT|Funchal on Madeira|Funchal auf Madeira|Funchal på Madeira
+W|31.629|-7.981|MA|Marrakesh|Marrakesch|Marrakech
+W|16.775|-3.009|ML|Timbuktu|Timbuktu|Timbuktu
+W|6.524|3.379|NG|Lagos|Lagos|Lagos
+W|-1.286|36.817|KE|Nairobi|Nairobi|Nairobi
+W|-3.067|37.355|TZ|Kilimanjaro|der Kilimandscharo|Kilimanjaro
+W|-6.165|39.202|TZ|Zanzibar|Sansibar|Zanzibar
+W|-17.924|25.857|ZW|the Victoria Falls|die Victoriafälle|Victoriafallen
+W|-33.925|18.424|ZA|Cape Town|Kapstadt|Kapstaden
+W|-18.879|47.508|MG|Antananarivo, the capital of Madagascar|Antananarivo, die Hauptstadt von Madagaskar|Antananarivo, Madagaskars huvudstad
+W|30.043|32.570|EG|the Suez Canal|der Suezkanal|Suezkanalen
+W|30.329|35.444|JO|the rock city of Petra|die Felsenstadt Petra|klippstaden Petra
+W|31.778|35.235|IL|Jerusalem|Jerusalem|Jerusalem
+W|21.423|39.826|SA|Mecca|Mekka|Mecka
+W|25.197|55.274|AE|the Burj Khalifa|der Burj Khalifa|Burj Khalifa
+W|35.690|51.389|IR|Tehran|Teheran|Teheran
+W|27.988|86.925|NP|Mount Everest|der Mount Everest|Mount Everest
+W|19.076|72.878|IN|Mumbai|Mumbai|Mumbai
+W|6.927|79.861|LK|Colombo|Colombo|Colombo
+W|4.175|73.509|MV|Malé on the Maldives|Malé auf den Malediven|Malé på Maldiverna
+W|13.756|100.502|TH|Bangkok|Bangkok|Bangkok
+W|7.952|98.338|TH|Phuket|Phuket|Phuket
+W|13.413|103.867|KH|the temple Angkor Wat|der Tempel Angkor Wat|templet Angkor Wat
+W|21.028|105.834|VN|Hanoi|Hanoi|Hanoi
+W|1.352|103.820|SG|Singapore|Singapur|Singapore
+W|-8.409|115.189|ID|Bali|Bali|Bali
+W|14.600|120.984|PH|Manila|Manila|Manila
+W|22.319|114.169|HK|Hong Kong|Hongkong|Hongkong
+W|40.432|116.570|CN|the Great Wall of China near Beijing|die Chinesische Mauer bei Peking|Kinesiska muren nära Peking
+W|31.230|121.474|CN|Shanghai|Shanghai|Shanghai
+W|37.567|126.978|KR|Seoul|Seoul|Seoul
+W|35.361|138.727|JP|Mount Fuji|der Fuji|berget Fuji
+W|34.386|132.455|JP|Hiroshima|Hiroshima|Hiroshima
+W|47.886|106.906|MN|Ulaanbaatar|Ulan Bator|Ulan Bator
+W|55.756|37.617|RU|Moscow|Moskau|Moskva
+W|43.115|131.886|RU|Vladivostok|Wladiwostok|Vladivostok
+W|-33.857|151.215|AU|the Sydney Opera House|die Oper von Sydney|operahuset i Sydney
+W|-25.345|131.036|AU|Uluru (Ayers Rock)|der Uluru (Ayers Rock)|Uluru (Ayers Rock)
+W|-31.953|115.857|AU|Perth|Perth|Perth
+W|-16.919|145.778|AU|Cairns at the Great Barrier Reef|Cairns am Great Barrier Reef|Cairns vid Stora barriärrevet
+W|-42.882|147.327|AU|Hobart on Tasmania|Hobart auf Tasmanien|Hobart på Tasmanien
+W|-36.849|174.763|NZ|Auckland|Auckland|Auckland
+W|-18.142|178.442|FJ|Suva, the capital of Fiji|Suva, die Hauptstadt von Fidschi|Suva, Fijis huvudstad
+W|-17.535|-149.569|PF|Papeete on Tahiti|Papeete auf Tahiti|Papeete på Tahiti

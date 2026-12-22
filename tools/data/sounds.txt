@@ -1,0 +1,53 @@
+# class or file | icon | en | de | sv | wrong answers (keys; own class names or words from the list below)
+Airplane|✈️|A plane|Ein Flugzeug|Ett flygplan|Vacuum cleaner,Thunderstorm,Helicopter,hairdryer
+Breathing|😮‍💨|Somebody breathing|Jemand atmet|Någon som andas|Wind,Snoring,Hand saw,balloonpump
+Brushing teeth|🪥|Brushing teeth|Zähneputzen|Tandborstning|Hand saw,sanding,sweeping,scratching
+Can opening|🥫|Opening a can|Eine Dose wird geöffnet|En burk som öppnas|spray,match,champagne,zip
+Car horn|🚗|A car horn|Eine Autohupe|En biltuta|trumpet,foghorn,Siren,doorbell
+Cat|🐱|A cat|Eine Katze|En katt|Crying baby,peacock,goat,Door - wood creaks
+Chainsaw|🪚|A chainsaw|Eine Kettensäge|En motorsåg|motorbike,mower,drill,Insects (flying)
+Chirping birds|🐦|Birds singing|Vogelgezwitscher|Fågelsång|squeakytoy,Crickets,monkeys,whistling
+Church bells|⛪|Church bells|Kirchenglocken|Kyrkklockor|xylophone,cowbells,Clock alarm,anvil
+Clapping|👏|People clapping|Applaus|Applåder|Rain,popcorn,horsegallop,frying
+Clock alarm|⏰|An alarm clock|Ein Wecker|En väckarklocka|truckback,microwave,phone,smoke
+Clock tick|🕰️|A ticking clock|Eine tickende Uhr|En tickande klocka|metronome,heels,Water drops,Mouse click
+Coughing|😷|Somebody coughing|Jemand hustet|Någon som hostar|barkingseal,Dog,Sneezing,Laughing
+Cow|🐄|A cow|Eine Kuh|En ko|foghorn,elephant,deer,tuba
+Crackling fire|🔥|A crackling fire|Ein knisterndes Feuer|En sprakande brasa|Rain,frying,bubblewrap,paper
+Crickets|🦗|Crickets|Grillen|Syrsor|sprinkler,rattlesnake,Chirping birds,phone
+Crow|🐦‍⬛|A crow|Eine Krähe|En kråka|Frog,duck,Door - wood creaks,goat
+Crying baby|👶|A crying baby|Ein weinendes Baby|En gråtande bebis|Cat,goat,peacock,Siren
+Dog|🐶|A dog|Ein Hund|En hund|barkingseal,Coughing,wolf,Door knock
+Door - wood creaks|🚪|A creaking door|Eine knarrende Tür|En knarrande dörr|Frog,whale,rockingchair,violin
+Door knock|✊|Knocking on a door|Klopfen an der Tür|En knackning på dörren|woodpecker,hammer,Footsteps,bouncingball
+Drinking - sipping|🥤|Somebody drinking|Jemand trinkt|Någon som dricker|drain,catmilk,dive,Pouring water
+Engine|🚙|A car engine|Ein Automotor|En bilmotor|Washing machine,mower,Helicopter,Snoring
+Fireworks|🎆|Fireworks|Feuerwerk|Fyrverkerier|Thunderstorm,popcorn,drums,bubblewrap
+Footsteps|👣|Footsteps|Schritte|Fotsteg|chewing,Door knock,horsegallop,shoveling
+Glass breaking|🪟|Breaking glass|Zerbrechendes Glas|Glas som går sönder|cutlery,icecubes,windchime,coins
+Hand saw|🪵|A hand saw|Eine Handsäge|En handsåg|Snoring,Brushing teeth,sanding,donkey
+Helicopter|🚁|A helicopter|Ein Hubschrauber|En helikopter|Washing machine,machinedrill,Train,Engine
+Hen|🐔|Chickens|Hühner|Höns|duck,turkey,Frog,Laughing
+Insects (flying)|🪰|A buzzing fly|Eine summende Fliege|En surrande fluga|razor,mosquito,racecar,toothbrushelectric
+Keyboard typing|⌨️|Typing on a keyboard|Tippen auf der Tastatur|Någon som skriver på tangentbord|Rain,horsegallop,knitting,dice
+Laughing|😂|Somebody laughing|Jemand lacht|Någon som skrattar|monkeys,hyena,Crying baby,Coughing
+Mouse click|🖱️|A mouse click|Ein Mausklick|Ett musklick|pen,lightswitch,Clock tick,stapler
+Pig|🐷|A pig|Ein Schwein|En gris|Snoring,camel,bear,burpx
+Pouring water|🫗|Pouring water|Wasser wird eingegossen|Vatten som hälls upp|Toilet flush,pee,stream,Drinking - sipping
+Rain|🌧️|Rain|Regen|Regn|frying,Clapping,shower,Crackling fire
+Rooster|🐓|A rooster|Ein Hahn|En tupp|donkey,peacock,monkeys,Crying baby
+Sea waves|🌊|Waves at the beach|Wellen am Strand|Vågor på stranden|motorway,Wind,Breathing,Rain
+Sheep|🐑|Sheep|Schafe|Får|goat,Cow,camel,donkey
+Siren|🚨|A siren|Eine Sirene|En siren|wolf,Clock alarm,theremin,Crying baby
+Sneezing|🤧|A sneeze|Ein Nieser|En nysning|karate,Coughing,spray,champagne
+Snoring|😴|Somebody snoring|Jemand schnarcht|Någon som snarkar|Pig,Hand saw,bear,Engine
+Thunderstorm|⛈️|Thunder|Donner|Åska|Airplane,bowling,Fireworks,rocket
+Toilet flush|🚽|A flushing toilet|Eine Klospülung|En toalett som spolas|waterfall,carwash,Washing machine,drain
+Train|🚆|A train|Ein Zug|Ett tåg|rollercoaster,Washing machine,tram,sewing
+Vacuum cleaner|🧹|A vacuum cleaner|Ein Staubsauger|En dammsugare|hairdryer,Airplane,carwash,mixer
+Washing machine|🧺|A washing machine|Eine Waschmaschine|En tvättmaskin|Train,cementmixer,Engine,boat
+Water drops|💧|Dripping water|Tropfendes Wasser|Droppande vatten|Clock tick,tongue,xylophone,bubbles
+file:burp|🍺|A burp|Ein Rülpser|En rap|Frog,Pig,bear,drain
+file:squeakfart|💨|A fart|Ein Furz|En fis|balloonsqueak,duck,trumpet,Door - wood creaks
+file:slide|🎢|A slide whistle|Eine Kolbenflöte|En glidvissla|theremin,kettle,Siren,peacock
+file:trombone|🎺|A trombone|Eine Posaune|En trombon|elephant,foghorn,didgeridoo,tuba

@@ -1,0 +1,172 @@
+# set | icon | en question | de | sv | unit en | de | sv | decimals ; then lines: emoji | en | de | sv | value
+#SET speed|🏃|Top speed: is it faster?|Höchstgeschwindigkeit: Ist es schneller?|Toppfart: är det snabbare?|km/h|km/h|km/h
+🐆|Cheetah|Gepard|Gepard|110
+🦁|Lion|Löwe|Lejon|80
+🐎|Racehorse|Rennpferd|Kapplöpningshäst|70
+🐕|Greyhound|Windhund|Vinthund|65
+🦒|Giraffe|Giraffe|Giraff|55
+🏃|Usain Bolt|Usain Bolt|Usain Bolt|44
+🐈|House cat|Hauskatze|Huskatt|48
+🐘|Elephant|Elefant|Elefant|40
+🐓|Chicken|Huhn|Höna|14
+🐀|Rat|Ratte|Råtta|12
+🐢|Giant tortoise|Riesenschildkröte|Jättesköldpadda|0.3
+🐌|Snail|Schnecke|Snigel|0.01
+🐿️|Squirrel|Eichhörnchen|Ekorre|20
+🐖|Pig|Schwein|Gris|17
+🦘|Kangaroo|Känguru|Känguru|60
+🐪|Camel|Kamel|Kamel|65
+🐻|Brown bear|Braunbär|Brunbjörn|50
+🦅|Diving peregrine falcon|Wanderfalke im Sturzflug|Dykande pilgrimsfalk|320
+🐧|Swimming gentoo penguin|Schwimmender Eselspinguin|Simmande åsnepingvin|36
+🚴|Tour de France rider (average)|Tour-de-France-Fahrer (im Schnitt)|Tour de France-cyklist (i snitt)|42
+#SET weight|⚖️|Weight: is it heavier?|Gewicht: Ist es schwerer?|Vikt: är den tyngre?|kg|kg|kg
+🐘|African elephant|Afrikanischer Elefant|Afrikansk elefant|6000
+🐋|Blue whale|Blauwal|Blåval|140000
+🦛|Hippo|Nilpferd|Flodhäst|1500
+🦏|White rhino|Breitmaulnashorn|Vit noshörning|2300
+🦒|Giraffe|Giraffe|Giraff|1100
+🐄|Dairy cow|Milchkuh|Mjölkko|650
+🐻‍❄️|Polar bear|Eisbär|Isbjörn|450
+🐅|Tiger|Tiger|Tiger|200
+🐼|Giant panda|Großer Panda|Jättepanda|100
+🐺|Wolf|Wolf|Varg|40
+🦊|Fox|Fuchs|Räv|6
+🐱|House cat|Hauskatze|Huskatt|4
+🐇|Wild rabbit|Wildkaninchen|Vildkanin|1.5
+🐹|Golden hamster|Goldhamster|Guldhamster|0.12
+🐭|House mouse|Hausmaus|Husmus|0.02
+🦔|Hedgehog|Igel|Igelkott|0.8
+🦢|Mute swan|Höckerschwan|Knölsvan|11
+🐓|Chicken|Huhn|Höna|2.5
+🐊|Saltwater crocodile|Salzwasserkrokodil|Saltvattenskrokodil|700
+🦌|Moose|Elch|Älg|380
+🚗|VW Golf|VW Golf|VW Golf|1300
+🎹|Grand piano|Konzertflügel|Konsertflygel|480
+#SET life|🎂|Life span: does it live longer?|Lebenserwartung: Lebt es länger?|Livslängd: lever det längre?|years|Jahre|år
+🐢|Giant tortoise|Riesenschildkröte|Jättesköldpadda|150
+🐋|Bowhead whale|Grönlandwal|Grönlandsval|200
+🐘|Elephant|Elefant|Elefant|65
+🦜|Macaw|Ara (Papagei)|Ara (papegoja)|50
+🐎|Horse|Pferd|Häst|28
+🐱|Cat|Katze|Katt|15
+🐶|Dog|Hund|Hund|12
+🐇|Pet rabbit|Kaninchen|Kanin|9
+🐹|Hamster|Hamster|Hamster|2.5
+🐭|Mouse|Maus|Mus|2
+🐝|Queen bee|Bienenkönigin|Bidrottning|4
+🦋|Swallowtail butterfly (adult)|Schwalbenschwanz (Falter)|Makaonfjäril (vuxen)|0.08
+🐄|Cow|Kuh|Ko|20
+🦁|Lion|Löwe|Lejon|14
+🦈|Greenland shark|Grönlandhai|Håkäring|270
+🐺|Wolf in the wild|Wolf in freier Wildbahn|Vild varg|7
+🦔|Hedgehog|Igel|Igelkott|5
+🦍|Gorilla|Gorilla|Gorilla|40
+#SET cal|🍔|Calories per 100 g: does it have more?|Kalorien pro 100 g: Hat es mehr?|Kalorier per 100 g: har det mer?|kcal|kcal|kcal
+🥒|Cucumber|Gurke|Gurka|15
+🍎|Apple|Apfel|Äpple|52
+🍌|Banana|Banane|Banan|89
+🍟|French fries|Pommes frites|Pommes frites|310
+🍫|Milk chocolate|Milchschokolade|Mjölkchoklad|535
+🧈|Butter|Butter|Smör|720
+🥑|Avocado|Avocado|Avokado|160
+🍕|Pizza Margherita|Pizza Margherita|Pizza Margherita|250
+🥕|Carrot|Karotte|Morot|40
+🥚|Boiled egg|Gekochtes Ei|Kokt ägg|150
+🍞|White bread|Weißbrot|Vitt bröd|265
+🧀|Gouda cheese|Gouda|Goudaost|360
+🥜|Peanuts|Erdnüsse|Jordnötter|580
+🍓|Strawberries|Erdbeeren|Jordgubbar|33
+🍿|Popcorn (salted)|Popcorn (gesalzen)|Popcorn (saltade)|480
+🍯|Honey|Honig|Honung|305
+🥛|Whole milk|Vollmilch|Standardmjölk|64
+🍝|Cooked pasta|Gekochte Nudeln|Kokt pasta|155
+🥔|Boiled potatoes|Gekochte Kartoffeln|Kokt potatis|76
+🫒|Olive oil|Olivenöl|Olivolja|880
+#SET sugar|🍬|Sugar per 100 g: does it have more?|Zucker pro 100 g: Hat es mehr?|Socker per 100 g: har det mer?|g|g|g
+🥤|Cola|Cola|Cola|10.6
+🍅|Ketchup|Ketchup|Ketchup|22
+🐻|Gummy bears|Gummibärchen|Gummibjörnar|46
+🍫|Nutella|Nutella|Nutella|56
+🍌|Banana|Banane|Banan|12
+🍇|Grapes|Weintrauben|Vindruvor|15.5
+🥛|Milk|Milch|Mjölk|4.8
+🍯|Honey|Honig|Honung|80
+🥕|Carrot|Karotte|Morot|6.5
+🍋|Lemon|Zitrone|Citron|2.5
+🍨|Vanilla ice cream|Vanilleeis|Vaniljglass|21
+🍪|Oreo cookies|Oreo-Kekse|Oreokakor|38
+🍓|Strawberry jam|Erdbeermarmelade|Jordgubbssylt|50
+🍞|White bread|Weißbrot|Vitt bröd|3.5
+🍓|Strawberries|Erdbeeren|Jordgubbar|5.3
+🥫|Baked beans|Baked Beans|Vita bönor i tomatsås|4.5
+🌴|Dried dates|Getrocknete Datteln|Torkade dadlar|64
+🍫|Dark chocolate (70 %)|Zartbitterschokolade (70 %)|Mörk choklad (70 %)|29
+#SET build|🏙️|Height: is it taller?|Höhe: Ist es höher?|Höjd: är det högre?|m|m|m
+🗼|Eiffel Tower|Eiffelturm|Eiffeltornet|330
+🏙️|Burj Khalifa (Dubai)|Burj Khalifa (Dubai)|Burj Khalifa (Dubai)|828
+🗽|Statue of Liberty (with base)|Freiheitsstatue (mit Sockel)|Frihetsgudinnan (med sockel)|93
+🏢|Empire State Building (with antenna)|Empire State Building (mit Antenne)|Empire State Building (med antenn)|443
+⛪|Cologne Cathedral|Kölner Dom|Kölnerdomen|157
+📺|Berlin TV Tower|Berliner Fernsehturm|Berlins tv-torn|368
+🌀|Turning Torso (Malmö)|Turning Torso (Malmö)|Turning Torso (Malmö)|190
+🐪|Great Pyramid of Giza|Cheops-Pyramide|Cheopspyramiden|139
+🕰️|Big Ben (London)|Big Ben (London)|Big Ben (London)|96
+🎡|London Eye|London Eye|London Eye|135
+🏛️|Colosseum (Rome)|Kolosseum (Rom)|Colosseum (Rom)|48
+🗼|Leaning Tower of Pisa|Schiefer Turm von Pisa|Lutande tornet i Pisa|56
+🏛️|Brandenburg Gate|Brandenburger Tor|Brandenburger Tor|26
+📡|Kaknäs Tower (Stockholm)|Kaknästurm (Stockholm)|Kaknästornet (Stockholm)|155
+✝️|Christ the Redeemer (with base)|Christusstatue in Rio (mit Sockel)|Kristusstatyn i Rio (med sockel)|38
+🏙️|Shanghai Tower|Shanghai Tower|Shanghai Tower|632
+🌉|Golden Gate Bridge (towers)|Golden Gate Bridge (Pfeiler)|Golden Gate-bron (torn)|227
+#SET mount|⛰️|Height: is it higher?|Höhe: Ist er höher?|Höjd: är det högre?|m|m|m
+🏔️|Mount Everest|Mount Everest|Mount Everest|8849
+⛰️|Kilimanjaro|Kilimandscharo|Kilimanjaro|5895
+🏔️|Mont Blanc|Mont Blanc|Mont Blanc|4806
+🌋|Mount Fuji|Fuji|Fuji|3776
+⛰️|Zugspitze|Zugspitze|Zugspitze|2962
+⛰️|Kebnekaise|Kebnekaise|Kebnekaise|2096
+⛰️|Galdhøpiggen (Norway)|Galdhøpiggen (Norwegen)|Galdhøpiggen (Norge)|2469
+🌋|Mount Etna|Ätna|Etna|3400
+🌋|Vesuvius|Vesuv|Vesuvius|1281
+⛰️|Ben Nevis (Scotland)|Ben Nevis (Schottland)|Ben Nevis (Skottland)|1345
+⛰️|Brocken (Harz)|Brocken (Harz)|Brocken (Harz)|1141
+🌋|Teide (Tenerife)|Teide (Teneriffa)|Teide (Teneriffa)|3715
+🏔️|Denali (Alaska)|Denali (Alaska)|Denali (Alaska)|6190
+🏔️|Aconcagua (Argentina)|Aconcagua (Argentinien)|Aconcagua (Argentina)|6961
+⛰️|Table Mountain (Cape Town)|Tafelberg (Kapstadt)|Taffelberget (Kapstaden)|1086
+🏔️|Matterhorn|Matterhorn|Matterhorn|4478
+⛰️|Åreskutan|Åreskutan|Åreskutan|1420
+🪨|Uluru (Australia, above sea level)|Uluru (Australien, über dem Meer)|Uluru (Australien, över havet)|863
+#SET planet|🪐|Diameter: is it bigger?|Durchmesser: Ist er größer?|Diameter: är den större?|km|km|km
+☀️|The Sun|Die Sonne|Solen|1391000
+🌍|Earth|Die Erde|Jorden|12742
+🌕|The Moon|Der Mond|Månen|3475
+🔴|Mars|Mars|Mars|6779
+🟠|Jupiter|Jupiter|Jupiter|139820
+🪐|Saturn|Saturn|Saturnus|116460
+🔵|Neptune|Neptun|Neptunus|49244
+🟡|Venus|Venus|Venus|12104
+⚫|Mercury|Merkur|Merkurius|4879
+❄️|Pluto|Pluto|Pluto|2377
+🌑|Jupiter's moon Ganymede|Jupiters Mond Ganymed|Jupiters måne Ganymedes|5268
+#SET river|🌊|Length: is it longer?|Länge: Ist er länger?|Längd: är den längre?|km|km|km
+🌊|The Nile|Der Nil|Nilen|6650
+🌊|The Danube|Die Donau|Donau|2850
+🌊|The Rhine|Der Rhein|Rhen|1230
+🌊|The Elbe|Die Elbe|Elbe|1094
+🌊|The Mississippi|Der Mississippi|Mississippi|3770
+🌊|The Volga|Die Wolga|Volga|3530
+🌊|The Thames|Die Themse|Themsen|346
+🌊|The Seine|Die Seine|Seine|777
+🌊|The Yangtze (China)|Der Jangtse (China)|Yangtze (Kina)|6300
+🌊|The Göta älv and Klarälven|Göta älv und Klarälven|Göta älv–Klarälven|720
+🌊|The Dalälven|Der Dalälven|Dalälven|542
+🌊|The Main|Der Main|Main|527
+🌊|The Po (Italy)|Der Po (Italien)|Po (Italien)|652
+🌊|The Congo|Der Kongo|Kongofloden|4700
+🌊|The Indus|Der Indus|Indus|3180
+🌊|The Colorado River|Der Colorado|Coloradofloden|2330
+🛣️|The A7 motorway (Germany)|Die Autobahn A7 (Deutschland)|Motorvägen A7 (Tyskland)|963
+🛣️|The E4 in Sweden|Die E4 in Schweden|E4 genom Sverige|1590

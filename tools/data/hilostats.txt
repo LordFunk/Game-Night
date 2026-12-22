@@ -1,0 +1,17 @@
+# indicator | icon | en | de | sv | unit en | de | sv | decimals
+sp_pop_totl|👥|Inhabitants: does it have more?|Einwohner: Hat es mehr?|Invånare: har det fler?||||0
+ag_srf_totl_k2|📐|Area: is it bigger?|Fläche: Ist es größer?|Yta: är det större?|km²|km²|km²|0
+en_pop_dnst|🏘️|People per km²: does it have more?|Menschen pro km²: Hat es mehr?|Människor per km²: har det fler?|per km²|pro km²|per km²|0
+sp_dyn_le00_in|🎂|Life expectancy: do people get older?|Lebenserwartung: Werden die Menschen älter?|Livslängd: blir folk äldre?|years|Jahre|år|1
+sh_alc_pcap_li|🍺|Alcohol per adult and year: do they drink more?|Alkohol pro Erwachsenem und Jahr: Trinken sie mehr?|Alkohol per vuxen och år: dricker de mer?|litres of pure alcohol|Liter reiner Alkohol|liter ren alkohol|1
+ag_lnd_prcp_mm|🌧️|Rain per year: does it get more?|Regen pro Jahr: Fällt mehr?|Regn per år: får det mer?|mm|mm|mm|0
+ag_lnd_frst_zs|🌲|Forest: is more of the country covered?|Wald: Ist mehr vom Land bedeckt?|Skog: är mer av landet täckt?|%|%|%|0
+sh_prv_smok|🚬|Smokers among adults: are there more?|Raucher unter Erwachsenen: Gibt es mehr?|Rökare bland vuxna: finns det fler?|%|%|%|0
+en_ghg_co2_pc_ce_ar5|🏭|CO₂ per person and year: is it more?|CO₂ pro Person und Jahr: Ist es mehr?|CO₂ per person och år: är det mer?|tonnes|Tonnen|ton|1
+sg_gen_parl_zs|🏛️|Women in parliament: are there more?|Frauen im Parlament: Gibt es mehr?|Kvinnor i parlamentet: finns det fler?|%|%|%|0
+sp_dyn_tfrt_in|👶|Children per woman: are there more?|Kinder pro Frau: Sind es mehr?|Barn per kvinna: är det fler?||||2
+ny_gdp_pcap_cd|💰|Economic output per person: is it more?|Wirtschaftsleistung pro Kopf: Ist sie höher?|BNP per person: är den högre?|US dollars|US-Dollar|US-dollar|0
+eg_use_elec_kh_pc|⚡|Electricity per person and year: do they use more?|Strom pro Person und Jahr: Verbrauchen sie mehr?|El per person och år: använder de mer?|kWh|kWh|kWh|0
+ms_mil_totl_p1|🪖|Soldiers: does it have more?|Soldaten: Hat es mehr?|Soldater: har det fler?||||0
+sp_pop_65up_to_zs|👵|People over 65: is the share bigger?|Menschen über 65: Ist der Anteil größer?|Personer över 65: är andelen större?|%|%|%|0
+is_rrs_totl_km|🚆|Railway lines: does it have more?|Schienennetz: Hat es mehr?|Järnväg: har det mer?|km|km|km|0

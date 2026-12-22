@@ -1,0 +1,194 @@
+artichoke|Artichoke|Artischocke|Kronärtskocka
+astronaut|Astronaut|Astronaut|Astronaut
+ballerina|Ballerina|Ballerina|Ballerina
+balloon1|Balloon|Luftballon|Ballong
+balloons|Balloons|Luftballons|Ballonger
+barcode|Barcode|Strichcode|Streckkod
+beachball|Beach ball|Wasserball|Badboll
+bed|Bed|Bett|Säng
+beehive|Beehive|Bienenstock|Bikupa
+belt|Belt|Gürtel|Bälte
+bin|Dustbin|Mülleimer|Soptunna
+bird|Bird|Vogel|Fågel
+birdhouse|Birdhouse|Vogelhaus|Fågelholk
+boat|Boat|Boot|Båt
+book|Book|Buch|Bok
+bookshelf|Bookshelf|Bücherregal|Bokhylla
+boomerang|Boomerang|Bumerang|Bumerang
+bottle|Bottle|Flasche|Flaska
+bow|Bow|Schleife|Rosett
+bowl|Bowl|Schüssel|Skål
+bridge|Bridge|Brücke|Bro
+brush|Hairbrush|Haarbürste|Hårborste
+bubbles|Bubbles|Seifenblasen|Såpbubblor
+bucket|Bucket|Eimer|Hink
+bush|Bush|Busch|Buske
+button|Button|Knopf|Knapp
+cairn|Pile of stones|Steinhaufen|Stenhög
+calendar|Calendar|Kalender|Kalender
+canoe|Canoe|Kanu|Kanot
+car|Car|Auto|Bil
+caravan|Caravan|Wohnwagen|Husvagn
+caterpillar|Caterpillar|Raupe|Larv
+cheese|Cheese|Käse|Ost
+cherry|Cherries|Kirschen|Körsbär
+chesspiece|Chess piece|Schachfigur|Schackpjäs
+chicken|Chicken|Huhn|Höna
+cinnamon|Cinnamon bun|Zimtschnecke|Kanelbulle
+clock|Clock|Uhr|Klocka
+cloud|Cloud|Wolke|Moln
+coffeemachine|Coffee machine|Kaffeemaschine|Kaffebryggare
+comb|Comb|Kamm|Kam
+comet|Comet|Komet|Komet
+cookingpot|Cooking pot|Kochtopf|Kastrull
+crack|Crack in the wall|Riss in der Wand|Spricka i väggen
+crayon|Crayon|Wachsmalstift|Krita
+cross|Cross|Kreuz|Kors
+cupcake|Cupcake|Cupcake|Cupcake
+deer|Deer|Reh|Rådjur
+dinosaur|Dinosaur|Dinosaurier|Dinosaurie
+divingmask|Diving mask|Taucherbrille|Cyklop
+domino|Domino|Dominostein|Dominobricka
+donkey|Donkey|Esel|Åsna
+drone|Drone|Drohne|Drönare
+dumbbell|Dumbbell|Hantel|Hantel
+eggs|Eggs|Eier|Ägg
+eye|Eye|Auge|Öga
+factory|Factory|Fabrik|Fabrik
+fairy|Fairy|Fee|Älva
+fan|Fan|Ventilator|Fläkt
+fence|Fence|Zaun|Staket
+firework|Firework|Feuerwerk|Fyrverkeri
+flag|Flag|Fahne|Flagga
+fly|Fly|Fliege|Fluga
+flyswatter|Fly swatter|Fliegenklatsche|Flugsmälla
+footprint|Footprint|Fußabdruck|Fotspår
+fork|Fork|Gabel|Gaffel
+fountain|Fountain|Springbrunnen|Fontän
+fox|Fox|Fuchs|Räv
+friedegg|Fried egg|Spiegelei|Stekt ägg
+ghost|Ghost|Gespenst|Spöke
+gingerbread|Gingerbread man|Lebkuchenmann|Pepparkaksgubbe
+globe|Globe|Globus|Jordglob
+gravestone|Gravestone|Grabstein|Gravsten
+handbag|Handbag|Handtasche|Handväska
+handcuffs|Handcuffs|Handschellen|Handbojor
+hatx|Party hat|Partyhut|Partyhatt
+heart|Heart|Herz|Hjärta
+helmet|Helmet|Helm|Hjälm
+hook|Hook|Haken|Krok
+horseshoe|Horseshoe|Hufeisen|Hästsko
+hotpepper|Chilli|Chili|Chili
+iceskate|Ice skate|Schlittschuh|Skridsko
+iron|Iron|Bügeleisen|Strykjärn
+jellyfish|Jellyfish|Qualle|Manet
+kite|Kite|Papierdrachen|Pappersdrake
+koala|Koala|Koala|Koala
+ladybird|Ladybird|Marienkäfer|Nyckelpiga
+lampx|Lamp|Lampe|Lampa
+leaf|Leaf|Blatt|Löv
+lettert|The letter T|Der Buchstabe T|Bokstaven T
+letterx|The letter X|Der Buchstabe X|Bokstaven X
+letterz|The letter Z|Der Buchstabe Z|Bokstaven Z
+lifebuoy|Lifebuoy|Rettungsring|Livboj
+loudspeaker|Loudspeaker|Lautsprecher|Högtalare
+magnet|Magnet|Magnet|Magnet
+magnifier|Magnifying glass|Lupe|Förstoringsglas
+mailbox|Letterbox|Briefkasten|Brevlåda
+mask|Mask|Maske|Mask
+match|Match|Streichholz|Tändsticka
+mixer2|Kitchen mixer|Küchenmaschine|Köksmaskin
+moon|Moon|Mond|Måne
+moth|Moth|Motte|Mal
+mountainpic|Mountains|Berge|Berg
+mouse|Mouse|Maus|Mus
+number2|The number 2|Die Zahl 2|Siffran 2
+oilrig|Oil rig|Bohrinsel|Oljeplattform
+padlock|Padlock|Vorhängeschloss|Hänglås
+paintbrush|Paintbrush|Pinsel|Pensel
+peanut2|Peanut|Erdnuss|Jordnöt
+pear|Pear|Birne|Päron
+pen|Pen|Kugelschreiber|Kulspetspenna
+pencil|Pencil|Bleistift|Blyertspenna
+peppermill|Pepper mill|Pfeffermühle|Pepparkvarn
+phonebox|Phone box|Telefonzelle|Telefonkiosk
+pill|Pill|Tablette|Tablett
+pinecone|Pine cone|Tannenzapfen|Kotte
+pipe|Pipe|Pfeife|Pipa
+pitchfork|Pitchfork|Mistgabel|Högaffel
+pizzabox|Pizza box|Pizzakarton|Pizzakartong
+planet|Planet|Planet|Planet
+plant|Potted plant|Topfpflanze|Krukväxt
+plaster|Plaster|Pflaster|Plåster
+pliers|Pliers|Zange|Tång
+poodle|Poodle|Pudel|Pudel
+pot|Flowerpot|Blumentopf|Blomkruka
+pumpkin|Pumpkin|Kürbis|Pumpa
+pylon|Power pylon|Strommast|Elstolpe
+pyramid|Pyramid|Pyramide|Pyramid
+radio|Radio|Radio|Radio
+railway|Railway tracks|Bahngleise|Järnvägsspår
+rake|Rake|Rechen|Kratta
+record|Record|Schallplatte|Vinylskiva
+remote|Remote control|Fernbedienung|Fjärrkontroll
+river|River|Fluss|Flod
+robot|Robot|Roboter|Robot
+rocket|Rocket|Rakete|Raket
+rolls|Kitchen rolls|Küchenrollen|Hushållsrullar
+rope|Rope|Seil|Rep
+russiandoll|Russian doll|Matroschka|Rysk docka
+saw|Saw|Säge|Såg
+scales|Kitchen scales|Küchenwaage|Köksvåg
+scarecrow|Scarecrow|Vogelscheuche|Fågelskrämma
+school|School|Schule|Skola
+screwdriver|Screwdriver|Schraubenzieher|Skruvmejsel
+scribble|Scribble|Gekritzel|Klotter
+seahorse|Seahorse|Seepferdchen|Sjöhäst
+shield|Shield|Schild|Sköld
+shower|Shower|Dusche|Dusch
+showerhead|Shower head|Duschkopf|Duschmunstycke
+signpost|Signpost|Wegweiser|Vägvisare
+sink|Sink|Waschbecken|Handfat
+sleigh|Sleigh|Schlitten|Släde
+smile|Smile|Lächeln|Leende
+sock|Sock|Socke|Strumpa
+socket|Power socket|Steckdose|Eluttag
+soup|Bowl of soup|Teller Suppe|Tallrik soppa
+spanner|Spanner|Schraubenschlüssel|Skiftnyckel
+spoon|Spoon|Löffel|Sked
+squirrel|Squirrel|Eichhörnchen|Ekorre
+stairs|Stairs|Treppe|Trappa
+surfboard|Surfboard|Surfbrett|Surfbräda
+sweet|Sweet|Bonbon|Karamell
+swimmer|Swimmer|Schwimmer|Simmare
+table|Table|Tisch|Bord
+taco|Taco|Taco|Taco
+tap|Water tap|Wasserhahn|Vattenkran
+tapir|Anteater|Ameisenbär|Myrslok
+tennisball|Tennis ball|Tennisball|Tennisboll
+tiger|Tiger|Tiger|Tiger
+toaster|Toaster|Toaster|Brödrost
+toiletpaper|Toilet paper|Klopapier|Toalettpapper
+tooth|Tooth|Zahn|Tand
+torch2|Olympic torch|Olympische Fackel|Olympisk fackla
+tree|Tree|Baum|Träd
+treex|Tree|Baum|Träd
+truck|Lorry|Lastwagen|Lastbil
+trumpet2|Trumpet|Trompete|Trumpet
+tulip|Tulip|Tulpe|Tulpan
+tunnel|Tunnel|Tunnel|Tunnel
+typewriter|Typewriter|Schreibmaschine|Skrivmaskin
+tyre|Tyre|Reifen|Däck
+vacuum|Vacuum cleaner|Staubsauger|Dammsugare
+vampire|Vampire|Vampir|Vampyr
+vase|Vase|Vase|Vas
+virus|Virus|Virus|Virus
+volcano|Volcano|Vulkan|Vulkan
+waffle|Waffle|Waffel|Våffla
+washingmachine|Washing machine|Waschmaschine|Tvättmaskin
+wave|Wave|Welle|Våg
+wheel|Wheel|Rad|Hjul
+wheelchair|Wheelchair|Rollstuhl|Rullstol
+wifi|Wi-Fi symbol|WLAN-Symbol|Wifi-symbol
+window|Window|Fenster|Fönster
+windsurfer|Windsurfer|Windsurfer|Vindsurfare

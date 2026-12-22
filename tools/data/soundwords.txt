@@ -1,0 +1,97 @@
+Wind|The wind|Der Wind|Vinden
+Frog|A frog|Ein Frosch|En groda
+hairdryer|A hairdryer|Ein Föhn|En hårtork
+balloonpump|Pumping up a balloon|Ein Ballon wird aufgepumpt|Någon som pumpar en ballong
+sanding|Sandpaper on wood|Schleifpapier auf Holz|Sandpapper mot trä
+sweeping|Sweeping the floor|Jemand fegt den Boden|Någon som sopar golvet
+scratching|A dog scratching itself|Ein Hund kratzt sich|En hund som kliar sig
+spray|A spray can|Eine Sprühdose|En sprejburk
+match|Lighting a match|Ein Streichholz wird angezündet|En tändsticka som tänds
+champagne|A champagne cork|Ein Sektkorken|En champagnekork
+zip|A zip|Ein Reißverschluss|En dragkedja
+trumpet|A trumpet|Eine Trompete|En trumpet
+foghorn|A ship's horn|Ein Schiffshorn|Ett fartygshorn
+doorbell|A doorbell|Eine Türklingel|En dörrklocka
+peacock|A peacock|Ein Pfau|En påfågel
+goat|A goat|Eine Ziege|En get
+motorbike|A motorbike|Ein Motorrad|En motorcykel
+mower|A lawnmower|Ein Rasenmäher|En gräsklippare
+drill|A dentist's drill|Ein Zahnarztbohrer|En tandläkarborr
+squeakytoy|A squeaky toy|Ein Quietschtier|En pipleksak
+monkeys|Monkeys|Affen|Apor
+whistling|Somebody whistling|Jemand pfeift|Någon som visslar
+xylophone|A xylophone|Ein Xylofon|En xylofon
+cowbells|Cowbells|Kuhglocken|Koskällor
+anvil|A blacksmith|Ein Schmied|En smed
+popcorn|Popcorn popping|Popcorn in der Pfanne|Popcorn som poppas
+horsegallop|A galloping horse|Ein galoppierendes Pferd|En galopperande häst
+frying|Bacon frying in a pan|Speck in der Pfanne|Bacon som steks
+truckback|A truck reversing|Ein Lkw beim Rückwärtsfahren|En lastbil som backar
+microwave|A microwave|Eine Mikrowelle|En mikrovågsugn
+phone|A phone ringing|Ein klingelndes Telefon|En telefon som ringer
+smoke|A smoke alarm|Ein Rauchmelder|En brandvarnare
+metronome|A metronome|Ein Metronom|En metronom
+heels|High heels|Stöckelschuhe|Högklackade skor
+barkingseal|A seal|Ein Seehund|En säl
+elephant|An elephant|Ein Elefant|En elefant
+deer|A deer|Ein Hirsch|En hjort
+tuba|A tuba|Eine Tuba|En tuba
+bubblewrap|Bubble wrap|Luftpolsterfolie|Bubbelplast
+paper|Crumpling paper|Papier wird zerknüllt|Papper som knycklas ihop
+sprinkler|A lawn sprinkler|Ein Rasensprenger|En vattenspridare
+rattlesnake|A rattlesnake|Eine Klapperschlange|En skallerorm
+duck|A duck|Eine Ente|En anka
+wolf|A wolf|Ein Wolf|En varg
+whale|A whale|Ein Wal|En val
+rockingchair|A rocking chair|Ein Schaukelstuhl|En gungstol
+violin|A badly played violin|Eine schlecht gespielte Geige|En dåligt spelad fiol
+woodpecker|A woodpecker|Ein Specht|En hackspett
+hammer|A hammer|Ein Hammer|En hammare
+bouncingball|A bouncing ball|Ein hüpfender Ball|En studsande boll
+drain|Water going down the drain|Wasser läuft in den Abfluss|Vatten som rinner ner i avloppet
+catmilk|A cat drinking milk|Eine Katze trinkt Milch|En katt som dricker mjölk
+dive|Somebody diving into a pool|Jemand springt ins Wasser|Någon som dyker i en pool
+drums|Drums|Ein Schlagzeug|Trummor
+chewing|Somebody eating crisps|Jemand isst Chips|Någon som äter chips
+shoveling|Digging with a shovel|Graben mit einer Schaufel|Någon som gräver med spade
+cutlery|Cutlery falling on the floor|Besteck fällt auf den Boden|Bestick som faller i golvet
+icecubes|Ice cubes in a glass|Eiswürfel im Glas|Isbitar i ett glas
+windchime|Wind chimes|Ein Windspiel|Ett vindspel
+coins|Coins falling|Münzen fallen herunter|Mynt som faller
+donkey|A donkey|Ein Esel|En åsna
+machinedrill|A jackhammer|Ein Presslufthammer|En tryckluftsborr
+turkey|A turkey|Ein Truthahn|En kalkon
+razor|An electric razor|Ein Elektrorasierer|En rakapparat
+mosquito|A mosquito|Eine Mücke|En mygga
+racecar|A racing car|Ein Rennwagen|En racerbil
+toothbrushelectric|An electric toothbrush|Eine elektrische Zahnbürste|En eltandborste
+knitting|Knitting needles|Stricknadeln|Stickor
+dice|Rolling dice|Würfeln|Tärningar som rullar
+hyena|A hyena|Eine Hyäne|En hyena
+pen|A ballpoint pen|Ein Kugelschreiber|En kulspetspenna
+lightswitch|A light switch|Ein Lichtschalter|En strömbrytare
+stapler|A stapler|Ein Tacker|En häftapparat
+camel|A camel|Ein Kamel|En kamel
+bear|A bear|Ein Bär|En björn
+burpx|A burp|Ein Rülpser|En rap
+pee|Somebody peeing|Jemand pinkelt|Någon som kissar
+stream|A stream|Ein Bach|En bäck
+shower|A shower|Eine Dusche|En dusch
+motorway|A motorway|Eine Autobahn|En motorväg
+theremin|A ghost in a film|Ein Geist im Film|Ett spöke i en film
+karate|A karate shout|Ein Karateschrei|Ett karateskrik
+bowling|A bowling ball|Eine Bowlingkugel|Ett bowlingklot
+rocket|A rocket launch|Ein Raketenstart|En raketuppskjutning
+waterfall|A waterfall|Ein Wasserfall|Ett vattenfall
+carwash|A car wash|Eine Autowaschanlage|En biltvätt
+rollercoaster|A roller coaster|Eine Achterbahn|En berg-och-dal-bana
+tram|A tram|Eine Straßenbahn|En spårvagn
+sewing|A sewing machine|Eine Nähmaschine|En symaskin
+mixer|A kitchen mixer|Ein Mixer|En mixer
+cementmixer|A cement mixer|Eine Betonmischmaschine|En cementblandare
+boat|A motorboat|Ein Motorboot|En motorbåt
+tongue|Clicking your tongue|Zungenschnalzen|Någon som klickar med tungan
+bubbles|Bubbles in a glass|Blubberblasen im Glas|Bubblor i ett glas
+balloonsqueak|Squeaking on a balloon|Quietschen auf einem Luftballon|Gnissel mot en ballong
+kettle|A whistling kettle|Ein pfeifender Wasserkessel|En visslande kittel
+didgeridoo|A didgeridoo|Ein Didgeridoo|En didgeridoo
