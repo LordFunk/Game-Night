@@ -1,0 +1,101 @@
+# Host guide
+
+[← Back to the start page](../README.md)
+
+**On this page:** [Before the evening](#before-the-evening) · [During the evening](#during-the-evening) · [The games](#the-games) · [Songs](#songs) · [Pictures and own questions](#pictures-and-own-questions) · [Teams and points](#teams-and-points) · [Sound](#sound) · [Problems](#problems)
+
+## Before the evening
+
+- **TV:** press **F2** on the laptop to open the TV screen, move it to the TV and press **F11** for full screen. In a browser instead, open the TV address from the **People** tab and click the page once so it can play sound.
+- **Host from your phone:** open the host address from the **People** tab on your phone and enter the PIN. The PIN is **2468** until you change it in the *Game Night* menu on the laptop.
+- **Language:** People tab → Language. It changes the screens and the questions. Choose it before you start the programme.
+- **Try it alone:** People tab → *Add 4 test players*. They answer by themselves. Remove them before the real evening.
+- **Short test:** *Quick test: 2 rounds per game* in the programme.
+
+## During the evening
+
+1. **Live tab → Tonight's programme:** switch games on or off, set the number of rounds and change the order.
+2. Press the **big button** at the bottom of the Live tab: start, close, reveal, next.
+3. Before the programme starts you can play a **practice round** without points.
+
+Good to know:
+
+- **You can play too.** The host screen hides the answers until they are revealed. Switch this off in the Game tab.
+- **Pressed too early?** *Back one step* undoes it, as long as nobody has answered.
+- **Wrong decision?** Scores tab → *Review all answers*. You can accept any answer or give any number of points, also later.
+- **Totals are secret** until you press *Totals* at the top.
+- **A phone lost the connection?** Open the page again and type the same name.
+- **At the end:** first the awards, then 3rd place, 2nd place and the winner. Save the picture of the night before you start a new game.
+
+## The games
+
+| Game | What you do |
+|---|---|
+| 🧠 General knowledge | Tap the right answer. Faster is better. |
+| 🎬 Emoji movies | Guess the movie from the emojis. |
+| 🔤 Buchstabensalat | Unscramble the letters. |
+| 🗺️ Countries & lists | Write down as many as you can. |
+| ⏱️ Stop the clock | Stop at the target time. The clock disappears after 3 seconds. |
+| 🤥 Who is lying? | Find the lie. |
+| 🧩 Word intruder | Find the word that doesn't belong. |
+| 📜 What came first? | Choose the older one. |
+| 🤫 Secret majority | You only score if you are with the majority. |
+| 😂 Funniest answer | Write something funny, then everybody votes. |
+| 🎨 Draw it! | Draw on the phone, then everybody votes. |
+| 🖼️ Blurry reveal | The picture slowly becomes clear. *Needs pictures.* |
+| 🖼️ 3-second quiz | See a picture for 3 seconds, then answer a question. *Needs pictures.* |
+| 🎵 Music quiz | Name the song. *Needs songs.* |
+| ⏪ Reverse music quiz | The song plays backwards. *Needs songs.* |
+| 🟢 Music quiz (Spotify) | The music comes from Spotify. *Needs Premium.* |
+| 🎯 Darts, 🏃 relay, 🎾 padel, 🥤 cup pyramid, 🥢 chopsticks | Real games in the room. You enter the points or use the stopwatch. |
+
+Games that need songs or pictures stay off until you add some.
+
+## Songs
+
+**The easy way:** copy your songs into the `Songs` folder next to the game, into *Music quiz* or *Reverse music quiz*. They become questions by themselves. Name the files like `Queen - Bohemian Rhapsody.mp3`, because the file name is the answer.
+
+**Spotify:** Library tab → Spotify card. You need Spotify Premium and a one-time setup, which the card explains step by step.
+
+## Pictures and own questions
+
+- **Pictures for Blurry reveal:** Library → *Pictures for the Blurry reveal game: download*. The laptop needs internet.
+- **Pictures for the 3-second quiz:** Library → Questions → *3-second quiz: create picture scenes*. This works offline.
+- **More quiz questions:** Library → Questions → *More questions*. This downloads free questions in English.
+- **Your own questions:** Library → Questions. You can also paste many at once, one per line:
+
+```
+What is the capital of Sweden? ; Stockholm
+Which one is a fruit? ; Apple ; Chair ; Car ; Shoe
+guess: How tall is the Eiffel Tower in metres? ; 330
+```
+
+The first answer is the right one. The game shuffles them.
+
+A question that was played doesn't come back until you move it back with the **↩ played** button.
+
+## Teams and points
+
+- **Teams:** People tab → Team mode. A team's result is the **average** of its members, so big teams have no advantage. You can change this to the sum.
+- **Every game counts the same.** The winner gets 10 points, the others get fewer. With more than 10 players or teams, the winner gets as many points as there are participants.
+- **Ties** share the better place.
+- **Bonus or penalty:** Scores tab → *Adjust points*.
+
+## Sound
+
+- The sound effects come from the TV. Without a TV they come from the host's device.
+- 🔊 at the top switches the effects off and on. The volume is in the Game tab. Songs keep their own volume.
+- Every player picks one of 20 buzzer noises. You can switch them off in the Game tab.
+
+## Problems
+
+| Problem | Try this |
+|---|---|
+| Phones can't open the page | Check that the phones and the laptop are on the same Wi-Fi, not a guest Wi-Fi. Allow *Game Night* for private networks in the Windows firewall. |
+| No sound on the TV | Click the TV page once. Check 🔊 at the top of the host screen. |
+| No buzzer sound on an iPhone | Turn off silent mode. |
+| A video doesn't play | Use MP4 (H.264). iPhone videos (.mov) often don't work. |
+| An update changed nothing | Close the game completely and unzip into a **new** folder. **⋯** on the host screen shows the version. |
+| The laptop crashed in the middle of a round | Start the game again. The round is paused and the points are still there. |
+
+Your players, points and questions are stored in your Windows user profile, so an update doesn't delete them. Songs in the `Songs` folder are not: copy them to the new folder.

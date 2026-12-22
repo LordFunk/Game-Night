@@ -1,0 +1,39 @@
+# For friends who help with the code
+
+[← Back to the start page](../README.md)
+
+Node.js 20 or newer.
+
+```
+npm install
+npm test          # all automatic tests
+npm start         # http://localhost:3000, host PIN 2468
+npx electron-builder --win --x64 --dir -c.win.signAndEditExecutable=false   # Windows build in dist/win-unpacked
+```
+
+On Windows without the command line: double-click `start.bat`.
+
+## Where is what
+
+| Folder or file | What it is |
+|---|---|
+| `server.js` | Web server and live connection to all screens |
+| `lib/engine.js` | All game rules and points |
+| `lib/views.js` | What each screen is allowed to see |
+| `lib/seed*.js`, `lib/i18n/` | The questions and their translations |
+| `public/js/host*.js` | Host screen |
+| `public/js/display.js` | TV screen |
+| `public/js/player.js` | Phones |
+| `public/js/sounds.js`, `buzz-synth.js` | Sound effects and buzzers |
+| `public/js/i18n-*.js` | Interface texts in German and Swedish |
+| `electron/main.js` | The Windows program around it |
+| `test/` | Automatic tests |
+| `windows/` | The latest Windows build |
+
+The game's data is in `data/` (with the Windows program: in the Windows user profile). `state.json` is the whole game and `backups/` holds automatic backups.
+
+## The Windows build in `windows/`
+
+GitHub doesn't allow files over 100 MB, so the build is split in two. `Join parts.bat` puts them together. Replace both parts with every new version.
+
+The game is made for the home network. Don't open its port to the internet.
