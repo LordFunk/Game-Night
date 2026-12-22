@@ -4,6 +4,15 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.34
+**The music quizzes forgive spelling.** This works in all three (normal, reverse and Spotify), also for songs you added before.
+- What sounds the same is correct: "skater boy" for *Sk8er Boi*, "good for you" for *Good 4 U*.
+- Years are optional: "Candle in the wind" is enough for *Candle in the Wind 1997*. Only when the title is nothing but a year (*1999*) you have to write it.
+- Everything in (brackets) is optional, and so are "feat. …", "Pt. 2" and "Remastered".
+- Longer titles may have more typos, and writing the artist too is fine.
+- The title of another song in your library stays wrong, even if it is only one letter away.
+- File names: the number stays in titles like *7 Rings* and *99 Luftballons*.
+
 ## v0.9.33
 **More robust on the evening itself.** Thanks to SvensBigData for finding and fixing these:
 - A broken or far too big message from a phone no longer stops the game.

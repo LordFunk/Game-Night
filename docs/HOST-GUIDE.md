@@ -63,6 +63,8 @@ Games that need songs or pictures stay off until you add some.
 
 **The easy way:** copy your songs into the `Songs` folder next to the game, into *Music quiz* or *Reverse music quiz*. They become questions by themselves. Name the files like `Queen - Bohemian Rhapsody.mp3`, because the file name is the answer.
 
+**Spelling is forgiven:** "skater boy" counts for *Sk8er Boi*. Years and everything in (brackets) can be left out. If an answer is only close, you decide on the host screen. Want it stricter? Change *Typo tolerance* before the round.
+
 **Spotify:** Library tab → Spotify card. You need Spotify Premium and a one-time setup, which the card explains step by step.
 
 ## Pictures and own questions
