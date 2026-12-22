@@ -57,6 +57,8 @@ Good to know:
 | 🟢 Music quiz (Spotify) | The music comes from Spotify. *Needs Premium.* |
 | 🎯 Darts, 🏃 relay, 🎾 padel, 🥤 cup pyramid, 🥢 chopsticks | Real games in the room. You enter the points or use the stopwatch. |
 
+**Order of the games:** after you have chosen the games, the next screen lets you drag them into the right order, shuffle them, or put the real-life games first. During the evening: *Programme* → *Change the order of the next games*.
+
 **Pause:** something is unclear? Tap ⏸ *Pause* next to the big button. The clock and the music stop until you tap *Resume*.
 
 **Test round:** on the intro screen of every game, tap 🧪 *Play a test round first*. Nothing counts, and it uses a question that is not planned for tonight.

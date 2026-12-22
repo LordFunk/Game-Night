@@ -104,6 +104,8 @@ export const NEW = [
 ["What is it called?","Wie heißt das Bild?","Vad heter tavlan?"],
 ["What is it called? (invent a title in 75 s, then vote)","Wie heißt das Bild? (Titel erfinden in 75 s, dann abstimmen)","Vad heter tavlan? (hitta på en titel på 75 s, rösta sedan)"],
 ["Enter the real title.","Gib den echten Titel ein.","Skriv den riktiga titeln."],
+// v0.9.37
+["Next: order of the games","Weiter: Reihenfolge der Spiele","Nästa: spelens ordning"],["In which order do you want to play?","In welcher Reihenfolge wollt ihr spielen?","I vilken ordning vill ni spela?"],["Drag the games by the dots or use the arrows.","Zieh die Spiele an den Punkten oder nimm die Pfeile.","Dra spelen i prickarna eller använd pilarna."],["Shuffle","Mischen","Blanda"],["Real-life games first","Echte Spiele zuerst","Fysiska spel först"],["☀️ real-life game","☀️ echtes Spiel","☀️ fysiskt spel"],["Back to the choice of games","Zurück zur Auswahl der Spiele","Tillbaka till valet av spel"],["Change the order of the next games","Reihenfolge der nächsten Spiele ändern","Ändra ordningen på nästa spel"],["Done","Fertig","Klar"],
 // v0.9.36
 ["Which song is this?","Welches Lied ist das?","Vilken låt är det?"],["Which song is playing backwards?","Welches Lied läuft hier rückwärts?","Vilken låt spelas baklänges?"],
 ["Short break. The clock has stopped.","Kurze Pause. Die Uhr steht.","Kort paus. Klockan har stannat."],["The questions always come in a random order.","Die Fragen kommen immer in zufälliger Reihenfolge.","Frågorna kommer alltid i slumpmässig ordning."],["Questions","Fragen","Frågor"],

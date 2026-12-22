@@ -4,6 +4,11 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.37
+- **You decide the order of the games.** They come in the order in which you switched them on. The next screen lets you drag them, move them with arrows, shuffle them, or put all real-life games first (while it is still bright outside).
+- During the evening you can still change the order of the games to come: *Programme* → *Change the order of the next games*.
+- The questions inside each game stay random.
+
 ## v0.9.36
 - **Pause button** next to the big button on the host's phone. The clock, the music and the timer on every phone stop, and everything goes on at the same place. The TV and the phones show that there is a break.
 - **Everything comes in a random order**, also your own games and games that you start by hand.

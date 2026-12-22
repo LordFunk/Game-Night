@@ -90,7 +90,7 @@ const hostOps = {
   'game.end': () => engine.endGame(), 'game.revealNext': () => engine.revealNext(), 'game.revealReset': () => engine.revealReset(), 'game.autoReveal': () => engine.autoReveal(), 'game.new': a => engine.newGame(a),
   'round.manualScores': a => engine.manualScores(a), 'items.import': a => locked() && engine.importItems(a),
   'evening.start': a => engine.startEvening(a), 'evening.next': () => engine.nextStep(), 'step.back': () => engine.goBack(), 'game.showResult': () => engine.showGameResult(), 'evening.jump': a => engine.jumpToGame(a), 'evening.stop': () => engine.stopEvening(),
-  'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.move': a => engine.moveGame(a), 'answer.reviewItem': a => engine.reviewItem(a),
+  'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.order': a => engine.setGameOrder(a), 'evening.reorder': a => engine.reorderEvening(a), 'answer.reviewItem': a => engine.reviewItem(a),
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
   'awards.skip': () => engine.skipAwards(),

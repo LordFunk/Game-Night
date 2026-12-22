@@ -107,27 +107,66 @@ function Rounds({ g, act }) {
   const step = d => { vibrate(10); set(Math.min(g.rounds, Math.max(1, (Number(v) || saved) + d)), 500); };
   return html`<span class="step"><button type="button" class="sec" aria-label="Fewer" disabled=${Number(v) <= 1} onClick=${() => step(-1)}>−</button><input inputmode="numeric" pattern="[0-9]*" value=${v} aria-label="Rounds" onFocus=${e => { ref.current.busy = true; e.target.select(); }} onInput=${e => set(e.target.value.replace(/\D/g, '').slice(0, 4), 1500)} onBlur=${() => save(v)} onKeyDown=${e => { if (e.key === 'Enter') e.target.blur(); }} /><button type="button" class="sec" aria-label="More" disabled=${Number(v) >= g.rounds} onClick=${() => step(1)}>+</button></span>`;
 }
-function Planner({ s, act, ask, setAsk }) {
+// Games in a list: drag them by the handle or use the arrows.
+function SortList({ list, onChange }) {
+  const [drag, setDrag] = useState(null), box = useRef(null), R = useRef({}), L = useRef(list); L.current = list;
+  const move = (from, to) => { if (to < 0 || to >= L.current.length) return false; const l = [...L.current]; l.splice(to, 0, l.splice(from, 1)[0]); L.current = l; onChange(l); vibrate(12); return true; };
+  const step = () => {
+    const r = R.current; if (!r.id) return; let dy = r.y + scrollY - r.y0; const i = L.current.findIndex(g => g.key === r.id), to = Math.max(0, Math.min(L.current.length - 1, i + Math.round(dy / r.h)));
+    if (to !== i && move(i, to)) { r.y0 += (to - i) * r.h; dy = r.y + scrollY - r.y0; }
+    setDrag({ id: r.id, dy });
+  };
+  const end = () => { clearInterval(R.current.t); R.current.stop?.(); R.current = {}; }, up = () => { end(); setDrag(null); };
+  const down = (e, g) => { e.preventDefault(); end(); const c = box.current.children, id = e.pointerId, mv = x => { if (x.pointerId === id) { R.current.y = x.clientY; step(); } }, off = x => { if (x.pointerId === id) up(); };
+    // the row itself moves around in the page, so the finger is followed on the whole window
+    addEventListener('pointermove', mv); addEventListener('pointerup', off); addEventListener('pointercancel', off); const stop = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', off); removeEventListener('pointercancel', off); };
+    R.current = { id: g.key, stop, y: e.clientY, y0: e.clientY + scrollY, h: c.length > 1 ? c[1].offsetTop - c[0].offsetTop : 60 }; setDrag({ id: g.key, dy: 0 });
+    R.current.t = setInterval(() => { const y = R.current.y, v = y < 110 ? -9 : y > innerHeight - 190 ? 9 : 0; if (v) { const b = scrollY; scrollBy(0, v); if (scrollY !== b) step(); } }, 16); };   // a long list scrolls along
+  useEffect(() => end, []);
+  return html`<div class="sort" ref=${box}>${list.map((g, i) => html`<div key=${g.key} class=${'sort-it' + (drag?.id === g.key ? ' drag' : '')} style=${drag?.id === g.key ? `transform:translateY(${drag.dy}px) scale(1.02)` : ''}>
+    <span class="grip" aria-label="Drag" onPointerDown=${e => down(e, g)}>⠿</span><b class="no">${i + 1}</b><span class="ico">${g.icon}</span>
+    <div class="grow"><b>${g.name}</b><div class="small muted">${g.rounds} <span>${g.rounds === 1 ? 'round' : 'rounds'}</span>${g.live ? html` · <span>☀️ real-life game</span>` : ''}</div></div>
+    <span class="arrows"><button type="button" aria-label="Up" disabled=${i === 0} onClick=${() => move(i, i - 1)}>▲</button><button type="button" aria-label="Down" disabled=${i === list.length - 1} onClick=${() => move(i, i + 1)}>▼</button></span></div>`)}</div>`;
+}
+const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const SortButtons = ({ list, onChange }) => html`<div class="grid2 mt"><button type="button" class="sec" onClick=${() => { vibrate(20); let l = mix(list); for (let i = 0; i < 9 && list.length > 1 && l.every((g, k) => g === list[k]); i++) l = mix(list); onChange(l); }}>🎲 <span>Shuffle</span></button>
+  ${list.some(g => g.live) && html`<button type="button" class="sec" onClick=${() => onChange([...list.filter(g => g.live), ...list.filter(g => !g.live)])}>☀️ <span>Real-life games first</span></button>`}</div>`;
+export const chosenGames = s => (s.gameOrder || []).map(id => (s.programme || []).find(p => p.id === id)).filter(g => g?.enabled && g.rounds > 0).map(g => ({ ...g, key: g.id, rounds: g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds }));
+
+// Second step before the evening starts: the order of the chosen games.
+function SortGames({ s, act, ask, setAsk, close }) {
+  const now = chosenGames(s), [ids, setIds] = useState(() => now.map(g => g.id)), t = useRef(0), list = [...ids.map(id => now.find(g => g.id === id)).filter(Boolean), ...now.filter(g => !ids.includes(g.id))];
+  const change = l => { const x = l.map(g => g.id); setIds(x); clearTimeout(t.current); t.current = setTimeout(() => act('game.order', { ids: x }), 400); };
+  useEffect(() => { scrollTo(0, 0); return () => clearTimeout(t.current); }, []); SORTED.ids = list.map(g => g.id);
+  return html`<div class="card planner"><h3 class="mb0">↕️ <span>In which order do you want to play?</span></h3><p class="small muted">Drag the games by the dots or use the arrows.</p>
+    <${SortButtons} list=${list} onChange=${change} /><${SortList} list=${list} onChange=${change} />
+      ${ask && html`<div class="card mt music-ask" style="border:1px solid var(--accent,#7c6cff)"><b>Where does the music come from tonight?</b><div class="row gap mt">
+        <button class="grow" onClick=${() => { setAsk(false); act('evening.start', { source: 'folder', order: SORTED.ids }); }}>🎵 Music from the folders<div class="small">Music quiz + reverse quiz</div></button>
+        <button class="grow" disabled=${!s.info?.spotify?.connected} onClick=${() => { setAsk(false); act('evening.start', { source: 'spotify', order: SORTED.ids }); }}>🟢 Spotify<div class="small">${s.info?.spotify?.connected ? 'No reverse quiz, same start place' : 'not connected'}</div></button></div>
+        <button class="xs ghost mt" onClick=${() => setAsk(false)}>Cancel</button></div>`}
+    <button class="block ghost mt" onClick=${() => { act('game.order', { ids: SORTED.ids }); setAsk(false); close(); }}>◀ <span>Back to the choice of games</span></button></div>`;
+}
+const SORTED = { ids: [] };
+
+function Planner({ s, act }) {
+  const [srt, setSrt] = useState(null);
   const pr = s.programme || [], ev = s.evening;
   const on = pr.filter(g => g.enabled && g.rounds > 0), short = pr.filter(g => g.enabled && g.played > 0 && ((g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) || g.rounds === 0)), rounds = on.reduce((a, g) => a + (g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds), 0);
   const active = ev && !ev.done;
   return html`<div class="card planner"><div class="row"><h3 class="grow mb0">🎲 Tonight's programme</h3>${active && html`<span class="pill acc">Game ${ev.gi + 1}/${ev.total}</span>`}</div>
-    ${active ? html`<div class="mt">${ev.games.map((g, i) => html`<div class=${'gm ' + (i < ev.gi ? 'off' : '')} key=${i}><span class="ico">${g.icon}</span><div class="grow"><b>${g.name}</b>${i === ev.gi ? html` <span class="pill good">now</span>` : ''}<div class="small muted">${g.rounds} round${g.rounds === 1 ? '' : 's'}</div></div>
+    ${active ? html`<div class="mt">${ev.games.map((g, i) => srt && i > ev.gi ? null : html`<div class=${'gm ' + (i < ev.gi ? 'off' : '')} key=${i}><span class="ico">${g.icon}</span><div class="grow"><b>${g.name}</b>${i === ev.gi ? html` <span class="pill good">now</span>` : ''}<div class="small muted">${g.rounds} round${g.rounds === 1 ? '' : 's'}</div></div>
         ${i !== ev.gi && !['playing', 'paused'].includes(s.phase) && html`<button class="xs sec" onClick=${() => act('evening.jump', { index: i })}>Jump here</button>`}</div>`)}</div>
+      ${ev.total - ev.gi > 2 && !['playing', 'paused'].includes(s.phase) && html`<button class="block sec mt" onClick=${() => setSrt(srt ? null : 1)}>${srt ? html`✔ <span>Done</span>` : html`↕️ <span>Change the order of the next games</span>`}</button>`}
+      ${srt && !['playing', 'paused'].includes(s.phase) && (() => { const next = ev.games.slice(ev.gi + 1).map(g => ({ ...g, live: pr.find(p => p.id === g.id)?.live })), save = l => act('evening.reorder', { keys: l.map(g => g.key) }); return html`<${SortButtons} list=${next} onChange=${save} /><${SortList} list=${next} onChange=${save} />`; })()}
       <button class="block ghost mt" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => confirm('Leave the programme? Points are kept.') && act('evening.stop')}>Leave programme</button>`
     : html`<p class="small muted">Switch games on or off and set how many rounds each should have. ${ev?.done ? 'The last programme is finished — pick again to start a new one.' : ''}</p>
       <div class="mt">${pr.map((g, i) => html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')} key=${g.id}>
         <label class="switch"><input type="checkbox" checked=${g.enabled && g.rounds > 0} disabled=${g.rounds === 0} onChange=${e => act('game.configure', { id: g.id, enabled: e.target.checked })} /><i></i></label>
         <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b><div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : 'No questions yet — add media or questions in the Library') : html`${g.rounds} <span>unplayed</span>`}${g.played > 0 && g.rounds > 0 ? ` · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
-        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}
-        <span class="step"><button class="xs ghost" disabled=${i === 0} onClick=${() => act('game.move', { id: g.id, dir: -1 })}>▲</button><button class="xs ghost" disabled=${i === pr.length - 1} onClick=${() => act('game.move', { id: g.id, dir: 1 })}>▼</button></span></div></div>`)}</div>
+        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div></div>`)}</div>
       <div class="row gap mt">${s.quickTest ? html`<button class="sm warn grow" onClick=${() => act('game.quickTestOff', {}, 'Normal lengths restored')}>↩ Back to normal lengths</button>` : html`<button class="sm sec grow" title="Every game plays only 2 rounds, for a test run" onClick=${() => act('game.quickTest', { rounds: 2 }, 'Quick test: 2 rounds per game')}>⚡ Quick test: 2 rounds per game</button>`}</div>
       ${short.length > 0 && html`<div class="banner">⚠ Not enough unplayed questions left: ${short.map(g => `${g.icon} ${g.name} (${g.rounds} left${g.roundsToPlay > 0 ? ', ' + g.roundsToPlay + ' needed' : ''})`).join(' · ')}. Add questions in the Library, lower the rounds, or move the played ones back with the ↩ button.</div>`}
-      <div class="row gap mt"><span class="grow small muted">${on.length} game${on.length === 1 ? '' : 's'} · ${rounds} rounds · roughly ${Math.round(rounds * 1.5)} min of quiz time</span></div>
-      ${ask && html`<div class="card mt music-ask" style="border:1px solid var(--accent,#7c6cff)"><b>Where does the music come from tonight?</b><div class="row gap mt">
-        <button class="grow" onClick=${() => { setAsk(false); act('evening.start', { source: 'folder' }); }}>🎵 Music from the folders<div class="small">Music quiz + reverse quiz</div></button>
-        <button class="grow" disabled=${!s.info?.spotify?.connected} onClick=${() => { setAsk(false); act('evening.start', { source: 'spotify' }); }}>🟢 Spotify<div class="small">${s.info?.spotify?.connected ? 'No reverse quiz, same start place' : 'not connected'}</div></button></div>
-        <button class="xs ghost mt" onClick=${() => setAsk(false)}>Cancel</button></div>`}`}</div>`;
+      <div class="row gap mt"><span class="grow small muted">${on.length} game${on.length === 1 ? '' : 's'} · ${rounds} rounds · roughly ${Math.round(rounds * 1.5)} min of quiz time</span></div>`}</div>`;
 }
 
 function GameResult({ s, act }) {
@@ -177,10 +216,14 @@ function QuipControls({ s, act }) {
 }
 
 // The one big button: always at the same place, always the next step.
-function nextAction(s, act, openAsk) {
+function nextAction(s, act, openAsk, sort) {
   const r = s.round, ph = s.phase, ev = s.evening, left = r ? s.players.length - new Set(r.answeredIds).size : 0, go = (label, op, args, cls = 'good') => ({ label, cls, run: () => act(op, args || {}) });
   const pl = s.playlist.id ? s.library.playlists.find(p => p.id === s.playlist.id) : null, nextItem = pl && s.library.items.find(i => i.id === (s.playlist.order || pl.itemIds)[s.playlist.index + 1]);
-  const start = () => { const on = (s.programme || []).some(g => g.enabled && g.rounds > 0); return on ? { label: '▶ ' + tt('Start the evening'), cls: 'good', run: () => (s.spotifySongs > 0 ? openAsk() : act('evening.start')) } : null; };
+  const start = () => {
+    const on = chosenGames(s); if (!on.length) return null;
+    if (on.length > 1 && !sort.on) return { label: tt('Next: order of the games') + ' →', cls: 'good', run: sort.open };
+    return { label: '▶ ' + tt('Start the evening'), cls: 'good', run: () => { if (s.spotifySongs > 0) { sort.open(); openAsk(); } else act('evening.start', { order: sort.on ? SORTED.ids : on.map(g => g.id) }); } };
+  };
   if (ph === 'intro') return go('▶ ' + tt('Start') + ' ' + (ev?.current?.name || ''), 'evening.next');
   if (ph === 'ready') return go('▶ ' + tt('Start round'), 'round.start');
   if (ph === 'paused') return go('▶ ' + tt('Resume'), 'round.resume');
@@ -200,8 +243,8 @@ function nextAction(s, act, openAsk) {
   if (ph === 'ended') { const f = s.final; if (!f || !f.next) return null; return go(f.next === 'award' ? `🏅 ${tt('Next award')} (${f.awardStep + 1}/${f.awardsTotal})` : f.next === 'winner' ? '🥁 ' + tt('Reveal the winner!') : f.next === 'table' ? '📋 ' + tt('Show the rest of the table') : `▶ ${tt('Reveal')} ${tt(f.next)}`, 'game.revealNext'); }
   return start();
 }
-function ActionBar({ s, act, openAsk }) {
-  const a = nextAction(s, act, openAsk), [block, setBlock] = useState(false), [sure, setSure] = useState(false), key = `${s.phase}|${s.round?.id}|${s.evening?.gi}|${s.final?.step}|${s.final?.awardStep}|${s.round?.quip?.shown}|${s.gameResult?.shown}`;
+function ActionBar({ s, act, openAsk, sort }) {
+  const a = nextAction(s, act, openAsk, sort), [block, setBlock] = useState(false), [sure, setSure] = useState(false), key = `${s.phase}|${s.round?.id}|${s.evening?.gi}|${s.final?.step}|${s.final?.awardStep}|${s.round?.quip?.shown}|${s.gameResult?.shown}|${sort.on}`;
   // a second tap right after the screen changed is almost always an accident
   useEffect(() => { setBlock(true); setSure(false); const t = setTimeout(() => setBlock(false), s.phase === 'playing' ? 1500 : 600); return () => clearTimeout(t); }, [key]);
   useEffect(() => { if (!sure) return; const t = setTimeout(() => setSure(false), 3000); return () => clearTimeout(t); }, [sure]);
@@ -220,11 +263,14 @@ function BlinkSlider({ r, act }) {
 }
 
 function Live({ s, act }) {
-  useTick(200); const [ask, setAsk] = useState(false);
+  useTick(200); const [ask, setAsk] = useState(false), [sorting, setSorting] = useState(false);
   const r = s.round, ph = s.phase, c = r ? clock(r) : null;
   const pl = s.playlist.id ? s.library.playlists.find(p => p.id === s.playlist.id) : null;
   const nextItem = pl && s.library.items.find(i => i.id === (s.playlist.order || pl.itemIds)[s.playlist.index + 1]);
   const ev = s.evening, gr = s.gameResult, needTable = ph === 'revealed' && !!gr && !!r && gr.roundNo === r.no && !gr.shown;
+  const running = !!ev && !ev.done, sort = { on: sorting && !running, open: () => setSorting(true) };
+  useEffect(() => { if (running) { setSorting(false); setAsk(false); } }, [running]);
+  if (sort.on) return html`<div><${SortGames} s=${s} act=${act} ask=${ask} setAsk=${setAsk} close=${() => setSorting(false)} /><${ActionBar} s=${s} act=${act} sort=${sort} openAsk=${() => { setAsk(true); setTimeout(() => document.querySelector('.music-ask')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }} /></div>`;
   return html`<div>
     ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>${s.evening && !s.evening.done ? '🧪 Test round — no points are awarded.' : '🧪 Practice round — no points are awarded.'}</b><p class="small muted">Use the big button at the bottom (start, close, reveal). When everybody knows how it works:</p>
       <div class="grid2"><button class="sec" onClick=${() => act('practice.start')}>${s.evening && !s.evening.done ? '🔁 Another test round' : '🔁 Another practice round'}</button><button class="good" onClick=${() => act('practice.end', {}, 'Practice finished — points count again')}>✔ <span>${s.evening && !s.evening.done ? 'Test done, now for real' : 'Finish practice'}</span></button></div></div>`}
@@ -259,15 +305,15 @@ function Live({ s, act }) {
       </div>
     </div>`}
     ${ph === 'ended' && html`<${SouvenirCard} s=${s} />`}
-    ${(!ev || ev.done || ['lobby', 'ended'].includes(ph)) && html`<${Planner} s=${s} act=${act} ask=${ask} setAsk=${setAsk} />`}
-    ${ev && !ev.done && !['lobby', 'ended'].includes(ph) && html`<details class="card"><summary>Programme (${ev.gi + 1}/${ev.total})</summary><${Planner} s=${s} act=${act} ask=${ask} setAsk=${setAsk} /></details>`}
+    ${(!ev || ev.done || ['lobby', 'ended'].includes(ph)) && html`<${Planner} s=${s} act=${act} />`}
+    ${ev && !ev.done && !['lobby', 'ended'].includes(ph) && html`<details class="card"><summary>Programme (${ev.gi + 1}/${ev.total})</summary><${Planner} s=${s} act=${act} /></details>`}
     <${Tiebreak} s=${s} act=${act} />
     ${s.gameResult && (ph === 'intro' || (ph === 'revealed' && r && s.gameResult.roundNo === r.no)) && html`<${GameResult} s=${s} act=${act} />`}
     ${ph === 'ready' && r && r.kind !== 'manual' && html`<${RoundSetup} s=${s} act=${act} />`}
     ${r && r.kind === 'manual' && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${ManualPanel} s=${s} act=${act} />`}
     ${r && r.kind !== 'manual' && !(r.hilo && ph !== 'revealed') && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${Answers} s=${s} act=${act} />`}
     ${['lobby', 'ready', 'revealed', 'closed', 'intro'].includes(ph) && html`<details class="card"><summary>Pick a single round by hand</summary><${Picker} s=${s} act=${act} /></details>`}
-    <${ActionBar} s=${s} act=${act} openAsk=${() => { setAsk(true); setTimeout(() => document.querySelector('.music-ask')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }} />
+    <${ActionBar} s=${s} act=${act} sort=${sort} openAsk=${() => { setAsk(true); setTimeout(() => document.querySelector('.music-ask')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }} />
   </div>`;
 }
 
