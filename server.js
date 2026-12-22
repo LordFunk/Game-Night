@@ -11,6 +11,7 @@ const { Store, uid } = require('./lib/store');
 const { Engine, GameError } = require('./lib/engine');
 const { viewFor } = require('./lib/views');
 const { Spotify, SpotifyError } = require('./lib/spotify');
+const { pickLanAddress } = require('./lib/lan');
 
 const ROOT = __dirname;
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
@@ -49,11 +50,7 @@ rescanSongs();
 try { let t; fs.watch(SONGS_DIR, { recursive: true }, () => { clearTimeout(t); t = setTimeout(rescanSongs, 2500); }); } catch { /* watching is optional: the Rescan button still works */ }
 
 // ---------- network info (QR + address) ----------
-function lanAddress() {
-  const all = Object.values(os.networkInterfaces()).flat().filter(n => n && n.family === 'IPv4' && !n.internal);
-  const pri = all.find(n => /^(192\.168|10\.|172\.(1[6-9]|2\d|3[01]))/.test(n.address));
-  return (pri || all[0])?.address || 'localhost';
-}
+const lanAddress = () => pickLanAddress(os.networkInterfaces());
 const VERSION = require('./package.json').version;
 function info() {
   const base = process.env.PUBLIC_URL || `http://${lanAddress()}:${PORT}`;
@@ -112,10 +109,12 @@ server.on('upgrade', (req, socket, head) => wss.handleUpgrade(req, socket, head,
 
 wss.on('connection', ws => {
   ws.alive = true; ws.role = null; sockets.add(ws);
+  ws.on('error', e => console.warn('Connection dropped:', e.message));   // e.g. a message that is too big; without this handler the whole server would stop
   ws.on('pong', () => { ws.alive = true; });
   ws.on('close', () => { sockets.delete(ws); if (ws.role === 'display') broadcast(); if (ws.role === 'player') engine.setConnected(ws.playerId, [...sockets].some(s => s.playerId === ws.playerId)); });
   ws.on('message', raw => {
     let m; try { m = JSON.parse(raw); } catch { return; }
+    if (!m || typeof m !== 'object') return;
     if (m.type === 'hello') {
       ws.delta = !!m.delta; ws.sent = {};
       if (m.role === 'host' && m.token === hostToken) ws.role = 'host';
@@ -233,9 +232,10 @@ app.get('/api/host/export', hostAuth, (req, res) => { res.setHeader('Content-Dis
 app.use((err, req, res, next) => res.status(400).json({ error: err.code === 'LIMIT_FILE_SIZE' ? 'File too large' : 'Upload failed' }));
 app.get('*', (req, res) => res.sendFile(path.join(ROOT, 'public', 'index.html')));
 
-function shutdown() { store.flush(); process.exit(0); }
+function shutdown() { store.flushNow(); process.exit(0); }
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
 server.listen(PORT, '0.0.0.0', () => {
   const i = info();
   console.log(`\nGame Night v${VERSION} is running\n  Host (your phone): ${i.base}/?view=host   PIN: ${HOST_PIN}${HOST_PIN === '2468' ? '   <- default, change with HOST_PIN' : ''}\n  TV display:        ${i.base}/?view=display\n  Players join:      ${i.joinUrl}\n`);
 });
+module.exports = { saveNow: () => store.flushNow() };   // the Windows program saves before it closes

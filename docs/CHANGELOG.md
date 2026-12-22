@@ -4,6 +4,15 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.33
+**More robust on the evening itself.** Thanks to SvensBigData for finding and fixing these:
+- A broken or far too big message from a phone no longer stops the game.
+- Spotify stays connected when the internet is gone for a moment.
+- If a file is blocked for a moment (virus scanner, cloud sync), the game goes on and saves again a moment later.
+- The QR code prefers your real Wi-Fi over VPNs and virtual machines.
+
+Also new: closing the Windows program always saves the very last change first.
+
 ## v0.9.32
 - **New game: What is it called?** 🖼️ 133 strange old pictures from a museum. Everybody invents a title, then all look for the real one among the fakes. 3 points for finding it, 2 points for everybody who falls for your title. Titles in English, German and Swedish.
 - New award at the end: **the best liar** of the night.

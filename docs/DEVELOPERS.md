@@ -23,6 +23,7 @@ On Windows without the command line: double-click `start.bat`.
 | `lib/seed*.js`, `lib/i18n/` | The questions and their translations |
 | `public/js/host*.js` | Host screen |
 | `public/js/display.js` | TV screen |
+| `lib/lan.js` | Finds the address for the QR code |
 | `public/js/player.js` | Phones |
 | `public/js/sounds.js`, `public/sounds/buzzers/` | Sound effects and buzzers ([credits](SOUND-CREDITS.md)) |
 | `public/js/i18n-*.js` | Interface texts in German and Swedish |

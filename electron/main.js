@@ -15,7 +15,7 @@ const freePort = start => new Promise(resolve => {
   tryPort(start);
 });
 
-let main = null, tv = null, port = 3000;
+let main = null, tv = null, port = 3000, saveNow = () => {};
 const url = view => `http://localhost:${port}/?view=${view}`;
 
 function openWindow(view, opts = {}) {
@@ -39,7 +39,7 @@ async function changePin() {
   // simple prompt window: restart with the new PIN
   const w = new BrowserWindow({ width: 360, height: 180, parent: main, modal: true, resizable: false, autoHideMenuBar: true, webPreferences: { nodeIntegration: true, contextIsolation: false } });
   w.loadURL('data:text/html;charset=utf-8,' + encodeURIComponent(`<body style="font-family:sans-serif;padding:16px"><b>New host PIN</b><br><br><input id=p value="${cfg.pin}" style="font-size:20px;width:120px"> <button onclick="require('electron').ipcRenderer.send('pin',document.getElementById('p').value)">Save and restart</button></body>`));
-  require('electron').ipcMain.once('pin', (e, v) => { const pin = String(v || '').trim(); if (pin) { cfg.pin = pin; saveCfg(); app.relaunch(); app.exit(0); } });
+  require('electron').ipcMain.once('pin', (e, v) => { const pin = String(v || '').trim(); if (pin) { cfg.pin = pin; saveCfg(); saveNow(); app.relaunch(); app.exit(0); } });
 }
 
 app.whenReady().then(async () => {
@@ -50,7 +50,7 @@ app.whenReady().then(async () => {
   // Songs folder: "Game Night\Songs" next to the "app" folder (zip the whole Game Night folder to share the game with its songs)
   process.env.SONGS_DIR = app.isPackaged ? path.join(path.dirname(process.execPath), '..', 'Songs') : path.join(__dirname, '..', 'Songs');
   fs.mkdirSync(process.env.DATA_DIR, { recursive: true });
-  require(path.join(__dirname, '..', 'server.js'));
+  saveNow = require(path.join(__dirname, '..', 'server.js')).saveNow;
   await new Promise(r => setTimeout(r, 600));
   Menu.setApplicationMenu(Menu.buildFromTemplate([
     { label: 'Game Night', submenu: [
@@ -70,3 +70,4 @@ app.whenReady().then(async () => {
 });
 app.on('second-instance', () => { if (main) { if (main.isMinimized()) main.restore(); main.focus(); } });
 app.on('window-all-closed', () => app.quit());
+app.on('will-quit', () => saveNow());   // the very last change of the evening is kept too
