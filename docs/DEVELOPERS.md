@@ -7,7 +7,7 @@ Node.js 20 or newer.
 ```
 npm install
 npm test          # all automatic tests
-npm start         # http://localhost:3000, host PIN 2468
+npm start         # http://localhost:3000
 npx electron-builder --win --x64 --dir -c.win.signAndEditExecutable=false   # Windows build in dist/win-unpacked
 ```
 

@@ -4,6 +4,23 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.42
+- **One narrator:** George. He always speaks English, also when the game is in German or Swedish. The other voices are gone.
+- He sounds smoother and talks a little faster.
+
+## v0.9.38
+- **Narrator** 🎙 The TV reads the rules aloud before every game, a bit like in a nature film. Switch it off in the Game tab.
+- **All-time table** 🏅 Who has won the most evenings? In the Scores tab, also for the TV.
+- **Test evenings are not saved at all:** no history, no played questions, no points.
+- **Remove things by hand:** a round of tonight, a game of an old evening, or a whole evening.
+- **🚩 Bad question:** one tap, and it never comes back.
+- **Best game of the evening** ❤️ Everybody votes on the phone at the end. The hearts appear next to the games in the programme.
+- **One time setting for all games:** normal, relaxed (half as much time again) or no timer.
+- **No PIN and no message at the start.** The host page opens directly.
+- **A red warning** on the host screen when the game cannot be saved, for example because the disk is full.
+- Points corrected after the end now also change the history.
+- Fixed: many buttons and rows on the host screen were stacked on top of each other instead of side by side.
+
 ## v0.9.37
 - **You decide the order of the games.** They come in the order in which you switched them on. The next screen lets you drag them, move them with arrows, shuffle them, or put all real-life games first (while it is still bright outside).
 - During the evening you can still change the order of the games to come: *Programme* → *Change the order of the next games*.

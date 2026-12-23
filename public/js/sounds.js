@@ -46,6 +46,17 @@ function ring(b, { vol = 0.9, queue = true } = {}) {
   const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; g.gain.value = vol; s.connect(g); g.connect(master); s.start(t);
   return s;
 }
+
+// ---- the narrator: a recorded voice reads the rules before every game (always in English, files in /voice/<game>.mp3) ----
+const clips = new Map(); let speech = null, turn = 0;
+const clip = url => { if (!clips.has(url)) clips.set(url, fetch(url).then(r => { if (!r.ok || !/audio/.test(r.headers.get('content-type') || '')) throw new Error('missing'); return r.arrayBuffer(); }).then(a => ac().decodeAudioData(a)).catch(() => { clips.delete(url); return null; })); return clips.get(url); };
+export async function narrate(id, { off = false, pace = '', wait = 0, force = false } = {}) {
+  const my = ++turn; try { speech?.stop(); } catch { /* had ended */ } speech = null; if (!id || off || (!force && !soundUnlocked())) return;
+  const dir = '/voice/', load = [clip(dir + encodeURIComponent(id) + '.mp3'), pace ? clip(`${dir}_${pace}.mp3`) : null], t0 = performance.now(), parts = (await Promise.all(load));
+  if (!parts[0]) return;   // a game of your own has no recording
+  await new Promise(r => setTimeout(r, Math.max(0, wait - (performance.now() - t0))));
+  for (const b of parts.filter(Boolean)) { if (my !== turn) return; await new Promise(done => { const s = ac().createBufferSource(), g = ac().createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g); g.connect(master); s.onended = done; speech = s; s.start(); }); await new Promise(r => setTimeout(r, 350)); }
+}
 let lastPop = 0;
 const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
 export const sounds = {
@@ -94,13 +105,15 @@ export function makeDirector() {
         else if (s.phase === 'lobby' && o.buzzer !== q.buzzer && !q.bot) { clearTimeout(settle.get(q.id)); settle.set(q.id, setTimeout(() => sounds.buzz(q.buzzer), 900)); }   // somebody is trying buzzers: only the last pick is heard
       }
       const r = s.round, pr = p.round, same = r && pr && r.id === pr.id;
-      if (s.phase === 'intro' && (p.phase !== 'intro' || p.evening?.gi !== s.evening?.gi)) sounds.jingle(s.evening?.current?.id || '');
+      if (s.phase === 'intro' && (p.phase !== 'intro' || p.evening?.gi !== s.evening?.gi)) { sounds.jingle(s.evening?.current?.id || ''); this.tell(1900); }
+      else if (p.phase === 'intro' && s.phase !== 'intro') narrate(null);
       if (s.phase === 'playing' && p.phase !== 'playing' && p.phase !== 'paused' && !musicRound(r)) sounds.start();
       if (same && s.phase !== 'revealed' && r.kind !== 'manual') { const had = new Set(pr.answeredIds); for (const id of r.answeredIds) if (!had.has(id)) { const q = byId.get(id); if (musicRound(r) || r.hilo) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }
       if (same && s.phase === 'closed' && ['playing', 'paused'].includes(p.phase) && r.kind !== 'manual' && !r.hilo) sounds.timeUp();
       if (same && s.phase === 'closed' && r.quip && (r.quip.shown > (pr.quip?.shown || 0))) sounds.pop();
       if (s.gameResult?.shown && !(p.gameResult?.shown && p.gameResult.key === s.gameResult.key)) sounds.fanfare(1);
     },
+    tell(wait = 0) { const s = prev, c = s?.evening?.current; if (s?.phase === 'intro' && c) narrate(c.id, { off: s.settings.narrator === 'off', pace: c.pace, wait }); },
     // Rounds of 20 seconds and more: one signal at 10 seconds, another one at 5, then every second. During songs only the two signals.
     clock(s, remaining) {
       const r = s?.round; if (!r || s.phase !== 'playing' || remaining == null || remaining <= 0 || remaining > 10000 || r.kind === 'stopclock') return;

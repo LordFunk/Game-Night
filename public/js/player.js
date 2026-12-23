@@ -319,6 +319,13 @@ function Final({ s }) {
     ${[...f.revealed].sort((a, b) => a.rank - b.rank).map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${36} /><span class="grow" style="text-align:left">${r.name}</span><span class="sc">${fmtPts(r.score)}</span></div>`)}</div></div>`;
 }
 
+// At the end every phone has one vote for the best game; it can be changed.
+function FavVote({ s }) {
+  const f = s.final?.fav; if (!f) return null;
+  return html`<div class="card"><h3>❤️ <span>Which game was the best tonight?</span></h3>
+    <div class="fav">${f.games.map(g => html`<button type="button" key=${g.key} class=${f.mine === g.key ? 'good' : 'sec'} onClick=${() => { vibrate(20); rpc('voteGame', { key: g.key }).catch(() => {}); }}><span>${g.icon}</span> <b>${g.name}</b>${f.mine === g.key ? ' ❤️' : ''}</button>`)}</div>
+    ${f.mine && html`<p class="small muted center mt">Thank you! You can still change your vote.</p>`}</div>`;
+}
 function PlayerApp({ onLeave }) {
   const s = useGame(), [look, setLook] = useState(false), busy = ['playing', 'paused'].includes(s?.phase);
   useEffect(() => { if (busy || s?.phase === 'lobby') setLook(false); }, [busy, s?.phase]);
@@ -341,7 +348,7 @@ function PlayerApp({ onLeave }) {
     ${live && ['playing', 'paused'].includes(s.phase) && (s.round.hilo ? html`<${HiloPad} s=${s} />` : s.round.kind === 'bluff' ? html`<${BluffPad} key=${s.round.id} s=${s} Thinking=${Thinking} />` : html`<${Round} s=${s} />`)}
     ${live && s.phase === 'closed' && (s.round.kind === 'quip' ? html`<${QuipVote} s=${s} />` : s.round.bluff ? html`<${BluffVote} key=${s.round.id} s=${s} />` : html`<div class="card center"><h2>${s.round.hilo ? 'The round is over' : 'Time\'s up'}</h2><p class="muted">Waiting for the host to reveal the answer…</p></div>`)}
     ${live && s.phase === 'revealed' && html`<${Results} s=${s} />`}
-    ${s.phase === 'ended' && html`<${Final} s=${s} />`}
+    ${s.phase === 'ended' && html`<${Final} s=${s} /><${FavVote} s=${s} />`}
     <${Board} s=${s} />
     <${ReactBar} s=${s} />
   </div>`;

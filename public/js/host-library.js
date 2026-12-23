@@ -76,11 +76,11 @@ function Import({ s, act }) {
     ${res && html`<p class="mt">✅ ${res.created} added</p>${res.errors.map(e => html`<p class="err">${e}</p>`)}`}</details>`;
 }
 
-function Trivia({ s, act, token }) {
+function Trivia({ s, act }) {
   const [amount, setAmount] = useState(20), [diff, setDiff] = useState(''), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
   const go = async () => {
     setBusy(true); setMsg('');
-    try { const r = await fetch('/api/host/trivia', { method: 'POST', headers: { 'content-type': 'application/json', 'x-host-token': token() }, body: JSON.stringify({ amount: Number(amount), difficulty: diff || undefined }) }); const d = await r.json(); setMsg(r.ok ? `✅ ${d.added} questions added to the game "Trivia (downloaded)" — switch it on in the programme.` : 'Could not download: ' + (d.error || r.status)); }
+    try { const r = await fetch('/api/host/trivia', { method: 'POST', headers: { 'content-type': 'application/json', 'x-host': '1' }, body: JSON.stringify({ amount: Number(amount), difficulty: diff || undefined }) }); const d = await r.json(); setMsg(r.ok ? `✅ ${d.added} questions added to the game "Trivia (downloaded)" — switch it on in the programme.` : 'Could not download: ' + (d.error || r.status)); }
     catch (e) { setMsg('Could not download: ' + e.message); }
     setBusy(false);
   };
@@ -91,11 +91,11 @@ function Trivia({ s, act, token }) {
     <button class="block mt" disabled=${busy} onClick=${go}>${busy ? 'Downloading…' : '⬇ Download trivia questions (500 takes about a minute)'}</button>${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
-function Pictures({ token }) {
+function Pictures() {
   const [cats, setCats] = useState({ places: true, landmarks: true, animals: true, things: true }), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
   const go = async () => {
     setBusy(true); setMsg('');
-    try { const r = await fetch('/api/host/pictures', { method: 'POST', headers: { 'content-type': 'application/json', 'x-host-token': token() }, body: JSON.stringify({ categories: Object.keys(cats).filter(k => cats[k]) }) }); const d = await r.json(); setMsg(r.ok ? `✅ ${d.added} pictures added to the game "Blurry reveal"${d.skipped ? ' (' + d.skipped + ' had no usable photo)' : ''}` : '⚠ ' + d.error); }
+    try { const r = await fetch('/api/host/pictures', { method: 'POST', headers: { 'content-type': 'application/json', 'x-host': '1' }, body: JSON.stringify({ categories: Object.keys(cats).filter(k => cats[k]) }) }); const d = await r.json(); setMsg(r.ok ? `✅ ${d.added} pictures added to the game "Blurry reveal"${d.skipped ? ' (' + d.skipped + ' had no usable photo)' : ''}` : '⚠ ' + d.error); }
     catch (e) { setMsg('Could not download: ' + e.message); }
     setBusy(false);
   };
@@ -105,10 +105,10 @@ function Pictures({ token }) {
     <button class="block mt" disabled=${busy} onClick=${go}>${busy ? 'Downloading… (about a minute)' : '⬇ Download pictures'}</button>${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
-function Spotify({ s, token }) {
+function Spotify({ s }) {
   const [st, setSt] = useState(null), [cid, setCid] = useState(''), [pl, setPl] = useState(''), [url, setUrl] = useState(''), [msg, setMsg] = useState(''), [busy, setBusy] = useState(false);
   const call = async (path, body, method = 'POST') => {
-    const r = await fetch('/api/host/spotify/' + path, { method, headers: { 'content-type': 'application/json', 'x-host-token': token() }, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
+    const r = await fetch('/api/host/spotify/' + path, { method, headers: { 'content-type': 'application/json', 'x-host': '1' }, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
     const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || r.status); return d;
   };
   const load = () => call('status', null, 'GET').then(d => { setSt(d); setCid(c => c || d.clientId); }).catch(() => {});
@@ -134,13 +134,15 @@ function Spotify({ s, token }) {
     ${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
-function Items({ s, act, token }) {
+function Items({ s, act }) {
   const [edit, setEdit] = useState(null); const [q, setQ] = useState('');
   if (s.libraryLocked) return html`<div class="card"><h3>🙈 Questions are hidden</h3><p>The game master plays along: while the programme runs, the host screen does not show questions or answers. Leave the programme (Live tab) or finish the evening to see and edit them again. Media, scoring and the other Library tabs still work.</p></div>`;
   if (edit) return html`<${ItemEditor} s=${s} act=${act} item=${edit === 'new' ? null : edit} onDone=${() => setEdit(null)} />`;
   const items = s.library.items.filter(i => !q || (i.title + i.category + i.tags.join(' ')).toLowerCase().includes(q.toLowerCase()));
   return html`<div><button class="block" onClick=${() => setEdit('new')}>+ New question</button>
-    <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} token=${token} /><${Pictures} token=${token} /><${Spotify} s=${s} token=${token} />
+    <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} /><${Pictures} /><${Spotify} s=${s} />
+    ${Object.keys(s.library.flagged || {}).length > 0 && html`<details class="card mt"><summary>🚩 <b>Bad questions</b> <span class="muted small">(${Object.keys(s.library.flagged).length})</span></summary><p class="small muted">These questions never come up. Correct them with "Edit" or let them back in.</p>
+      <div class="list">${Object.keys(s.library.flagged).map(id => { const i = s.library.items.find(x => x.id === id); return html`<div key=${id}><b>${i?.title || id}</b><div class="small muted">${i?.category || ''}</div><div class="row gap mt" style="justify-content:flex-end">${i && html`<button class="xs sec" onClick=${() => setEdit(i)}>Edit</button>`}<button class="xs ghost" onClick=${() => act('item.flag', { itemId: id, off: true }, 'It can come again')}>↩ <span>Let it back in</span></button></div></div>`; })}</div></details>`}
     <input class="mt" placeholder="Search…" value=${q} onInput=${e => setQ(e.target.value)} />
     <div class="card mt">${items.length > 80 && html`<p class="small muted">Showing 80 of ${items.length} questions. Search to find the others.</p>`}<div class="list">${items.slice(0, 80).map(i => html`<div key=${i.id}><div class="row"><div class="grow"><b>${i.title}</b><div class="small muted">${KIND[i.kind]}${i.category ? ' · ' + i.category : ''}${i.mediaId || i.art || i.sound || i.doodle ? ' · has media' : ''}</div></div></div>
       <div class="row gap mt" style="justify-content:flex-end"><button class="xs" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => act('round.load', { itemId: i.id }, 'Loaded on the Live tab')}>Load</button><button class="xs sec" onClick=${() => setEdit(i)}>Edit</button><button class="xs sec" onClick=${() => act('item.duplicate', { id: i.id })}>Copy</button><button class="xs ghost" onClick=${() => confirm(`Delete "${i.title}"?`) && act('item.delete', { id: i.id })}>Delete</button></div></div>`)}
@@ -148,12 +150,12 @@ function Items({ s, act, token }) {
     <details class="card mt"><summary>Credits</summary><p class="small muted"><b>Guess the doodle:</b> The Quick, Draw! Dataset, made available by Google under CC BY 4.0 (creativecommons.org/licenses/by/4.0). A selection, shown centred and with rounded lines.<br/><b>Guess the sound:</b> public domain recordings from freesound.org, collected in ESC-50 by Karol J. Piczak.<br/><b>General knowledge:</b> open-quiz-bank by Tamino Martinius (public domain); downloads from Open Trivia DB (CC BY-SA 4.0).<br/><b>Pin it on the map, Guess the country:</b> maps from Natural Earth (public domain). Neighbours: mledoze/countries (ODbL).<br/><b>What is it called?:</b> paintings from The Metropolitan Museum of Art, New York (Open Access, CC0).<br/><b>Higher or lower:</b> country numbers from the World Bank, World Development Indicators (CC BY 4.0), rounded.<br/><b>Flags:</b> flag-icons by Panayiotis Lipiridis (MIT licence).</p></details></div>`;
 }
 
-function Media({ s, act, toast, token }) {
+function Media({ s, act, toast }) {
   const [prog, setProg] = useState(null); const [err, setErr] = useState(''); const [tick, setTick] = useState({});
   const songs = s.library.media.filter(m => m.type === 'audio'), ticked = songs.filter(m => tick[m.id]).map(m => m.id);
   const make = (game, ids) => act('media.songs', { game, mediaIds: ids }, game === 'reverse' ? 'Added to the Reverse music quiz' : 'Music questions created');
   const up = file => new Promise((res, rej) => {
-    const x = new XMLHttpRequest(); x.open('POST', '/api/host/media'); x.setRequestHeader('x-host-token', token());
+    const x = new XMLHttpRequest(); x.open('POST', '/api/host/media'); x.setRequestHeader('x-host', '1');
     x.upload.onprogress = e => e.lengthComputable && setProg({ name: file.name, pct: Math.round(e.loaded / e.total * 100) });
     x.onload = () => x.status < 300 ? res() : rej(new Error((JSON.parse(x.responseText || '{}')).error || 'Upload failed'));
     x.onerror = () => rej(new Error('Upload failed')); mediaDuration(file).then(dur => { const fd = new FormData(); if (dur) fd.append('duration', String(dur)); fd.append('file', file); x.send(fd); });
@@ -209,5 +211,5 @@ export function Library(props) {
   const [sub, setSub] = useState('items');
   const subs = [['items', 'Questions'], ['media', 'Media'], ['playlists', 'Games'], ['presets', 'Scoring']];
   return html`<div><div class="seg" style="margin-bottom:12px">${subs.map(([k, l]) => html`<button key=${k} class=${sub === k ? 'on' : ''} onClick=${() => setSub(k)}>${l}</button>`)}</div>
-    ${sub === 'items' && html`<${Items} ...${props} token=${props.token} />`}${sub === 'media' && html`<${Media} ...${props} />`}${sub === 'playlists' && html`<${Playlists} ...${props} />`}${sub === 'presets' && html`<${Presets} ...${props} />`}</div>`;
+    ${sub === 'items' && html`<${Items} ...${props} />`}${sub === 'media' && html`<${Media} ...${props} />`}${sub === 'playlists' && html`<${Playlists} ...${props} />`}${sub === 'presets' && html`<${Presets} ...${props} />`}</div>`;
 }

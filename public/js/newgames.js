@@ -47,7 +47,7 @@ export function PinResult({ s }) {
 
 // ---------- Fill in the blank ----------
 // The sentence with the card in the gap.
-export function Fill({ prompt, card }) { const [a, b] = String(prompt || '').split('____'); return html`<span>${a}<span class=${'gap' + (card ? ' full' : '')}>${card || '\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0'}</span>${b || ''}</span>`; }
+export function Fill({ prompt, card }) { const [a, b] = String(prompt || '').split('____'); return html`<span>${a}<span class=${'cloze' + (card ? ' full' : '')}>${card || '\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0'}</span>${b || ''}</span>`; }
 export function CardsTV({ r }) { return html`<div class="fb-tv"><${Fill} prompt=${r.prompt} /></div>`; }
 // Write your own words into the gap; the sentence shows them while you type.
 export function FillPad({ r, text, setText, submit, mine, lock, paused, el }) {

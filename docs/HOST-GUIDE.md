@@ -7,10 +7,13 @@
 ## Before the evening
 
 - **TV:** press **F2** on the laptop to open the TV screen, move it to the TV and press **F11** for full screen. In a browser instead, open the TV address from the **People** tab and click the page once so it can play sound.
-- **Host from your phone:** open the host address from the **People** tab on your phone and enter the PIN. The PIN is **2468** until you change it in the *Game Night* menu on the laptop.
+- **Host from your phone:** open the host address from the **People** tab on your phone. There is no password: anybody in your Wi-Fi who knows this address can open it and see the answers, so keep it to yourself.
 - **Language:** People tab → Language. It changes the screens and the questions. Choose it before you start the programme.
 - **Try it alone:** People tab → *Add 4 test players*. They answer by themselves. Remove them before the real evening.
 - **Short test:** *Quick test: 2 rounds per game* in the programme.
+- **Test evenings leave nothing behind.** With the quick test or with test players, nothing is saved: no history, no all-time table, no played questions. A yellow line on the host screen says so.
+- **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. Switch it off in the Game tab.
+- **More time or no timer:** Game tab → *Time for all games*.
 
 ## During the evening
 
@@ -25,7 +28,9 @@ Good to know:
 - **Wrong decision?** Scores tab → *Review all answers*. You can accept any answer or give any number of points, also later.
 - **Totals are secret** until you press *Totals* at the top.
 - **A phone lost the connection?** Open the page again and type the same name.
-- **At the end:** first the awards, then 3rd place, 2nd place and the winner. Save the picture of the night before you start a new game.
+- **A bad question?** Press **🚩 Bad question** after the round. It never comes back. You find these questions again under Library → Questions.
+- **A round went wrong?** Scores tab → *Rounds of tonight* → 🗑 removes the round and all its points.
+- **At the end:** first the awards, then 3rd place, 2nd place and the winner. Everybody can vote for the best game on the phone. Save the picture of the night before you start a new game.
 
 ## The games
 
@@ -99,11 +104,13 @@ A question that was played doesn't come back until you move it back with the **�
 - **Every game counts the same.** The winner gets 10 points, the others get fewer. With more than 10 players or teams, the winner gets as many points as there are participants.
 - **Ties** share the better place.
 - **Bonus or penalty:** Scores tab → *Adjust points*.
+- **All-time table:** Scores tab. It shows who has won the most evenings, and you can put it on the TV. Players are recognised by their name, so always use the same one. In team mode everybody in the winning team wins. Evenings that were not finished don't count.
+- **Clean up:** Game tab → *History*. Tap an evening to delete it, to remove one game, or to take it out of the all-time table.
 
 ## Sound
 
 - The sound effects come from the TV. Without a TV they come from the host's device.
-- 🔊 at the top switches the effects off and on. The volume is in the Game tab. Songs keep their own volume.
+- 🔊 at the top switches the effects and the narrator off and on. The volume is in the Game tab. Songs keep their own volume.
 - Every player picks one of 20 buzzer noises. You can switch them off in the Game tab.
 
 ## Problems
@@ -114,7 +121,9 @@ A question that was played doesn't come back until you move it back with the **�
 | No sound on the TV | Click the TV page once. Check 🔊 at the top of the host screen. |
 | No buzzer sound on an iPhone | Turn off silent mode. |
 | A video doesn't play | Use MP4 (H.264). iPhone videos (.mov) often don't work. |
-| An update changed nothing | Close the game completely and unzip into a **new** folder. **⋯** on the host screen shows the version. |
+| An update changed nothing | Close the game completely first, then unzip over the old folder and choose **Replace the files**. **⋯** on the host screen shows the version. |
 | The laptop crashed in the middle of a round | Start the game again. The round is paused and the points are still there. |
 
-Your players, points and questions are stored in your Windows user profile, so an update doesn't delete them. Songs in the `Songs` folder are not: copy them to the new folder.
+Your players, points and questions are stored in your Windows user profile, so an update doesn't delete them. Your songs stay in the `Songs` folder when you unzip a new version over the old one and replace the files.
+
+If the host screen says **The game cannot be saved right now**, the laptop's disk is probably full. Make some space and don't close the program until the message is gone.

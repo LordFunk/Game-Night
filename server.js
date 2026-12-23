@@ -17,11 +17,11 @@ const ROOT = __dirname;
 const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, 'data');
 const UPLOAD_DIR = path.join(DATA_DIR, 'uploads');
 const PORT = Number(process.env.PORT || 3000);
-const HOST_PIN = String(process.env.HOST_PIN || '2468');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const store = new Store(DATA_DIR);
-const hostToken = crypto.createHmac('sha256', store.state.secret).update('host:' + HOST_PIN).digest('hex');
+// There is no PIN: everybody in the home network may open the host page. Only pages from other addresses are kept out.
+const ownPage = req => { const o = req.headers.origin; if (!o) return true; try { return new URL(o).host === req.headers.host; } catch { return false; } };
 const sockets = new Set();
 let pending = false;
 function scheduleBroadcast() {
@@ -29,6 +29,7 @@ function scheduleBroadcast() {
   setTimeout(() => { pending = false; broadcast(); }, 25);
 }
 const engine = new Engine(store, scheduleBroadcast);
+store.onProblem = scheduleBroadcast;
 engine.syncSeed();
 const spotify = new Spotify(DATA_DIR);
 engine.music = c => { spotify.command(c).then(() => scheduleBroadcast(), e => engine.musicFailed(e.message)); };
@@ -62,7 +63,7 @@ function info() {
 const wss = new WebSocketServer({ server: null, noServer: true, maxPayload: 256 * 1024 });
 function send(ws, msg) { if (ws.readyState === 1) ws.send(JSON.stringify(msg)); }
 // Big parts of the host's screen (library, points history …) only travel when they really changed; the page keeps its last copy.
-const HEAVY = ['items', 'library', 'programme', 'ledger', 'rounds', 'reviewRounds', 'history'];
+const HEAVY = ['items', 'library', 'programme', 'ledger', 'rounds', 'reviewRounds', 'history', 'allTime'];
 function sendState(ws, nfo = info()) {
   if (!ws.role || ws.readyState !== 1) return;
   const state = viewFor(engine, ws.role, ws, { ...nfo, drawUrls: true });
@@ -93,6 +94,8 @@ const hostOps = {
   'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.order': a => engine.setGameOrder(a), 'evening.reorder': a => engine.reorderEvening(a), 'answer.reviewItem': a => engine.reviewItem(a),
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
+  'item.flag': a => engine.flagItem(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
+  'history.delete': a => engine.historyDelete(a), 'history.count': a => engine.historyCount(a), 'history.removeGame': a => engine.historyRemoveGame(a),
   'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),
   'item.save': a => locked() && engine.saveItem(a.item), 'item.delete': a => locked() && engine.deleteItem(a.id), 'item.duplicate': a => locked() && engine.duplicateItem(a.id),
@@ -100,13 +103,14 @@ const hostOps = {
   'playlist.save': a => engine.savePlaylist(a), 'playlist.delete': a => engine.deletePlaylist(a.id),
   'preset.save': a => engine.savePreset(a), 'preset.delete': a => engine.deletePreset(a.id)
 };
-const playerOps = { profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), draft: (ws, a) => engine.saveDraft(ws.playerId, a), bluffVote: (ws, a) => engine.bluffVote(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
+const playerOps = { voteGame: (ws, a) => engine.voteGame(ws.playerId, a), profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), draft: (ws, a) => engine.saveDraft(ws.playerId, a), bluffVote: (ws, a) => engine.bluffVote(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
 
 const app = express();
 const server = http.createServer(app);
 server.on('upgrade', (req, socket, head) => wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req)));
 
-wss.on('connection', ws => {
+wss.on('connection', (ws, req) => {
+  ws.own = ownPage(req);
   ws.alive = true; ws.role = null; sockets.add(ws);
   ws.on('error', e => console.warn('Connection dropped:', e.message));   // e.g. a message that is too big; without this handler the whole server would stop
   ws.on('pong', () => { ws.alive = true; });
@@ -116,7 +120,7 @@ wss.on('connection', ws => {
     if (!m || typeof m !== 'object') return;
     if (m.type === 'hello') {
       ws.delta = !!m.delta; ws.sent = {};
-      if (m.role === 'host' && m.token === hostToken) ws.role = 'host';
+      if (m.role === 'host' && ws.own) ws.role = 'host';
       else if (m.role === 'player' && engine.authPlayer(m.playerId, m.secret)) { ws.role = 'player'; ws.playerId = m.playerId; engine.setConnected(m.playerId, true); }
       else if (m.role === 'display') { ws.role = 'display'; setTimeout(broadcast, 50); }
       else return send(ws, { type: 'denied' });
@@ -147,7 +151,7 @@ app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '1h' }));
 app.use('/vendor/htm', express.static(path.join(ROOT, 'node_modules', 'htm')));
 app.use(express.static(path.join(ROOT, 'public')));
 
-const hostAuth = (req, res, next) => (req.headers['x-host-token'] === hostToken ? next() : res.status(401).json({ error: 'Host login required' }));
+const hostAuth = (req, res, next) => (req.headers['x-host'] && ownPage(req) ? next() : res.status(401).json({ error: 'Not allowed' }));
 const EXT = { 'image/jpeg': '.jpg', 'image/png': '.png', 'image/webp': '.webp', 'image/gif': '.gif', 'image/heic': '.heic', 'video/mp4': '.mp4', 'video/webm': '.webm', 'video/quicktime': '.mov', 'audio/mpeg': '.mp3', 'audio/mp4': '.m4a', 'audio/wav': '.wav', 'audio/x-wav': '.wav', 'audio/ogg': '.ogg', 'audio/webm': '.webm', 'audio/aac': '.aac' };
 // Browsers label the same file differently (Windows: .m4a = audio/x-m4a, .mp3 = audio/mp3, sometimes empty) — normalise by MIME alias, then by file extension.
 const MIME_ALIAS = { 'audio/x-m4a': 'audio/mp4', 'audio/m4a': 'audio/mp4', 'audio/mp3': 'audio/mpeg', 'audio/x-mpeg': 'audio/mpeg', 'audio/x-mp3': 'audio/mpeg', 'audio/wave': 'audio/wav', 'audio/vnd.wave': 'audio/wav', 'audio/x-aac': 'audio/aac', 'audio/x-ogg': 'audio/ogg', 'video/x-m4v': 'video/mp4', 'image/jpg': 'image/jpeg' };
@@ -176,7 +180,6 @@ app.get('/api/qr.png', async (req, res) => {
   if (!/^https?:\/\/[\w.:\-/?=&%]+$/.test(u) || u.length > 300) return res.status(400).end();
   res.type('png').send(await QRCode.toBuffer(u, { width: 420, margin: 2 }));
 });
-app.post('/api/host/login', (req, res) => (String(req.body.pin) === HOST_PIN ? res.json({ token: hostToken }) : res.status(401).json({ error: 'Wrong PIN' })));
 app.post('/api/photo', photoUpload.single('file'), (req, res) => (req.file ? res.json({ url: `/uploads/${req.file.filename}` }) : res.status(400).json({ error: 'Send an image' })));
 app.post('/api/join', (req, res) => { try { res.json(engine.join(req.body || {})); } catch (e) { res.status(e instanceof GameError ? 400 : 500).json({ error: e.message }); } });
 app.post('/api/player/photo', photoUpload.single('file'), (req, res) => {
@@ -235,6 +238,6 @@ function shutdown() { store.flushNow(); process.exit(0); }
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
 server.listen(PORT, '0.0.0.0', () => {
   const i = info();
-  console.log(`\nGame Night v${VERSION} is running\n  Host (your phone): ${i.base}/?view=host   PIN: ${HOST_PIN}${HOST_PIN === '2468' ? '   <- default, change with HOST_PIN' : ''}\n  TV display:        ${i.base}/?view=display\n  Players join:      ${i.joinUrl}\n`);
+  console.log(`\nGame Night v${VERSION} is running\n  Host (your phone): ${i.base}/?view=host\n  TV display:        ${i.base}/?view=display\n  Players join:      ${i.joinUrl}\n`);
 });
 module.exports = { saveNow: () => store.flushNow() };   // the Windows program saves before it closes

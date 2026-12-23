@@ -10,7 +10,7 @@ function Num({ v, d, u, run }) {
   return html`<div class="hl-num">${p < 1 ? fmt(v >= 20 ? Math.round(v * e) : v * e, d) : fmt(v, d)}${u ? html` <small>${u}</small>` : ''}</div>`;
 }
 // Step 1: the first country with its number. Step 2: the second one and the question. Step 3: the answer.
-const SHOW = 2800, total = h => (h.i === 0 ? 14500 : 11000), at = () => conn.state?.round?.pausedAt || now(), asking = h => h.stage !== 'ask' || h.until - at() < total(h) - SHOW;   // at(): the time, or the moment of the pause
+const SHOW = 2800, total = h => h.total || (h.i === 0 ? 14500 : 11000), at = () => conn.state?.round?.pausedAt || now(), asking = h => h.stage !== 'ask' || h.until - at() < total(h) - SHOW;   // at(): the time, or the moment of the pause
 export function HiloCards({ h, b = true }) {
   const up = h.open && h.b.v > h.a.v;
   return html`<div class="hl" key=${h.i}><div class="hl-card a"><${Face} x=${h.a} /><div class="hl-name">${hiloName(h.a)}</div><${Num} v=${h.a.v} d=${h.d} u=${h.u} /></div>

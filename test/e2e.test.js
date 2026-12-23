@@ -13,7 +13,7 @@ const base = `http://127.0.0.1:${PORT}`;
 const post = async (url, body, headers = {}) => { const r = await fetch(base + url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) }); return { status: r.status, body: await r.json() }; };
 
 async function startServer() {
-  proc = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT, DATA_DIR: DATA, HOST_PIN: '1111' }, cwd: path.join(__dirname, '..') });
+  proc = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT, DATA_DIR: DATA }, cwd: path.join(__dirname, '..') });
   for (let i = 0; i < 50; i++) { try { await fetch(base + '/api/info'); return; } catch { await sleep(100); } }
   throw new Error('server did not start');
 }
@@ -34,16 +34,14 @@ class Client {
     return this;
   }
   rpc(op, args = {}) { const id = ++this.n; return new Promise((res, rej) => { this.pend.set(id, { res, rej }); this.ws.send(JSON.stringify({ type: 'rpc', id, op, args })); }); }
-  async settle() { await sleep(80); }
+  async settle() { await sleep(180); }
   close() { this.ws.close(); }
 }
 
 let host, players = [], secrets = [];
 test('setup: login, join, teams', async () => {
   await startServer();
-  assert.equal((await post('/api/host/login', { pin: 'wrong' })).status, 401);
-  const { body } = await post('/api/host/login', { pin: '1111' });
-  host = await new Client({ role: 'host', token: body.token }).open();
+  host = await new Client({ role: 'host' }).open();
   assert.equal(host.state.role, 'host'); await host.rpc('settings.set', { hostBlind: false });
   for (const name of ['Anna', 'Bo', 'Cecilia', 'Dag']) {
     const r = await post('/api/join', { name });
@@ -67,7 +65,7 @@ test('setup: login, join, teams', async () => {
 
 test('players cannot use host operations; secrets and answers never leak', async () => {
   await assert.rejects(players[0].rpc('score.adjust', { playerId: players[0].hello.playerId, points: 99 }), /Not allowed/);
-  assert.equal((await fetch(base + '/api/host/export')).status, 401, 'export needs the host token');
+  assert.equal((await fetch(base + '/api/host/export')).status, 401, 'only the host page can export');
   const item = host.state.library.items.find(i => i.kind === 'text');
   await host.rpc('round.load', { itemId: item.id });
   await host.rpc('round.update', { countdownSec: 0 });
@@ -234,8 +232,7 @@ test('server restart mid-round recovers state, scores and uploads', async () => 
   [host, ...players].forEach(c => c.close());
   await sleep(2200); // lastTick save interval
   await stop(); await startServer();
-  const { body } = await post('/api/host/login', { pin: '1111' });
-  const h2 = await new Client({ role: 'host', token: body.token }).open();
+  const h2 = await new Client({ role: 'host' }).open();
   assert.equal(h2.state.phase, 'paused', 'round frozen, not lost');
   assert.equal(h2.state.ledger.length, lt);
   assert.deepEqual(Object.fromEntries(h2.state.players.map(p => [p.name, p.score])), scores);
@@ -253,8 +250,7 @@ test('server restart mid-round recovers state, scores and uploads', async () => 
 });
 
 test('host gets big lists only when they change; reactions reach the TV; drawings have an address', async () => {
-  const { body } = await post('/api/host/login', { pin: '1111' });
-  const h = await new Client({ role: 'host', token: body.token, delta: true }).open(); assert.ok(h.first.items.length > 100);
+  const h = await new Client({ role: 'host', delta: true }).open(); assert.ok(h.first.items.length > 100);
   await h.rpc('settings.set', { sfxVolume: 40 }); await h.settle(); assert.equal(h.state.items, undefined); assert.ok(h.raw.length < 60000, 'small update: ' + h.raw.length); assert.equal(h.state.settings.sfxVolume, 40);
   await h.rpc('notes.save', { text: 'x' }); await h.rpc('game.new', { keepPlayers: true }); await h.settle();
   const tv = await new Client({ role: 'display' }).open(); let fx = null; tv.ws.on('message', d => { const m = JSON.parse(d); if (m.type === 'fx') fx = m; });
@@ -265,8 +261,7 @@ test('host gets big lists only when they change; reactions reach the TV; drawing
 test.after(async () => { try { await stop(); } catch {} fs.rmSync(DATA, { recursive: true, force: true }); });
 
 test('host is told whether a TV screen is connected (so sound can play on the host device)', async () => {
-  const { body } = await post('/api/host/login', { pin: '1111' });
-  const h = await new Client({ role: 'host', token: body.token }).open(); await h.settle(); assert.equal(h.state.displays, 0);
+  const h = await new Client({ role: 'host' }).open(); await h.settle(); assert.equal(h.state.displays, 0);
   const tv = await new Client({ role: 'display' }).open(); await new Promise(r => setTimeout(r, 250)); assert.equal(h.state.displays, 1);
   tv.close(); await new Promise(r => setTimeout(r, 300)); assert.equal(h.state.displays, 0); h.close();
 });

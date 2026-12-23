@@ -10,7 +10,7 @@ A party game for your living room. The laptop runs the game, the TV is the big s
 
 1. Unzip the downloaded file.
 2. Open the `windows` folder and double-click **Join parts.bat**. This creates `GameNight-Windows.zip`.
-3. Unzip `GameNight-Windows.zip` into a **new** folder.
+3. Unzip `GameNight-Windows.zip` anywhere. For an update: close the game, unzip over the old folder and replace the files. Your songs stay.
 4. Double-click **Install shortcuts.bat**, then start **Game Night**.
 
 **The first start**

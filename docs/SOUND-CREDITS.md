@@ -6,6 +6,14 @@
 
 **Guess the doodle** uses a selection from [The Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset), made available by Google, Inc. under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). Changes: drawings were selected, centred and get rounded lines.
 
+## Narrator
+
+The rules are read by a computer voice, with the model files from [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). No real person's voice was copied by us.
+
+- [Kokoro 82M](https://github.com/hexgrad/kokoro) (Apache 2.0), voice George
+
+The texts are in [`tools/narration.js`](../tools/narration.js); `tools/make-voices.py` turns them into sound files.
+
 ## Paintings
 
 **What is it called?** uses 133 public domain pictures from [The Metropolitan Museum of Art](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) (Open Access, CC0). Changes: cut to size, printed titles removed, dark ones made brighter. A few long titles are shortened; the German and Swedish titles are our own translations. The full list with the museum's numbers: [`tools/data/paintings.txt`](../tools/data/paintings.txt).
