@@ -81,16 +81,17 @@ export function boxAround(points, min = 5000) {
   const w = Math.max(min, b[2] - b[0]), h = Math.max(min * 0.6, b[3] - b[1]), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
 }
 
+const words = L => L.reduce((o, ch) => { if (ch === ' ') o.push([]); else o[o.length - 1].push(ch); return o; }, [[]]);
 // ---- Guess the country: first only the outline, then the neighbours one by one, then the surroundings, at the end some names ----
 export function Outline({ round, live, className = '', flag = false }) {
   const M = useMap(), cv = useRef(null), wrap = useRef(null); useTick(live ? 60 : 500);
-  const idx = Number(round.mediaUrl?.split('#')[1]), t = live ? Math.max(0, clock(round).sinceStart / 1000) : 1e6, T = round.timeLimitSec || 30, q = M?.q[idx], before = live && clock(round).sinceStart < 0;
+  const idx = Number(round.mediaUrl?.split('#')[1]), t = live ? Math.max(0, clock(round).sinceStart / 1000) : 1e6, T = round.outlineSec || round.timeLimitSec || 30, q = M?.q[idx], before = live && clock(round).sinceStart < 0;
   const N = q ? q[2] : [], first = T * 0.14, gap = Math.min(2.2, T * 0.42 / Math.max(1, N.length)), wide = T * (N.length ? 0.6 : 0.3), names = T * 0.78;
   const ease = (a, d) => { const u = Math.max(0, Math.min(1, (t - a) / d)); return 1 - (1 - u) ** 3; };
   useEffect(() => {
     const el = wrap.current, c = cv.current; if (!el || !c || !q) return; const w = el.clientWidth, h = el.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
     const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); if (before) return;
-    const b = q[0], a = fit(b, w, h, Math.min(w, h) * 0.07), far = a.k * (N.length ? 0.5 : 0.26), z = ease(wide, 2.5), k = a.k * (far / a.k) ** z;
+    const b = q[0], a = fit(b, w, h, Math.min(w, h) * 0.07), far = Math.min(a.k * (N.length ? 0.5 : 0.26), Math.max(b[2] - b[0], b[3] - b[1]) < 700 ? Math.min(w, h) / 2600 : 1e9)   /* tiny countries: zoom out until the surroundings are recognisable */, z = ease(wide, 2.5), k = a.k * (far / a.k) ** z;
     g.setTransform(k * r, 0, 0, k * r, (w / 2 - a.x * k) * r, (h / 2 - a.y * k) * r); g.lineJoin = 'round';
     const land = alpha => `rgba(148,163,200,${alpha})`, me = M.c[idx], main = new Path2D(q[1].map(i => ringPath(me.rings[i])).join(''));
     if (z > 0) for (const x of M.c) if (x.i !== idx && !N.includes(x.i)) { g.fillStyle = land(0.22 * z); g.fill(x.path, 'evenodd'); g.strokeStyle = land(0.4 * z); g.lineWidth = 0.7 / k; g.stroke(x.path); }
@@ -103,5 +104,5 @@ export function Outline({ round, live, className = '', flag = false }) {
       for (const n of near) { const x = (M.c[n].label[0] - a.x) * k + w / 2, y = (M.c[n].label[1] - a.y) * k + h / 2, name = countryName(M.c[n].cc), tw = g.measureText(name).width; const px = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, x)), py = Math.max(16, Math.min(h - 16, y)); if (Math.abs(px - x) > w * 0.3 || Math.abs(py - y) > h * 0.3 || put.some(o => Math.abs(o[0] - px) < (o[2] + tw) / 2 + 4 && Math.abs(o[1] - py) < h * 0.055)) continue; put.push([px, py, tw]); g.strokeText(name, px, py); g.fillText(name, px, py); }
     }
   });
-  return html`<div class=${'outline ' + className} ref=${wrap}><canvas ref=${cv}></canvas>${before && html`<div class="map-wait">${tt('Get ready…')}</div>`}${flag && M && html`<img class="flag" src=${`/flags/${M.c[idx].cc.toLowerCase()}.svg`} alt="" />`}</div>`;
+  return html`<div class=${'outline ' + className} ref=${wrap}><canvas ref=${cv}></canvas>${before && html`<div class="map-wait">${tt('Get ready…')}</div>`}${round.letters && html`<div class="letters">${words(round.letters).map((w, i) => html`<span key=${i} class="w">${w.map((ch, k) => html`<b key=${k + ch} class=${ch === '_' ? 'off' : 'on'}>${ch === '_' ? '' : ch}</b>`)}</span>`)}</div>`}${flag && M && html`<img class="flag" src=${`/flags/${M.c[idx].cc.toLowerCase()}.svg`} alt="" />`}</div>`;
 }

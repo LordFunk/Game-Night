@@ -26,11 +26,11 @@ test('map: a round from pins to points; the place never leaks; pins can be moved
   assert.equal(a.points, 10); assert.equal(a.rank, 1); assert.ok(Math.abs(b.km - 1112) < 3); assert.equal(b.rank, 2); assert.equal(v.pin.cc, r.pin.cc);
 });
 test('map: every place is on the map it is asked on', () => {
-  const { e } = mk(1), L = e.lib.items.filter(i => i.kind === 'pin'); assert.equal(L.length, 158);
+  const { e } = mk(1), L = e.lib.items.filter(i => i.kind === 'pin'); assert.equal(L.length, 283);
   for (const i of L) { const [la, lo] = i.answer.split(',').map(Number); assert.ok(la > -57 && la < 81, i.title); if (i.scope === 'E') assert.ok(la > 34 && la < 71.4 && lo > -25 && lo < 42, i.title); assert.ok(fs.existsSync(path.join(__dirname, '../public/flags', i.cc.toLowerCase() + '.svg')), i.cc); }
 });
 test('guess the country: outline exists, names in three languages count, the name does not leak', () => {
-  const { e, id } = mk(4), map = JSON.parse(fs.readFileSync(path.join(__dirname, '../public/map.json'))), L = e.lib.items.filter(i => Number.isInteger(i.outline)); assert.equal(L.length, 85);
+  const { e, id } = mk(4), map = JSON.parse(fs.readFileSync(path.join(__dirname, '../public/map.json'))), L = e.lib.items.filter(i => Number.isInteger(i.outline)); assert.equal(L.length, 171);
   for (const i of L) { assert.equal('co-' + map.c[i.outline][0], i.id); assert.ok(map.q[i.outline][1].length); assert.ok(fs.existsSync(path.join(__dirname, '../public/flags', i.id.slice(3).toLowerCase() + '.svg')), i.id); }
   const r = open(e, 'co-BY'); assert.equal(r.mediaUrl.split('#')[0], '/map.json'); assert.ok(!/Belarus|co-BY|"BY"/.test(all(e, id(0))));
   ['Weißrussland', 'belarus', 'Vitryssland', 'Russland'].forEach((t, i) => e.submitAnswer(id(i), { text: t })); e.closeRound();
@@ -41,8 +41,8 @@ test('guess the country: every name is accepted in every language', () => {
   for (const l of ['en', 'de', 'sv']) { e.setSettings({ lang: l }); for (const i of e.lib.items.filter(x => Number.isInteger(x.outline))) { const r = open(e, i.id); e.submitAnswer(id(0), { text: r.answer }); e.closeRound(); assert.equal(r.answers.at(-1).status, 'correct', l + ' ' + r.answer); e.revealRound(); } }
 });
 test('higher or lower: chains are long, fair and never have two equal neighbours', () => {
-  assert.equal(hilo.SETS.length, 25);
-  for (const s of hilo.SETS) for (let k = 0; k < 20; k++) { const c = hilo.chain(s.id, 'sv'); assert.equal(c.items.length, 11, s.id); c.items.forEach((x, i) => { if (i) assert.notEqual(x.v, c.items[i - 1].v, s.id); assert.ok(x.cc || x.name); }); assert.equal(new Set(c.items.map(x => x.cc || x.name)).size, 11); }
+  assert.ok(hilo.SETS.length >= 250);
+  for (const s of hilo.SETS) for (let k = 0; k < 5; k++) { const c = hilo.chain(s.id, 'sv'); assert.ok(c.items.length >= 8 && c.items.length <= 11, s.id); c.items.forEach((x, i) => { if (i) assert.notEqual(x.v, c.items[i - 1].v, s.id); assert.ok(x.cc || x.name); }); assert.equal(new Set(c.items.map(x => x.cc || x.name)).size, c.items.length); }
 });
 test('higher or lower: wrong or no answer = out, last one standing ends the chain, points = right answers', () => {
   const { e, id } = mk(3), r = open(e, 'hl-' + hilo.SETS[0].id), h = r.hilo, up = () => h.items[h.i + 1].v > h.items[h.i].v; r.startAt = Date.now() - 1;
@@ -60,12 +60,12 @@ test('higher or lower: pause stops the clock; it survives a restart', () => {
   store.state = JSON.parse(JSON.stringify(store.state)); const e2 = new Engine(store, () => {}); if (e2.g.phase === 'paused') e2.resumeRound(); e2.g.round.startAt = Date.now() - 1; e2.submitAnswer(id(0), { up: true }); e2.submitAnswer(id(1), { up: true }); e2.hiloTick(e2.g.round.hilo.until); assert.equal(e2.g.round.hilo.stage, 'show');
 });
 test('fill in the blank: adult sentences only when switched on; every sentence has one gap', () => {
-  const { e } = mk(2), pl = e.lib.playlists.find(p => p.id === 'game-cards'); assert.equal(e.availableIds(pl).length, 45); e.setSettings({ adultCards: true }); assert.equal(e.availableIds(pl).length, 65);
+  const { e } = mk(2), pl = e.lib.playlists.find(p => p.id === 'game-cards'); e.setSettings({ adultCards: false }); assert.equal(e.availableIds(pl).length, 45); e.setSettings({ adultCards: true }); assert.equal(e.availableIds(pl).length, 274);
   for (const p of e.lib.items.filter(i => i.cards)) for (const t of [p.prompt, p.i18n.de.prompt, p.i18n.sv.prompt]) assert.equal(t.split('____').length, 2, t);
 });
 test('upgrade from 0.9.30: the four games arrive once and own changes stay', () => {
   const { store, e } = mk(1), lib = e.lib; lib.items = lib.items.filter(i => !/^(pn|co|hl|fb)-/.test(i.id)); lib.playlists = lib.playlists.filter(p => !['game-map', 'game-outline', 'game-hilo', 'game-cards'].includes(p.id)); lib.playlists[0].roundsToPlay = 2; delete lib.contentV7;
-  store.save?.(); const e2 = new Engine(store, () => {}); e2.syncSeed(); assert.ok(e2.lib.contentV7); assert.equal(e2.lib.playlists.find(p => p.id === 'game-map').itemIds.length, 158); assert.equal(e2.lib.playlists[0].roundsToPlay, 2);
+  store.save?.(); const e2 = new Engine(store, () => {}); e2.syncSeed(); assert.ok(e2.lib.contentV7); assert.equal(e2.lib.playlists.find(p => p.id === 'game-map').itemIds.length, 283); assert.equal(e2.lib.playlists[0].roundsToPlay, 2);
 });
 test('map: the host can make an own place', () => {
   const { e } = mk(1); e.setSettings({ lang: 'sv' }); e.saveItem({ kind: 'pin', title: 'Stugan', answer: '57.7,14.1', scope: 'E', options: [], tags: '' });

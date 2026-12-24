@@ -56,12 +56,12 @@ const VERSION = require('./package.json').version;
 function info() {
   const base = process.env.PUBLIC_URL || `http://${lanAddress()}:${PORT}`;
   const code = engine.g.settings.joinCode;
-  return { version: VERSION, lang: engine.g.settings.lang || 'en', base, joinUrl: `${base}/?view=join${code ? `&code=${code}` : ''}`, code: code || null, songsDir: SONGS_DIR, songs: songInfo.last, spotify: { connected: spotify.status().connected, device: spotify.status().device }, displays: [...sockets].filter(s => s.role === 'display').length };
+  return { version: VERSION, lang: engine.g.settings.lang || 'en', base, joinUrl: `${base}/?view=join${code ? `&code=${code}` : ''}`, code: code || null, songsDir: SONGS_DIR, songs: songInfo.last, pictures: picInfo, spotify: { connected: spotify.status().connected, device: spotify.status().device }, displays: [...sockets].filter(s => s.role === 'display').length };
 }
 
 // ---------- websocket protocol ----------
-const wss = new WebSocketServer({ server: null, noServer: true, maxPayload: 256 * 1024 });
-function send(ws, msg) { if (ws.readyState === 1) ws.send(JSON.stringify(msg)); }
+const wss = new WebSocketServer({ server: null, noServer: true, maxPayload: 256 * 1024, perMessageDeflate: { threshold: 200 * 1024, serverNoContextTakeover: true, clientNoContextTakeover: true, zlibDeflateOptions: { level: 3 } } });   // only the big question list is packed (6 MB -> about 1 MB over Wi-Fi)
+function send(ws, msg, compress = false) { if (ws.readyState === 1) ws.send(JSON.stringify(msg), { compress }); }
 // Big parts of the host's screen (library, points history …) only travel when they really changed; the page keeps its last copy.
 const HEAVY = ['items', 'library', 'programme', 'ledger', 'rounds', 'reviewRounds', 'history', 'allTime'];
 function sendState(ws, nfo = info()) {
@@ -70,8 +70,8 @@ function sendState(ws, nfo = info()) {
   if (ws.role !== 'host' || !ws.delta) return send(ws, { type: 'state', state });
   const { items, ...library } = state.library; Object.assign(state, { items, library });
   const keep = []; ws.sent ||= {};
-  for (const k of HEAVY) { const s = JSON.stringify(state[k]); if (ws.sent[k] === s) { keep.push(k); delete state[k]; } else ws.sent[k] = s; }
-  send(ws, { type: 'state', state, keep });
+  for (const k of HEAVY) { if (k === 'items' && ws.sentItems === items) { keep.push(k); delete state[k]; continue; } if (k === 'items') ws.sentItems = items; const s = JSON.stringify(state[k]); if (ws.sent[k] === s) { keep.push(k); delete state[k]; } else ws.sent[k] = s; }
+  send(ws, { type: 'state', state, keep }, !!state.items);
 }
 function broadcast() { const n = info(); for (const ws of sockets) sendState(ws, n); }
 function sendFx(msg) { for (const ws of sockets) if (ws.role === 'display' || ws.role === 'host') send(ws, { type: 'fx', ...msg }); }
@@ -94,7 +94,7 @@ const hostOps = {
   'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.order': a => engine.setGameOrder(a), 'evening.reorder': a => engine.reorderEvening(a), 'answer.reviewItem': a => engine.reviewItem(a),
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
-  'item.flag': a => engine.flagItem(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
+  'item.flag': a => engine.flagItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
   'history.delete': a => engine.historyDelete(a), 'history.count': a => engine.historyCount(a), 'history.removeGame': a => engine.historyRemoveGame(a),
   'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),
@@ -119,7 +119,7 @@ wss.on('connection', (ws, req) => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     if (m.type === 'hello') {
-      ws.delta = !!m.delta; ws.sent = {};
+      ws.delta = !!m.delta; ws.sent = {}; ws.sentItems = null;
       if (m.role === 'host' && ws.own) ws.role = 'host';
       else if (m.role === 'player' && engine.authPlayer(m.playerId, m.secret)) { ws.role = 'player'; ws.playerId = m.playerId; engine.setConnected(m.playerId, true); }
       else if (m.role === 'display') { ws.role = 'display'; setTimeout(broadcast, 50); }
@@ -208,18 +208,39 @@ app.post('/api/host/spotify/logout', hostAuth, spWrap(() => { spotify.logout(); 
 app.post('/api/host/spotify/import', hostAuth, spWrap(async b => { const t = await spotify.playlistTracks(b.playlist); if (!t.length) throw new SpotifyError('That playlist has no playable songs.'); return { found: t.length, ...engine.addSpotifyTracks(t) }; }));
 app.post('/api/host/spotify/clear', hostAuth, spWrap(() => engine.clearSpotifySongs()));
 app.post('/api/host/spotify/test', hostAuth, spWrap(async b => { if (b.action === 'stop') { await spotify.pause(); return { ok: true }; } const it = engine.lib.items.find(i => i.spotifyUri); if (!it) throw new SpotifyError('Import a playlist first.'); await spotify.play(it.spotifyUri, (it.startSec || 0) * 1000); scheduleBroadcast(); return { ok: true, device: spotify.deviceName }; }));
+// ---------- pictures for "Blurry reveal": fetched from Wikipedia by itself in the background, as soon as there is internet ----------
+let picBusy = null, picInfo = { busy: false, done: 0, total: 0 };
+function getPictures(cats, all) {
+  if (picBusy) return picBusy;
+  const { fetchPictures } = require('./lib/pictures'), load = app.locals.fetchPictures || fetchPictures;
+  const seen = new Set(engine.lib.picturesDone || []), fresh = []; let added = 0;
+  const flush = useless => { const rows = fresh.splice(0); added += engine.importPictureItems(rows, useless).added; };
+  const onRow = (r, done, total) => {
+    picInfo = { busy: true, done, total }; if (engine.hasPicture(r.article)) { delete r.buf; fresh.push(r); return; }
+    const name = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}.jpg`; fs.writeFileSync(path.join(UPLOAD_DIR, name), r.buf);
+    r.mediaId = engine.addMedia({ id: uid(), url: `/uploads/${name}`, type: 'image', name: r.names.en, size: r.buf.length, mime: 'image/jpeg', durationSec: 0 }).id; delete r.buf; fresh.push(r);
+    if (fresh.length >= 20) flush();   // the first pictures can be played while the others are still coming
+  };
+  picInfo = { busy: true, done: 0, total: 0 }; scheduleBroadcast();
+  picBusy = (async () => {
+    const got = await load(cats, undefined, { skip: a => engine.hasPicture(a) || (!all && seen.has(a)), onRow });
+    for (const r of got.rows) if (r.buf) onRow(r, got.rows.length, got.rows.length);
+    flush(got.useless || []); return { added, skipped: got.skipped.length };
+  })().finally(() => { if (fresh.length) flush(); picBusy = null; picInfo = { busy: false, done: 0, total: 0 }; scheduleBroadcast(); });
+  return picBusy;
+}
+async function picturesByThemselves(tries = 0) {
+  try { await getPictures(Object.keys(require('./lib/pictures').CATEGORIES), false); }
+  catch (e) { if (tries < 40) setTimeout(() => picturesByThemselves(tries + 1), Math.min(10, 1 + tries) * 60 * 1000).unref(); }   // no internet yet: try again later
+}
+if (!process.env.NO_PICTURES) setTimeout(picturesByThemselves, 4000).unref();
 app.post('/api/host/pictures', hostAuth, async (req, res) => {
   try {
-    const { CATEGORIES, fetchPictures } = require('./lib/pictures');
+    const { CATEGORIES } = require('./lib/pictures');
     const cats = (Array.isArray(req.body?.categories) ? req.body.categories : Object.keys(CATEGORIES)).filter(c => CATEGORIES[c]);
     if (!cats.length) throw new GameError('Pick at least one category.');
-    let got; try { got = await (req.app.locals.fetchPictures || fetchPictures)(cats); } catch (e) { throw new GameError('Could not reach Wikipedia — is the laptop online? (' + e.message + ')'); }
-    if (!got.rows.length) throw new GameError('No pictures came back.');
-    for (const r of got.rows) {
-      const name = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}.jpg`; fs.writeFileSync(path.join(UPLOAD_DIR, name), r.buf);
-      r.mediaId = engine.addMedia({ id: uid(), url: `/uploads/${name}`, type: 'image', name: r.names.en, size: r.buf.length, mime: 'image/jpeg', durationSec: 0 }).id; delete r.buf;
-    }
-    res.json({ ...engine.importPictureItems(got.rows), skipped: got.skipped.length });
+    let got; try { got = await getPictures(cats, true); } catch (e) { throw new GameError('Could not reach Wikipedia — is the laptop online? (' + e.message + ')'); }
+    res.json(got);
   } catch (e) { res.status(e instanceof GameError ? 400 : 500).json({ error: e.message }); }
 });
 app.post('/api/host/team-photo', hostAuth, photoUpload.single('file'), (req, res) => {
@@ -235,7 +256,7 @@ app.use((err, req, res, next) => res.status(400).json({ error: err.code === 'LIM
 app.get('*', (req, res) => res.sendFile(path.join(ROOT, 'public', 'index.html')));
 
 function shutdown() { store.flushNow(); process.exit(0); }
-process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown); process.on('SIGHUP', shutdown);   // SIGHUP: the Terminal window was closed on a Mac
 server.listen(PORT, '0.0.0.0', () => {
   const i = info();
   console.log(`\nGame Night v${VERSION} is running\n  Host (your phone): ${i.base}/?view=host\n  TV display:        ${i.base}/?view=display\n  Players join:      ${i.joinUrl}\n`);

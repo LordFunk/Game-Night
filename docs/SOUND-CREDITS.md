@@ -16,14 +16,17 @@ The texts are in [`tools/narration.js`](../tools/narration.js); `tools/make-voic
 
 ## Paintings
 
-**What is it called?** uses 133 public domain pictures from [The Metropolitan Museum of Art](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) (Open Access, CC0). Changes: cut to size, printed titles removed, dark ones made brighter. A few long titles are shortened; the German and Swedish titles are our own translations. The full list with the museum's numbers: [`tools/data/paintings.txt`](../tools/data/paintings.txt).
+**What is it called?** uses 303 public domain pictures from [The Metropolitan Museum of Art](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) (Open Access, CC0). Changes: cut to size, printed titles removed, dark ones made brighter. A few long titles are shortened; the German and Swedish titles are our own translations. The full list with the museum's numbers: [`tools/data/paintings.txt`](../tools/data/paintings.txt).
 
 ## Maps, flags and numbers
 
 - **Maps** (Pin it on the map, Guess the country): [Natural Earth](https://www.naturalearthdata.com), public domain, through [world-atlas](https://github.com/topojson/world-atlas). Which countries are neighbours: [mledoze/countries](https://github.com/mledoze/countries), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Country numbers** (Higher or lower): The World Bank, World Development Indicators, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: a selection of countries, latest year, rounded. The other numbers (animals, planets, buildings …) are rounded, commonly quoted values.
 - **Flags:** [flag-icons](https://github.com/lipis/flag-icons) by Panayiotis Lipiridis, MIT licence.
+- **Lists of countries** (Countries & lists): facts from [mledoze/countries](https://github.com/mledoze/countries), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Cards** (Fill in the blank): written for this game.
+- **Emojis on Windows:** [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) by Google, SIL Open Font License 1.1 ([text](../public/fonts/LICENSE.txt)).
+- **Pictures of Blurry reveal** are not part of the game. The laptop loads them from Wikipedia; the source is stored in every question.
 
 ## Buzzers
 
@@ -54,7 +57,7 @@ All recordings are public domain (CC0), so no credit is needed. Thanks anyway! T
 
 ## Guess the sound
 
-Public domain (CC0) recordings from freesound.org, collected in [ESC-50](https://github.com/karolpiczak/ESC-50) by Karol J. Piczak. Only recordings that every test listener recognised are used.
+Recordings from freesound.org, public domain (CC0) unless another licence is named, collected in [ESC-50](https://github.com/karolpiczak/ESC-50) by Karol J. Piczak. Only recordings that every test listener recognised are used.
 
 | Sound | File | Recording |
 |---|---|---|
@@ -244,3 +247,75 @@ Public domain (CC0) recordings from freesound.org, collected in [ESC-50](https:/
 | 💨 A fart | s184.mp3 | same as the buzzer |
 | 🎢 A slide whistle | s185.mp3 | same as the buzzer |
 | 🎺 A trombone | s186.mp3 | same as the buzzer |
+| ✈️ A plane | s187.mp3 | [20101012.passing.plane.pealing.bell.wav](http://www.freesound.org/people/dobroide/sounds/106849/) by dobroide (CC-BY, shortened and made louder) |
+| 😮‍💨 Somebody breathing | s188.mp3 | [Breathing_scared.wav](http://www.freesound.org/people/Adam_N/sounds/166125/) by Adam_N |
+| 🪥 Brushing teeth | s189.mp3 | [Brushing teeth.wav](http://www.freesound.org/people/Ohrwurm/sounds/96904/) by Ohrwurm |
+| 🥫 Opening a can | s190.mp3 | [open_can.wav](http://www.freesound.org/people/fuzzpapi/sounds/147343/) by fuzzpapi |
+| 🚗 A car horn | s191.mp3 | [110703_17 car horn.WAV](http://www.freesound.org/people/toiletrolltube/sounds/175845/) by toiletrolltube |
+| 🐱 A cat | s192.mp3 | [Cat wants something](http://www.freesound.org/people/Jeanine2012/sounds/149940/) by Jeanine2012 |
+| 🪚 A chainsaw | s193.mp3 | [Chainsaws (distant)](http://www.freesound.org/people/micadoe/sounds/170338/) by micadoe |
+| 🐦 Birds singing | s194.mp3 | [general birdsong.wav](http://www.freesound.org/people/keweldog/sounds/223127/) by keweldog |
+| ⛪ Church bells | s195.mp3 | [Bells of St Alkelda's Church, Giggleswick, England.flac](http://www.freesound.org/people/thaighaudio/sounds/125825/) by thaighaudio |
+| 👏 People clapping | s196.mp3 | [applause 29.1.11.wav](http://www.freesound.org/people/toiletrolltube/sounds/181278/) by toiletrolltube |
+| ⏰ An alarm clock | s197.mp3 | [Radio Alarm.wav](http://www.freesound.org/people/gerrygregory/sounds/117793/) by gerrygregory |
+| 🕰️ A ticking clock | s198.mp3 | [Ticking.aif](http://www.freesound.org/people/timgormly/sounds/142593/) by timgormly |
+| 😷 Somebody coughing | s199.mp3 | [Male sick cough](http://www.freesound.org/people/tgfcoder/sounds/146873/) by tgfcoder |
+| 🐄 A cow | s200.mp3 | [Cow mooing in south of France (Limousin)](http://www.freesound.org/people/felix.blume/sounds/163727/) by felix.blume |
+| 🔥 A crackling fire | s201.mp3 | [chimney fire.wav](http://www.freesound.org/people/reinsamba/sounds/18766/) by reinsamba (CC-BY, shortened and made louder) |
+| 🦗 Crickets | s202.mp3 | [Night Crickets at Bosque Del Apache-2.wav](http://www.freesound.org/people/sunsinger/sounds/80841/) by sunsinger (CC-BY, shortened and made louder) |
+| 🐦‍⬛ A crow | s203.mp3 | [Black Bird/Crow](http://www.freesound.org/people/stair/sounds/129264/) by stair |
+| 👶 A crying baby | s204.mp3 | [01 baby crying winding down.wav](http://www.freesound.org/people/PickleJones/sounds/151081/) by PickleJones |
+| 🐶 A dog | s205.mp3 | [angry_dogs.wav](http://www.freesound.org/people/polipa/sounds/117271/) by polipa |
+| 🚪 A creaking door | s206.mp3 | [Knakande d\xf6rr.wav](http://www.freesound.org/people/Ryding/sounds/94355/) by Ryding |
+| ✊ Knocking on a door | s207.mp3 | [Large wood door Knocking](http://www.freesound.org/people/aroth4/sounds/133889/) by aroth4 |
+| 🥤 Somebody drinking | s208.mp3 | [Fast food soda with ice, sip slurp straw.wav](http://www.freesound.org/people/MentalSanityOff/sounds/188191/) by MentalSanityOff |
+| 🚙 A car engine | s209.mp3 | [Diesel-drive2.wav](http://www.freesound.org/people/fastson/sounds/243773/) by fastson |
+| 🎆 Fireworks | s210.mp3 | [Fireworks 3 16.wav](http://www.freesound.org/people/ramagochi/sounds/119648/) by ramagochi (CC-BY, shortened and made louder) |
+| 👣 Footsteps | s211.mp3 | [01-21 Footsteps, sneakers on gravel and leaves.wav](http://www.freesound.org/people/MentalSanityOff/sounds/218304/) by MentalSanityOff |
+| 🪟 Breaking glass | s212.mp3 | [027.wav](http://www.freesound.org/people/gevaroy/sounds/173618/) by gevaroy |
+| 🪵 A hand saw | s213.mp3 | [Woodshop sawing planing.wav](http://www.freesound.org/people/BitsyMcNics/sounds/251645/) by BitsyMcNics |
+| 🚁 A helicopter | s214.mp3 | [Helicopter Flyover](http://www.freesound.org/people/doctor567/sounds/161579/) by doctor567 |
+| 🐔 Chickens | s215.mp3 | [20110503_clucking.04.wav](http://www.freesound.org/people/dobroide/sounds/120586/) by dobroide (CC-BY, shortened and made louder) |
+| 🪰 A buzzing fly | s216.mp3 | [Foley Small Fly.WAV](http://www.freesound.org/people/jamesrodavidson/sounds/195517/) by jamesrodavidson |
+| ⌨️ Typing on a keyboard | s217.mp3 | [Typing](http://www.freesound.org/people/DSPena/sounds/167155/) by DSPena |
+| 😂 Somebody laughing | s218.mp3 | [Young girl laughing uncontrollably.mp3](http://www.freesound.org/people/caculo/sounds/164243/) by caculo |
+| 🖱️ A mouse click | s219.mp3 | [CLICKING_MOUSE_1-2.aif](http://www.freesound.org/people/mistorcaveman/sounds/154688/) by mistorcaveman |
+| 🐷 A pig | s220.mp3 | [Two pigs by the river, grunting and squealing. Iruya, Northwest Argentina. ](http://www.freesound.org/people/MatiasEzcurra/sounds/147240/) by MatiasEzcurra |
+| 🫗 Pouring water | s221.mp3 | [Pouring water 1](http://www.freesound.org/people/DSPena/sounds/168868/) by DSPena |
+| 🌧️ Rain | s222.mp3 | [rain, sm57.wav](http://www.freesound.org/people/nialldoran/sounds/101676/) by nialldoran |
+| 🐓 A rooster | s223.mp3 | [rooster.wav](http://www.freesound.org/people/bob58/sounds/164859/) by bob58 |
+| 🌊 Waves at the beach | s224.mp3 | [sea waves atmo.wav](http://www.freesound.org/people/monotraum/sounds/208810/) by monotraum |
+| 🐑 Sheep | s225.mp3 | [flock of sheep - quad bike background .mp3](http://www.freesound.org/people/soundmary/sounds/196660/) by soundmary (CC-BY, shortened and made louder) |
+| 🚨 A siren | s226.mp3 | [t128.wav](http://www.freesound.org/people/guitarguy1985/sounds/51909/) by guitarguy1985 |
+| 🤧 A sneeze | s227.mp3 | [Sneeze; male_1-2.aif](http://www.freesound.org/people/domrodrig/sounds/119102/) by domrodrig |
+| 😴 Somebody snoring | s228.mp3 | [human snore.wav](http://www.freesound.org/people/mffm/sounds/236288/) by mffm |
+| ⛈️ Thunder | s229.mp3 | [2011julius1903.wav](http://www.freesound.org/people/csengeri/sounds/125072/) by csengeri (CC-BY, shortened and made louder) |
+| 🚽 A flushing toilet | s230.mp3 | [Toilet Flush](http://www.freesound.org/people/cocaine/sounds/185908/) by cocaine |
+| 🚆 A train | s231.mp3 | [06-2011 Freight Train Pass #2.wav](http://www.freesound.org/people/lonemonk/sounds/122067/) by lonemonk (CC-BY, shortened and made louder) |
+| 🧹 A vacuum cleaner | s232.mp3 | [Vacuum cleaner Bomann 1600 Watt](http://www.freesound.org/people/ohrpilot/sounds/182007/) by ohrpilot |
+| 💧 Dripping water | s233.mp3 | [Water splash 3.wav](http://www.freesound.org/people/Adam_N/sounds/164592/) by Adam_N |
+| ✈️ A plane | s234.mp3 | [Plane pass w_Thunder w_cicadas.wav](http://www.freesound.org/people/patchen/sounds/78781/) by patchen (CC-BY, shortened and made louder) |
+| 😮‍💨 Somebody breathing | s235.mp3 | [Breathing.mp3](http://www.freesound.org/people/movethemoon/sounds/205526/) by movethemoon |
+| 🪥 Brushing teeth | s236.mp3 | [brushteeth.wav](http://www.freesound.org/people/ipears1/sounds/118069/) by ipears1 |
+| 🥫 Opening a can | s237.mp3 | [Opening Soda Can](http://www.freesound.org/people/MrAuralization/sounds/179836/) by MrAuralization |
+| 🚗 A car horn | s238.mp3 | [120213_01 car horn (3).wav](http://www.freesound.org/people/toiletrolltube/sounds/175846/) by toiletrolltube |
+| 🐱 A cat | s239.mp3 | [Hungry cats](http://www.freesound.org/people/missozzy/sounds/169983/) by missozzy |
+| 🪚 A chainsaw | s240.mp3 | [wood chipper and chainsaw](http://www.freesound.org/people/Darrenlibrarian/sounds/222524/) by Darrenlibrarian |
+| 🐦 Birds singing | s241.mp3 | [Daintree Rainforrest Birds 1.wav](http://www.freesound.org/people/digifishmusic/sounds/38559/) by digifishmusic (CC-BY, shortened and made louder) |
+| ⛪ Church bells | s242.mp3 | [Church Bells.wav](http://www.freesound.org/people/sarson/sounds/150364/) by sarson |
+| 👏 People clapping | s243.mp3 | [cheering and clapping crowd 1](http://www.freesound.org/people/AlaskaRobotics/sounds/221568/) by AlaskaRobotics |
+| ⏰ An alarm clock | s244.mp3 | [Alarm Clock's alarm on.wav](http://www.freesound.org/people/PlayPauseAndRewind/sounds/120526/) by PlayPauseAndRewind |
+| 🕰️ A ticking clock | s245.mp3 | [clock.wav](http://www.freesound.org/people/wentzelj/sounds/143933/) by wentzelj |
+| 😷 Somebody coughing | s246.mp3 | [Cough](http://www.freesound.org/people/poorenglishjuggler/sounds/155650/) by poorenglishjuggler |
+| 🐄 A cow | s247.mp3 | [Cows herd walking in the bush in Africa (Mali)](http://www.freesound.org/people/felix.blume/sounds/174860/) by felix.blume |
+| 🔥 A crackling fire | s248.mp3 | [FireBurning.wav](http://www.freesound.org/people/pcaeldries/sounds/28314/) by pcaeldries (CC-BY, shortened and made louder) |
+| 🦗 Crickets | s249.mp3 | [crickets near ftn2.mp3](http://www.freesound.org/people/LS/sounds/9841/) by LS (CC-BY, shortened and made louder) |
+| 🐦‍⬛ A crow | s250.mp3 | [crow.wav](http://www.freesound.org/people/UncleSigmund/sounds/138344/) by UncleSigmund |
+| 👶 A crying baby | s251.mp3 | [babys crying.mp3](http://www.freesound.org/people/winsx87/sounds/152007/) by winsx87 |
+| 🐶 A dog | s252.mp3 | [dogbark.wav](http://www.freesound.org/people/ipears1/sounds/118072/) by ipears1 |
+| 🚪 A creaking door | s253.mp3 | [CrDr_002.wav](http://www.freesound.org/people/tec%20studios/sounds/107117/) by tec studios |
+| ✊ Knocking on a door | s254.mp3 | [Knocking 2](http://www.freesound.org/people/barrygusey/sounds/134915/) by barrygusey |
+| 🥤 Somebody drinking | s255.mp3 | [Sip of coffee, swallow then "ah"](http://www.freesound.org/people/odditonic/sounds/194808/) by odditonic |
+| 🚙 A car engine | s256.mp3 | [Diesel-drive.wav](http://www.freesound.org/people/fastson/sounds/243783/) by fastson |
+| 🎆 Fireworks | s257.mp3 | [fireworks.wav](http://www.freesound.org/people/ramagochi/sounds/119120/) by ramagochi (CC-BY, shortened and made louder) |
+| 👣 Footsteps | s258.mp3 | [Footsteps_Carpet.wav](http://www.freesound.org/people/mlsulli/sounds/234855/) by mlsulli |

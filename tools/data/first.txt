@@ -1,0 +1,327 @@
+# What came first: year|kind|English|German|Swedish  (tools/make-data.js pairs things of the same kind)
+1886|brand|Coca-Cola|Coca-Cola|Coca-Cola
+1893|brand|Pepsi (first as "Brad's Drink")|Pepsi (zuerst als „Brad's Drink“)|Pepsi (först som ”Brad's Drink”)
+1866|brand|Nestlé|Nestlé|Nestlé
+1759|brand|Guinness|Guinness|Guinness
+1864|brand|Heineken|Heineken|Heineken
+1908|brand|Toblerone|Toblerone|Toblerone
+1920|brand|Haribo|Haribo|Haribo
+1922|brand|Gummy bears|Gummibärchen|Gummibjörnar
+1930|brand|Snickers|Snickers|Snickers
+1935|brand|KitKat|Kitkat|Kitkat
+1974|brand|The Kinder Surprise egg|Das Überraschungsei|Kinderägget
+1987|brand|Red Bull (sold in Austria)|Red Bull (in Österreich)|Red Bull (i Österrike)
+1971|brand|Starbucks|Starbucks|Starbucks
+1954|brand|Burger King|Burger King|Burger King
+1958|brand|Pizza Hut|Pizza Hut|Pizza Hut
+1965|brand|Subway (the sandwich shop)|Subway (die Sandwichkette)|Subway (smörgåskedjan)
+1906|brand|Kellogg's|Kellogg's|Kellogg's
+1912|brand|Oreo cookies|Oreo-Kekse|Oreo-kakan
+1899|brand|Fiat|Fiat|Fiat
+1903|brand|Ford|Ford|Ford
+1909|brand|Audi|Audi|Audi
+1916|brand|BMW|BMW|BMW
+1926|brand|Mercedes-Benz|Mercedes-Benz|Mercedes-Benz
+1931|brand|Porsche|Porsche|Porsche
+1937|brand|Toyota (the car company)|Toyota (die Autofirma)|Toyota (bilföretaget)
+1939|brand|Ferrari's own company|Ferraris eigene Firma|Ferraris eget företag
+1963|brand|Lamborghini|Lamborghini|Lamborghini
+2003|brand|Tesla (the car company)|Tesla (die Autofirma)|Tesla (bilföretaget)
+1903|brand|Harley-Davidson|Harley-Davidson|Harley-Davidson
+1905|brand|Rolex|Rolex|Rolex
+1910|brand|Chanel|Chanel|Chanel
+1921|brand|Gucci|Gucci|Gucci
+1947|brand|H&M|H&M|H&M
+1949|brand|Adidas|Adidas|Adidas
+1948|brand|Puma|Puma|Puma
+1964|brand|Nike (first as Blue Ribbon Sports)|Nike (zuerst als Blue Ribbon Sports)|Nike (först som Blue Ribbon Sports)
+1975|brand|Zara|Zara|Zara
+1853|brand|Levi Strauss & Co.|Levi Strauss & Co.|Levi Strauss & Co.
+1889|brand|Nintendo|Nintendo|Nintendo
+1938|brand|Samsung|Samsung|Samsung
+1946|brand|Sony|Sony|Sony
+1865|brand|Nokia|Nokia|Nokia
+1876|brand|Ericsson|Ericsson|Ericsson
+1911|brand|IBM|IBM|IBM
+1976|brand|Apple|Apple|Apple
+1994|brand|Amazon|Amazon|Amazon
+1997|brand|Netflix|Netflix|Netflix
+1995|brand|eBay|eBay|eBay
+1923|brand|Disney|Disney|Disney
+1925|brand|Bang & Olufsen|Bang & Olufsen|Bang & Olufsen
+1919|brand|KLM (the airline)|KLM (die Fluggesellschaft)|KLM (flygbolaget)
+1946|brand|SAS (the airline)|SAS (die Fluggesellschaft)|SAS (flygbolaget)
+1984|brand|Ryanair|Ryanair|Ryanair
+1995|brand|easyJet|easyJet|easyJet
+2003|tech|Skype|Skype|Skype
+2006|tech|Twitter|Twitter|Twitter
+2009|tech|WhatsApp|WhatsApp|WhatsApp
+2010|tech|Instagram|Instagram|Instagram
+2011|tech|Snapchat|Snapchat|Snapchat
+2012|tech|Tinder|Tinder|Tinder
+2016|tech|TikTok|TikTok|TikTok
+2003|tech|LinkedIn goes online|LinkedIn geht online|LinkedIn startar
+1994|tech|Yahoo|Yahoo|Yahoo
+2004|tech|Gmail|Gmail|Gmail
+2005|tech|Google Maps|Google Maps|Google Maps
+2008|tech|The first Android phone|Das erste Android-Handy|Den första Androidmobilen
+2010|tech|The iPad|Das iPad|Ipaden
+2011|tech|Siri on the iPhone|Siri auf dem iPhone|Siri i Iphone
+1998|tech|The iMac|Der iMac|Imac
+1984|tech|The Apple Macintosh|Der Apple Macintosh|Apple Macintosh
+1985|tech|Windows 1.0|Windows 1.0|Windows 1.0
+1995|tech|Windows 95|Windows 95|Windows 95
+2001|tech|Windows XP|Windows XP|Windows XP
+1982|tech|The Commodore 64|Der Commodore 64|Commodore 64
+1982|tech|The CD player|Der CD-Player|Cd-spelaren
+1996|tech|The DVD player|Der DVD-Player|Dvd-spelaren
+1976|tech|The VHS video cassette|Die VHS-Kassette|Vhs-kassetten
+1963|tech|The audio cassette|Die Musikkassette|Kassettbandet
+1948|tech|The LP record|Die Langspielplatte (LP)|Lp-skivan
+2000|tech|The USB stick|Der USB-Stick|Usb-minnet
+1996|tech|The Tamagotchi|Das Tamagotchi|Tamagotchin
+1989|tech|The Game Boy|Der Game Boy|Game Boy
+1994|tech|The first PlayStation|Die erste PlayStation|Den första Playstation
+2001|tech|The first Xbox|Die erste Xbox|Den första Xbox
+2017|tech|The Nintendo Switch|Die Nintendo Switch|Nintendo Switch
+1996|tech|The first Pokémon games|Die ersten Pokémon-Spiele|De första Pokémonspelen
+1978|tech|The game Space Invaders|Das Spiel Space Invaders|Spelet Space Invaders
+1981|tech|The game Donkey Kong|Das Spiel Donkey Kong|Spelet Donkey Kong
+2000|tech|The Sims|Die Sims|The Sims
+2009|tech|Angry Birds|Angry Birds|Angry Birds
+2012|tech|Candy Crush Saga|Candy Crush Saga|Candy Crush Saga
+2017|tech|Fortnite|Fortnite|Fortnite
+2004|tech|World of Warcraft|World of Warcraft|World of Warcraft
+1997|tech|The first Grand Theft Auto|Das erste Grand Theft Auto|Det första Grand Theft Auto
+1990|tech|The first Photoshop|Das erste Photoshop|Den första Photoshop
+1987|tech|PowerPoint|PowerPoint|Powerpoint
+1974|toy|The Rubik's cube|Der Zauberwürfel|Rubiks kub
+1949|toy|The board game Cluedo|Das Brettspiel Cluedo|Brädspelet Cluedo
+1959|toy|The board game Risk (in English)|Das Brettspiel Risiko (auf Englisch)|Brädspelet Risk (på engelska)
+1995|toy|The board game Catan|Das Brettspiel Catan|Brädspelet Catan
+1971|toy|The card game UNO|Das Kartenspiel UNO|Kortspelet UNO
+1983|toy|Jenga|Jenga|Jenga
+1974|toy|Playmobil|Playmobil|Playmobil
+1956|toy|Play-Doh|Play-Doh (Knete)|Play-Doh (leklera)
+1969|toy|Duplo bricks|Duplo-Steine|Duplo
+1998|toy|The Furby|Der Furby|Furbyn
+1984|toy|Transformers toys|Transformers-Spielzeug|Transformersleksaker
+1902|toy|The teddy bear|Der Teddybär|Teddybjörnen
+1983|toy|My Little Pony|Mein kleines Pony|My Little Pony
+1938|toy|Scrabble (invented)|Scrabble (erfunden)|Alfapet/Scrabble (uppfinns)
+1979|toy|Trivial Pursuit (invented)|Trivial Pursuit (erfunden)|Trivial Pursuit (uppfinns)
+1795|thing|The pencil as we know it (Conté)|Der Bleistift, wie wir ihn kennen (Conté)|Blyertspennan som vi känner den (Conté)
+1938|thing|The ballpoint pen (Bíró's patent)|Der Kugelschreiber (Bírós Patent)|Kulspetspennan (Bírós patent)
+1893|thing|The zip fastener (first shown)|Der Reißverschluss (erste Version)|Dragkedjan (första versionen)
+1849|thing|The safety pin|Die Sicherheitsnadel|Säkerhetsnålen
+1826|thing|The friction match|Das Streichholz|Friktionständstickan
+1823|thing|The Döbereiner lighter|Das Döbereiner-Feuerzeug|Döbereiners tändare
+1810|thing|The tin can (patent)|Die Konservendose (Patent)|Konservburken (patent)
+1855|thing|The first patented tin opener|Der erste patentierte Dosenöffner|Den första patenterade konservöppnaren
+1928|thing|Sliced bread (sold in shops)|Geschnittenes Brot (im Laden)|Skivat bröd (i butik)
+1974|thing|The Post-it idea|Die Idee zum Post-it|Idén till post-it-lappen
+1941|thing|Velcro (the idea)|Der Klettverschluss (die Idee)|Kardborrbandet (idén)
+1935|thing|Nylon|Nylon|Nylon
+1946|thing|The microwave oven (first sold)|Die Mikrowelle (erste verkaufte)|Mikrovågsugnen (den första som såldes)
+1901|thing|The motorised vacuum cleaner|Der Motorstaubsauger|Den motordrivna dammsugaren
+1908|thing|The coffee filter by Melitta|Der Kaffeefilter von Melitta|Melittas kaffefilter
+1908|thing|The tea bag|Der Teebeutel|Tepåsen
+1902|thing|Modern air conditioning|Die moderne Klimaanlage|Den moderna luftkonditioneringen
+1895|thing|The safety razor by Gillette (the idea)|Der Rasierhobel von Gillette (die Idee)|Gillettes rakhyvel (idén)
+1857|thing|Toilet paper sold in shops|Toilettenpapier im Handel|Toalettpapper i butik
+1973|thing|The bar code (standard chosen)|Der Strichcode (als Standard)|Streckkoden (som standard)
+1967|thing|The first cash machine|Der erste Geldautomat|Den första bankomaten
+1950|thing|The Diners Club card|Die Diners-Club-Karte|Diners Club-kortet
+1955|thing|The first wireless TV remote control|Die erste kabellose Fernbedienung|Den första trådlösa fjärrkontrollen
+1959|thing|The three-point seat belt|Der Dreipunktgurt|Trepunktsbältet
+1868|thing|The first traffic light|Die erste Ampel|Det första trafikljuset
+1935|thing|The first parking meter|Die erste Parkuhr|Den första parkeringsautomaten
+1817|thing|The Draisine (ancestor of the bicycle)|Die Draisine (Vorläufer des Fahrrads)|Draisinen (cykelns föregångare)
+1888|thing|Dunlop's air-filled tyre|Der Luftreifen von Dunlop|Dunlops luftfyllda däck
+1852|thing|The safety lift by Otis|Der sichere Aufzug von Otis|Otis säkra hiss
+1880|thing|The electric lift by Siemens|Der elektrische Aufzug von Siemens|Siemens elektriska hiss
+1877|thing|The phonograph|Der Phonograph|Fonografen
+1888|thing|The Kodak camera|Die Kodak-Kamera|Kodakkameran
+1897|thing|Aspirin|Aspirin|Aspirin
+1960|thing|The contraceptive pill (USA)|Die Antibabypille (USA)|P-pillret (USA)
+1998|thing|Viagra|Viagra|Viagra
+1816|thing|The stethoscope|Das Stethoskop|Stetoskopet
+1714|thing|Fahrenheit's mercury thermometer|Das Quecksilberthermometer von Fahrenheit|Fahrenheits kvicksilvertermometer
+1742|thing|The Celsius scale|Die Celsius-Skala|Celsiusskalan
+1938|film|The first Superman comic|Der erste Superman-Comic|Den första Stålmannenserien
+1939|film|The first Batman comic|Der erste Batman-Comic|Den första Batmanserien
+1962|film|The first Spider-Man comic|Der erste Spider-Man-Comic|Den första Spindelmannenserien
+1929|film|The first Tintin story|Die erste Tim-und-Struppi-Geschichte|Det första Tintinäventyret
+1934|film|Donald Duck|Donald Duck|Kalle Anka
+1959|film|The first Asterix story|Die erste Asterix-Geschichte|Det första Asterixäventyret
+1950|film|The comic strip Peanuts (Snoopy)|Die Peanuts (Snoopy)|Serien Snobben
+1978|film|The comic strip Garfield|Der Garfield-Comic|Serien Gustaf
+1989|film|The Simpsons (own series)|Die Simpsons (eigene Serie)|Simpsons (egen serie)
+1997|film|South Park|South Park|South Park
+1999|film|SpongeBob|SpongeBob|Svampbob Fyrkant
+1994|film|The series Friends|Die Serie Friends|Serien Vänner
+2011|film|The series Game of Thrones|Die Serie Game of Thrones|Serien Game of Thrones
+2008|film|The series Breaking Bad|Die Serie Breaking Bad|Serien Breaking Bad
+2007|film|The Big Bang Theory|The Big Bang Theory|The Big Bang Theory
+2016|film|Stranger Things|Stranger Things|Stranger Things
+1964|film|The film Mary Poppins|Der Film Mary Poppins|Filmen Mary Poppins
+1937|film|The book The Hobbit|Das Buch Der Hobbit|Boken Hobbiten
+1972|film|The film The Godfather|Der Film Der Pate|Filmen Gudfadern
+1975|film|The film Jaws|Der Film Der weiße Hai|Filmen Hajen
+1976|film|The first Rocky film|Der erste Rocky-Film|Den första Rockyfilmen
+1978|film|The film Grease|Der Film Grease|Filmen Grease
+1979|film|The first Alien film|Der erste Alien-Film|Den första Alienfilmen
+1984|film|The film Ghostbusters|Der Film Ghostbusters|Filmen Ghostbusters
+1987|film|The film Dirty Dancing|Der Film Dirty Dancing|Filmen Dirty Dancing
+1988|film|The first Die Hard film|Der erste Stirb-langsam-Film|Den första Die Hard-filmen
+1990|film|The film Pretty Woman|Der Film Pretty Woman|Filmen Pretty Woman
+1994|film|The film Forrest Gump|Der Film Forrest Gump|Filmen Forrest Gump
+1994|film|The Lion King|Der König der Löwen|Lejonkungen
+1995|film|The first Toy Story|Der erste Toy-Story-Film|Den första Toy Story
+1997|film|The film Titanic|Der Film Titanic|Filmen Titanic
+1999|film|The first Matrix film|Der erste Matrix-Film|Den första Matrixfilmen
+2000|film|The film Gladiator|Der Film Gladiator|Filmen Gladiator
+2001|film|The first Shrek film|Der erste Shrek-Film|Den första Shrekfilmen
+2003|film|Finding Nemo|Findet Nemo|Hitta Nemo
+2008|film|The film Mamma Mia!|Der Film Mamma Mia!|Filmen Mamma Mia!
+2008|film|The first Iron Man film|Der erste Iron-Man-Film|Den första Iron Man-filmen
+2010|film|The film Inception|Der Film Inception|Filmen Inception
+2015|film|Inside Out|Alles steht Kopf|Insidan ut
+2019|film|The film Joker|Der Film Joker|Filmen Joker
+1844|book|The Count of Monte Cristo|Der Graf von Monte Christo|Greven av Monte Cristo
+1818|book|Frankenstein|Frankenstein|Frankenstein
+1897|book|Dracula|Dracula|Dracula
+1865|book|Alice in Wonderland|Alice im Wunderland|Alice i Underlandet
+1883|book|Pinocchio|Pinocchio|Pinocchio
+1883|book|Treasure Island|Die Schatzinsel|Skattkammarön
+1887|book|The first Sherlock Holmes story|Die erste Sherlock-Holmes-Geschichte|Den första Sherlock Holmes-boken
+1894|book|The Jungle Book|Das Dschungelbuch|Djungelboken
+1812|book|The Grimms' fairy tales (volume one)|Die Märchen der Brüder Grimm (Band 1)|Bröderna Grimms sagor (del 1)
+1837|book|Andersen's The Little Mermaid|Andersens Die kleine Meerjungfrau|Andersens Den lilla sjöjungfrun
+1605|book|Don Quixote (part one)|Don Quijote (Teil 1)|Don Quijote (del 1)
+1719|book|Robinson Crusoe|Robinson Crusoe|Robinson Crusoe
+1808|book|Goethe's Faust, part one|Goethes Faust I|Goethes Faust, del 1
+1813|book|Pride and Prejudice|Stolz und Vorurteil|Stolthet och fördom
+1851|book|Moby-Dick|Moby Dick|Moby Dick
+1943|book|The Little Prince|Der kleine Prinz|Den lille prinsen
+1945|book|Animal Farm (the book)|Farm der Tiere (das Buch)|Djurfarmen (boken)
+1880|book|Heidi|Heidi|Heidi
+1926|book|Winnie-the-Pooh|Pu der Bär|Nalle Puh
+1906|book|Nils Holgersson|Nils Holgersson|Nils Holgersson
+1973|building|The World Trade Center opens|Das World Trade Center eröffnet|World Trade Center öppnar
+1931|building|The Empire State Building|Das Empire State Building|Empire State Building
+1930|building|The Chrysler Building|Das Chrysler Building|Chrysler Building
+1859|building|Big Ben|Big Ben|Big Ben
+1894|building|Tower Bridge|Die Tower Bridge|Tower Bridge
+1883|building|Brooklyn Bridge|Die Brooklyn Bridge|Brooklyn Bridge
+1969|building|The Berlin TV Tower|Der Berliner Fernsehturm|Tv-tornet i Berlin
+1967|building|Kaknäs Tower in Stockholm|Der Kaknästurm in Stockholm|Kaknästornet i Stockholm
+1989|building|The Globe arena in Stockholm|Die Globe-Arena in Stockholm|Globen i Stockholm
+2005|building|Turning Torso in Malmö|Der Turning Torso in Malmö|Turning Torso i Malmö
+2017|building|The Elbphilharmonie in Hamburg|Die Elbphilharmonie in Hamburg|Elbphilharmonie i Hamburg
+1999|building|The London Eye|Das London Eye|London Eye
+1931|building|Christ the Redeemer in Rio|Die Christusstatue in Rio|Kristusstatyn i Rio
+1941|building|Mount Rushmore|Mount Rushmore|Mount Rushmore
+1836|building|The Arc de Triomphe in Paris|Der Arc de Triomphe in Paris|Triumfbågen i Paris
+1762|building|The Trevi Fountain|Der Trevi-Brunnen|Fontana di Trevi
+1653|building|The Taj Mahal|Das Taj Mahal|Taj Mahal
+1886|building|Neuschwanstein opens to visitors|Schloss Neuschwanstein öffnet für Besucher|Slottet Neuschwanstein öppnas för besökare
+1880|building|Cologne Cathedral is finished|Der Kölner Dom wird fertig|Kölnerdomen blir klar
+1893|building|The first Ferris wheel|Das erste Riesenrad|Det första pariserhjulet
+1843|building|Tivoli in Copenhagen|Der Tivoli in Kopenhagen|Tivoli i Köpenhamn
+1883|building|Gröna Lund in Stockholm|Der Vergnügungspark Gröna Lund in Stockholm|Gröna Lund i Stockholm
+1923|building|Liseberg in Gothenburg|Der Vergnügungspark Liseberg in Göteborg|Liseberg i Göteborg
+1975|building|Europa-Park in Germany|Der Europa-Park|Europa-Park i Tyskland
+1992|building|Disneyland Paris|Disneyland Paris|Disneyland Paris
+1956|music|Elvis: "Heartbreak Hotel"|Elvis: „Heartbreak Hotel“|Elvis: ”Heartbreak Hotel”
+1968|music|The Beatles: "Hey Jude"|The Beatles: „Hey Jude“|The Beatles: ”Hey Jude”
+1965|music|The Rolling Stones: "Satisfaction"|The Rolling Stones: „Satisfaction“|The Rolling Stones: ”Satisfaction”
+1971|music|Led Zeppelin: "Stairway to Heaven"|Led Zeppelin: „Stairway to Heaven“|Led Zeppelin: ”Stairway to Heaven”
+1975|music|Queen: "Bohemian Rhapsody"|Queen: „Bohemian Rhapsody“|Queen: ”Bohemian Rhapsody”
+1976|music|ABBA: "Dancing Queen"|ABBA: „Dancing Queen“|ABBA: ”Dancing Queen”
+1976|music|Eagles: "Hotel California"|Eagles: „Hotel California“|Eagles: ”Hotel California”
+1978|music|Village People: "Y.M.C.A."|Village People: „Y.M.C.A.“|Village People: ”Y.M.C.A.”
+1979|music|AC/DC: "Highway to Hell"|AC/DC: „Highway to Hell“|AC/DC: ”Highway to Hell”
+1983|music|Nena: "99 Luftballons"|Nena: „99 Luftballons“|Nena: ”99 Luftballons”
+1984|music|Madonna: "Like a Virgin"|Madonna: „Like a Virgin“|Madonna: ”Like a Virgin”
+1984|music|Wham!: "Last Christmas"|Wham!: „Last Christmas“|Wham!: ”Last Christmas”
+1985|music|a-ha: "Take On Me" (the famous version)|a-ha: „Take On Me“ (die bekannte Version)|a-ha: ”Take On Me” (den kända versionen)
+1986|music|Europe: "The Final Countdown"|Europe: „The Final Countdown“|Europe: ”The Final Countdown”
+1987|music|Rick Astley: "Never Gonna Give You Up"|Rick Astley: „Never Gonna Give You Up“|Rick Astley: ”Never Gonna Give You Up”
+1991|music|Nirvana: "Smells Like Teen Spirit"|Nirvana: „Smells Like Teen Spirit“|Nirvana: ”Smells Like Teen Spirit”
+1994|music|Mariah Carey: "All I Want for Christmas Is You"|Mariah Carey: „All I Want for Christmas Is You“|Mariah Carey: ”All I Want for Christmas Is You”
+1995|music|Oasis: "Wonderwall"|Oasis: „Wonderwall“|Oasis: ”Wonderwall”
+1996|music|Spice Girls: "Wannabe"|Spice Girls: „Wannabe“|Spice Girls: ”Wannabe”
+1997|music|Aqua: "Barbie Girl"|Aqua: „Barbie Girl“|Aqua: ”Barbie Girl”
+1998|music|Britney Spears: "...Baby One More Time"|Britney Spears: „...Baby One More Time“|Britney Spears: ”...Baby One More Time”
+2002|music|Eminem: "Lose Yourself"|Eminem: „Lose Yourself“|Eminem: ”Lose Yourself”
+2003|music|Beyoncé: "Crazy in Love"|Beyoncé: „Crazy in Love“|Beyoncé: ”Crazy in Love”
+2006|music|Shakira: "Hips Don't Lie"|Shakira: „Hips Don't Lie“|Shakira: ”Hips Don't Lie”
+2008|music|Lady Gaga: "Poker Face"|Lady Gaga: „Poker Face“|Lady Gaga: ”Poker Face”
+2010|music|Adele: "Rolling in the Deep"|Adele: „Rolling in the Deep“|Adele: ”Rolling in the Deep”
+2013|music|Avicii: "Wake Me Up"|Avicii: „Wake Me Up“|Avicii: ”Wake Me Up”
+2014|music|Mark Ronson: "Uptown Funk"|Mark Ronson: „Uptown Funk“|Mark Ronson: ”Uptown Funk”
+2017|music|Ed Sheeran: "Shape of You"|Ed Sheeran: „Shape of You“|Ed Sheeran: ”Shape of You”
+2019|music|The Weeknd: "Blinding Lights"|The Weeknd: „Blinding Lights“|The Weeknd: ”Blinding Lights”
+1452|person|Leonardo da Vinci is born|Leonardo da Vinci wird geboren|Leonardo da Vinci föds
+1483|person|Martin Luther is born|Martin Luther wird geboren|Martin Luther föds
+1643|person|Isaac Newton is born|Isaac Newton wird geboren|Isaac Newton föds
+1685|person|Johann Sebastian Bach is born|Johann Sebastian Bach wird geboren|Johann Sebastian Bach föds
+1707|person|Carl Linnaeus is born|Carl von Linné wird geboren|Carl von Linné föds
+1749|person|Goethe is born|Goethe wird geboren|Goethe föds
+1755|person|Marie Antoinette is born|Marie Antoinette wird geboren|Marie-Antoinette föds
+1769|person|Napoleon is born|Napoleon wird geboren|Napoleon föds
+1809|person|Charles Darwin is born|Charles Darwin wird geboren|Charles Darwin föds
+1819|person|Queen Victoria is born|Königin Victoria wird geboren|Drottning Victoria föds
+1853|person|Vincent van Gogh is born|Vincent van Gogh wird geboren|Vincent van Gogh föds
+1869|person|Mahatma Gandhi is born|Mahatma Gandhi wird geboren|Mahatma Gandhi föds
+1879|person|Albert Einstein is born|Albert Einstein wird geboren|Albert Einstein föds
+1881|person|Pablo Picasso is born|Pablo Picasso wird geboren|Pablo Picasso föds
+1889|person|Charlie Chaplin is born|Charlie Chaplin wird geboren|Charlie Chaplin föds
+1907|person|Astrid Lindgren is born|Astrid Lindgren wird geboren|Astrid Lindgren föds
+1907|person|Frida Kahlo is born|Frida Kahlo wird geboren|Frida Kahlo föds
+1918|person|Nelson Mandela is born|Nelson Mandela wird geboren|Nelson Mandela föds
+1926|person|Queen Elizabeth II is born|Königin Elisabeth II. wird geboren|Drottning Elizabeth II föds
+1926|person|Marilyn Monroe is born|Marilyn Monroe wird geboren|Marilyn Monroe föds
+1935|person|Elvis Presley is born|Elvis Presley wird geboren|Elvis Presley föds
+1940|person|John Lennon is born|John Lennon wird geboren|John Lennon föds
+1942|person|Muhammad Ali is born|Muhammad Ali wird geboren|Muhammad Ali föds
+1946|person|Freddie Mercury is born|Freddie Mercury wird geboren|Freddie Mercury föds
+1947|person|Arnold Schwarzenegger is born|Arnold Schwarzenegger wird geboren|Arnold Schwarzenegger föds
+1954|person|Angela Merkel is born|Angela Merkel wird geboren|Angela Merkel föds
+1956|person|Björn Borg is born|Björn Borg wird geboren|Björn Borg föds
+1958|person|Michael Jackson is born|Michael Jackson wird geboren|Michael Jackson föds
+1963|person|Brad Pitt is born|Brad Pitt wird geboren|Brad Pitt föds
+1974|person|Leonardo DiCaprio is born|Leonardo DiCaprio wird geboren|Leonardo DiCaprio föds
+1975|person|David Beckham is born|David Beckham wird geboren|David Beckham föds
+1981|person|Zlatan Ibrahimović is born|Zlatan Ibrahimović wird geboren|Zlatan Ibrahimović föds
+1985|person|Cristiano Ronaldo is born|Cristiano Ronaldo wird geboren|Cristiano Ronaldo föds
+1987|person|Lionel Messi is born|Lionel Messi wird geboren|Lionel Messi föds
+1989|person|Taylor Swift is born|Taylor Swift wird geboren|Taylor Swift föds
+1949|history|NATO is founded|Die NATO wird gegründet|Nato bildas
+1945|history|The United Nations are founded|Die Vereinten Nationen werden gegründet|FN bildas
+1967|history|The first Super Bowl|Der erste Super Bowl|Den första Super Bowl
+1903|history|The first Tour de France|Die erste Tour de France|Det första Tour de France
+1877|history|The first Wimbledon|Das erste Wimbledon|Det första Wimbledon
+1922|history|The first Vasaloppet ski race|Der erste Wasalauf|Det första Vasaloppet
+1947|history|India becomes independent|Indien wird unabhängig|Indien blir självständigt
+1893|history|Women vote for the first time in New Zealand|In Neuseeland dürfen Frauen zum ersten Mal wählen|Kvinnor får rösta för första gången i Nya Zeeland
+1918|history|Women get the vote in Germany|Frauen bekommen in Deutschland das Wahlrecht|Kvinnor får rösträtt i Tyskland
+1971|history|Women get the vote in Switzerland|Frauen bekommen in der Schweiz das Wahlrecht|Kvinnor får rösträtt i Schweiz
+1863|history|The Red Cross is founded|Das Rote Kreuz wird gegründet|Röda Korset bildas
+1961|history|The WWF is founded|Der WWF wird gegründet|WWF bildas
+1971|history|Greenpeace is founded|Greenpeace wird gegründet|Greenpeace bildas
+1871|history|The German Empire is founded|Das Deutsche Kaiserreich wird gegründet|Det tyska kejsarriket grundas
+1905|history|Norway leaves the union with Sweden|Norwegen löst sich von Schweden|Norge lämnar unionen med Sverige
+1865|history|Abraham Lincoln is shot|Abraham Lincoln wird erschossen|Abraham Lincoln skjuts
+1963|history|John F. Kennedy is shot|John F. Kennedy wird erschossen|John F. Kennedy skjuts
+1986|history|Olof Palme is shot|Olof Palme wird erschossen|Olof Palme skjuts
+1994|history|Nelson Mandela becomes president|Nelson Mandela wird Präsident|Nelson Mandela blir president
+2005|history|Angela Merkel becomes chancellor|Angela Merkel wird Kanzlerin|Angela Merkel blir förbundskansler
+2008|history|Barack Obama is elected president|Barack Obama wird zum Präsidenten gewählt|Barack Obama väljs till president
+1997|history|Princess Diana dies|Prinzessin Diana stirbt|Prinsessan Diana dör
+2011|history|Prince William marries Kate|Prinz William heiratet Kate|Prins William gifter sig med Kate
+2010|history|Princess Victoria of Sweden marries Daniel|Kronprinzessin Victoria von Schweden heiratet Daniel|Kronprinsessan Victoria gifter sig med Daniel
+2016|history|The Brexit vote|Die Brexit-Abstimmung|Brexitomröstningen
+1986|history|The Challenger space shuttle breaks apart|Die Raumfähre Challenger explodiert|Rymdfärjan Challenger exploderar
+1990|history|Germany is reunited|Deutschland wird wiedervereinigt|Tyskland återförenas

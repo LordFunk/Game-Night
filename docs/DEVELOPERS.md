@@ -37,6 +37,7 @@ On Windows without the command line: double-click `start.bat`.
 | `electron/main.js` | The Windows program around it |
 | `test/` | Automatic tests |
 | `windows/` | The latest Windows build |
+| `mac/` | Installs and starts the game on a Mac ([guide](../README-MAC.md)) |
 
 The game's data is in `data/` (with the Windows program: in the Windows user profile). `state.json` is the whole game and `backups/` holds automatic backups.
 

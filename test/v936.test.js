@@ -18,7 +18,7 @@ test('pause: the clock stops, the field stays, what was written counts, and poin
   r.pausedAt -= 60000; r.startAt -= 60000; e.resumeRound(); assert.ok(Math.abs(e.elapsedMs(r) - before) < 50); e.submitAnswer(ps[0], { text: 'Schweden' }); assert.equal(r.answers.at(-1).points, 10);
 });
 test('pause: everybody had answered already, so the round still ends by itself afterwards', async () => {
-  const { e, ps } = mk(2); e.setSettings({ changeGraceSec: 0.05 }); const r = open(e, 'co-SE'); for (const p of ps) e.submitAnswer(p, { text: 'Sweden' }); e.pauseRound(); await wait(150); assert.equal(e.g.phase, 'paused'); e.resumeRound(); await wait(150); assert.equal(e.g.phase, 'closed'); assert.ok(r.closedAt);
+  const { e, ps } = mk(2); e.setSettings({ changeGraceSec: 0.05 }); const r = open(e, 'an-1'); for (const p of ps) e.submitAnswer(p, { text: 'Sweden' }); e.pauseRound(); await wait(150); assert.equal(e.g.phase, 'paused'); e.resumeRound(); await wait(150); assert.equal(e.g.phase, 'closed'); assert.ok(r.closedAt);
 });
 test('pause in the blink quiz: the question stays hidden until the picture was shown long enough', () => {
   const { e, ps } = mk(1), id = e.lib.playlists.find(p => p.id === 'game-flash').itemIds[0], r = open(e, id); r.startAt -= 500; e.pauseRound(); r.pausedAt -= 20000; r.startAt -= 20000;

@@ -157,3 +157,128 @@ W|-42.882|147.327|AU|Hobart on Tasmania|Hobart auf Tasmanien|Hobart på Tasmanie
 W|-36.849|174.763|NZ|Auckland|Auckland|Auckland
 W|-18.142|178.442|FJ|Suva, the capital of Fiji|Suva, die Hauptstadt von Fidschi|Suva, Fijis huvudstad
 W|-17.535|-149.569|PF|Papeete on Tahiti|Papeete auf Tahiti|Papeete på Tahiti
+E|41.901|12.483|IT|the Trevi Fountain in Rome|der Trevi-Brunnen in Rom|Fontana di Trevi i Rom
+E|43.773|11.256|IT|Florence|Florenz|Florens
+E|45.070|7.687|IT|Turin|Turin|Turin
+E|38.115|13.361|IT|Palermo on Sicily|Palermo auf Sizilien|Palermo på Sicilien
+E|39.224|9.122|IT|Cagliari on Sardinia|Cagliari auf Sardinien|Cagliari på Sardinien
+E|45.438|10.992|IT|Verona, the city of Romeo and Juliet|Verona, die Stadt von Romeo und Julia|Verona, Romeo och Julias stad
+E|42.697|9.451|FR|Bastia on Corsica|Bastia auf Korsika|Bastia på Korsika
+E|43.604|1.444|FR|Toulouse|Toulouse|Toulouse
+E|45.764|4.836|FR|Lyon|Lyon|Lyon
+E|43.710|7.262|FR|Nice|Nizza|Nice
+E|48.636|-1.511|FR|Mont-Saint-Michel|Mont-Saint-Michel|Mont-Saint-Michel
+E|48.867|2.784|FR|Disneyland Paris|das Disneyland Paris|Disneyland Paris
+E|47.218|-1.554|FR|Nantes|Nantes|Nantes
+E|50.951|1.858|FR|Calais, where the Channel Tunnel starts|Calais, wo der Eurotunnel beginnt|Calais, där kanaltunneln börjar
+E|39.470|-0.376|ES|Valencia|Valencia|Valencia
+E|37.177|-3.599|ES|the Alhambra in Granada|die Alhambra in Granada|Alhambra i Granada
+E|43.263|-2.935|ES|Bilbao|Bilbao|Bilbao
+E|42.880|-8.545|ES|Santiago de Compostela, the end of the pilgrims' way|Santiago de Compostela, das Ende des Jakobswegs|Santiago de Compostela, pilgrimsledens slut
+E|36.721|-4.421|ES|Málaga|Málaga|Málaga
+E|38.541|-0.123|ES|Benidorm|Benidorm|Benidorm
+E|37.019|-7.930|PT|Faro on the Algarve|Faro an der Algarve|Faro på Algarvekusten
+E|53.480|-2.243|GB|Manchester|Manchester|Manchester
+E|55.861|-4.251|GB|Glasgow|Glasgow|Glasgow
+E|51.481|-3.179|GB|Cardiff, the capital of Wales|Cardiff, die Hauptstadt von Wales|Cardiff, Wales huvudstad
+E|54.597|-5.930|GB|Belfast|Belfast|Belfast
+E|51.128|1.313|GB|the white cliffs of Dover|die Kreidefelsen von Dover|Dovers vita klippor
+E|50.066|-5.715|GB|Land's End|Land's End|Land's End
+E|51.752|-1.258|GB|Oxford|Oxford|Oxford
+E|60.155|-1.145|GB|the Shetland Islands|die Shetlandinseln|Shetlandsöarna
+E|52.971|-9.426|IE|the Cliffs of Moher|die Cliffs of Moher|Cliffs of Moher
+E|62.010|-6.772|FO|the Faroe Islands|die Färöer|Färöarna
+E|51.923|4.479|NL|Rotterdam|Rotterdam|Rotterdam
+E|50.851|5.691|NL|Maastricht|Maastricht|Maastricht
+E|51.209|3.225|BE|Bruges|Brügge|Brygge
+E|51.219|4.402|BE|Antwerp|Antwerpen|Antwerpen
+E|50.717|4.399|BE|the battlefield of Waterloo|das Schlachtfeld von Waterloo|slagfältet vid Waterloo
+E|50.110|8.682|DE|Frankfurt|Frankfurt|Frankfurt
+E|53.079|8.802|DE|Bremen|Bremen|Bremen
+E|52.376|9.732|DE|Hanover|Hannover|Hannover
+E|51.340|12.375|DE|Leipzig|Leipzig|Leipzig
+E|49.452|11.077|DE|Nuremberg|Nürnberg|Nürnberg
+E|54.323|10.123|DE|Kiel|Kiel|Kiel
+E|51.799|10.616|DE|the Brocken in the Harz mountains|der Brocken im Harz|berget Brocken i Harz
+E|54.572|13.664|DE|the chalk cliffs of Rügen|die Kreidefelsen auf Rügen|kritklipporna på Rügen
+E|48.266|7.722|DE|Europa-Park in Rust|der Europa-Park in Rust|Europa-Park i Rust
+E|47.659|9.175|DE|Konstanz on Lake Constance|Konstanz am Bodensee|Konstanz vid Bodensjön
+E|47.377|8.541|CH|Zurich|Zürich|Zürich
+E|46.204|6.143|CH|Geneva|Genf|Genève
+E|46.546|7.963|CH|the Jungfraujoch|das Jungfraujoch|Jungfraujoch
+E|47.809|13.055|AT|Salzburg|Salzburg|Salzburg
+E|47.562|13.649|AT|Hallstatt|Hallstatt|Hallstatt
+E|47.071|15.439|AT|Graz|Graz|Graz
+E|46.056|14.506|SI|Ljubljana|Ljubljana|Ljubljana
+E|48.149|17.107|SK|Bratislava|Bratislava|Bratislava
+E|45.815|15.982|HR|Zagreb|Zagreb|Zagreb
+E|43.508|16.440|HR|Split|Split|Split
+E|43.856|18.413|BA|Sarajevo|Sarajevo|Sarajevo
+E|42.424|18.771|ME|the Bay of Kotor|die Bucht von Kotor|Kotorbukten
+E|41.996|21.431|MK|Skopje|Skopje|Skopje
+E|40.640|22.944|GR|Thessaloniki|Thessaloniki|Thessaloniki
+E|36.434|28.217|GR|the island of Rhodes|die Insel Rhodos|ön Rhodos
+E|39.624|19.922|GR|the island of Corfu|die Insel Korfu|ön Korfu
+E|40.085|22.359|GR|Mount Olympus|der Olymp|berget Olympos
+E|35.186|33.382|CY|Nicosia on Cyprus|Nikosia auf Zypern|Nicosia på Cypern
+E|43.204|27.911|BG|Varna on the Black Sea|Varna am Schwarzen Meer|Varna vid Svarta havet
+E|47.011|28.864|MD|Chișinău, the capital of Moldova|Chișinău, die Hauptstadt der Republik Moldau|Chișinău, Moldaviens huvudstad
+E|46.482|30.724|UA|Odesa|Odessa|Odessa
+E|49.840|24.030|UA|Lviv|Lwiw (Lemberg)|Lviv
+E|53.904|27.562|BY|Minsk|Minsk|Minsk
+E|54.352|18.647|PL|Gdańsk|Danzig|Gdańsk
+E|51.108|17.039|PL|Wrocław|Breslau|Wrocław
+E|49.195|16.608|CZ|Brno|Brünn|Brno
+E|54.710|20.510|RU|Kaliningrad|Kaliningrad|Kaliningrad
+E|59.934|30.335|RU|Saint Petersburg|Sankt Petersburg|Sankt Petersburg
+E|60.098|19.935|AX|Mariehamn on Åland|Mariehamn auf Åland|Mariehamn på Åland
+E|65.012|25.465|FI|Oulu|Oulu|Uleåborg
+E|68.439|17.427|NO|Narvik|Narvik|Narvik
+E|63.430|10.395|NO|Trondheim|Trondheim|Trondheim
+E|58.986|6.190|NO|the cliff Preikestolen|der Felsen Preikestolen|klippan Preikestolen
+E|58.970|5.733|NO|Stavanger|Stavanger|Stavanger
+E|57.048|9.922|DK|Aalborg|Aalborg|Ålborg
+E|56.163|10.204|DK|Aarhus|Aarhus|Århus
+E|55.146|14.916|DK|the island of Bornholm|die Insel Bornholm|ön Bornholm
+E|57.721|10.584|DK|Skagen, the tip of Denmark|Skagen, die Spitze Dänemarks|Skagen, Danmarks spets
+E|63.826|20.263|SE|Umeå|Umeå|Umeå
+E|59.858|17.639|SE|Uppsala|Uppsala|Uppsala
+E|56.879|16.656|SE|the island of Öland|die Insel Öland|Öland
+E|56.031|14.154|SE|Kristianstad|Kristianstad|Kristianstad
+E|61.005|14.537|SE|Mora, the finish of the Vasaloppet|Mora, das Ziel des Wasalaufs|Mora, Vasaloppets mål
+E|67.903|18.523|SE|Kebnekaise, Sweden's highest mountain|der Kebnekaise, Schwedens höchster Berg|Kebnekaise
+E|64.265|-21.130|IS|Thingvellir, where two continents meet|Thingvellir, wo zwei Kontinente zusammentreffen|Thingvellir, där två kontinenter möts
+W|29.976|-90.070|US|New Orleans|New Orleans|New Orleans
+W|29.760|-95.370|US|Houston|Houston|Houston
+W|32.777|-96.797|US|Dallas|Dallas|Dallas
+W|47.606|-122.332|US|Seattle|Seattle|Seattle
+W|38.898|-77.037|US|the White House|das Weiße Haus|Vita huset
+W|42.360|-71.059|US|Boston|Boston|Boston
+W|43.653|-79.383|CA|Toronto|Toronto|Toronto
+W|18.466|-69.931|DO|Santo Domingo|Santo Domingo|Santo Domingo
+W|17.971|-76.793|JM|Kingston on Jamaica|Kingston auf Jamaika|Kingston på Jamaica
+W|-15.794|-47.882|BR|Brasília|Brasília|Brasília
+W|10.481|-66.904|VE|Caracas|Caracas|Caracas
+W|-34.901|-56.165|UY|Montevideo|Montevideo|Montevideo
+W|-16.500|-68.150|BO|La Paz|La Paz|La Paz
+W|-0.180|-78.468|EC|Quito|Quito|Quito
+W|14.716|-17.467|SN|Dakar|Dakar|Dakar
+W|36.806|10.181|TN|Tunis|Tunis|Tunis
+W|32.887|13.191|LY|Tripoli|Tripolis|Tripoli
+W|9.030|38.740|ET|Addis Ababa|Addis Abeba|Addis Abeba
+W|-26.204|28.047|ZA|Johannesburg|Johannesburg|Johannesburg
+W|-4.325|15.322|CD|Kinshasa|Kinshasa|Kinshasa
+W|33.513|36.277|SY|Damascus|Damaskus|Damaskus
+W|33.315|44.366|IQ|Baghdad|Bagdad|Bagdad
+W|34.556|69.207|AF|Kabul|Kabul|Kabul
+W|28.614|77.209|IN|New Delhi|Neu-Delhi|New Delhi
+W|24.861|67.001|PK|Karachi|Karatschi|Karachi
+W|3.139|101.687|MY|Kuala Lumpur|Kuala Lumpur|Kuala Lumpur
+W|-6.208|106.846|ID|Jakarta|Jakarta|Jakarta
+W|39.019|125.755|KP|Pyongyang|Pjöngjang|Pyongyang
+W|25.033|121.565|TW|Taipei|Taipeh|Taipei
+W|29.655|91.118|CN|Lhasa in Tibet|Lhasa in Tibet|Lhasa i Tibet
+W|53.558|108.165|RU|Lake Baikal|der Baikalsee|Bajkalsjön
+W|-12.464|130.846|AU|Darwin|Darwin|Darwin
+W|-37.814|144.963|AU|Melbourne|Melbourne|Melbourne
+W|-41.287|174.776|NZ|Wellington|Wellington|Wellington

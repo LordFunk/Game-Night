@@ -1,0 +1,3 @@
+/* The same emojis on every Windows laptop: Windows shows letters instead of flags, and older versions lack the newer ones. Only loaded on Windows. Noto Color Emoji, Google, SIL Open Font License: fonts/LICENSE.txt */
+@font-face{font-family:"GN Emoji";font-display:swap;src:url(/fonts/emoji.woff2) format("woff2") tech(color-COLRv1);unicode-range:U+200D,U+20E3,U+231A-231B,U+23E9-23F3,U+25FD-25FE,U+2600-27BF,U+2934-2935,U+2B05-2B07,U+2B1B-2B1C,U+2B50,U+2B55,U+FE0F,U+1F000-1FAFF,U+E0020-E007F}
+html.win body,html.win button,html.win input,html.win select,html.win textarea{font-family:"Segoe UI",system-ui,Roboto,"GN Emoji",sans-serif}

@@ -1,0 +1,203 @@
+# Word intruder: four that fit, the odd one last. English|German|Swedish  (= same as English)
+Lisbon,Vienna,Oslo,Warsaw,Barcelona|Lissabon,Wien,Oslo,Warschau,Barcelona|Lissabon,Wien,Oslo,Warszawa,Barcelona|not a capital city|keine Hauptstadt|ingen huvudstad
+Cairo,Nairobi,Rabat,Accra,Bangkok|Kairo,Nairobi,Rabat,Accra,Bangkok|Kairo,Nairobi,Rabat,Accra,Bangkok
+Tokyo,Seoul,Beijing,Hanoi,Lima|Tokio,Seoul,Peking,Hanoi,Lima|Tokyo,Seoul,Peking,Hanoi,Lima
+Peru,Chile,Brazil,Bolivia,Portugal|Peru,Chile,Brasilien,Bolivien,Portugal|Peru,Chile,Brasilien,Bolivia,Portugal
+Kenya,Ghana,Egypt,Nigeria,India|Kenia,Ghana,Ägypten,Nigeria,Indien|Kenya,Ghana,Egypten,Nigeria,Indien
+Japan,Cuba,Iceland,Madagascar,Austria|Japan,Kuba,Island,Madagaskar,Österreich|Japan,Kuba,Island,Madagaskar,Österrike|not an island|keine Insel|ingen ö
+Switzerland,Austria,Hungary,Czechia,Greece|Schweiz,Österreich,Ungarn,Tschechien,Griechenland|Schweiz,Österrike,Ungern,Tjeckien,Grekland|it has a coast|hat eine Küste|har en kust
+Crete,Sicily,Mallorca,Cyprus,Florida|Kreta,Sizilien,Mallorca,Zypern,Florida|Kreta,Sicilien,Mallorca,Cypern,Florida|not a Mediterranean island|keine Mittelmeerinsel|ingen medelhavsö
+Texas,Nevada,Florida,Alaska,Toronto|=|=
+Nile,Amazon,Danube,Mississippi,Sahara|Nil,Amazonas,Donau,Mississippi,Sahara|Nilen,Amazonas,Donau,Mississippi,Sahara
+Sahara,Gobi,Kalahari,Atacama,Everest|=|=
+Everest,K2,Mont Blanc,Kilimanjaro,Titicaca|Everest,K2,Mont Blanc,Kilimandscharo,Titicaca|=
+Munich,Hamburg,Cologne,Dresden,Zurich|München,Hamburg,Köln,Dresden,Zürich|München,Hamburg,Köln,Dresden,Zürich|in Switzerland|liegt in der Schweiz|ligger i Schweiz
+Stockholm,Gothenburg,Malmö,Uppsala,Bergen|Stockholm,Göteborg,Malmö,Uppsala,Bergen|Stockholm,Göteborg,Malmö,Uppsala,Bergen|in Norway|liegt in Norwegen|ligger i Norge
+Venice,Florence,Naples,Milan,Valencia|Venedig,Florenz,Neapel,Mailand,Valencia|Venedig,Florens,Neapel,Milano,Valencia|in Spain|liegt in Spanien|ligger i Spanien
+Brooklyn,Queens,Manhattan,Bronx,Hollywood|=|=
+Etna,Vesuvius,Fuji,Krakatoa,Matterhorn|Ätna,Vesuv,Fuji,Krakatau,Matterhorn|Etna,Vesuvius,Fuji,Krakatau,Matterhorn|not a volcano|kein Vulkan|ingen vulkan
+Baltic Sea,North Sea,Black Sea,Red Sea,Lake Garda|Ostsee,Nordsee,Schwarzes Meer,Rotes Meer,Gardasee|Östersjön,Nordsjön,Svarta havet,Röda havet,Gardasjön
+Louvre,Prado,Uffizi,Rijksmuseum,Harrods|Louvre,Prado,Uffizien,Rijksmuseum,Harrods|Louvren,Prado,Uffizierna,Rijksmuseum,Harrods
+Heathrow,Schiphol,Arlanda,Gatwick,Wembley|=|=
+Horse,Zebra,Donkey,Pony,Cow|Pferd,Zebra,Esel,Pony,Kuh|Häst,Zebra,Åsna,Ponny,Ko
+Frog,Toad,Newt,Salamander,Lizard|Frosch,Kröte,Molch,Salamander,Eidechse|Groda,Padda,Vattenödla,Salamander,Skogsödla
+Poodle,Beagle,Dachshund,Collie,Siamese|Pudel,Beagle,Dackel,Collie,Siam|Pudel,Beagle,Tax,Collie,Siames
+Kangaroo,Koala,Wombat,Tasmanian devil,Hippo|Känguru,Koala,Wombat,Beutelteufel,Nilpferd|Känguru,Koala,Vombat,Tasmansk djävul,Flodhäst|not a marsupial|kein Beuteltier|inget pungdjur
+Lobster,Crab,Shrimp,Crayfish,Octopus|Hummer,Krabbe,Garnele,Flusskrebs,Oktopus|Hummer,Krabba,Räka,Kräfta,Bläckfisk
+Penguin,Ostrich,Emu,Kiwi,Seagull|Pinguin,Strauß,Emu,Kiwi,Möwe|Pingvin,Struts,Emu,Kiwi,Fiskmås|it can fly|kann fliegen|kan flyga
+Bee,Wasp,Hornet,Bumblebee,Butterfly|Biene,Wespe,Hornisse,Hummel,Schmetterling|Bi,Geting,Bålgeting,Humla,Fjäril
+Kitten,Puppy,Calf,Foal,Hen|Kätzchen,Welpe,Kalb,Fohlen,Henne|Kattunge,Valp,Kalv,Föl,Höna
+Stallion,Bull,Rooster,Ram,Mare|Hengst,Stier,Hahn,Widder,Stute|Hingst,Tjur,Tupp,Bagge,Sto|a female animal|ein weibliches Tier|en hona
+Carp,Pike,Perch,Eel,Seal|Karpfen,Hecht,Barsch,Aal,Robbe|Karp,Gädda,Abborre,Ål,Säl|not a fish|kein Fisch|ingen fisk
+Mouse,Rat,Squirrel,Beaver,Mole|Maus,Ratte,Eichhörnchen,Biber,Maulwurf|Mus,Råtta,Ekorre,Bäver,Mullvad|not a rodent|kein Nagetier|ingen gnagare
+Tyrannosaurus,Triceratops,Stegosaurus,Velociraptor,Mammoth|Tyrannosaurus,Triceratops,Stegosaurus,Velociraptor,Mammut|Tyrannosaurus,Triceratops,Stegosaurus,Velociraptor,Mammut|not a dinosaur|kein Dinosaurier|ingen dinosaurie
+Dragon,Unicorn,Phoenix,Griffin,Platypus|Drache,Einhorn,Phönix,Greif,Schnabeltier|Drake,Enhörning,Fenix,Grip,Näbbdjur|it really exists|gibt es wirklich|finns på riktigt
+Bear,Hedgehog,Bat,Dormouse,Hare|Bär,Igel,Fledermaus,Siebenschläfer,Hase|Björn,Igelkott,Fladdermus,Hasselmus,Hare|does not sleep through the winter|hält keinen Winterschlaf|sover inte på vintern
+Giraffe,Lion,Elephant,Rhino,Tiger|Giraffe,Löwe,Elefant,Nashorn,Tiger|Giraff,Lejon,Elefant,Noshörning,Tiger|does not live in Africa|lebt nicht in Afrika|lever inte i Afrika
+Cow,Sheep,Goat,Deer,Pig|Kuh,Schaf,Ziege,Hirsch,Schwein|Ko,Får,Get,Hjort,Gris|does not chew the cud|kein Wiederkäuer|idisslar inte
+Tulip,Daffodil,Crocus,Snowdrop,Fern|Tulpe,Narzisse,Krokus,Schneeglöckchen,Farn|Tulpan,Påsklilja,Krokus,Snödroppe,Ormbunke
+Rose,Lily,Orchid,Daisy,Ivy|Rose,Lilie,Orchidee,Gänseblümchen,Efeu|Ros,Lilja,Orkidé,Tusensköna,Murgröna
+Spruce,Pine,Fir,Yew,Beech|Fichte,Kiefer,Tanne,Eibe,Buche|Gran,Tall,Ädelgran,Idegran,Bok|loses its leaves in winter|verliert im Winter die Blätter|tappar löven på vintern
+Chanterelle,Porcini,Button mushroom,Morel,Artichoke|Pfifferling,Steinpilz,Champignon,Morchel,Artischocke|Kantarell,Karljohansvamp,Champinjon,Murkla,Kronärtskocka
+Strawberry,Raspberry,Blueberry,Blackberry,Plum|Erdbeere,Himbeere,Heidelbeere,Brombeere,Pflaume|Jordgubbe,Hallon,Blåbär,Björnbär,Plommon
+Mango,Papaya,Pineapple,Coconut,Pear|Mango,Papaya,Ananas,Kokosnuss,Birne|Mango,Papaya,Ananas,Kokosnöt,Päron
+Onion,Garlic,Leek,Shallot,Radish|Zwiebel,Knoblauch,Lauch,Schalotte,Radieschen|Lök,Vitlök,Purjolök,Schalottenlök,Rädisa
+Carrot,Beetroot,Radish,Parsnip,Cucumber|Karotte,Rote Bete,Radieschen,Pastinake,Gurke|Morot,Rödbeta,Rädisa,Palsternacka,Gurka|not a root|wächst nicht in der Erde|växer inte i jorden
+Almond,Walnut,Hazelnut,Cashew,Raisin|Mandel,Walnuss,Haselnuss,Cashew,Rosine|Mandel,Valnöt,Hasselnöt,Cashewnöt,Russin
+Merlot,Riesling,Chardonnay,Shiraz,Guinness|=|=
+Gin,Vodka,Rum,Whisky,Beer|Gin,Wodka,Rum,Whisky,Bier|Gin,Vodka,Rom,Whisky,Öl
+Mojito,Margarita,Cosmopolitan,Piña Colada,Ouzo|=|=
+Ketchup,Mustard,Mayonnaise,Barbecue sauce,Yeast|Ketchup,Senf,Mayonnaise,Barbecuesauce,Hefe|Ketchup,Senap,Majonnäs,Barbecuesås,Jäst
+Croissant,Baguette,Pretzel,Bagel,Pancake|Croissant,Baguette,Brezel,Bagel,Pfannkuchen|Croissant,Baguette,Kringla,Bagel,Pannkaka
+Sushi,Ramen,Tempura,Miso soup,Paella|Sushi,Ramen,Tempura,Misosuppe,Paella|Sushi,Ramen,Tempura,Misosoppa,Paella
+Taco,Burrito,Quesadilla,Nachos,Gyros|=|=
+Tiramisu,Panna cotta,Gelato,Cannoli,Baklava|=|=
+Pizza,Lasagne,Risotto,Gnocchi,Goulash|Pizza,Lasagne,Risotto,Gnocchi,Gulasch|Pizza,Lasagne,Risotto,Gnocchi,Gulasch
+Snickers,Mars,Twix,Bounty,Pringles|=|=
+Coca-Cola,Fanta,Sprite,Pepsi,Heineken|=|=
+Emmental,Camembert,Parmesan,Mozzarella,Tofu|Emmentaler,Camembert,Parmesan,Mozzarella,Tofu|Emmentaler,Camembert,Parmesan,Mozzarella,Tofu
+Honey,Sugar,Syrup,Caramel,Vinegar|Honig,Zucker,Sirup,Karamell,Essig|Honung,Socker,Sirap,Karamell,Vinäger
+Pan,Pot,Wok,Casserole,Corkscrew|Pfanne,Topf,Wok,Bräter,Korkenzieher|Stekpanna,Kastrull,Wok,Gryta,Korkskruv
+Fridge,Oven,Dishwasher,Toaster,Wardrobe|Kühlschrank,Backofen,Spülmaschine,Toaster,Kleiderschrank|Kylskåp,Ugn,Diskmaskin,Brödrost,Garderob
+Sofa,Armchair,Bench,Stool,Carpet|Sofa,Sessel,Bank,Hocker,Teppich|Soffa,Fåtölj,Bänk,Pall,Matta
+Shirt,Trousers,Jacket,Skirt,Earring|Hemd,Hose,Jacke,Rock,Ohrring|Skjorta,Byxor,Jacka,Kjol,Örhänge
+Hat,Cap,Helmet,Crown,Scarf|Hut,Mütze,Helm,Krone,Schal|Hatt,Mössa,Hjälm,Krona,Halsduk
+Sneaker,Sandal,Boot,Slipper,Glove|Turnschuh,Sandale,Stiefel,Hausschuh,Handschuh|Gymnastiksko,Sandal,Stövel,Toffel,Handske
+Ring,Necklace,Bracelet,Earring,Belt|Ring,Halskette,Armband,Ohrring,Gürtel|Ring,Halsband,Armband,Örhänge,Bälte
+Cotton,Silk,Wool,Linen,Nylon|Baumwolle,Seide,Wolle,Leinen,Nylon|Bomull,Siden,Ull,Linne,Nylon|nylon is man-made|Nylon ist künstlich|nylon är konstgjort
+Soap,Shampoo,Toothpaste,Deodorant,Flour|Seife,Shampoo,Zahnpasta,Deo,Mehl|Tvål,Schampo,Tandkräm,Deodorant,Mjöl
+Nose,Ear,Eye,Mouth,Knee|Nase,Ohr,Auge,Mund,Knie|Näsa,Öra,Öga,Mun,Knä
+Heart,Liver,Kidney,Lung,Elbow|Herz,Leber,Niere,Lunge,Ellbogen|Hjärta,Lever,Njure,Lunga,Armbåge
+Thumb,Index finger,Ring finger,Little finger,Big toe|Daumen,Zeigefinger,Ringfinger,Kleiner Finger,Großer Zeh|Tumme,Pekfinger,Ringfinger,Lillfinger,Stortå
+Skull,Rib,Spine,Pelvis,Biceps|Schädel,Rippe,Wirbelsäule,Becken,Bizeps|Skalle,Revben,Ryggrad,Bäcken,Biceps
+Sight,Hearing,Smell,Taste,Memory|Sehen,Hören,Riechen,Schmecken,Gedächtnis|Syn,Hörsel,Lukt,Smak,Minne
+Mother,Aunt,Sister,Grandmother,Uncle|Mutter,Tante,Schwester,Großmutter,Onkel|Mor,Faster,Syster,Mormor,Farbror
+Baker,Butcher,Cook,Confectioner,Plumber|Bäcker,Metzger,Koch,Konditor,Klempner|Bagare,Slaktare,Kock,Konditor,Rörmokare
+Judge,Lawyer,Prosecutor,Notary,Gardener|Richter,Anwältin,Staatsanwalt,Notar,Gärtner|Domare,Advokat,Åklagare,Notarie,Trädgårdsmästare
+Hammer,Axe,Mallet,Sledgehammer,Screwdriver|Hammer,Axt,Holzhammer,Vorschlaghammer,Schraubenzieher|Hammare,Yxa,Träklubba,Slägga,Skruvmejsel
+Nail,Screw,Bolt,Staple,Paintbrush|Nagel,Schraube,Bolzen,Heftklammer,Pinsel|Spik,Skruv,Bult,Häftklammer,Pensel
+Pen,Pencil,Marker,Chalk,Eraser|Kugelschreiber,Bleistift,Filzstift,Kreide,Radiergummi|Kulspetspenna,Blyertspenna,Tuschpenna,Krita,Suddgummi
+Car,Bus,Lorry,Motorbike,Tram|Auto,Bus,Lkw,Motorrad,Straßenbahn|Bil,Buss,Lastbil,Motorcykel,Spårvagn
+Ferry,Canoe,Yacht,Submarine,Helicopter|Fähre,Kanu,Jacht,U-Boot,Hubschrauber|Färja,Kanot,Jakt,Ubåt,Helikopter
+Plane,Helicopter,Glider,Drone,Hovercraft|Flugzeug,Hubschrauber,Segelflugzeug,Drohne,Luftkissenboot|Flygplan,Helikopter,Segelflygplan,Drönare,Svävare
+BMW,Mercedes,Porsche,Volkswagen,Renault|=|=
+Ferrari,Lamborghini,Fiat,Maserati,Peugeot|=|=|from France|kommt aus Frankreich|kommer från Frankrike
+Honda,Mazda,Nissan,Subaru,Hyundai|=|=|from South Korea|kommt aus Südkorea|kommer från Sydkorea
+Harley-Davidson,Ducati,Yamaha,Vespa,Lada|=|=
+Adidas,Nike,Puma,Reebok,Gucci|=|=
+H&M,Zara,Uniqlo,Primark,Lidl|=|=
+Rolex,Omega,Swatch,Casio,Ray-Ban|=|=
+Samsung,Apple,Huawei,Xiaomi,Lufthansa|=|=
+IKEA,Volvo,Spotify,Ericsson,Lego|=|=|from Denmark|kommt aus Dänemark|kommer från Danmark
+Bosch,Siemens,Adidas,Haribo,Philips|=|=|from the Netherlands|kommt aus den Niederlanden|kommer från Nederländerna
+Netflix,Disney+,HBO,Hulu,Spotify|=|=|for music, not films|für Musik, nicht für Filme|för musik, inte film
+Chrome,Firefox,Safari,Edge,Excel|=|=
+Word,Excel,PowerPoint,Outlook,Photoshop|=|=
+Windows,Linux,macOS,Android,Google|=|=
+Python,Java,C++,JavaScript,Bluetooth|=|=
+Keyboard,Mouse,Scanner,Microphone,Printer|Tastatur,Maus,Scanner,Mikrofon,Drucker|Tangentbord,Mus,Skanner,Mikrofon,Skrivare|an output device|ein Ausgabegerät|visar resultat, matar inte in
+PlayStation,Xbox,Switch,Wii,iPad|=|=
+Mario,Luigi,Yoshi,Bowser,Sonic|=|=
+Pikachu,Charizard,Snorlax,Jigglypuff,Tamagotchi|Pikachu,Glurak,Relaxo,Pummeluff,Tamagotchi|Pikachu,Charizard,Snorlax,Jigglypuff,Tamagotchi
+King,Queen,Bishop,Knight,Jack|König,Dame,Läufer,Springer,Bube|Kung,Dam,Löpare,Springare,Knekt
+Hearts,Diamonds,Clubs,Spades,Stars|Herz,Karo,Kreuz,Pik,Stern|Hjärter,Ruter,Klöver,Spader,Stjärna
+Monopoly,Risk,Catan,Cluedo,Tetris|Monopoly,Risiko,Catan,Cluedo,Tetris|Monopol,Risk,Catan,Cluedo,Tetris
+Poker,Blackjack,Bridge,Rummy,Yahtzee|Poker,Blackjack,Bridge,Rommé,Kniffel|Poker,Blackjack,Bridge,Gin rummy,Yatzy
+Guitar,Violin,Harp,Cello,Oboe|Gitarre,Geige,Harfe,Cello,Oboe|Gitarr,Fiol,Harpa,Cello,Oboe
+Trumpet,Trombone,Tuba,Horn,Banjo|Trompete,Posaune,Tuba,Horn,Banjo|Trumpet,Trombon,Tuba,Valthorn,Banjo
+Drum,Triangle,Cymbal,Xylophone,Bagpipes|Trommel,Triangel,Becken,Xylophon,Dudelsack|Trumma,Triangel,Cymbal,Xylofon,Säckpipa
+Soprano,Alto,Tenor,Bass,Conductor|Sopran,Alt,Tenor,Bass,Dirigent|Sopran,Alt,Tenor,Bas,Dirigent
+Jazz,Blues,Reggae,Techno,Ballet|Jazz,Blues,Reggae,Techno,Ballett|Jazz,Blues,Reggae,Techno,Balett
+ABBA,Roxette,Ace of Base,Europe,a-ha|=|=|from Norway|kommt aus Norwegen|kommer från Norge
+Freddie,Brian,Roger,John D.,Keith|=|=|he plays for the Rolling Stones, not Queen|spielt bei den Rolling Stones, nicht bei Queen|spelar i Rolling Stones, inte Queen
+Rihanna,Adele,Beyoncé,Madonna,Eminem|=|=
+Queen,Coldplay,Oasis,The Beatles,U2|=|=|from Ireland|kommt aus Irland|kommer från Irland
+Metallica,AC/DC,Iron Maiden,Slayer,Westlife|=|=
+Hamlet,Macbeth,Othello,King Lear,Faust|=|=|not by Shakespeare|nicht von Shakespeare|inte av Shakespeare
+Aladdin,Bambi,Dumbo,Pinocchio,Shrek|=|=|not from Disney|nicht von Disney|inte från Disney
+Woody,Buzz,Rex,Mr. Potato Head,Nemo|Woody,Buzz,Rex,Charlie Naseweis,Nemo|Woody,Buzz,Rex,Herr Potatishuvud,Nemo
+Harry,Ron,Hermione,Hagrid,Gandalf|Harry,Ron,Hermine,Hagrid,Gandalf|Harry,Ron,Hermione,Hagrid,Gandalf
+Frodo,Gandalf,Legolas,Aragorn,Yoda|=|=
+Luke,Leia,Han Solo,Chewbacca,Spock|=|=
+Batman,Superman,Wonder Woman,Aquaman,Spider-Man|=|=|Marvel, not DC|Marvel, nicht DC|Marvel, inte DC
+Iron Man,Thor,Hulk,Captain America,Batman|=|=|DC, not Marvel|DC, nicht Marvel|DC, inte Marvel
+Homer,Marge,Bart,Lisa,Garfield|=|=
+Doc,Grumpy,Sleepy,Sneezy,Greedy|Chef,Brummbär,Schlafmütz,Hatschi,Schlaumeier|Kloker,Butter,Trötter,Prosit,Finurlig|not one of the seven dwarfs|keiner der sieben Zwerge|ingen av de sju dvärgarna
+Donatello,Leonardo,Raphael,Michelangelo,Botticelli|=|=|not a Ninja Turtle|kein Ninja Turtle|ingen Ninja Turtle
+Donald,Goofy,Pluto,Mickey,Bugs Bunny|Donald,Goofy,Pluto,Micky,Bugs Bunny|Kalle Anka,Långben,Pluto,Musse Pigg,Snurre Sprätt
+Friends,Seinfeld,Frasier,Cheers,Titanic|=|=
+Zeus,Hera,Apollo,Athena,Odin|Zeus,Hera,Apollon,Athene,Odin|Zeus,Hera,Apollon,Athena,Oden|not Greek|kein griechischer Gott|ingen grekisk gud
+Odin,Thor,Loki,Freya,Zeus|Odin,Thor,Loki,Freya,Zeus|Oden,Tor,Loke,Freja,Zeus
+Mars,Jupiter,Venus,Neptune,Poseidon|Mars,Jupiter,Venus,Neptun,Poseidon|Mars,Jupiter,Venus,Neptunus,Poseidon|a Greek god, not a Roman one|ein griechischer Gott, kein römischer|en grekisk gud, ingen romersk
+Aries,Taurus,Leo,Virgo,Orion|Widder,Stier,Löwe,Jungfrau,Orion|Väduren,Oxen,Lejonet,Jungfrun,Orion|not a zodiac sign|kein Tierkreiszeichen|inget stjärntecken
+Rat,Ox,Tiger,Dragon,Cat|Ratte,Büffel,Tiger,Drache,Katze|Råtta,Oxe,Tiger,Drake,Katt|not in the Chinese zodiac|kein chinesisches Tierkreiszeichen|inget kinesiskt stjärntecken
+Pride,Envy,Greed,Gluttony,Boredom|Hochmut,Neid,Habgier,Völlerei,Langeweile|Högmod,Avund,Girighet,Frosseri,Tristess|not a deadly sin|keine Todsünde|ingen dödssynd
+Matthew,Mark,Luke,John,Judas|Matthäus,Markus,Lukas,Johannes,Judas|Matteus,Markus,Lukas,Johannes,Judas|did not write a gospel|kein Evangelist|skrev inget evangelium
+Christianity,Islam,Judaism,Buddhism,Latin|Christentum,Islam,Judentum,Buddhismus,Latein|Kristendom,Islam,Judendom,Buddhism,Latin|a language|eine Sprache|ett språk
+Church,Mosque,Synagogue,Temple,Lighthouse|Kirche,Moschee,Synagoge,Tempel,Leuchtturm|Kyrka,Moské,Synagoga,Tempel,Fyr
+Washington,Lincoln,Obama,Kennedy,Churchill|=|=
+Newton,Einstein,Galileo,Hawking,Shakespeare|Newton,Einstein,Galilei,Hawking,Shakespeare|Newton,Einstein,Galilei,Hawking,Shakespeare
+Dahl,Lindgren,Andersen,Grimm,Rembrandt|=|=
+Van Gogh,Rembrandt,Vermeer,Mondrian,Dalí|=|=|from Spain|war Spanier|var spanjor
+Columbus,Magellan,Vasco da Gama,James Cook,Neil Armstrong|Kolumbus,Magellan,Vasco da Gama,James Cook,Neil Armstrong|Columbus,Magellan,Vasco da Gama,James Cook,Neil Armstrong
+Armstrong,Aldrin,Gagarin,Glenn,Earhart|=|=|a pilot, not an astronaut|Pilotin, keine Astronautin|pilot, inte astronaut
+Cleopatra,Tutankhamun,Ramses,Nefertiti,Nero|Kleopatra,Tutanchamun,Ramses,Nofretete,Nero|Kleopatra,Tutankhamon,Ramses,Nefertiti,Nero
+Caesar,Augustus,Nero,Caligula,Aristotle|Cäsar,Augustus,Nero,Caligula,Aristoteles|Caesar,Augustus,Nero,Caligula,Aristoteles
+Plato,Socrates,Aristotle,Pythagoras,Achilles|Platon,Sokrates,Aristoteles,Pythagoras,Achilles|Platon,Sokrates,Aristoteles,Pythagoras,Akilles
+Federer,Nadal,Djokovic,Borg,Ronaldo|=|=
+Messi,Pelé,Maradona,Zidane,Woods|=|=
+Hamilton,Schumacher,Senna,Vettel,Armstrong|=|=|not a Formula 1 driver|kein Formel-1-Fahrer|ingen Formel 1-förare
+Real Madrid,Barcelona,Sevilla,Valencia,Porto|=|=|from Portugal|kommt aus Portugal|kommer från Portugal
+Arsenal,Chelsea,Liverpool,Everton,Ajax|=|=|from Amsterdam|kommt aus Amsterdam|kommer från Amsterdam
+Bayern,Dortmund,Leverkusen,Schalke,Salzburg|=|=|from Austria|kommt aus Österreich|kommer från Österrike
+Juventus,Inter,Roma,Napoli,Marseille|=|=|from France|kommt aus Frankreich|kommer från Frankrike
+Golf,Tennis,Table tennis,Hockey,Judo|Golf,Tennis,Tischtennis,Hockey,Judo|Golf,Tennis,Bordtennis,Hockey,Judo
+Judo,Karate,Boxing,Taekwondo,Badminton|Judo,Karate,Boxen,Taekwondo,Badminton|Judo,Karate,Boxning,Taekwondo,Badminton
+Butterfly,Backstroke,Breaststroke,Freestyle,Slalom|Schmetterling,Rücken,Brust,Freistil,Slalom|Fjärilsim,Ryggsim,Bröstsim,Frisim,Slalom
+Javelin,Shot put,Discus,Hammer throw,Long jump|Speerwurf,Kugelstoßen,Diskuswurf,Hammerwurf,Weitsprung|Spjut,Kula,Diskus,Slägga,Längdhopp
+Birdie,Eagle,Bogey,Par,Offside|Birdie,Eagle,Bogey,Par,Abseits|Birdie,Eagle,Bogey,Par,Offside
+Goalkeeper,Defender,Striker,Midfielder,Pitcher|Torwart,Verteidiger,Stürmer,Mittelfeldspieler,Pitcher|Målvakt,Back,Anfallare,Mittfältare,Pitcher
+Second,Minute,Hour,Day,Kilometre|Sekunde,Minute,Stunde,Tag,Kilometer|Sekund,Minut,Timme,Dag,Kilometer
+Metre,Inch,Mile,Foot,Litre|Meter,Zoll,Meile,Fuß,Liter|Meter,Tum,Mil,Fot,Liter
+Gram,Kilogram,Pound,Ton,Hour|Gramm,Kilogramm,Pfund,Tonne,Stunde|Gram,Kilogram,Pund,Ton,Timme
+Volt,Watt,Ampere,Ohm,Celsius|=|=
+January,March,May,July,April|Januar,März,Mai,Juli,April|Januari,Mars,Maj,Juli,April|it has only 30 days|hat nur 30 Tage|har bara 30 dagar
+April,June,September,November,August|=|April,Juni,September,November,Augusti|it has 31 days|hat 31 Tage|har 31 dagar
+Christmas,Easter,Halloween,New Year,Tuesday|Weihnachten,Ostern,Halloween,Neujahr,Dienstag|Jul,Påsk,Halloween,Nyår,Tisdag
+Peso,Krona,Franc,Zloty,Litre|Peso,Krone,Franken,Zloty,Liter|Peso,Krona,Franc,Zloty,Liter
+Spanish,Italian,French,Portuguese,Turkish|Spanisch,Italienisch,Französisch,Portugiesisch,Türkisch|Spanska,Italienska,Franska,Portugisiska,Turkiska|not a Romance language|keine romanische Sprache|inget romanskt språk
+German,Dutch,Swedish,English,Finnish|Deutsch,Niederländisch,Schwedisch,Englisch,Finnisch|Tyska,Nederländska,Svenska,Engelska,Finska|not a Germanic language|keine germanische Sprache|inget germanskt språk
+Hola,Bonjour,Ciao,Hej,Merci|=|=|it means thank you, not hello|heißt danke, nicht hallo|betyder tack, inte hej
+Danke,Merci,Gracias,Tack,Ciao|=|=|it means hello or bye|heißt hallo oder tschüss|betyder hej eller hej då
+Uno,Dos,Tres,Cuatro,Drei|=|=|not Spanish|nicht Spanisch|inte spanska
+Diamond,Ruby,Emerald,Sapphire,Marble|Diamant,Rubin,Smaragd,Saphir,Marmor|Diamant,Rubin,Smaragd,Safir,Marmor|not a gemstone|kein Edelstein|ingen ädelsten
+Granite,Marble,Basalt,Sandstone,Amber|Granit,Marmor,Basalt,Sandstein,Bernstein|Granit,Marmor,Basalt,Sandsten,Bärnsten|fossil resin, not stone|versteinertes Harz, kein Stein|kåda, ingen sten
+Iron,Gold,Copper,Silver,Diamond|Eisen,Gold,Kupfer,Silber,Diamant|Järn,Guld,Koppar,Silver,Diamant
+Cumulus,Cirrus,Stratus,Nimbus,Taurus|=|=
+Hurricane,Tornado,Typhoon,Storm,Earthquake|Hurrikan,Tornado,Taifun,Sturm,Erdbeben|Orkan,Tornado,Tyfon,Storm,Jordbävning
+Solid,Liquid,Gas,Plasma,Rust|Fest,Flüssig,Gasförmig,Plasma,Rost|Fast,Flytande,Gas,Plasma,Rost
+Addition,Subtraction,Division,Multiplication,Inflation|Addition,Subtraktion,Division,Multiplikation,Inflation|Addition,Subtraktion,Division,Multiplikation,Inflation
+4,9,16,25,30|=|=|not a square number|keine Quadratzahl|inget kvadrattal
+3,6,9,12,16|=|=|cannot be divided by 3|nicht durch 3 teilbar|kan inte delas med 3
+Square,Rectangle,Rhombus,Trapezium,Pentagon|Quadrat,Rechteck,Raute,Trapez,Fünfeck|Kvadrat,Rektangel,Romb,Parallelltrapets,Femhörning|it has five sides|hat fünf Ecken|har fem hörn
+Cone,Sphere,Cylinder,Pyramid,Circle|Kegel,Kugel,Zylinder,Pyramide,Kreis|Kon,Klot,Cylinder,Pyramid,Cirkel|it is flat|ist flach|är platt
+Happy,Cheerful,Glad,Joyful,Furious|Fröhlich,Heiter,Froh,Vergnügt,Wütend|Glad,Munter,Lycklig,Uppåt,Rasande
+Whisper,Shout,Speak,Mumble,Write|Flüstern,Rufen,Sprechen,Murmeln,Schreiben|Viska,Ropa,Tala,Mumla,Skriva
+Walk,Run,Jog,Sprint,Swim|Gehen,Rennen,Joggen,Sprinten,Schwimmen|Gå,Springa,Jogga,Spurta,Simma
+Crimson,Scarlet,Ruby,Cherry,Turquoise|Karminrot,Scharlachrot,Rubinrot,Kirschrot,Türkis|Karmosinröd,Scharlakansröd,Rubinröd,Körsbärsröd,Turkos
+Paper,Cardboard,Newspaper,Envelope,Bottle|Papier,Pappe,Zeitung,Briefumschlag,Flasche|Papper,Kartong,Tidning,Kuvert,Flaska
+Igloo,Tent,Castle,Cottage,Bridge|Iglu,Zelt,Schloss,Hütte,Brücke|Igloo,Tält,Slott,Stuga,Bro
+Golden Gate,Tower Bridge,Øresund Bridge,Rialto,Taj Mahal|Golden Gate,Tower Bridge,Öresundbrücke,Rialto,Taj Mahal|Golden Gate,Tower Bridge,Öresundsbron,Rialto,Taj Mahal
+Sleeping bag,Tent,Torch,Camping stove,Chandelier|Schlafsack,Zelt,Taschenlampe,Campingkocher,Kronleuchter|Sovsäck,Tält,Ficklampa,Campingkök,Ljuskrona
+Bucket,Spade,Sunscreen,Towel,Snow shovel|Eimer,Schaufel,Sonnencreme,Handtuch,Schneeschieber|Hink,Spade,Solkräm,Handduk,Snöskyffel
+Joker,Penguin,Riddler,Catwoman,Darth Vader|Joker,Pinguin,Riddler,Catwoman,Darth Vader|Jokern,Pingvinen,Gåtan,Catwoman,Darth Vader
+Hamburger,Hot dog,Kebab,Fries,Fondue|Hamburger,Hotdog,Döner,Pommes,Fondue|Hamburgare,Varmkorv,Kebab,Pommes frites,Fondue
+Vikings,Romans,Aztecs,Mongols,Martians|Wikinger,Römer,Azteken,Mongolen,Marsmenschen|Vikingar,Romare,Azteker,Mongoler,Marsianer
+Pound,Dollar,Yen,Rupee,Bitcoin|Pfund,Dollar,Yen,Rupie,Bitcoin|Pund,Dollar,Yen,Rupie,Bitcoin|no country prints it|kein Land druckt ihn|inget land trycker den
+Nun,Monk,Priest,Bishop,Dentist|Nonne,Mönch,Pfarrer,Bischof,Zahnarzt|Nunna,Munk,Präst,Biskop,Tandläkare
+Sauna,Bathtub,Shower,Swimming pool,Attic|Sauna,Badewanne,Dusche,Schwimmbad,Dachboden|Bastu,Badkar,Dusch,Simbassäng,Vind
+Ladder,Stairs,Lift,Escalator,Tunnel|Leiter,Treppe,Aufzug,Rolltreppe,Tunnel|Stege,Trappa,Hiss,Rulltrappa,Tunnel
+Cinema,Theatre,Opera,Circus,Pharmacy|Kino,Theater,Oper,Zirkus,Apotheke|Bio,Teater,Opera,Cirkus,Apotek
+Novel,Poem,Short story,Fairy tale,Sculpture|Roman,Gedicht,Kurzgeschichte,Märchen,Skulptur|Roman,Dikt,Novell,Saga,Skulptur
+Moses,Noah,Abraham,David,Hercules|Mose,Noah,Abraham,David,Herkules|Mose,Noa,Abraham,David,Herkules
+Skis,Sledge,Ice skates,Snowboard,Flippers|Ski,Schlitten,Schlittschuhe,Snowboard,Flossen|Skidor,Pulka,Skridskor,Snowboard,Simfötter

@@ -2,6 +2,8 @@
 
 <a href="https://github.com/LordFunk/Game-Night/archive/refs/heads/main.zip"><img src="docs/images/download.svg" alt="Download Game Night for Windows" width="520"></a>
 
+**You have a Mac?** Use the [guide for the Mac](README-MAC.md) instead.
+
 **New here?** Click the green button, then follow the [installation steps](#-installation-step-by-step) below. It takes about 10 minutes.
 
 A party game for your living room. The laptop runs the game, the TV is the big screen, and everybody plays on their own phone. Quizzes, guess the sound, guess the doodle, a map game, funny cards, drawing, funniest answers, darts with the weak hand and more, in **English, German and Swedish**.
@@ -14,7 +16,7 @@ A party game for your living room. The laptop runs the game, the TV is the big s
 
 ### Step 1: Download
 
-Click the **[green download button](#-game-night)** at the top. Wait until the download is finished. It is a big file (about 250 MB).
+Click the **[green download button](#-game-night)** at the top. Wait until the download is finished. It is a big file (about 320 MB).
 
 ### Step 2: Unpack the download
 
@@ -79,7 +81,7 @@ Your songs, players and points stay.
 | *Install shortcuts* or *Game Night* does nothing | You opened it inside the zip. Do step 4 first. |
 | The phones can't open the game | The phones and the laptop must be in the **same Wi-Fi**. Turn off mobile data on the phone, and don't use a guest Wi-Fi. |
 | It still doesn't work on the phones | Windows is probably blocking the game. Search for **Allow an app through Windows Firewall** in the Start menu, find **Game Night** and tick **Private**. |
-| You have a Mac | There is no Mac version. Players can use any phone, also an iPhone. |
+| You have a Mac | Follow the [guide for the Mac](README-MAC.md). |
 
 More help is in the [host guide](docs/HOST-GUIDE.md).
 
@@ -110,6 +112,7 @@ On the phones (left) and on the host's phone (right):
 
 ## 📚 More
 
+- [Guide for the Mac](README-MAC.md): installation, step by step
 - [Host guide](docs/HOST-GUIDE.md): songs, own questions, teams, points, problems
 - [What's new](docs/CHANGELOG.md): the changes in each version
 - [Credits](docs/SOUND-CREDITS.md): where the sounds, drawings, maps and numbers come from

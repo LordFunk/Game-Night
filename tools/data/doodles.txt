@@ -141,3 +141,134 @@ windmill|5,1,8|Windmill|Windmühle|Väderkvarn|flower,The Eiffel Tower,fan,churc
 wine glass|0,1,4|Wine glass|Weinglas|Vinglas|candle,hourglass,lampx,tulip
 wristwatch|2,5,7|Wristwatch|Armbanduhr|Armbandsur|plaster,sweet,belt,handcuffs
 zebra|3,7,9|Zebra|Zebra|Zebra|horse,cow,tiger,fence
+The Mona Lisa|0,1,7|The Mona Lisa|Mona Lisa|Mona Lisa|mermaid,vampire,ballerina,picture frame
+ambulance|0,1,4|Ambulance|Krankenwagen|Ambulans|bus,caravan,firetruck,camera
+anvil|0,2,5|Anvil|Amboss|Städ|boat,iron,mushroom,table
+arm|3,4,8|Arm|Arm|Arm|foot,river,garden hose,rake
+asparagus|2,7,6|Asparagus|Spargel|Sparris|pencil,torch2,firework,broom
+barn|2,7,8|Barn|Scheune|Lada|house,birdhouse,tent,school
+baseball|1,4,9|Baseball|Baseball|Baseboll|soccer ball,planet,cookie,tennisball
+baseball bat|0,5,7|Baseball bat|Baseballschläger|Basebollträ|bottle,rolls,spoon,cigar
+basket|1,2,6|Basket|Korb|Korg|handbag,padlock,cupcake,bucket
+beard|2,3,9|Beard|Bart|Skägg|ice cream,ghost,carrot,strawberry
+bed|1,3,8|Bed|Bett|Säng|bench,table,sleigh,couch
+bench|0,3,9|Bench|Parkbank|Parkbänk|bed,skateboard,table,bridge
+bird|2,3,4|Bird|Vogel|Fågel|chicken,parrot,dinosaur,fox
+book|0,3,4|Book|Buch|Bok|envelope,map,laptop,butterfly
+boomerang|0,5,6|Boomerang|Bumerang|Bumerang|banana,letterx,moustache,moon
+bowtie|0,2,3|Bow tie|Fliege (zum Anziehen)|Fluga (att knyta)|sweet,hourglass,butterfly,bone
+brain|1,2,9|Brain|Gehirn|Hjärna|cloud,walnut,onion,bread
+bread|0,8,9|Bread|Brot|Bröd|helmet,sleeping bag,couch,potato
+bucket|1,5,7|Bucket|Eimer|Hink|purse,padlock,lampx,teapot
+bulldozer|1,4,9|Bulldozer|Bulldozer|Bulldozer|firetruck,truck,crane,tractor
+calendar|0,2,8|Calendar|Kalender|Kalender|calculator,window,jail,waffle
+cannon|0,3,7|Cannon|Kanone|Kanon|telescope,flashlight,vacuum,megaphone
+canoe|1,3,9|Canoe|Kanu|Kanot|banana,hot dog,smile,leaf
+car|1,3,9|Car|Auto|Bil|shoe,police car,computer mouse,snail
+ceiling fan|2,7,9|Ceiling fan|Deckenventilator|Takfläkt|flower,drone,boatpropeller,spider
+cell phone|0,1,8|Mobile phone|Handy|Mobiltelefon|remote,calculator,radio,lighter
+cello|1,5,6|Cello|Cello|Cello|guitar,saxophone,spoon,peanut
+clock|0,1,6|Clock|Uhr|Klocka|compass,pizza,wheel,coin
+cloud|1,6,7|Cloud|Wolke|Moln|sheep,tree,brain,bush
+coffee cup|1,4,5|Coffee cup|Kaffeetasse|Kaffekopp|teapot,bucket,hot tub,cookingpot
+compass|3,4,5|Compass|Kompass|Kompass|clock,button,coin,frying pan
+computer|1,3,4|Computer|Computer|Dator|television,microwave,typewriter,cashregister
+door|4,5,8|Door|Tür|Dörr|domino,book,fridge,window
+dumbbell|1,2,9|Dumbbell|Hantel|Hantel|bone,eyeglasses,bicycle,spanner
+ear|5,6,9|Ear|Ohr|Öra|question,lettert,snail,moon
+eye|1,8,9|Eye|Auge|Öga|fish,planet,sun,button
+fan|0,2,3|Fan|Ventilator|Fläkt|lampx,windmill,microphone,mirror
+feather|1,2,4|Feather|Feder|Fjäder|leaf,knife,carrot,surfboard
+fence|3,5,6|Fence|Zaun|Staket|piano,comb,railway,rain
+finger|1,5,9|Finger|Finger|Finger|sausage,candle,surfboard,lipstick
+fireplace|1,2,9|Fireplace|Kamin|Öppen spis|television,stove,doghouse,volcano
+firetruck|0,5,7|Fire engine|Feuerwehrauto|Brandbil|ambulance,crane,train,ladder
+floor lamp|0,2,4|Floor lamp|Stehlampe|Golvlampa|mushroom,umbrella,signpost,palm tree
+foot|4,6,8|Foot|Fuß|Fot|sock,golf club,hand,iceskate
+fork|5,7,9|Fork|Gabel|Gaffel|toothbrush,rake,hand,trident
+garden hose|0,9|Garden hose|Gartenschlauch|Trädgårdsslang|snail,snake,lollipop,rope
+golf club|0,2,6|Golf club|Golfschläger|Golfklubba|sock,letterz,hockey stick,walking stick
+harp|2,5,8|Harp|Harfe|Harpa|jail,sailboat,fence,wing
+helmet|0,3,4|Helmet|Helm|Hjälm|ladybird,tent,cap,mushroom
+hockey stick|1,7,9|Ice hockey stick|Eishockeyschläger|Ishockeyklubba|golf club,lettert,sock,boomerang
+hospital|0,5,9|Hospital|Krankenhaus|Sjukhus|church,school,firstaid,ambulance
+hot tub|1,3,6|Hot tub|Whirlpool|Bubbelpool|soup,cake,campfire,cookingpot
+house|2,4,9|House|Haus|Hus|barn,birdhouse,arrow,envelope
+jacket|1,8,9|Jacket|Jacke|Jacka|t-shirt,backpack2,tooth,curtains
+jail|1,5,6|Jail|Gefängnis|Fängelse|piano,barcode,fence,harp
+knife|1,4,8|Knife|Messer|Kniv|feather,sword,pen,surfboard
+lantern|1,4,8|Lantern|Laterne|Lykta|padlock,cage,perfume,fireplace
+leaf|1,2,8|Leaf|Blatt|Löv|feather,fish,tennis racquet,lemon
+lighter|0,7,9|Lighter|Feuerzeug|Tändare|candle,torch2,lipstick,cell phone
+lobster|4,6,2|Lobster|Hummer|Hummer|scorpion,deer,scissors,dragonfly
+mailbox|0,4,7|Letterbox|Briefkasten|Brevlåda|axe,birdhouse,toaster,flag
+map|2,4,8|Map|Landkarte|Karta|picture frame,book,pool,envelope
+megaphone|0,2,3|Megaphone|Megafon|Megafon|flashlight,trumpet,hairdryer,cannon
+microwave|1,3,5|Microwave|Mikrowelle|Mikrovågsugn|television,washing machine,radio,camera
+moon|0,7,8|Moon|Mond|Måne|banana,croissant,boomerang,smile
+mosquito|0,5,4|Mosquito|Mücke|Mygga|bee,helicopter,bird,scorpion
+motorbike|1,4,6|Motorbike|Motorrad|Motorcykel|bicycle,wheelchair,eyeglasses,pram
+mountain|2,8,6|Mountain|Berg|Berg|tent,letterm,volcano,roller coaster
+mouse|2,3,6|Mouse|Maus|Mus|hedgehog,fish,cherry,computer mouse
+moustache|8,9,1|Moustache|Schnurrbart|Mustasch|bird,wave,mouth,bow
+mouth|0,6,7|Mouth|Mund|Mun|moustache,canoe,fish,eye
+mug|1,4,8|Mug|Becher|Mugg|drums,bucket,padlock,teapot
+nail|1,8,9|Nail|Nagel|Spik|umbrella,screwdriver,golf club,drill
+necklace|2,6,8|Necklace|Halskette|Halsband|medal,hook,rope,smile
+nose|2,7,9|Nose|Nase|Näsa|foot,ear,pear,lettert
+onion|1,6,7|Onion|Zwiebel|Lök|pumpkin,garlicx,hot air balloon,basketball
+paintbrush|2,7,9|Paintbrush|Pinsel|Pensel|torch2,toothbrush,broom,feather
+pants|1,7,9|Trousers|Hose|Byxor|letterm,tooth,bridge,scissors
+paper clip|1,3,8|Paper clip|Büroklammer|Gem|snail,trombone,egg,tennis racquet
+peanut|1,4,8|Peanut|Erdnuss|Jordnöt|number8,sock,cello,shoe
+pear|1,2,9|Pear|Birne|Päron|light bulb,apple,vase,bell
+peas|1,6,9|Peas|Erbsen|Ärtor|necklace,traffic light,canoe,pill
+pencil|0,2,4|Pencil|Bleistift|Blyertspenna|rocket,crayon,toothpaste,screwdriver
+picture frame|0,1,4|Picture frame|Bilderrahmen|Tavelram|television,window,pool,envelope
+pillow|4,6,7|Pillow|Kissen|Kudde|envelope,ravioli,tooth,flag
+police car|0,4,5|Police car|Polizeiauto|Polisbil|ambulance,flying saucer,hat,car
+pool|0,4,5|Swimming pool|Schwimmbecken|Simbassäng|soup,bathtub,map,drums
+potted plant|0,4,6|Potted plant|Topfpflanze|Krukväxt|palm tree,carrot,tree,tulip
+power outlet|0,7,8|Power socket|Steckdose|Eluttag|mask,domino,ghost,owl
+purse|0,3,6|Handbag|Handtasche|Handväska|padlock,basket,toolbox,suitcase
+raccoon|3,5,8|Raccoon|Waschbär|Tvättbjörn|cat,fox,panda,maskx
+radio|1,2,9|Radio|Radio|Radio|stove,camera,television,robot
+rain|1,4,7|Rain|Regen|Regn|jellyfish,shower,sheep,lightning
+rake|0,2,9|Rake|Rechen|Kratta|broom,comb,fork,umbrella
+rhinoceros|0,2,6|Rhinoceros|Nashorn|Noshörning|bird,pig,dinosaur,fish
+sandwich|1,4,7|Sandwich|Sandwich|Macka|hamburger,bed,book,cake
+saw|0,4,8|Saw|Säge|Såg|crocodile,comb,knife,flag
+school bus|0,2,8|School bus|Schulbus|Skolbuss|caravan,train,toaster,shoe
+screwdriver|2,5,9|Screwdriver|Schraubenzieher|Skruvmejsel|paintbrush,syringe,microphone,oar
+shorts|1,3,9|Shorts|Kurze Hose|Shorts|underwear,letterm,tooth,table
+shovel|1,6,8|Spade|Schaufel|Spade|spoon,broom,axe,umbrella
+sink|3,6,9|Sink|Waschbecken|Handfat|soup,frying pan,teapot,toilet
+smiley face|0,5,9|Smiley|Smiley|Smiley|clock,button,lion,planet
+snorkel|0,2,7|Snorkel and mask|Taucherbrille mit Schnorchel|Cyklop och snorkel|eyeglasses,submarine,saxophone,headphones
+soccer ball|1,4,9|Football|Fußball|Fotboll|sea turtle,baseball,cookie,spiderweb
+sock|0,2,5|Sock|Socke|Strumpa|foot,golf club,boomerang,lettert
+spoon|0,1,8|Spoon|Löffel|Sked|tennis racquet,lollipop,key,frying pan
+squirrel|0,3,8|Squirrel|Eichhörnchen|Ekorre|fox,swan,kangaroo,cat
+stairs|1,3,7|Stairs|Treppe|Trappa|letterz,mountain,lightning,snake
+star|0,1,3|Star|Stern|Stjärna|flower,snowflake,starfish,firework
+stethoscope|1,2,8|Stethoscope|Stethoskop|Stetoskop|necklace,headphones,slingshot,frog
+stove|1,2,9|Cooker|Herd|Spis|domino,washing machine,dice,power outlet
+streetlight|0,1,7|Street lamp|Straßenlaterne|Gatlykta|walking stick,shower,golf club,flag
+sweater|5,6,8|Jumper|Pullover|Tröja|t-shirt,ghost,jacket,bat
+swing set|1,2,6|Swing|Schaukel|Gunga|bridge,table,tent,football goal
+syringe|4,7,8|Syringe|Spritze|Spruta|screwdriver,mosquito,pencil,watergun
+t-shirt|0,4,9|T-shirt|T-Shirt|T-shirt|jacket,cross,bat,underwear
+table|3,8,9|Table|Tisch|Bord|bench,bed,chair,bridge
+television|3,4,9|Television|Fernseher|Tv|robot,microwave,envelope,insect
+tiger|0,2,4|Tiger|Tiger|Tiger|cat,zebra,horse,snake
+toaster|1,4,6|Toaster|Toaster|Brödrost|purse,printer,stove,bread
+tooth|0,1,7|Tooth|Zahn|Tand|pants,octopus,ghost,ice cream
+toothpaste|1,3,7|Toothpaste|Zahnpasta|Tandkräm|glue,pencil,bottle,lipstick
+tree|1,4,5|Tree|Baum|Träd|broccoli,cloud,mushroom,cauliflower
+truck|0,3,6|Lorry|Lastwagen|Lastbil|train,bus,ambulance,tractor
+trumpet|3,6,1|Trumpet|Trompete|Trumpet|megaphone,funnel,pipe,screw
+underwear|0,5,6|Underpants|Unterhose|Kalsonger|shorts,triangle,mask,bowl
+vase|0,4,6|Vase|Vase|Vas|bottle,light bulb,pear,hourglass
+washing machine|0,6,8|Washing machine|Waschmaschine|Tvättmaskin|camera,microwave,stove,speaker
+wheel|1,3,7|Wheel|Rad|Hjul|pizza,spiderweb,clock,basketball
+wine bottle|0,1,5|Wine bottle|Weinflasche|Vinflaska|candle,lighthouse,vase,rocket

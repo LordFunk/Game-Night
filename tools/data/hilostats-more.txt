@@ -1,0 +1,54 @@
+# more indicators | icon | en | de | sv | unit en | de | sv | decimals   (tools/generators/hilo_more.py)
+it_net_user_zs|📶|People who use the internet|Menschen, die das Internet nutzen|Människor som använder internet|%|%|%|0
+it_cel_sets_p2|📱|Mobile phone contracts per 100 people|Handyverträge pro 100 Menschen|Mobilabonnemang per 100 personer||||0
+st_int_arvl|🧳|Foreign visitors per year (before Covid)|Besucher aus dem Ausland pro Jahr (vor Corona)|Utländska besökare per år (före covid)||||0
+is_air_psgr|✈️|Passengers of its airlines per year|Fluggäste der eigenen Airlines pro Jahr|Passagerare med landets flygbolag per år||||0
+sp_urb_totl_in_zs|🌆|People who live in towns and cities|Menschen, die in Städten leben|Människor som bor i städer|%|%|%|0
+sp_pop_0014_to_zs|🧒|Children under 15 (share of the population)|Kinder unter 15 (Anteil an der Bevölkerung)|Barn under 15 (andel av befolkningen)|%|%|%|0
+er_fsh_prod_mt|🎣|Fish and seafood caught or farmed per year|Fisch und Meeresfrüchte pro Jahr (gefangen oder gezüchtet)|Fisk och skaldjur per år (fångst och odling)|tonnes|Tonnen|ton|0
+ag_yld_crel_kg|🌾|Grain harvest per hectare|Getreideernte pro Hektar|Spannmålsskörd per hektar|kg|kg|kg|0
+ag_lnd_agri_zs|🚜|Farmland (share of the country)|Landwirtschaftsfläche (Anteil am Land)|Jordbruksmark (andel av landet)|%|%|%|0
+sl_uem_totl_zs|📋|Unemployment|Arbeitslosigkeit|Arbetslöshet|%|%|%|1
+sp_dyn_cbrt_in|🍼|Babies born per 1,000 people and year|Geburten pro 1.000 Einwohner und Jahr|Födda barn per 1 000 invånare och år||||1
+sp_dyn_cdrt_in|⚰️|Deaths per 1,000 people and year|Todesfälle pro 1.000 Einwohner und Jahr|Döda per 1 000 invånare och år||||1
+sh_sta_diab_zs|🍩|Adults with diabetes|Erwachsene mit Diabetes|Vuxna med diabetes|%|%|%|1
+sh_sta_traf_p5|🚧|Road deaths per 100,000 people and year|Verkehrstote pro 100.000 Einwohner und Jahr|Trafikdöda per 100 000 invånare och år||||1
+vc_ihr_psrc_p5|🔪|Murders per 100,000 people and year|Morde pro 100.000 Einwohner und Jahr|Mord per 100 000 invånare och år||||1
+er_lnd_ptld_zs|🏞️|Protected nature on land (share of the country)|Naturschutzgebiete an Land (Anteil am Land)|Skyddad natur på land (andel av landet)|%|%|%|0
+ms_mil_xpnd_gd_zs|🎖️|Military spending (share of the economy)|Militärausgaben (Anteil an der Wirtschaftsleistung)|Militärutgifter (andel av ekonomin)|%|%|%|1
+ms_mil_xpnd_cd|💣|Military spending per year|Militärausgaben pro Jahr|Militärutgifter per år|US dollars|US-Dollar|US-dollar|0
+sh_xpd_chex_pc_cd|💊|Money spent on health per person and year|Ausgaben für Gesundheit pro Person und Jahr|Pengar till sjukvård per person och år|US dollars|US-Dollar|US-dollar|0
+sh_med_phys_zs|🩺|Doctors per 1,000 people|Ärzte pro 1.000 Einwohner|Läkare per 1 000 invånare||||1
+sh_med_beds_zs|🏥|Hospital beds per 1,000 people|Krankenhausbetten pro 1.000 Einwohner|Sjukhussängar per 1 000 invånare||||1
+ip_pat_resd|💡|Patents applied for by its people per year|Patentanmeldungen von Einheimischen pro Jahr|Patentansökningar från landets invånare per år||||0
+sm_pop_totl_zs|🧭|People born in another country|Menschen, die in einem anderen Land geboren sind|Människor födda i ett annat land|%|%|%|1
+ny_gdp_mktp_cd|🏦|Size of the whole economy|Größe der gesamten Wirtschaft|Hela ekonomins storlek|US dollars|US-Dollar|US-dollar|0
+sp_dyn_le00_fe_in|👩|Life expectancy of women|Lebenserwartung von Frauen|Medellivslängd för kvinnor|years|Jahre|år|1
+sp_dyn_le00_ma_in|👨|Life expectancy of men|Lebenserwartung von Männern|Medellivslängd för män|years|Jahre|år|1
+ag_lnd_frst_k2|🌳|Forest in square kilometres|Wald in Quadratkilometern|Skog i kvadratkilometer|km²|km²|km²|0
+sp_pop_scie_rd_p6|🔬|Researchers per million people|Forscher pro Million Einwohner|Forskare per miljon invånare||||0
+ip_jrn_artc_sc|📑|Scientific articles per year|Wissenschaftliche Artikel pro Jahr|Vetenskapliga artiklar per år||||0
+it_net_bbnd_p2|🌐|Fixed internet lines per 100 people|Festnetz-Internetanschlüsse pro 100 Menschen|Fasta internetanslutningar per 100 personer||||0
+eg_elc_rnew_zs|♻️|Electricity from renewable energy|Strom aus erneuerbaren Energien|El från förnybar energi|%|%|%|0
+er_h2o_intr_pc|💧|Fresh water of its own per person and year|Eigenes Süßwasser pro Person und Jahr|Eget sötvatten per person och år|m³|m³|m³|0
+se_ter_enrr|🎓|Young people who study at a university or college|Junge Leute, die studieren|Unga som läser på högskola|%|%|%|0
+en_urb_lcty|🏙️|People in the biggest city (with its suburbs)|Einwohner der größten Stadt (mit Umland)|Invånare i den största staden (med förorter)||||0
+en_atm_pm25_mc_m3|😷|Fine dust in the air|Feinstaub in der Luft|Fina partiklar i luften|µg/m³|µg/m³|µg/m³|0
+sh_prv_smok_ma|🚬|Men who smoke|Männer, die rauchen|Män som röker|%|%|%|0
+sh_prv_smok_fe|🚬|Women who smoke|Frauen, die rauchen|Kvinnor som röker|%|%|%|0
+sl_tlf_cact_fe_zs|👩‍💼|Women over 15 who work or look for work|Frauen über 15, die arbeiten oder Arbeit suchen|Kvinnor över 15 som arbetar eller söker arbete|%|%|%|0
+eg_use_pcap_kg_oe|🛢️|Energy use per person and year (in kilos of oil)|Energieverbrauch pro Person und Jahr (in Kilo Öl)|Energianvändning per person och år (i kilo olja)|kg|kg|kg|0
+en_ghg_co2_mt_ce_ar5|🏭|CO₂ of the whole country per year|CO₂ des ganzen Landes pro Jahr|Hela landets CO₂ per år|million tonnes|Mio. Tonnen|miljoner ton|0
+is_shp_good_tu|🚢|Containers through its ports per year|Container in den Häfen pro Jahr|Containrar i hamnarna per år||||0
+se_xpd_totl_gd_zs|🏫|Money for schools and universities (share of the economy)|Geld für Schulen und Unis (Anteil an der Wirtschaftsleistung)|Pengar till skolor och universitet (andel av ekonomin)|%|%|%|1
+fp_cpi_totl_zg|🛒|Rise in prices in one year (inflation)|Preisanstieg in einem Jahr (Inflation)|Prisökning på ett år (inflation)|%|%|%|1
+ag_prd_crel_mt|🌽|Grain harvest per year|Getreideernte pro Jahr|Spannmålsskörd per år|tonnes|Tonnen|ton|0
+nv_ind_manf_zs|⚙️|Factories (share of the economy)|Fabriken (Anteil an der Wirtschaftsleistung)|Fabriker (andel av ekonomin)|%|%|%|0
+sl_agr_empl_zs|👩‍🌾|Workers in farming, forestry and fishing|Beschäftigte in Landwirtschaft, Wald und Fischerei|Anställda i jordbruk, skog och fiske|%|%|%|1
+sl_srv_empl_zs|🛎️|Workers in services (shops, offices, hotels …)|Beschäftigte im Dienstleistungsbereich (Läden, Büros, Hotels …)|Anställda i tjänstesektorn (butiker, kontor, hotell …)|%|%|%|0
+sh_alc_pcap_ma_li|🍻|Alcohol per man and year|Alkohol pro Mann und Jahr|Alkohol per man och år|litres of pure alcohol|Liter reiner Alkohol|liter ren alkohol|1
+sh_alc_pcap_fe_li|🍷|Alcohol per woman and year|Alkohol pro Frau und Jahr|Alkohol per kvinna och år|litres of pure alcohol|Liter reiner Alkohol|liter ren alkohol|1
+en_bir_thrd_no|🦜|Endangered kinds of birds|Bedrohte Vogelarten|Hotade fågelarter||||0
+en_mam_thrd_no|🦧|Endangered kinds of mammals|Bedrohte Säugetierarten|Hotade däggdjursarter||||0
+en_fsh_thrd_no|🐠|Endangered kinds of fish|Bedrohte Fischarten|Hotade fiskarter||||0
+sp_pop_65up_to|👴|Number of people over 65|Anzahl der Menschen über 65|Antal personer över 65||||0

@@ -1,0 +1,205 @@
+# Secret majority: question ; options … in English|German|Swedish.  A line that starts with > has only options (the question is "What do you prefer?")
+>Coffee;Tea|Kaffee;Tee|Kaffe;Te
+>Cats;Dogs|Katzen;Hunde|Katter;Hundar
+>Beer;Wine|Bier;Wein|Öl;Vin
+>Red wine;White wine|Rotwein;Weißwein|Rött vin;Vitt vin
+>Sweet;Salty|Süß;Salzig|Sött;Salt
+>Sea;Mountains|Meer;Berge|Hav;Berg
+>Shower;Bath|Duschen;Baden|Dusch;Bad
+>Early bird;Night owl|Frühaufsteher;Nachteule|Morgonmänniska;Nattuggla
+>Summer;Winter|Sommer;Winter|Sommar;Vinter
+>Pizza;Pasta|Pizza;Nudeln|Pizza;Pasta
+>Ketchup;Mayonnaise|Ketchup;Mayonnaise|Ketchup;Majonnäs
+>Milk chocolate;Dark chocolate;White chocolate|Milchschokolade;Zartbitter;Weiße Schokolade|Mjölkchoklad;Mörk choklad;Vit choklad
+>Butter;Margarine|Butter;Margarine|Smör;Margarin
+>Cinema;Netflix at home|Kino;Netflix zu Hause|Bio;Netflix hemma
+>Book;Film|Buch;Film|Bok;Film
+>Car;Train;Plane|Auto;Zug;Flugzeug|Bil;Tåg;Flyg
+>City;Countryside|Stadt;Land|Stad;Landet
+>Tent;Hotel|Zelt;Hotel|Tält;Hotell
+>Sauna;Ice bath|Sauna;Eisbad|Bastu;Isbad
+>Phone call;Text message;Voice message|Anruf;Textnachricht;Sprachnachricht|Ringa;Skriva;Röstmeddelande
+>iPhone;Android|=|=
+>Pancakes;Waffles|Pfannkuchen;Waffeln|Pannkakor;Våfflor
+>Burger;Kebab;Sushi|Burger;Döner;Sushi|Hamburgare;Kebab;Sushi
+>Gin;Rum;Vodka;Whisky|Gin;Rum;Wodka;Whisky|Gin;Rom;Vodka;Whisky
+>Gold;Silver|Gold;Silber|Guld;Silver
+>Football;Handball;Ice hockey|Fußball;Handball;Eishockey|Fotboll;Handboll;Ishockey
+>Swimming pool;Lake;Sea|Schwimmbad;See;Meer|Pool;Sjö;Hav
+>Beard;Clean-shaven|Bart;Glatt rasiert|Skägg;Slätrakat
+>Tattoo;Piercing;Neither|Tattoo;Piercing;Nichts davon|Tatuering;Piercing;Ingetdera
+>Comedy;Horror;Romance;Action|Komödie;Horror;Romanze;Action|Komedi;Skräck;Romantik;Action
+>Harry Potter;The Lord of the Rings;Star Wars|Harry Potter;Der Herr der Ringe;Star Wars|Harry Potter;Sagan om ringen;Star Wars
+>Batman;Superman;Spider-Man|=|=
+>Beatles;Rolling Stones|=|=
+>ABBA;Queen;Michael Jackson|=|=
+>Rock;Pop;Techno;Hip-hop|Rock;Pop;Techno;Hip-Hop|Rock;Pop;Techno;Hiphop
+>Dancing;Singing;Sitting at the bar|Tanzen;Singen;An der Bar sitzen|Dansa;Sjunga;Sitta i baren
+>Breakfast in bed;Dinner by candlelight|Frühstück im Bett;Abendessen bei Kerzenlicht|Frukost på sängen;Middag med levande ljus
+>Left side of the bed;Right side of the bed;The middle|Linke Bettseite;Rechte Bettseite;In der Mitte|Vänster sida av sängen;Höger sida av sängen;Mitten
+>Window seat;Aisle seat|Fensterplatz;Gangplatz|Fönsterplats;Gångplats
+>Boiled egg;Fried egg;Scrambled egg|Gekochtes Ei;Spiegelei;Rührei|Kokt ägg;Stekt ägg;Äggröra
+>Chips;Mashed potatoes;Fried potatoes|Pommes;Kartoffelpüree;Bratkartoffeln|Pommes;Potatismos;Stekt potatis
+>Coke;Pepsi;Water|Cola;Pepsi;Wasser|Cola;Pepsi;Vatten
+>Popcorn;Nachos;Sweets|Popcorn;Nachos;Süßes|Popcorn;Nachos;Godis
+>Gummy bears;Chocolate;Liquorice|Gummibärchen;Schokolade;Lakritz|Gummibjörnar;Choklad;Lakrits
+>Skiing;Snowboarding;Sitting in the hut|Ski;Snowboard;In der Hütte sitzen|Skidor;Snowboard;Sitta i stugan
+>Beach holiday;City trip;Hiking|Strandurlaub;Städtereise;Wandern|Strandsemester;Storstad;Vandring
+>Cash;Card;Phone|Bargeld;Karte;Handy|Kontanter;Kort;Mobil
+>Sofa;Armchair;Floor|Sofa;Sessel;Boden|Soffa;Fåtölj;Golvet
+>Tidy;Creative chaos|Ordentlich;Kreatives Chaos|Ordning;Kreativt kaos
+>Rich;Famous;Beautiful;Clever|Reich;Berühmt;Schön;Klug|Rik;Berömd;Vacker;Smart
+>Big party;Small dinner|Große Party;Kleines Abendessen|Stor fest;Liten middag
+>Karaoke;Bowling;Escape room|Karaoke;Bowling;Escape Room|Karaoke;Bowling;Escape room
+>Jeans;Tracksuit;Suit|Jeans;Jogginghose;Anzug|Jeans;Mjukisbyxor;Kostym
+>Boxers;Briefs;Nothing at all|Boxershorts;Slip;Gar nichts|Boxershorts;Trosor eller kalsonger;Ingenting alls
+>Garlic;Onion|Knoblauch;Zwiebel|Vitlök;Lök
+>Strawberry;Banana;Mango|Erdbeere;Banane;Mango|Jordgubbe;Banan;Mango
+>Rain;Snow;Storm|Regen;Schnee;Sturm|Regn;Snö;Storm
+>Fireworks;Candles|Feuerwerk;Kerzen|Fyrverkeri;Levande ljus
+>Fiction;True crime;Comics|Romane;True Crime;Comics|Romaner;True crime;Serier
+>Barbecue;Fondue;Raclette|Grillen;Fondue;Raclette|Grillning;Fondue;Raclette
+>Croissant;Bread roll;Muesli|Croissant;Brötchen;Müsli|Croissant;Fralla;Müsli
+>Crisps;Nuts;Olives|Chips;Nüsse;Oliven|Chips;Nötter;Oliver
+>Lego;Playmobil;Barbie|=|=
+>Mario;Sonic;Pac-Man|=|=
+>Chess;Poker;Monopoly|Schach;Poker;Monopoly|Schack;Poker;Monopol
+>Lion;Elephant;Giraffe;Penguin|Löwe;Elefant;Giraffe;Pinguin|Lejon;Elefant;Giraff;Pingvin
+>Unicorn;Dragon;Mermaid|Einhorn;Drache;Meerjungfrau|Enhörning;Drake;Sjöjungfru
+>Vampire;Werewolf;Zombie|Vampir;Werwolf;Zombie|Vampyr;Varulv;Zombie
+>Pirate;Ninja;Knight;Cowboy|Pirat;Ninja;Ritter;Cowboy|Pirat;Ninja;Riddare;Cowboy
+>Hot weather;Cold weather|Hitze;Kälte|Värme;Kyla
+>Sunrise;Sunset|Sonnenaufgang;Sonnenuntergang|Soluppgång;Solnedgång
+>Sweden;Germany;England|Schweden;Deutschland;England|Sverige;Tyskland;England
+>Paris;London;Rome;Berlin|Paris;London;Rom;Berlin|Paris;London;Rom;Berlin
+>Flea market;Shopping centre;Online shop|Flohmarkt;Einkaufszentrum;Onlineshop|Loppis;Köpcentrum;Nätbutik
+>Cleaning the toilet;Ironing;Washing up|Klo putzen;Bügeln;Abwaschen|Städa toaletten;Stryka;Diska
+>Too early;Too late|Zu früh kommen;Zu spät kommen|Vara för tidig;Vara för sen
+>Too much salt;Too much chilli|Zu viel Salz;Zu viel Chili|För mycket salt;För mycket chili
+>Watching football;Playing football|Fußball schauen;Fußball spielen|Titta på fotboll;Spela fotboll
+>Pineapple on pizza: yes;Pineapple on pizza: never|Ananas auf Pizza: ja;Ananas auf Pizza: nie|Ananas på pizza: ja;Ananas på pizza: aldrig
+>Milk first;Cereal first|Zuerst die Milch;Zuerst das Müsli|Mjölken först;Flingorna först
+>Toilet paper over the front;Toilet paper down the back|Klopapier nach vorne;Klopapier nach hinten|Toapapper framåt;Toapapper bakåt
+Would you rather…;fly;be invisible|Was wärst du lieber?;Jemand, der fliegen kann;Unsichtbar|Vad vill du helst?;Kunna flyga;Vara osynlig
+Would you rather live…;100 years in the past;100 years in the future|Wann würdest du lieber leben?;Vor 100 Jahren;In 100 Jahren|När skulle du helst leva?;För 100 år sedan;Om 100 år
+Would you rather speak…;all languages;with animals|Was würdest du lieber sprechen?;Alle Sprachen;Mit Tieren|Vad skulle du helst kunna tala?;Alla språk;Med djur
+Would you rather have…;no phone for a year;no holiday for a year|Worauf verzichtest du eher ein Jahr lang?;Handy;Urlaub|Vad avstår du hellre från i ett år?;Mobilen;Semestern
+Would you rather lose…;your keys;your phone;your wallet|Was verlierst du am ehesten freiwillig?;Schlüssel;Handy;Geldbeutel|Vad tappar du hellre bort?;Nycklarna;Mobilen;Plånboken
+Would you rather eat…;a spider;a raw onion;a spoon of cinnamon|Was isst du eher?;Eine Spinne;Eine rohe Zwiebel;Einen Löffel Zimt|Vad äter du hellre?;En spindel;En rå lök;En sked kanel
+Would you rather sleep…;in a haunted house;in a graveyard;in a cave|Wo schläfst du eher?;Im Spukhaus;Auf dem Friedhof;In einer Höhle|Var sover du hellre?;I ett spökhus;På en kyrkogård;I en grotta
+Would you rather fight…;one horse-sized duck;100 duck-sized horses|Gegen wen kämpfst du eher?;Eine Ente, groß wie ein Pferd;100 Pferde, klein wie Enten|Vad slåss du hellre mot?;En anka stor som en häst;100 hästar små som ankor
+Would you rather have…;a tail;wings that do not work;a third arm|Was hättest du lieber?;Einen Schwanz;Flügel, die nicht funktionieren;Einen dritten Arm|Vad skulle du hellre ha?;En svans;Vingar som inte fungerar;En tredje arm
+Would you rather smell of…;garlic;fish;wet dog|Wonach riechst du lieber?;Knoblauch;Fisch;Nasser Hund|Vad luktar du hellre?;Vitlök;Fisk;Blöt hund
+Would you rather always…;whisper;shout;sing|Was machst du lieber für immer?;Flüstern;Schreien;Singen|Vad gör du hellre för alltid?;Viskar;Skriker;Sjunger
+Would you rather be stuck in a lift with…;your ex;your boss;a clown|Mit wem steckst du eher im Aufzug fest?;Mit dem Ex;Mit dem Chef;Mit einem Clown|Vem fastnar du hellre i hissen med?;Ditt ex;Chefen;En clown
+Would you rather know…;when you die;how you die;neither|Was willst du lieber wissen?;Wann du stirbst;Wie du stirbst;Nichts davon|Vad vill du hellre veta?;När du dör;Hur du dör;Ingetdera
+Would you rather give up…;cheese;chocolate;alcohol|Worauf verzichtest du eher?;Käse;Schokolade;Alkohol|Vad avstår du hellre från?;Ost;Choklad;Alkohol
+Would you rather give up…;music;films;games|Worauf verzichtest du eher?;Musik;Filme;Spiele|Vad avstår du hellre från?;Musik;Filmer;Spel
+What is the worst sound?;Alarm clock;Dentist's drill;Nails on a blackboard;Someone eating loudly|Was ist das schlimmste Geräusch?;Wecker;Zahnarztbohrer;Fingernägel auf der Tafel;Lautes Schmatzen|Vad är det värsta ljudet?;Väckarklockan;Tandläkarborren;Naglar mot svarta tavlan;Någon som smaskar
+What is the worst smell?;Rubbish bin;Sweat;Old cheese;Fart|Was ist der schlimmste Geruch?;Mülltonne;Schweiß;Alter Käse;Furz|Vad är den värsta lukten?;Soptunnan;Svett;Gammal ost;Fis
+What are you most afraid of?;Spiders;Heights;Snakes;The dark|Wovor hast du am meisten Angst?;Spinnen;Höhe;Schlangen;Dunkelheit|Vad är du räddast för?;Spindlar;Höjder;Ormar;Mörker
+What annoys you most?;Slow internet;Slow drivers;Queues;Loud neighbours|Was nervt am meisten?;Langsames Internet;Langsame Autofahrer;Warteschlangen;Laute Nachbarn|Vad är mest irriterande?;Långsamt internet;Långsamma bilister;Köer;Högljudda grannar
+What do you do first in the morning?;Look at the phone;Go to the toilet;Make coffee;Go back to sleep|Was machst du morgens zuerst?;Aufs Handy schauen;Aufs Klo gehen;Kaffee machen;Weiterschlafen|Vad gör du först på morgonen?;Tittar på mobilen;Går på toa;Kokar kaffe;Somnar om
+What would you save first from a burning house?;Phone;Photos;Computer;Favourite jacket|Was rettest du zuerst aus dem brennenden Haus?;Handy;Fotos;Computer;Lieblingsjacke|Vad räddar du först ur ett brinnande hus?;Mobilen;Foton;Datorn;Favoritjackan
+What would you do as the last person on Earth?;Move into a palace;Drive a sports car;Read every book;Sleep in|Was machst du als letzter Mensch auf der Erde?;In einen Palast ziehen;Sportwagen fahren;Alle Bücher lesen;Ausschlafen|Vad gör du som sista människan på jorden?;Flyttar till ett slott;Kör sportbil;Läser alla böcker;Sover ut
+What is the best thing about a wedding?;Food;Free drinks;Dancing;Cake|Was ist das Beste an einer Hochzeit?;Essen;Freigetränke;Tanzen;Torte|Vad är bäst på ett bröllop?;Maten;Gratis dricka;Dansen;Tårtan
+What is the worst thing about a wedding?;Speeches;Relatives;Shoes;Games|Was ist das Schlimmste an einer Hochzeit?;Reden;Verwandte;Schuhe;Spiele|Vad är värst på ett bröllop?;Talen;Släktingarna;Skorna;Lekarna
+What is the best excuse for being late?;Traffic;Overslept;The children or the dog;Lost the keys|Was ist die beste Ausrede fürs Zuspätkommen?;Stau;Verschlafen;Die Kinder oder der Hund;Schlüssel verloren|Vad är den bästa ursäkten när man är sen?;Trafiken;Försov mig;Barnen eller hunden;Tappade nycklarna
+Who would survive a zombie apocalypse?;The strongest;The cleverest;The fastest;The best hider|Wer überlebt eine Zombie-Apokalypse?;Der Stärkste;Der Klügste;Der Schnellste;Der beste Verstecker|Vem överlever en zombieapokalyps?;Den starkaste;Den smartaste;Den snabbaste;Den som gömmer sig bäst
+What is the most important thing in a friend?;Humour;Honesty;Loyalty;Free time|Was ist bei einem Freund am wichtigsten?;Humor;Ehrlichkeit;Treue;Zeit|Vad är viktigast hos en vän?;Humor;Ärlighet;Lojalitet;Tid
+What is the most important thing in love?;Trust;Laughing together;Good sex;Good food|Was ist in der Liebe am wichtigsten?;Vertrauen;Zusammen lachen;Guter Sex;Gutes Essen|Vad är viktigast i kärlek?;Förtroende;Att skratta ihop;Bra sex;God mat
+What is the worst first date?;Cinema;Gym;Dinner with the parents;Karaoke|Was ist das schlechteste erste Date?;Kino;Fitnessstudio;Essen mit den Eltern;Karaoke|Vad är sämst som första dejt?;Bio;Gymmet;Middag med föräldrarna;Karaoke
+What do you notice first about a person?;Eyes;Smile;Clothes;Voice|Was fällt dir an einem Menschen zuerst auf?;Augen;Lächeln;Kleidung;Stimme|Vad lägger du först märke till hos en person?;Ögonen;Leendet;Kläderna;Rösten
+What is the worst habit?;Biting nails;Being late;Snoring;Talking with your mouth full|Was ist die schlimmste Angewohnheit?;Nägel kauen;Zu spät kommen;Schnarchen;Mit vollem Mund reden|Vad är den värsta ovanan?;Bita på naglarna;Komma för sent;Snarka;Prata med mat i munnen
+What is the best smell?;Fresh bread;Coffee;Cut grass;Petrol|Was ist der beste Geruch?;Frisches Brot;Kaffee;Gemähtes Gras;Benzin|Vad luktar bäst?;Nybakat bröd;Kaffe;Nyklippt gräs;Bensin
+What would you like to be able to do perfectly?;Cook;Dance;Sing;Repair things|Was würdest du gern perfekt können?;Kochen;Tanzen;Singen;Reparieren|Vad skulle du vilja kunna perfekt?;Laga mat;Dansa;Sjunga;Laga saker
+Which room is the most important?;Kitchen;Bedroom;Bathroom;Living room|Welches Zimmer ist das wichtigste?;Küche;Schlafzimmer;Bad;Wohnzimmer|Vilket rum är viktigast?;Köket;Sovrummet;Badrummet;Vardagsrummet
+What makes a good party?;Music;Food;Drinks;People|Was macht eine gute Party aus?;Musik;Essen;Getränke;Leute|Vad gör en bra fest?;Musiken;Maten;Drickan;Folket
+How does a perfect evening end?;In bed at ten;Dancing until morning;With a kebab;By the fire|Wie endet ein perfekter Abend?;Um zehn im Bett;Tanzend bis morgens;Mit einem Döner;Am Lagerfeuer|Hur slutar en perfekt kväll?;I säng klockan tio;Dansande till morgonen;Med en kebab;Vid brasan
+What helps best against a hangover?;Water;Greasy food;Sleep;Another beer|Was hilft am besten gegen Kater?;Wasser;Fettiges Essen;Schlaf;Noch ein Bier|Vad hjälper bäst mot baksmälla?;Vatten;Fet mat;Sömn;En öl till
+What is the worst present?;Socks;A voucher;A candle;Self-made pottery|Was ist das schlechteste Geschenk?;Socken;Gutschein;Kerze;Selbst Getöpfertes|Vad är den sämsta presenten?;Strumpor;Presentkort;Ett ljus;Hemgjord keramik
+What is the best present?;Money;A trip;Something self-made;A surprise|Was ist das beste Geschenk?;Geld;Eine Reise;Etwas Selbstgemachtes;Eine Überraschung|Vad är den bästa presenten?;Pengar;En resa;Något hemgjort;En överraskning
+Which chore would you give to a robot?;Washing up;Laundry;Hoovering;Cooking|Welche Hausarbeit gibst du einem Roboter?;Abwasch;Wäsche;Staubsaugen;Kochen|Vilken syssla ger du till en robot?;Disken;Tvätten;Dammsugningen;Matlagningen
+What would you take to a desert island?;Knife;Lighter;Friend;Hammock|Was nimmst du mit auf eine einsame Insel?;Messer;Feuerzeug;Freund;Hängematte|Vad tar du med till en öde ö?;Kniv;Tändare;En vän;Hängmatta
+Which animal would make the best boss?;Lion;Owl;Elephant;Cat|Welches Tier wäre der beste Chef?;Löwe;Eule;Elefant;Katze|Vilket djur vore den bästa chefen?;Lejonet;Ugglan;Elefanten;Katten
+Which animal would win a fight?;Bear;Gorilla;Crocodile;Hippo|Welches Tier gewinnt einen Kampf?;Bär;Gorilla;Krokodil;Nilpferd|Vilket djur vinner en strid?;Björnen;Gorillan;Krokodilen;Flodhästen
+Which animal is the scariest?;Shark;Snake;Spider;Clown fish|Welches Tier ist am gruseligsten?;Hai;Schlange;Spinne;Clownfisch|Vilket djur är läskigast?;Hajen;Ormen;Spindeln;Clownfisken
+What should be free for everyone?;Public transport;Coffee;Internet;Dentist|Was sollte für alle kostenlos sein?;Bus und Bahn;Kaffee;Internet;Zahnarzt|Vad borde vara gratis för alla?;Bussar och tåg;Kaffe;Internet;Tandläkaren
+Which fairy-tale character would you be?;The witch;The wolf;The princess;The frog|Welche Märchenfigur wärst du?;Hexe;Wolf;Prinzessin;Frosch|Vilken sagofigur vore du?;Häxan;Vargen;Prinsessan;Grodan
+Which sense would you give up first?;Smell;Taste;Hearing;Touch|Auf welchen Sinn verzichtest du am ehesten?;Riechen;Schmecken;Hören;Fühlen|Vilket sinne avstår du först från?;Lukt;Smak;Hörsel;Känsel
+What is the best thing about winter?;Christmas;Snow;Hot chocolate;That it ends|Was ist das Beste am Winter?;Weihnachten;Schnee;Heiße Schokolade;Dass er endet|Vad är bäst med vintern?;Julen;Snön;Varm choklad;Att den tar slut
+What is the best thing about summer?;Barbecues;Swimming;Long evenings;Ice cream|Was ist das Beste am Sommer?;Grillen;Baden;Lange Abende;Eis|Vad är bäst med sommaren?;Grillning;Bad;Långa kvällar;Glass
+What ruins a holiday?;Rain;Bad food;Other tourists;Your travel companion|Was ruiniert den Urlaub?;Regen;Schlechtes Essen;Andere Touristen;Der Mitreisende|Vad förstör en semester?;Regn;Dålig mat;Andra turister;Resesällskapet
+What is the most useless invention?;Selfie stick;Egg slicer;Electric toothbrush;Smart fridge|Was ist die nutzloseste Erfindung?;Selfie-Stick;Eierschneider;Elektrische Zahnbürste;Smarter Kühlschrank|Vad är den mest onödiga uppfinningen?;Selfiepinnen;Äggskäraren;Elektriska tandborsten;Smarta kylskåpet
+What was the greatest invention?;Wheel;Electric light;Internet;Toilet|Was war die größte Erfindung?;Rad;Elektrisches Licht;Internet;Toilette|Vad var den största uppfinningen?;Hjulet;Elektriskt ljus;Internet;Toaletten
+What can you not live without for one day?;Phone;Coffee;Shower;Music|Ohne was hältst du es keinen Tag aus?;Handy;Kaffee;Dusche;Musik|Vad klarar du dig inte utan en enda dag?;Mobilen;Kaffe;Duschen;Musik
+What do you do when nobody is watching?;Dance;Sing;Pick your nose;Talk to yourself|Was machst du, wenn keiner zusieht?;Tanzen;Singen;In der Nase bohren;Selbstgespräche führen|Vad gör du när ingen ser dig?;Dansar;Sjunger;Petar näsan;Pratar med dig själv
+What would you do for a million euros?;Shave your head;Eat a worm;Walk naked through town;All of it|Was würdest du für eine Million Euro tun?;Kopf rasieren;Wurm essen;Nackt durch die Stadt laufen;Alles davon|Vad skulle du göra för en miljon euro?;Raka huvudet;Äta en mask;Gå naken genom stan;Allt detta
+Where is the best place for a first kiss?;Beach;Dance floor;Front door;Cinema|Wo ist der beste Ort für den ersten Kuss?;Strand;Tanzfläche;Haustür;Kino|Var är bästa platsen för en första kyss?;Stranden;Dansgolvet;Ytterdörren;Bion
+What is the biggest turn-off?;Bad breath;Dirty fingernails;Arrogance;Loud chewing|Was ist der größte Abtörner?;Mundgeruch;Dreckige Fingernägel;Arroganz;Schmatzen|Vad är mest avtändande?;Dålig andedräkt;Smutsiga naglar;Arrogans;Smaskande
+What is the biggest turn-on?;Humour;Good smell;Beautiful voice;Dancing well|Was ist am attraktivsten?;Humor;Guter Duft;Schöne Stimme;Gut tanzen|Vad är mest attraktivt?;Humor;God doft;Vacker röst;Att dansa bra
+What do you sleep in?;Pyjamas;T-shirt;Underwear;Nothing|Worin schläfst du?;Schlafanzug;T-Shirt;Unterwäsche;Nackt|Vad sover du i?;Pyjamas;T-shirt;Underkläder;Ingenting
+How many hours of sleep are perfect?;Six;Seven;Eight;Ten|Wie viele Stunden Schlaf sind perfekt?;Sechs;Sieben;Acht;Zehn|Hur många timmars sömn är perfekt?;Sex;Sju;Åtta;Tio
+How do you eat a burger?;With your hands;With knife and fork;Without the bun|Wie isst man einen Burger?;Mit den Händen;Mit Messer und Gabel;Ohne Brötchen|Hur äter man en hamburgare?;Med händerna;Med kniv och gaffel;Utan bröd
+What is the best pizza?;Margherita;Salami;Hawaii;Four cheeses|Was ist die beste Pizza?;Margherita;Salami;Hawaii;Vier Käse|Vilken pizza är bäst?;Margherita;Salami;Hawaii;Fyra ostar
+What is the best cake?;Chocolate cake;Cheesecake;Apple pie;Carrot cake|Was ist der beste Kuchen?;Schokokuchen;Käsekuchen;Apfelkuchen;Karottenkuchen|Vilken kaka är bäst?;Chokladkaka;Cheesecake;Äppelpaj;Morotskaka
+What is the best soup?;Tomato soup;Goulash soup;Pea soup;Chicken soup|Was ist die beste Suppe?;Tomatensuppe;Gulaschsuppe;Erbsensuppe;Hühnersuppe|Vilken soppa är bäst?;Tomatsoppa;Gulaschsoppa;Ärtsoppa;Kycklingsoppa
+Which vegetable is the worst?;Brussels sprouts;Broccoli;Celery;Beetroot|Welches Gemüse ist das schlimmste?;Rosenkohl;Brokkoli;Sellerie;Rote Bete|Vilken grönsak är värst?;Brysselkål;Broccoli;Selleri;Rödbeta
+Which cheese is the best?;Gouda;Brie;Parmesan;Mozzarella|Welcher Käse ist der beste?;Gouda;Brie;Parmesan;Mozzarella|Vilken ost är bäst?;Gouda;Brie;Parmesan;Mozzarella
+Which cocktail is the best?;Mojito;Gin and tonic;Aperol Spritz;Margarita|Welcher Cocktail ist der beste?;Mojito;Gin Tonic;Aperol Spritz;Margarita|Vilken drink är bäst?;Mojito;Gin och tonic;Aperol Spritz;Margarita
+Which beer drinker are you?;Lager;Dark beer;Wheat beer;No beer|Welches Bier trinkst du?;Pils;Dunkles;Weizen;Gar keins|Vilken öl dricker du?;Ljus lager;Mörk öl;Veteöl;Ingen öl
+What do you put on bread?;Cheese;Sausage or ham;Jam;Nutella|Was kommt aufs Brot?;Käse;Wurst;Marmelade;Nutella|Vad har du på smörgåsen?;Ost;Skinka eller korv;Sylt;Nutella
+What is the best fast food?;Burger;Pizza;Kebab;Fried chicken|Was ist das beste Fast Food?;Burger;Pizza;Döner;Brathähnchen|Vilken snabbmat är bäst?;Hamburgare;Pizza;Kebab;Friterad kyckling
+Which school subject was the best?;Sport;Art;Maths;Break time|Welches Schulfach war das beste?;Sport;Kunst;Mathe;Pause|Vilket skolämne var bäst?;Idrott;Bild;Matte;Rasten
+Which school subject was the worst?;Maths;Chemistry;Religion;Sport|Welches Schulfach war das schlimmste?;Mathe;Chemie;Religion;Sport|Vilket skolämne var värst?;Matte;Kemi;Religion;Idrott
+Which profession is the hardest?;Nurse;Teacher;Builder;Parent|Welcher Beruf ist der härteste?;Pflegekraft;Lehrer;Bauarbeiter;Eltern sein|Vilket jobb är tuffast?;Sjuksköterska;Lärare;Byggarbetare;Förälder
+What would you be in a band?;Singer;Drummer;Guitarist;Roadie|Was wärst du in einer Band?;Sänger;Schlagzeuger;Gitarrist;Roadie|Vad vore du i ett band?;Sångare;Trummis;Gitarrist;Roddare
+What would you be in a bank robbery?;The brain;The getaway driver;The safe cracker;The hostage|Was wärst du bei einem Banküberfall?;Der Kopf;Der Fluchtfahrer;Der Tresorknacker;Die Geisel|Vad vore du vid ett bankrån?;Hjärnan;Flyktföraren;Kassaskåpssprängaren;Gisslan
+What would you be on a pirate ship?;Captain;Cook;Lookout;Parrot|Was wärst du auf einem Piratenschiff?;Kapitän;Koch;Ausguck;Papagei|Vad vore du på ett piratskepp?;Kapten;Kock;Utkik;Papegoja
+Who dies first in a horror film?;The funny one;The brave one;The sceptic;The dog|Wer stirbt im Horrorfilm zuerst?;Der Lustige;Der Mutige;Der Skeptiker;Der Hund|Vem dör först i en skräckfilm?;Den roliga;Den modiga;Skeptikern;Hunden
+Which emoji is the best?;😂;❤️;👍;💩|Welches Emoji ist das beste?;😂;❤️;👍;💩|Vilken emoji är bäst?;😂;❤️;👍;💩
+Which number will most people pick?;1;2;3;4|Welche Zahl nehmen die meisten?;1;2;3;4|Vilken siffra väljer flest?;1;2;3;4
+Which number will most people pick?;7;13;42;69|Welche Zahl nehmen die meisten?;7;13;42;69|Vilken siffra väljer flest?;7;13;42;69
+Which colour will most people pick?;Red;Blue;Green;Yellow|Welche Farbe nehmen die meisten?;Rot;Blau;Grün;Gelb|Vilken färg väljer flest?;Röd;Blå;Grön;Gul
+Which shape will most people pick?;Circle;Square;Triangle;Star|Welche Form nehmen die meisten?;Kreis;Quadrat;Dreieck;Stern|Vilken form väljer flest?;Cirkel;Kvadrat;Triangel;Stjärna
+Rock, paper, scissors!;Rock;Paper;Scissors|Schere, Stein, Papier!;Stein;Papier;Schere|Sten, sax, påse!;Sten;Påse;Sax
+Heads or tails?;Heads;Tails|Kopf oder Zahl?;Kopf;Zahl|Krona eller klave?;Krona;Klave
+Left or right?;Left;Right|Links oder rechts?;Links;Rechts|Vänster eller höger?;Vänster;Höger
+Which door do you open?;Door 1;Door 2;Door 3|Welche Tür öffnest du?;Tür 1;Tür 2;Tür 3|Vilken dörr öppnar du?;Dörr 1;Dörr 2;Dörr 3
+What is the best day for a party?;Friday;Saturday;The day before a holiday|Was ist der beste Tag für eine Party?;Freitag;Samstag;Vor einem Feiertag|Vilken dag är bäst för fest?;Fredag;Lördag;Dagen före en helgdag
+What is the best family party?;Birthday;Christmas;Wedding;None|Was ist die beste Familienfeier?;Geburtstag;Weihnachten;Hochzeit;Keine|Vilken är den bästa släktfesten?;Födelsedag;Jul;Bröllop;Ingen
+What is the best way to say sorry?;Flowers;Food;Words;Pretend nothing happened|Wie entschuldigt man sich am besten?;Blumen;Essen;Worte;So tun, als wäre nichts|Hur säger man bäst förlåt?;Blommor;Mat;Ord;Låtsas som ingenting
+What do you do at a red light with no cars?;Wait;Walk;Look around, then walk|Was machst du bei Rot, wenn kein Auto kommt?;Warten;Gehen;Umschauen, dann gehen|Vad gör du vid röd gubbe utan bilar?;Väntar;Går;Ser mig om, sedan går
+What do you do with the last piece of pizza?;Take it;Offer it;Cut it in half;Leave it|Was machst du mit dem letzten Stück Pizza?;Nehmen;Anbieten;Halbieren;Liegen lassen|Vad gör du med sista pizzabiten?;Tar den;Bjuder;Delar den;Låter den ligga
+What do you do with an unknown number?;Answer;Let it ring;Google it;Reject|Was machst du bei einer unbekannten Nummer?;Rangehen;Klingeln lassen;Googeln;Wegdrücken|Vad gör du när okänt nummer ringer?;Svarar;Låter det ringa;Googlar;Trycker bort
+What would a perfect Sunday be?;Sleeping in;Hiking;Films all day;A big brunch|Wie sieht der perfekte Sonntag aus?;Ausschlafen;Wandern;Den ganzen Tag Filme;Großer Brunch|Hur ser en perfekt söndag ut?;Sova ut;Vandra;Film hela dagen;Stor brunch
+Which famous person's life would you like for a day?;Pop star;Astronaut;King or queen;Footballer|Wessen Leben hättest du gern für einen Tag?;Popstar;Astronaut;König oder Königin;Fußballer|Vems liv vill du ha för en dag?;Popstjärna;Astronaut;Kung eller drottning;Fotbollsspelare
+What would you do with a time machine?;Meet dinosaurs;Win the lottery;Change a mistake;See the future|Was machst du mit einer Zeitmaschine?;Dinosaurier sehen;Lotto gewinnen;Einen Fehler ändern;Die Zukunft sehen|Vad gör du med en tidsmaskin?;Ser dinosaurier;Vinner på lotto;Rättar ett misstag;Ser framtiden
+Where would you hide a treasure?;In the garden;In a cave;Under the bed;In the freezer|Wo versteckst du einen Schatz?;Im Garten;In einer Höhle;Unter dem Bett;Im Gefrierfach|Var gömmer du en skatt?;I trädgården;I en grotta;Under sängen;I frysen
+Which phobia is the funniest?;Fear of buttons;Fear of clowns;Fear of long words;Fear of ducks|Welche Phobie ist die lustigste?;Angst vor Knöpfen;Angst vor Clowns;Angst vor langen Wörtern;Angst vor Enten|Vilken fobi är roligast?;Rädsla för knappar;Rädsla för clowner;Rädsla för långa ord;Rädsla för ankor
+What is the most annoying Christmas song?;Last Christmas;All I Want for Christmas Is You;Jingle Bells;Feliz Navidad|Was ist das nervigste Weihnachtslied?;Last Christmas;All I Want for Christmas Is You;Jingle Bells;Feliz Navidad|Vilken är den mest irriterande jullåten?;Last Christmas;All I Want for Christmas Is You;Jingle Bells;Feliz Navidad
+What is the best karaoke song?;Dancing Queen;Bohemian Rhapsody;Wonderwall;I Will Survive|Was ist das beste Karaoke-Lied?;Dancing Queen;Bohemian Rhapsody;Wonderwall;I Will Survive|Vilken är den bästa karaokelåten?;Dancing Queen;Bohemian Rhapsody;Wonderwall;I Will Survive
+Which country has the best food?;Italy;Thailand;Mexico;Japan|Welches Land hat das beste Essen?;Italien;Thailand;Mexiko;Japan|Vilket land har bäst mat?;Italien;Thailand;Mexiko;Japan
+Which country has the funniest people?;England;Germany;Italy;Sweden|Welches Land hat die lustigsten Leute?;England;Deutschland;Italien;Schweden|Vilket land har roligast folk?;England;Tyskland;Italien;Sverige
+Which accent is the sexiest?;French;Italian;Spanish;Swedish|Welcher Akzent ist am schönsten?;Französisch;Italienisch;Spanisch;Schwedisch|Vilken brytning är sexigast?;Fransk;Italiensk;Spansk;Svensk
+Which body part would you improve?;Nose;Belly;Hair;Feet|Welchen Körperteil würdest du verbessern?;Nase;Bauch;Haare;Füße|Vilken kroppsdel skulle du förbättra?;Näsan;Magen;Håret;Fötterna
+Which is the worst pain?;Toothache;Stepping on Lego;Little toe on the table leg;Sunburn|Was tut am meisten weh?;Zahnschmerzen;Auf Lego treten;Kleiner Zeh am Tischbein;Sonnenbrand|Vad gör mest ont?;Tandvärk;Att trampa på lego;Lilltån mot bordsbenet;Att bränna sig i solen
+Which is the most embarrassing?;Falling over in public;Farting in a meeting;Forgetting a name;Calling the teacher mum|Was ist am peinlichsten?;In der Öffentlichkeit hinfallen;Im Meeting furzen;Einen Namen vergessen;Die Lehrerin Mama nennen|Vad är mest pinsamt?;Ramla bland folk;Fisa på ett möte;Glömma ett namn;Kalla läraren för mamma
+Which lie do you tell most often?;I'm nearly there;I'm fine;I've read the terms;I love it|Welche Lüge benutzt du am häufigsten?;Bin gleich da;Mir geht's gut;Ich habe die AGB gelesen;Das gefällt mir sehr|Vilken lögn drar du oftast?;Jag är snart framme;Allt är bra;Jag har läst villkoren;Jag älskar den
+>Tea with milk;Tea with lemon;No tea|Tee mit Milch;Tee mit Zitrone;Kein Tee|Te med mjölk;Te med citron;Inget te
+>Meat;Fish;Vegetarian|Fleisch;Fisch;Vegetarisch|Kött;Fisk;Vegetariskt
+>Taylor Swift;Beyoncé;Adele;Lady Gaga|=|=
+>Friends;The Simpsons;Game of Thrones|Friends;Die Simpsons;Game of Thrones|Vänner;Simpsons;Game of Thrones
+>Volvo;BMW;Tesla;Toyota|=|=
+>Bicycle;Scooter;On foot|Fahrrad;Roller;Zu Fuß|Cykel;Sparkcykel;Till fots
+>Balcony;Garden;Roof terrace|Balkon;Garten;Dachterrasse|Balkong;Trädgård;Takterrass
+>Fireplace;Hot tub;Cinema room|Kamin;Whirlpool;Kinozimmer|Öppen spis;Bubbelpool;Biorum
+>Hugging;Shaking hands;Waving|Umarmen;Hände schütteln;Winken|Krama;Skaka hand;Vinka
+>Donkey;Goat;Sheep;Pig|Esel;Ziege;Schaf;Schwein|Åsna;Get;Får;Gris
+Which holiday home do you book?;Castle;Tree house;Houseboat;Igloo|Welche Ferienwohnung buchst du?;Schloss;Baumhaus;Hausboot;Iglu|Vilket semesterboende bokar du?;Slott;Trädkoja;Husbåt;Igloo
+What would you call your boat?;Titanic II;Sea ya later;Mum;No name|Wie nennst du dein Boot?;Titanic II;Schwimmt noch;Mama;Gar nicht|Vad döper du din båt till?;Titanic II;Flyter än;Mamma;Inget namn
+What is the best way to eat an egg sandwich on a train?;Proudly;Secretly;In the toilet;Never|Wie isst man ein Eierbrot im Zug?;Mit Stolz;Heimlich;Auf dem Klo;Nie|Hur äter man en äggmacka på tåget?;Med stolthet;I smyg;På toaletten;Aldrig
+Who should pay on a first date?;The one who asked;Split it;The richer one;The one who loses at arm wrestling|Wer zahlt beim ersten Date?;Wer gefragt hat;Getrennt;Der Reichere;Der Verlierer beim Armdrücken|Vem betalar på första dejten?;Den som bjöd ut;Dela;Den rikaste;Förloraren i armbrytning
+Which is worse in bed?;Snoring;Cold feet;Stealing the blanket;Crumbs|Was ist im Bett schlimmer?;Schnarchen;Kalte Füße;Decke klauen;Krümel|Vad är värst i sängen?;Snarkning;Kalla fötter;Den som tar täcket;Smulor
+Which planet should get the first hotel?;Mars;Venus;Saturn;The Moon instead|Wo soll das erste Weltraumhotel stehen?;Mars;Venus;Saturn;Lieber auf dem Mond|Var ska det första rymdhotellet ligga?;Mars;Venus;Saturnus;Hellre på månen
+What is the best superpower for everyday life?;Never being tired;Always finding a parking space;Stopping time;Reading minds|Was ist die beste Superkraft für den Alltag?;Nie müde sein;Immer einen Parkplatz finden;Zeit anhalten;Gedanken lesen|Vilken superkraft är bäst i vardagen?;Aldrig bli trött;Alltid hitta parkering;Stanna tiden;Läsa tankar

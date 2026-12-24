@@ -612,11 +612,11 @@ test('practice round: works like a normal round, awards no points, and leaves no
   assert.ok(!e.lib.playlists.some(p => p.id === 'game-samples'));
 });
 
-test('blink quiz: 50 pictures, sound questions in 3 languages, the host sets 1-3 seconds per round', () => {
-  const Q = require('../lib/picture-quiz.json'), fs2 = require('node:fs'); assert.equal(Q.length, 50);
-  assert.equal(new Set(Q.map(q => fs2.readFileSync(path.join(__dirname, '../public/pictures', q.file), 'utf8'))).size, 50, '50 different pictures');
+test('blink quiz: 250 pictures, sound questions in 3 languages, the host sets 1-3 seconds per round', () => {
+  const Q = require('../lib/picture-quiz.json'), fs2 = require('node:fs'); assert.equal(Q.length, 250);
+  assert.equal(new Set(Q.map(q => fs2.readFileSync(path.join(__dirname, '../public/pictures', q.file), 'utf8'))).size, 250, '250 different pictures');
   for (const p of Q) { assert.ok(p.q.length >= 3, p.title); for (const q of p.q) for (const l of ['en', 'de', 'sv']) { assert.equal(q[l].length, 5); assert.ok(q[l].every(Boolean)); assert.equal(new Set(q[l].slice(1)).size, 4); } }
-  const { e } = mk(2), g = e.lib.playlists.find(p => p.id === 'game-flash'); assert.ok(g.enabled && g.itemIds.length === 50);
+  const { e } = mk(2), g = e.lib.playlists.find(p => p.id === 'game-flash'); assert.ok(g.enabled && g.itemIds.length === 250);
   e.loadItem(g.itemIds[3]); let r = e.g.round; assert.equal(r.flashSec, 3); assert.match(r.mediaUrl, /^\/pictures\/p04\.svg$/);
   const base = r.scoring.timeLimitSec - 3; e.updateRound({ flashSec: 1 }); assert.equal(r.flashSec, 1); assert.equal(r.scoring.timeLimitSec, base + 1);
   e.updateRound({ flashSec: 9 }); assert.equal(r.flashSec, 3); e.updateRound({ flashSec: 2 });
@@ -626,21 +626,21 @@ test('blink quiz: 50 pictures, sound questions in 3 languages, the host sets 1-3
 });
 
 test('trivia: 1,000 questions per language are built in, and old libraries get them once', () => {
-  for (const l of ['en', 'de']) { const T = require(`../lib/trivia-${l}.json`); assert.equal(T.length, 1000); assert.equal(new Set(T.map(t => t[0])).size, 1000); for (const t of T) assert.equal(new Set(t.slice(1, 5)).size, 4, t[0]); }
+  for (const l of ['en', 'de', 'sv']) { const T = require(`../lib/trivia-${l}.json`).filter(Boolean); assert.ok(T.length >= 700); assert.equal(new Set(T.map(t => t[0])).size, T.length); assert.ok(T.every(t => [1, 2, 3].includes(t[6]))); for (const t of T) assert.equal(new Set(t.slice(1, 5)).size, 4, t[0]); }
   const { e } = mk(2), pl = e.lib.playlists.find(p => p.id === 'game-gk'), n = l => e.availableIds(pl, l).length;
-  assert.ok(n('en') >= 1000 && n('de') >= 1000); assert.ok(n('sv') >= 90 && n('sv') < 1000);
-  const T = require('../lib/trivia-en.json')[7], it = e.item('tq-en-8'); assert.equal(it.options[it.correctIndex], T[1]);
+  assert.ok(n('en') >= 1700 && n('de') >= 1000 && n('sv') >= 1000);
+  const K = require('../lib/trivia-en.json').findIndex((t, i) => i > 6 && t), T = require('../lib/trivia-en.json')[K], it = e.item('tq-en-' + (K + 1)); assert.equal(it.options[it.correctIndex], T[1]);
   // an older library: rough scenes go, own questions stay, nothing is added twice
   const lib = e.lib, total = lib.items.length; delete lib.contentV5; lib.items = lib.items.filter(i => !/^(tq|pz)-/.test(i.id)); for (const p of lib.playlists) p.itemIds = p.itemIds.filter(i => !/^(tq|pz)-/.test(i));
   lib.items.push({ id: 'sc-1', kind: 'text', title: 'Scene', tags: ['scene'], mediaId: 'm-sc-1', prompt: 'x', answer: 'y' }, { id: 'mine', kind: 'text', title: 'Mine', tags: [], prompt: 'x', answer: 'y' }); lib.media.push({ id: 'm-sc-1', url: '/uploads/a.svg' });
   const fl = lib.playlists.find(p => p.id === 'game-flash'); fl.itemIds.push('sc-1', 'mine');
-  e.syncSeed(); assert.equal(e.lib.items.length, total + 1); assert.ok(!e.item('sc-1') && e.item('mine')); assert.ok(!e.lib.media.some(m => m.id === 'm-sc-1')); assert.ok(fl.itemIds.includes('mine') && fl.itemIds.length === 51);
+  e.syncSeed(); assert.equal(e.lib.items.length, total + 1); assert.ok(!e.item('sc-1') && e.item('mine')); assert.ok(!e.lib.media.some(m => m.id === 'm-sc-1')); assert.ok(fl.itemIds.includes('mine') && fl.itemIds.length === 251);
   e.syncSeed(); assert.equal(e.lib.items.length, total + 1);
 });
 
 test('guess the sound and guess the doodle: every file exists, four different answers in 3 languages', () => {
   const fs2 = require('node:fs'), pub = path.join(__dirname, '../public'), D = JSON.parse(fs2.readFileSync(path.join(pub, 'doodles.json'), 'utf8')), { e } = mk(2);
-  for (const [game, pre, n] of [['game-sound', 'sn-', 52], ['game-doodle', 'dd-', 142]]) {
+  for (const [game, pre, n] of [['game-sound', 'sn-', 258], ['game-doodle', 'dd-', 273]]) {
     const pl = e.lib.playlists.find(p => p.id === game); assert.ok(pl.enabled && pl.itemIds.length === n && pl.itemIds.every(i => i.startsWith(pre)) && pl.i18n.de && pl.i18n.sv);
     for (const l of ['en', 'de', 'sv']) assert.equal(e.availableIds(pl, l).length, n);
     for (const id of pl.itemIds) for (const v of e.item(id).variants) {
@@ -653,7 +653,7 @@ test('guess the sound and guess the doodle: every file exists, four different an
 });
 
 test('timeline: order on the phone, 10 points for the perfect order, 2 less per swapped pair, nothing leaks', () => {
-  const { e, id } = mk(4), { viewFor } = require('../lib/views'), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); assert.equal(pl.itemIds.length, 60);
+  const { e, id } = mk(4), { viewFor } = require('../lib/views'), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); assert.equal(pl.itemIds.length, 250);
   for (const i of pl.itemIds) { const it = e.item(i), ys = s => s.split('\n').map(l => Number(l.split('|')[0])); const y = ys(it.answer); assert.equal(y.length, 5); assert.deepEqual(y, [...new Set(y)].sort((a, b) => a - b)); for (const l of ['de', 'sv']) assert.deepEqual(ys(it.i18n[l].answer), y); }
   e.g.settings.hostBlind = true; e.loadItem(pl.itemIds[0]); const r = e.g.round; assert.equal(r.options.length, 5); assert.notDeepEqual(r.order, [0, 1, 2, 3, 4]);
   const years = r.order.map(o => r.years[o]); assert.deepEqual(years, [...years].sort((a, b) => a - b));
@@ -670,7 +670,7 @@ test('timeline: order on the phone, 10 points for the perfect order, 2 less per 
   assert.throws(() => e.saveItem({ kind: 'order', title: 'x', answer: '1969 | a\n1970 | b' })); assert.throws(() => e.saveItem({ kind: 'order', title: 'x', answer: '1969 | a\n1969 | b\n1970 | c' }));
   // libraries from v0.9.29 get the new games once
   const n = e.lib.items.length; delete e.lib.contentV6; e.lib.items = e.lib.items.filter(i => !/^(sn|dd|tl)-/.test(i.id)); e.lib.playlists = e.lib.playlists.filter(p => !['game-sound', 'game-doodle', 'game-timeline'].includes(p.id));
-  e.syncSeed(); assert.equal(e.lib.items.length, n); assert.equal(e.lib.playlists.find(p => p.id === 'game-timeline').itemIds.length, 60); e.syncSeed(); assert.equal(e.lib.items.length, n);
+  e.syncSeed(); assert.equal(e.lib.items.length, n); assert.equal(e.lib.playlists.find(p => p.id === 'game-timeline').itemIds.length, 250); e.syncSeed(); assert.equal(e.lib.items.length, n);
 });
 
 test('songs folder: files become questions, move between quizzes, disappear with the file', async () => {

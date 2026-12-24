@@ -1,0 +1,230 @@
+# Draw it!: English|German|Swedish (everybody draws the same thing; tools/make-data.js adds a drawing rule to about every second one)
+A frog on a first date|Ein Frosch beim ersten Date|En groda på första dejten
+A cactus that wants a hug|Ein Kaktus, der eine Umarmung will|En kaktus som vill ha en kram
+A ghost that is afraid of the dark|Ein Gespenst, das Angst im Dunkeln hat|Ett spöke som är mörkrädd
+A bear in a bikini|Ein Bär im Bikini|En björn i bikini
+A duck as a police officer|Eine Ente als Polizistin|En anka som polis
+The Mona Lisa on a bad morning|Die Mona Lisa an einem schlechten Morgen|Mona Lisa en dålig morgon
+A banana in a business suit|Eine Banane im Anzug|En banan i kostym
+A sheep at the hairdresser's|Ein Schaf beim Friseur|Ett får hos frisören
+A pig that can fly|Ein Schwein, das fliegen kann|En gris som kan flyga
+An elephant on a trampoline|Ein Elefant auf dem Trampolin|En elefant på studsmatta
+A mermaid at the supermarket|Eine Meerjungfrau im Supermarkt|En sjöjungfru i mataffären
+A ninja with hiccups|Ein Ninja mit Schluckauf|En ninja med hicka
+Santa Claus in summer|Der Weihnachtsmann im Sommer|Jultomten på sommaren
+A crocodile at the gym|Ein Krokodil im Fitnessstudio|En krokodil på gymmet
+The host of tonight as a baby|Der Gastgeber von heute Abend als Baby|Kvällens värd som bebis
+A hedgehog with a balloon|Ein Igel mit einem Luftballon|En igelkott med en ballong
+A zombie on a diet|Ein Zombie auf Diät|En zombie som bara äter sallad
+A unicorn with a hangover|Ein Einhorn mit Kater|En enhörning som är bakfull
+A mouse that scares a lion|Eine Maus, die einen Löwen erschreckt|En mus som skrämmer ett lejon
+A turtle with a rocket on its back|Eine Schildkröte mit einer Rakete auf dem Rücken|En sköldpadda med en raket på ryggen
+A dog walking its owner|Ein Hund, der sein Herrchen Gassi führt|En hund som rastar sin husse
+A cow doing yoga|Eine Kuh beim Yoga|En ko som yogar
+An octopus playing the drums|Ein Oktopus am Schlagzeug|En bläckfisk som spelar trummor
+A Viking on a scooter|Ein Wikinger auf einem Roller|En viking på sparkcykel
+A witch whose broom has a flat tyre|Eine Hexe mit einer Besenpanne|En häxa med trasig kvast
+A fly in a bowl of soup|Eine Fliege in der Suppe|En fluga i soppan
+A very angry teapot|Eine sehr wütende Teekanne|En mycket arg tekanna
+A pizza that is running away|Eine Pizza auf der Flucht|En pizza på rymmen
+A snake wearing socks|Eine Schlange mit Socken|En orm med strumpor
+A knight stuck in his armour|Ein Ritter, der in der Rüstung feststeckt|En riddare som fastnat i sin rustning
+A whale in a bathtub|Ein Wal in der Badewanne|En val i badkaret
+A monkey taking a selfie|Ein Affe, der ein Selfie macht|En apa som tar en selfie
+A bee that is allergic to flowers|Eine Biene mit Blumenallergie|Ett bi som är allergiskt mot blommor
+A horse on roller skates|Ein Pferd auf Rollschuhen|En häst på rullskridskor
+The Loch Ness Monster on holiday|Das Ungeheuer von Loch Ness im Urlaub|Loch Ness-odjuret på semester
+A chicken that has just laid something strange|Ein Huhn, das gerade etwas Seltsames gelegt hat|En höna som just har värpt något konstigt
+A superhero in the bathroom|Ein Superheld auf dem Klo|En superhjälte på toaletten
+A flamingo that has lost its balance|Ein Flamingo, der das Gleichgewicht verliert|En flamingo som tappar balansen
+An owl that cannot sleep|Eine Eule, die nicht schlafen kann|En uggla som inte kan sova
+A kangaroo with too much in its pouch|Ein Känguru mit zu vollem Beutel|En känguru med för mycket i pungen
+A carrot running from a rabbit|Eine Karotte auf der Flucht vor einem Hasen|En morot som springer från en kanin
+A camel in the snow|Ein Kamel im Schnee|En kamel i snön
+A spider knitting a jumper|Eine Spinne, die einen Pullover strickt|En spindel som stickar en tröja
+A mammoth in a lift|Ein Mammut im Aufzug|En mammut i en hiss
+A goldfish with big plans|Ein Goldfisch mit großen Plänen|En guldfisk med stora planer
+A hot dog and a bun in love|Ein Würstchen und ein Brötchen, die verliebt sind|En korv och ett bröd som är kära
+A clown at a funeral|Ein Clown auf einer Beerdigung|En clown på en begravning
+A cat that rules the world|Eine Katze, die die Welt regiert|En katt som styr världen
+A mole wearing glasses|Ein Maulwurf mit Brille|En mullvad med glasögon
+A parrot that talks too much|Ein Papagei, der zu viel redet|En papegoja som pratar för mycket
+A robot in love with a toaster|Ein Roboter, der in einen Toaster verliebt ist|En robot som är kär i en brödrost
+A wolf in granny's nightdress|Ein Wolf in Omas Nachthemd|En varg i mormors nattlinne
+A moose driving a car|Ein Elch am Steuer|En älg som kör bil
+The Eiffel Tower on wheels|Der Eiffelturm auf Rädern|Eiffeltornet på hjul
+A cloud with a bad temper|Eine Wolke mit schlechter Laune|Ett moln på dåligt humör
+A mosquito the size of a dog|Eine Mücke, so groß wie ein Hund|En mygga stor som en hund
+A caveman with a smartphone|Ein Höhlenmensch mit einem Smartphone|En grottmänniska med mobiltelefon
+A sumo wrestler doing ballet|Ein Sumoringer beim Ballett|En sumobrottare som dansar balett
+A lobster cooking a human|Ein Hummer, der einen Menschen kocht|En hummer som kokar en människa
+The sun in sunglasses|Die Sonne mit Sonnenbrille|Solen i solglasögon
+A tree that is ticklish|Ein kitzliger Baum|Ett kittligt träd
+A dog dressed as a cat|Ein Hund, der als Katze verkleidet ist|En hund utklädd till katt
+Cupid missing his target|Amor, der danebenschießt|Amor som missar målet
+A skeleton at the beach|Ein Skelett am Strand|Ett skelett på stranden
+A squirrel with too many nuts|Ein Eichhörnchen mit zu vielen Nüssen|En ekorre med för många nötter
+A grumpy sandwich|Ein schlecht gelauntes Sandwich|En sur smörgås
+A tiger that wants to be a zebra|Ein Tiger, der ein Zebra sein will|En tiger som vill vara en zebra
+An ant lifting weights|Eine Ameise beim Gewichtheben|En myra som lyfter vikter
+A baby running a company|Ein Baby als Chef einer Firma|En bebis som är chef för ett företag
+A pigeon stealing chips|Eine Taube, die Pommes klaut|En duva som snor pommes
+A giraffe with a sore throat|Eine Giraffe mit Halsschmerzen|En giraff med ont i halsen
+An egg on a skateboard|Ein Ei auf einem Skateboard|Ett ägg på en skateboard
+The tooth fairy at work|Die Zahnfee bei der Arbeit|Tandfen på jobbet
+A lion with a perm|Ein Löwe mit Dauerwelle|Ett lejon med permanentat hår
+A penguin that has missed the bus|Ein Pinguin, der den Bus verpasst hat|En pingvin som missat bussen
+A seagull with a criminal record|Eine Möwe mit Vorstrafen|En mås med kriminellt förflutet
+A frying pan fighting an egg|Eine Bratpfanne im Kampf mit einem Ei|En stekpanna som slåss mot ett ägg
+A bodybuilder with a tiny dog|Ein Bodybuilder mit einem winzigen Hund|En kroppsbyggare med en pytteliten hund
+A hamster escaping from prison|Ein Hamster beim Gefängnisausbruch|En hamster som rymmer från fängelset
+Two snails racing|Zwei Schnecken beim Wettrennen|Två sniglar som tävlar
+A lamp with a bright idea|Eine Lampe mit einer Idee|En lampa som får en idé
+A goat on a roof|Eine Ziege auf dem Dach|En get på taket
+A toilet that has had enough|Eine Toilette, die genug hat|En toalett som har fått nog
+A donkey at a wedding|Ein Esel auf einer Hochzeit|En åsna på bröllop
+A mummy running out of bandage|Eine Mumie, der die Bandagen ausgehen|En mumie vars bandage tar slut
+The worst cake in the world|Der schlimmste Kuchen der Welt|Världens sämsta tårta
+A crab giving a massage|Ein Krebs, der massiert|En krabba som ger massage
+A bat hanging out with friends|Eine Fledermaus, die mit Freunden abhängt|En fladdermus som hänger med kompisar
+A lazy ghost on a sofa|Ein faules Gespenst auf dem Sofa|Ett lat spöke i soffan
+A cook who has lost control|Ein Koch, der die Kontrolle verloren hat|En kock som tappat kontrollen
+A rhinoceros picking flowers|Ein Nashorn beim Blumenpflücken|En noshörning som plockar blommor
+A devil with cold feet|Ein Teufel mit kalten Füßen|En djävul med kalla fötter
+A sausage dog that is far too long|Ein viel zu langer Dackel|En alldeles för lång tax
+An angel with a broken wing|Ein Engel mit einem kaputten Flügel|En ängel med en trasig vinge
+A swan with bad manners|Ein Schwan mit schlechten Manieren|En svan med dåligt bordsskick
+A magician whose trick goes wrong|Ein Zauberer, dessen Trick schiefgeht|En trollkarl vars trick går fel
+A beaver as a carpenter|Ein Biber als Tischler|En bäver som snickare
+A potato on the red carpet|Eine Kartoffel auf dem roten Teppich|En potatis på röda mattan
+A burglar who gets stuck|Ein Einbrecher, der stecken bleibt|En inbrottstjuv som fastnar
+A cat and a dog getting married|Eine Katze und ein Hund, die heiraten|En katt och en hund som gifter sig
+A dinosaur trying to make the bed|Ein T-Rex, der das Bett macht|En T-rex som bäddar sängen
+A shark at the dentist|Ein Hai beim Zahnarzt|En haj hos tandläkaren
+A rabbit coming out of the wrong hat|Ein Hase, der aus dem falschen Hut kommt|En kanin som kommer ur fel hatt
+A jellyfish at a disco|Eine Qualle in der Disco|En manet på disco
+A cowboy on a very small horse|Ein Cowboy auf einem sehr kleinen Pferd|En cowboy på en mycket liten häst
+A worm in a tuxedo|Ein Wurm im Smoking|En mask i smoking
+A bird that is afraid of heights|Ein Vogel mit Höhenangst|En fågel med höjdskräck
+A broccoli that looks dangerous|Ein gefährlicher Brokkoli|En farlig broccoli
+A vacuum cleaner that has eaten something|Ein Staubsauger, der etwas verschluckt hat|En dammsugare som svalt något
+A football player with two left feet|Ein Fußballer mit zwei linken Füßen|En fotbollsspelare med två vänsterfötter
+A snowman on a hot date|Ein Schneemann bei einem heißen Date|En snögubbe på en het dejt
+A lonely sock|Eine einsame Socke|En ensam strumpa
+A hippo in a tutu|Ein Nilpferd im Tutu|En flodhäst i tutu
+A rat running a restaurant|Eine Ratte mit eigenem Restaurant|En råtta med egen restaurang
+Your boss on a Monday morning|Dein Chef am Montagmorgen|Din chef på måndag morgon
+Grandpa on a motorbike|Opa auf dem Motorrad|Farfar på motorcykel
+The perfect husband|Der perfekte Ehemann|Den perfekta maken
+The perfect wife|Die perfekte Ehefrau|Den perfekta hustrun
+A hairdresser's worst mistake|Der schlimmste Fehler eines Friseurs|En frisörs värsta misstag
+What is hiding in the fridge|Was sich im Kühlschrank versteckt|Det som gömmer sig i kylskåpet
+A fish that cannot swim|Ein Fisch, der nicht schwimmen kann|En fisk som inte kan simma
+A bull in a china shop|Ein Stier im Porzellanladen|En tjur i en porslinsbutik
+Raining cats and dogs|Es regnet Katzen und Hunde|Det regnar katter och hundar
+The early bird catching a very big worm|Der frühe Vogel fängt einen sehr großen Wurm|Den tidiga fågeln fångar en mycket stor mask
+A wolf in sheep's clothing|Ein Wolf im Schafspelz|En varg i fårakläder
+An elephant in the room that nobody mentions|Ein Elefant im Zimmer, über den keiner redet|En elefant i rummet som ingen pratar om
+Butterflies in the stomach|Schmetterlinge im Bauch|Fjärilar i magen
+A couch potato|Eine Couch-Potato|En soffpotatis
+A night owl at the office|Eine Nachteule im Büro|En nattuggla på kontoret
+Time flying away|Die Zeit fliegt davon|Tiden som flyger iväg
+A pirate with a parrot problem|Ein Pirat mit einem Papageien-Problem|En pirat med papegojproblem
+A mermaid the wrong way round|Eine Meerjungfrau verkehrt herum|En sjöjungfru åt fel håll
+A centaur trying to put on trousers|Ein Zentaur, der eine Hose anzieht|En kentaur som försöker ta på sig byxor
+A dragon blowing out birthday candles|Ein Drache, der Geburtstagskerzen auspustet|En drake som blåser ut födelsedagsljus
+A yeti buying ice cream|Ein Yeti, der Eis kauft|En yeti som köper glass
+A troll under a very small bridge|Ein Troll unter einer sehr kleinen Brücke|Ett troll under en mycket liten bro
+A cyclops with glasses|Ein Zyklop mit Brille|En cyklop med glasögon
+A werewolf at the barber|Ein Werwolf beim Barbier|En varulv hos barberaren
+A genie in the wrong bottle|Ein Flaschengeist in der falschen Flasche|En ande i fel flaska
+A princess who kissed the wrong frog|Eine Prinzessin, die den falschen Frosch geküsst hat|En prinsessa som kysste fel groda
+Three little pigs with a new house|Die drei kleinen Schweinchen mit einem neuen Haus|De tre små grisarna med ett nytt hus
+Humpty Dumpty after the fall|Ein Ei, das von der Mauer gefallen ist|Ett ägg som har ramlat från muren
+A gingerbread man with a missing leg|Ein Lebkuchenmann, dem ein Bein fehlt|En pepparkaksgubbe som saknar ett ben
+The Easter Bunny on strike|Der Osterhase im Streik|Påskharen i strejk
+A reindeer with a flashlight nose|Ein Rentier mit einer Taschenlampe als Nase|En ren med ficklampa som näsa
+A Christmas tree that has had enough|Ein Weihnachtsbaum, der genug hat|En julgran som fått nog
+A present nobody wants|Ein Geschenk, das keiner will|En present som ingen vill ha
+A pumpkin that scares itself|Ein Kürbis, der sich selbst erschreckt|En pumpa som skrämmer sig själv
+An alien meeting a cow|Ein Außerirdischer trifft eine Kuh|En utomjording möter en ko
+An alien trying on human clothes|Ein Außerirdischer in Menschenkleidung|En utomjording som provar människokläder
+An astronaut who needs the toilet|Ein Astronaut, der dringend muss|En astronaut som är kissnödig
+A dog driving a spaceship|Ein Hund im Raumschiff|En hund som kör rymdskepp
+The first traffic jam on the Moon|Der erste Stau auf dem Mond|Den första bilkön på månen
+A planet with a hat|Ein Planet mit Hut|En planet med hatt
+A satellite that is lost|Ein Satellit, der sich verirrt hat|En satellit som gått vilse
+The invention nobody needs|Die Erfindung, die niemand braucht|Uppfinningen som ingen behöver
+The most uncomfortable chair in the world|Der unbequemste Stuhl der Welt|Världens obekvämaste stol
+The ugliest pet in the world|Das hässlichste Haustier der Welt|Världens fulaste husdjur
+The most useless robot|Der nutzloseste Roboter|Den mest onödiga roboten
+The worst tattoo ever|Das schlimmste Tattoo aller Zeiten|Den värsta tatueringen någonsin
+The scariest vegetable|Das gruseligste Gemüse|Den läskigaste grönsaken
+A car for giraffes|Ein Auto für Giraffen|En bil för giraffer
+A house for people who hate stairs|Ein Haus für Leute, die Treppen hassen|Ett hus för folk som hatar trappor
+A hat for two people|Ein Hut für zwei Personen|En hatt för två personer
+A bicycle for a family of five|Ein Fahrrad für eine fünfköpfige Familie|En cykel för en familj på fem
+An umbrella for a whale|Ein Regenschirm für einen Wal|Ett paraply för en val
+Shoes for an octopus|Schuhe für einen Oktopus|Skor för en bläckfisk
+A machine that wakes you up|Eine Maschine, die dich weckt|En maskin som väcker dig
+A new animal: half pig, half eagle|Ein neues Tier: halb Schwein, halb Adler|Ett nytt djur: hälften gris, hälften örn
+A new animal: half cat, half fish|Ein neues Tier: halb Katze, halb Fisch|Ett nytt djur: hälften katt, hälften fisk
+A new animal: half cow, half snake|Ein neues Tier: halb Kuh, halb Schlange|Ett nytt djur: hälften ko, hälften orm
+A new animal: half chicken, half shark|Ein neues Tier: halb Huhn, halb Hai|Ett nytt djur: hälften höna, hälften haj
+A new animal: half elephant, half butterfly|Ein neues Tier: halb Elefant, halb Schmetterling|Ett nytt djur: hälften elefant, hälften fjäril
+A new animal: half dog, half giraffe|Ein neues Tier: halb Hund, halb Giraffe|Ett nytt djur: hälften hund, hälften giraff
+A new animal: half snail, half horse|Ein neues Tier: halb Schnecke, halb Pferd|Ett nytt djur: hälften snigel, hälften häst
+A new animal: half penguin, half crocodile|Ein neues Tier: halb Pinguin, halb Krokodil|Ett nytt djur: hälften pingvin, hälften krokodil
+A frog that turned into half a prince|Ein Frosch, der nur ein halber Prinz wurde|En groda som bara blev en halv prins
+A bad day at the office|Ein schlechter Tag im Büro|En dålig dag på jobbet
+A bad day at the zoo|Ein schlechter Tag im Zoo|En dålig dag på djurparken
+A family photo that goes wrong|Ein Familienfoto, das schiefgeht|Ett familjefoto som går fel
+A wedding that goes wrong|Eine Hochzeit, die schiefgeht|Ett bröllop som går fel
+A haircut by a blindfolded barber|Ein Haarschnitt mit verbundenen Augen|En klippning med förbundna ögon
+A camping trip in the rain|Zelten im Regen|En tältsemester i regn
+A traffic warden having a good day|Eine Politesse, die einen guten Tag hat|En parkeringsvakt som har en bra dag
+A referee nobody likes|Ein Schiedsrichter, den keiner mag|En domare som ingen gillar
+A drunk scarecrow|Eine betrunkene Vogelscheuche|En full fågelskrämma
+A scarecrow and its best friend, the crow|Eine Vogelscheuche und ihr bester Freund, der Rabe|En fågelskrämma och dess bästa vän kråkan
+A mouse trap from the mouse's point of view|Eine Mausefalle aus Sicht der Maus|En råttfälla ur råttans synvinkel
+What the dog dreams about|Wovon der Hund träumt|Vad hunden drömmer om
+What the baby is really thinking|Was das Baby wirklich denkt|Vad bebisen egentligen tänker
+What is at the end of the rainbow|Was am Ende des Regenbogens ist|Det som finns vid regnbågens slut
+What cats do at night|Was Katzen nachts machen|Vad katter gör på natten
+What is behind the shower curtain|Was hinter dem Duschvorhang ist|Det som finns bakom duschdraperiet
+What fell off the lorry|Was vom Lastwagen gefallen ist|Det som ramlade av lastbilen
+What the fisherman really caught|Was der Angler wirklich gefangen hat|Vad fiskaren egentligen fångade
+Your dream house|Dein Traumhaus|Ditt drömhus
+Your hair after a night of dancing|Deine Haare nach einer durchtanzten Nacht|Ditt hår efter en natt på dansgolvet
+Yourself in 50 years|Du selbst in 50 Jahren|Du själv om 50 år
+Yourself as an animal|Du selbst als Tier|Du själv som djur
+The person on your left as a cartoon hero|Die Person links von dir als Comicheld|Personen till vänster om dig som seriehjälte
+The person on your right as a vegetable|Die Person rechts von dir als Gemüse|Personen till höger om dig som grönsak
+The winner of tonight|Der Sieger von heute Abend|Kvällens vinnare
+The loser of tonight|Der Verlierer von heute Abend|Kvällens förlorare
+Love at first sight|Liebe auf den ersten Blick|Kärlek vid första ögonkastet
+A Monday|Ein Montag|En måndag
+The sound of a fart|Das Geräusch eines Furzes|Ljudet av en fis
+A headache|Kopfschmerzen|Huvudvärk
+Happiness|Glück|Lycka
+A nightmare|Ein Albtraum|En mardröm
+Too much coffee|Zu viel Kaffee|För mycket kaffe
+Winter is over|Der Winter ist vorbei|Vintern är över
+Midsummer in Sweden|Mittsommer in Schweden|Midsommar i Sverige
+Oktoberfest at closing time|Das Oktoberfest kurz vor Schluss|Oktoberfest strax före stängning
+A tourist who took a wrong turn|Ein Tourist, der falsch abgebogen ist|En turist som svängde fel
+A museum guard at night|Ein Museumswärter bei Nacht|En museivakt på natten
+The Statue of Liberty on her day off|Die Freiheitsstatue an ihrem freien Tag|Frihetsgudinnan på sin lediga dag
+Vegetables having a party|Gemüse, das eine Party feiert|Grönsaker som har fest
+A tomato and a cucumber fighting|Eine Tomate und eine Gurke im Streit|En tomat och en gurka som bråkar
+A spoon in love with a fork|Ein Löffel, der in eine Gabel verliebt ist|En sked som är kär i en gaffel
+A sad balloon|Ein trauriger Luftballon|En ledsen ballong
+A key that fits nowhere|Ein Schlüssel, der nirgends passt|En nyckel som inte passar någonstans
+A nose with a cold|Eine Nase mit Schnupfen|En förkyld näsa
+A tooth that is afraid|Ein Zahn, der Angst hat|En tand som är rädd
+A sleepwalking bear|Ein schlafwandelnder Bär|En björn som går i sömnen
+A cheese that has gone too far|Ein Käse, der zu weit gegangen ist|En ost som har gått för långt
+A mountain that is bored|Ein Berg, dem langweilig ist|Ett berg som har tråkigt
+A crow at a job interview|Eine Krähe im Vorstellungsgespräch|En kråka på anställningsintervju
+A very proud mosquito|Eine sehr stolze Mücke|En mycket stolt mygga
+A bus full of ghosts|Ein Bus voller Gespenster|En buss full med spöken

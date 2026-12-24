@@ -318,7 +318,8 @@ function prepDoodle(country, raw) {
   });
   return { country, strokes, total };
 }
-export const countryName = c => { try { return !c || c === 'ZZ' ? '' : new Intl.DisplayNames([LANG], { type: 'region', fallback: 'none' }).of(c) || ''; } catch { return ''; } };
+const OWN_NAMES = { CG: ['Republic of the Congo', 'Republik Kongo', 'Kongo-Brazzaville'], CD: ['DR Congo', 'DR Kongo', 'Kongo-Kinshasa'], PS: ['Palestine', 'Palästina', 'Palestina'], TL: ['East Timor', 'Osttimor', 'Östtimor'], MM: ['Myanmar', 'Myanmar', 'Myanmar'], CI: ['Ivory Coast', 'Elfenbeinküste', 'Elfenbenskusten'], BA: ['Bosnia and Herzegovina', 'Bosnien und Herzegowina', 'Bosnien och Hercegovina'] };
+export const countryName = c => { if (OWN_NAMES[c]) return OWN_NAMES[c][['en', 'de', 'sv'].indexOf(LANG)] || OWN_NAMES[c][0]; try { return !c || c === 'ZZ' ? '' : new Intl.DisplayNames([LANG], { type: 'region', fallback: 'none' }).of(c) || ''; } catch { return ''; } };
 export function Doodle({ round, live, className = '', caption = false }) {
   const [, redraw] = useState(0); useEffect(() => { if (!doodles) loadDoodles().then(() => redraw(x => x + 1)); }, []);
   useTick(live ? 45 : 1000);

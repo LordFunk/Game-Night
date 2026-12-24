@@ -47,14 +47,14 @@ Good to know:
 | 🤫 Secret majority | You only score if you are with the majority. |
 | 😂 Funniest answer | Write something funny, then everybody votes. |
 | 🎨 Draw it! | Draw on the phone, then everybody votes. |
-| 🖼️ Blurry reveal | The picture slowly becomes clear. *Needs pictures.* |
+| 🖼️ Blurry reveal | The picture slowly becomes clear. *Needs internet once, to load the pictures.* |
 | 👂 Guess the sound | The TV plays a noise. Pick the right one of 4 answers. Faster = more points. *Needs sound on the TV.* |
 | ✏️ Guess the doodle | A doodle draws itself, line by line. Pick what it is. Faster = more points. |
 | ⏳ Timeline | Drag 5 events into the right order. Perfect = 10 points, every pair the wrong way round costs 2. |
 | 📍 Pin it on the map | Put your pin on the map on the phone. The closer, the more points, up to 10. |
-| 🏳️ Guess the country | The country is only on the TV: first the outline, then the neighbours one by one. Type the name. Faster = more points. |
+| 🏳️ Guess the country | The country is only on the TV: first the outline, then the neighbours one by one. Type the name. Faster = more points. Wrong? Try again. At the end the name appears letter by letter. |
 | 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? One mistake and you are out. 1 point for every right answer. |
-| ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3 (3, 2 and 1 points). Adult sentences: Game tab. |
+| ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3 (3, 2 and 1 points). The dark and dirty sentences can be switched off in the Game tab. |
 | 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. 3 points if you find it, 2 for everybody who falls for yours. |
 | 👀 Blink quiz | See a picture for 1, 2 or 3 seconds, then answer a question about it. You set the time before every round. |
 | 🎵 Music quiz | Name the song. *Needs songs.* |
@@ -66,9 +66,13 @@ Good to know:
 
 **Pause:** something is unclear? Tap ⏸ *Pause* next to the big button. The clock and the music stop until you tap *Resume*.
 
+**A bad question?** Tap 🚩 *Never play it again* under the round. It goes into the *Box for bad questions* (Library → Questions) and never comes back. If the round is still running, tap ⏭ to stop it and play a different one. From the box you can also let a question back in.
+
+**More rounds:** the group likes a game? Under the round, tap +1, +3 or +5 at ➕ *More rounds of this game?* It also works after the last round, as long as you have not gone on to the next game.
+
 **Test round:** on the intro screen of every game, tap 🧪 *Play a test round first*. Nothing counts, and it uses a question that is not planned for tonight.
 
-Games that need songs or pictures stay off until you add some.
+Games that need songs stay off until you add some. Blurry reveal switches itself on when its pictures are there.
 
 ## Songs
 
@@ -82,8 +86,8 @@ Games that need songs or pictures stay off until you add some.
 
 ## Pictures and own questions
 
-- **Trivia:** 1,000 questions in English and 1,000 in German are built in and work without internet (from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank), public domain). Swedish has about 100. More English questions: Library → Questions → *More questions*.
-- **Pictures for Blurry reveal:** Library → *Pictures for the Blurry reveal game: download*. The laptop needs internet.
+- **Trivia:** about 1,800 questions in English, 1,060 in German and 1,130 in Swedish are built in and work without internet. Easy, medium and hard ones are mixed. Most come from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank) (public domain), the rest was written for this game. More English questions: Library → Questions → *More questions*.
+- **Pictures for Blurry reveal:** about 350 pictures come from Wikipedia by themselves when the laptop has internet. It takes a few minutes, once. You see the progress in Library → *Pictures for the Blurry reveal game*.
 - **More quiz questions:** Library → Questions → *More questions*. This downloads free questions in English.
 - **Your own timeline:** Library → Questions → New question → ⏳. Write one event per line, for example `1969 | The first people on the Moon`.
 - **Your own questions:** Library → Questions. You can also paste many at once, one per line:

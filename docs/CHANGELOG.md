@@ -4,6 +4,22 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.44
+- **Works on a Mac.** The [guide for the Mac](../README-MAC.md) shows every step and every warning.
+- **Box for bad questions** 🚩 Every question has a button *Never play it again*: before, during and after the round, in test rounds and in the list of questions. It goes into a box in the Library and is never played again, also after an update. If the round is still running, one more tap stops it and brings a different question, without points.
+- **More rounds** ➕ Everybody likes the game? Add 1, 3 or 5 rounds while it is running, even after its last round.
+
+## v0.9.43
+- **Much more of everything.** At least 250 rounds in every quiz and party game, in all three languages.
+- **General knowledge:** about 1,800 questions in English, 1,060 in German and 1,130 in Swedish. They are easy, medium or hard; every game mixes them and the hard ones come last. Questions that were wrong, boring or doubled are gone.
+- **Blurry reveal** loads its pictures (about 350) by itself as soon as the laptop has internet. Nobody has to press a button any more. New: food.
+- **Guess the country:** 171 countries, all of the world except small islands far away from everything. Your phone tells you at once if you are wrong, and you can try again. If somebody still does not know it at the end, the name appears letter by letter. Then the round is over.
+- **Fill in the blank:** 274 sentences, 229 of them dark or dirty. They are now switched on; you can switch them off in the Game tab.
+- **Guess the sound:** 258 recordings, and never the same thing twice in one evening.
+- **What is it called?** 303 pictures. **Blink quiz:** 250 pictures. **Guess the doodle:** 273 drawings. **Higher or lower:** 284 chains.
+- Windows laptops now show all emojis, also flags and new ones.
+- The host's phone loads the question list faster.
+
 ## v0.9.42
 - **One narrator:** George. He always speaks English, also when the game is in German or Swedish. The other voices are gone.
 - He sounds smoother and talks a little faster.

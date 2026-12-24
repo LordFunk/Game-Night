@@ -132,3 +132,173 @@
 131|203258|Capodimonte Porcelain Manufactory, 1750|The Spaghetti Eaters|Die Spaghetti-Esser|Spagettiätarna
 132|437842|Gaspare Traversi, 1760|Teasing a Sleeping Girl|Ein schlafendes Mädchen wird geneckt|Några retas med en sovande flicka
 133|651624|Thomas Rowlandson, 1811|Rural Sports: Balloon Hunting|Ländlicher Sport: Ballonjagd|Lantlig sport: ballongjakt
+134|435683|Arnold Böcklin, 1880|The Island of the Dead|Die Toteninsel|De dödas ö
+135|435694|Giovanni Boldini, 1879|The Messenger on Horseback|Der Bote zu Pferd|Budbäraren till häst
+136|435702|Rosa Bonheur, 1852–55|The Horse Fair|Der Pferdemarkt|Hästmarknaden
+137|435714|Gerard ter Borch the Younger, 1660–62|Curiosity|Neugier|Nyfikenhet
+138|435743|François Boucher, 1765|The Dispatch of the Messenger|Der Bote wird losgeschickt|Budbäraren skickas iväg
+139|435746|François Boucher, 1768|Washerwomen|Wäscherinnen|Tvätterskor
+140|435769|Leonaert Bramer, 1640s|The Judgment of Solomon|Das Urteil des Salomo|Salomos dom
+141|435813|Jan Brueghel the Younger, 1630s|Aeneas in the Underworld|Aeneas in der Unterwelt|Aeneas i underjorden
+142|435826|Sir Edward Burne-Jones, 1868–77|The Love Song|Das Liebeslied|Kärlekssången
+143|435829|Alexandre Cabanel, 1874|Echo|Echo|Eko
+144|435868|Paul Cézanne, 1890–92|The Card Players|Die Kartenspieler|Kortspelarna
+145|435874|Paul Cézanne, 1892–94|The House with the Cracked Walls|Das Haus mit den rissigen Mauern|Huset med de spruckna väggarna
+146|435967|Camille Corot, 1843|The Burning of Sodom|Der Brand von Sodom|Sodoms brand
+147|436004|Gustave Courbet, 1868|The Woman in the Waves|Die Frau in den Wellen|Kvinnan i vågorna
+148|436007|Gustave Courbet, 1859|After the Hunt|Nach der Jagd|Efter jakten
+149|436006|Gustave Courbet, 1870|The Waterspout|Die Wasserhose|Skydraget
+150|436037|Lucas Cranach the Elder, 1528|The Judgment of Paris|Das Urteil des Paris|Paris dom
+151|436038|Lucas Cranach the Elder, 1530|Judith with the Head of Holofernes|Judith mit dem Kopf des Holofernes|Judit med Holofernes huvud
+152|436095|Honoré Daumier, 1864|The Third-Class Carriage|Der Wagen dritter Klasse|Tredjeklassvagnen
+153|436105|Jacques Louis David, 1787|The Death of Socrates|Der Tod des Sokrates|Sokrates död
+154|436116|Alexandre-Gabriel Decamps, 1855–56|The Turkish Patrol|Die türkische Patrouille|Den turkiska patrullen
+155|436122|Edgar Degas, 1866|The Collector of Prints|Der Sammler von Drucken|Samlaren av tryck
+156|436126|Edgar Degas, 1882|At the Hat Maker's|Bei der Hutmacherin|Hos hattmakerskan
+157|436173|Edgar Degas, 1886–88|Woman Having Her Hair Combed|Eine Frau lässt sich kämmen|Kvinna som får håret kammat
+158|436174|Edgar Degas, 1873|A Woman Ironing|Eine Büglerin|En kvinna som stryker
+159|436178|Eugène Delacroix, 1849|Hamlet and His Mother|Hamlet und seine Mutter|Hamlet och hans mor
+160|436188|Edouard Detaille, 1879|The Defense of Champigny|Die Verteidigung von Champigny|Försvaret av Champigny
+161|436208|Dosso Dossi, 1515|The Three Ages of Humans|Die drei Lebensalter|Människans tre åldrar
+162|436209|Gerrit Dou, 1655–57|An Evening School|Eine Abendschule|En kvällsskola
+163|436223|Robert Charles Dudley, 1866|Landing the Atlantic Cable|Das Atlantikkabel kommt an Land|Atlantkabeln dras i land
+164|436230|Pierre Louis Dumesnil the Younger, 1756–59|Card Players in a Drawing Room|Kartenspieler im Salon|Kortspelare i salongen
+165|436241|Jules Dupré, 1836|Cows Crossing a Ford|Kühe durchqueren eine Furt|Kor som går över ett vadställe
+166|436322|Jean Honoré Fragonard, early 1770s|The Love Letter|Der Liebesbrief|Kärleksbrevet
+167|436419|Eugène Fromentin, 1864|The Arab Falconer|Der arabische Falkner|Den arabiske falkeneraren
+168|436423|Henry Fuseli, 1796|The Night-Hag Visiting the Lapland Witches|Die Nachthexe besucht die Hexen von Lappland|Natthäxan besöker häxorna i Lappland
+169|436433|Thomas Gainsborough, 1787|A Boy with a Cat – Morning|Ein Junge mit einer Katze – Morgen|En pojke med en katt – morgon
+170|436453|Artemisia Gentileschi, 1620s|Esther before the King|Ester vor dem König|Ester inför kungen
+171|436482|Jean-Léon Gérôme, by 1874|Prayer in the Mosque|Gebet in der Moschee|Bön i moskén
+172|436483|Jean-Léon Gérôme, 1890|Pygmalion and Galatea|Pygmalion und Galatea|Pygmalion och Galatea
+173|436484|Jean-Léon Gérôme, 1884|Tiger and Cubs|Tiger mit Jungen|Tiger med ungar
+174|436519|Pierre-Paul-Léon Glaize, 1873|Before the Mirror|Vor dem Spiegel|Framför spegeln
+175|436531|Vincent van Gogh, 1885|Peasant Woman Cooking by a Fireplace|Bäuerin kocht am Kamin|Bondkvinna lagar mat vid eldstaden
+176|436533|Vincent van Gogh, 1888|Shoes|Schuhe|Skor
+177|436536|Vincent van Gogh, 1889|Women Picking Olives|Frauen bei der Olivenernte|Kvinnor som plockar oliver
+178|436553|Goya|A City on a Rock|Eine Stadt auf einem Felsen|En stad på en klippa
+179|436603|Guercino, 1619|Samson Captured by the Philistines|Samson wird von den Philistern gefangen|Simson tas till fånga av filistéerna
+180|436615|Dirck Hals, 1628|A Banquet|Ein Festmahl|En festmåltid
+181|436616|Frans Hals, 1623|Young Man and Woman in an Inn|Junger Mann und Frau im Wirtshaus|Ung man och kvinna på ett värdshus
+182|436671|Melchior d’Hondecoeter, 1683|Peacocks|Pfauen|Påfåglar
+183|436677|Pieter de Hooch, 1670|Paying the Hostess|Die Wirtin wird bezahlt|Värdinnan får betalt
+184|436722|Adriaen Isenbrant, 1515–20|Man Weighing Gold|Mann wiegt Gold|Man som väger guld
+185|436724|Jozef Israëls|Expectation|Erwartung|Förväntan
+186|436794|Joos van Cleve, 1525–30|The Last Judgment|Das Jüngste Gericht|Yttersta domen
+187|436815|Wilhelm von Kaulbach|Crusaders before Jerusalem|Kreuzfahrer vor Jerusalem|Korsfarare framför Jerusalem
+188|436818|Thomas de Keyser, 1629|A Musician and His Daughter|Ein Musiker und seine Tochter|En musiker och hans dotter
+189|436869|Frederic, Lord Leighton, 1894–95|Tears|Tränen|Tårar
+190|436879|Ignacio de León y Escosura, 1876|The Auction|Die Versteigerung|Auktionen
+191|436880|Henry Lerolle, 1885|The Organ Rehearsal|Die Orgelprobe|Orgelrepetitionen
+192|436884|Liberale da Verona, 1475|The Chess Players|Die Schachspieler|Schackspelarna
+193|436888|Jacopo Ligozzi|Allegory of Greed|Allegorie der Habgier|Allegori över girigheten
+194|436891|Andrea di Lione, 1640s|Tobit Burying the Dead|Tobit begräbt die Toten|Tobit begraver de döda
+195|436928|Raimundo de Madrazo y Garreta, 1875|Girls at a Window|Mädchen am Fenster|Flickor vid ett fönster
+196|436934|Nicolaes Maes, 1655|Young Woman Peeling Apples|Junge Frau schält Äpfel|Ung kvinna skalar äpplen
+197|436936|Alessandro Magnasco|Nuns at Work|Nonnen bei der Arbeit|Nunnor i arbete
+198|436937|Hans Makart|The Dream after the Ball|Der Traum nach dem Ball|Drömmen efter balen
+199|436947|Edouard Manet, 1874|Boating|Bootsfahrt|Båtturen
+200|436951|Edouard Manet, 1862–63|Fishing|Angeln|Fiske
+201|436960|Edouard Manet, 1866–67|A Matador|Ein Matador|En matador
+202|436995|Master of the Béguins, 1650–60|Beggars at a Doorway|Bettler vor einer Haustür|Tiggare vid en port
+203|437034|Master of the Story of Joseph|Joseph Interpreting the Dreams of His Fellow Prisoners|Josef deutet die Träume seiner Mitgefangenen|Josef tyder sina medfångars drömmar
+204|437050|Ernest Meissonier, 1865|Soldier Playing the Lute|Soldat spielt Laute|Soldat som spelar luta
+205|437070|Gabriël Metsu, 1659|A Musical Party|Eine musikalische Gesellschaft|Ett musikaliskt sällskap
+206|437074|Adam Frans van der Meulen|A Cavalry Battle|Ein Reitergefecht|En ryttarstrid
+207|437082|Jean Michelin, 1656|The Baker's Cart|Der Wagen des Bäckers|Bagarens vagn
+208|437095|Jean-François Millet, 1872|Calling the Cows Home|Die Kühe werden heimgerufen|Korna kallas hem
+209|437170|Mihály Munkácsy, 1878|The Music Room|Das Musikzimmer|Musikrummet
+210|437178|Matthijs Naiveu, 1675|The Newborn Baby|Das Neugeborene|Den nyfödda
+211|437180|Charles Joseph Natoire, 1740|The Rebuke of Adam and Eve|Adam und Eva werden getadelt|Adam och Eva får en skrapa
+212|437218|Caspar Netscher, 1665|The Card Party|Die Kartenrunde|Kortpartiet
+213|437235|Jean-Baptiste Oudry, 1753|Ducks Resting in Sunshine|Enten ruhen in der Sonne|Ankor vilar i solskenet
+214|437257|Jean-Baptiste Joseph Pater, 1733|The Fair at Bezons|Der Jahrmarkt in Bezons|Marknaden i Bezons
+215|437259|Jean-Baptiste Joseph Pater, 1725|Troops at Rest|Rastende Truppen|Trupper som vilar
+216|437284|Piero di Cosimo, 1494–1500|The Return from the Hunt|Die Rückkehr von der Jagd|Återkomsten från jakten
+217|437286|Jean-Baptiste Marie Pierre, 1740–41|The Death of Harmonia|Der Tod der Harmonia|Harmonias död
+218|437292|Jean Pillement, 1782|A Shipwreck in a Storm|Ein Schiffbruch im Sturm|Ett skeppsbrott i storm
+219|437327|Nicolas Poussin, 1633|Fighting the Dragon|Der Kampf mit dem Drachen|Kampen mot draken
+220|437328|Nicolas Poussin, 1627|Midas Washing Off the Gold|Midas wäscht das Gold ab|Midas tvättar av sig guldet
+221|437329|Nicolas Poussin, 1633–34|The Abduction of the Sabine Women|Der Raub der Sabinerinnen|Sabinskornas bortrövande
+222|437349|Pierre Puvis de Chavannes, 1867–70|Sleep|Schlaf|Sömn
+223|437352|Pieter Jansz. Quast, 1635–38|A Party of Merrymakers|Eine lustige Gesellschaft|Ett muntert sällskap
+224|437384|Henri Regnault, 1870|Salome|Salome|Salome
+225|437414|Rembrandt, 1660s|Pilate Washing His Hands|Pilatus wäscht seine Hände|Pilatus tvår sina händer
+226|437470|Hubert Robert, 1784|The Mouth of a Cave|Der Eingang einer Höhle|Grottans mynning
+227|437473|Hubert Robert, 1777–79|The Bathing Pool|Das Badebecken|Badbassängen
+228|437506|Salvator Rosa, 1655–60|Bandits on a Rocky Coast|Banditen an einer Felsküste|Banditer vid en klippkust
+229|437507|Salvator Rosa, 1660–65|The Dream of Aeneas|Der Traum des Aeneas|Aeneas dröm
+230|437536|Peter Paul Rubens, 1616|Wolf and Fox Hunt|Wolfs- und Fuchsjagd|Varg- och rävjakt
+231|437592|David Ryckaert III|The Yard of the Inn|Der Hof des Gasthauses|Värdshusets gård
+232|437631|Alexei Kondratievich Savrasov, 1871|Night Scene on the Volga|Nacht an der Wolga|Nattscen vid Volga
+233|437637|August Friedrich Albrecht Schenck|Lost|Verirrt|Vilse
+234|437643|Samuel Scott|The Building of Westminster Bridge|Der Bau der Westminster-Brücke|Bygget av Westminsterbron
+235|437703|Hendrick Sorgh, 1643|A Kitchen|Eine Küche|Ett kök
+236|437749|Jan Steen, 1670|Merry Company on a Terrace|Fröhliche Gesellschaft auf einer Terrasse|Glatt sällskap på en terrass
+237|437755|Alfred Stevens, 1888|In the Studio|Im Atelier|I ateljén
+238|437763|Bernardo Strozzi, 1630–35|Curing His Father's Blindness|Die Heilung des blinden Vaters|Den blinde fadern botas
+239|437769|Michiel Sweerts, 1661|Clothing the Naked|Die Nackten bekleiden|Att klä de nakna
+240|437775|Nicolas Antoine Taunay, after 1810|The Billiard Room|Das Billardzimmer|Biljardrummet
+241|437777|David Teniers the Younger, 1645–47|The Guardroom|Die Wachstube|Vaktstugan
+242|437779|David Teniers the Younger, 1660|Peasants Dancing and Feasting|Bauern tanzen und feiern|Bönder dansar och festar
+243|437812|Giovanni Domenico Tiepolo, 1755|A Dance in the Country|Ein Tanz auf dem Land|En dans på landet
+244|437817|Gillis van Tilborgh|A Wedding Celebration|Eine Hochzeitsfeier|Ett bröllopsfirande
+245|437820|Jacopo Tintoretto, 1560s|The Finding of Moses|Die Auffindung des Mose|Moses hittas i vassen
+246|437846|Constant Troyon, 1860|Going to Market|Auf dem Weg zum Markt|På väg till marknaden
+247|437854|Joseph Mallord William Turner, 1845|Whalers|Walfänger|Valfångare
+248|437888|Horace Vernet, 1820|The Start of the Race of the Riderless Horses|Der Start des Rennens der reiterlosen Pferde|Starten i loppet för ryttarlösa hästar
+249|437925|Antoine Watteau, 1720|The French Comedians|Die französischen Komödianten|De franska komedianterna
+250|437939|Sir David Wilkie, 1824|The Highland Family|Die Familie aus den Highlands|Familjen från högländerna
+251|437949|Jacob de Wit|Children Playing with a Goat|Kinder spielen mit einer Ziege|Barn som leker med en get
+252|437955|Joachim Wtewael, 1605|The Golden Age|Das goldene Zeitalter|Guldåldern
+253|438018|Henri de Toulouse-Lautrec, 1897|Woman before a Mirror|Frau vor einem Spiegel|Kvinna framför en spegel
+254|438098|James Tissot, 1872|Tea|Tee|Te
+255|438110|Eugène Delacroix, 1823|Rebecca and the Wounded Ivanhoe|Rebecca und der verwundete Ivanhoe|Rebecca och den sårade Ivanhoe
+256|438123|Georges Seurat, 1881|A Man Leaning on a Parapet|Ein Mann lehnt an einer Brüstung|En man lutad mot ett räcke
+257|438127|Jean François de Troy, 1724|The Declaration of Love|Die Liebeserklärung|Kärleksförklaringen
+258|438129|Giovanni Battista Tiepolo, 1745–47|The Meeting of Antony and Cleopatra|Die Begegnung von Antonius und Kleopatra|Mötet mellan Antonius och Kleopatra
+259|438130|Giovanni Domenico Tiepolo, mid-1760s|The Departure of the Gondola|Die Abfahrt der Gondel|Gondolens avfärd
+260|438156|Edgar Degas, 1857–58|Young Woman with Ibis|Junge Frau mit Ibis|Ung kvinna med ibis
+261|438158|Pierre-Auguste Cot, 1873|Springtime|Frühling|Våren
+262|438417|Caspar David Friedrich, 1825–30|Two Men Contemplating the Moon|Zwei Männer betrachten den Mond|Två män betraktar månen
+263|438616|Jean-François Millet, 1846|Retreat from the Storm|Flucht vor dem Sturm|Flykten undan stormen
+264|438654|Alexandre Evariste Fragonard|Dramatic Scene with Monks in a Crypt|Dramatische Szene mit Mönchen in einer Krypta|Dramatisk scen med munkar i en krypta
+265|438722|Vincent van Gogh, 1885|The Potato Peeler|Die Kartoffelschälerin|Potatisskalerskan
+266|438727|Nicolas Lancret, 1736|Brother Philippe's Geese|Die Gänse von Bruder Philipp|Broder Philippes gäss
+267|438779|Antoine Le Nain, 1640–48|A Peasant Family|Eine Bauernfamilie|En bondfamilj
+268|438817|Edgar Degas, 1874|The Dance Class|Die Tanzstunde|Danslektionen
+269|438820|Gustave Courbet, 1851–52|Young Ladies of the Village|Die Fräulein vom Dorf|Byns unga damer
+270|438822|Henri Rousseau, 1907|The Repast of the Lion|Das Mahl des Löwen|Lejonets måltid
+271|438947|Carl Gustav Carus, 1824|An Overgrown Mineshaft|Ein überwucherter Stollen|Ett igenvuxet gruvschakt
+272|439333|Julius von Leypold, 1835|Wanderer in the Storm|Wanderer im Sturm|Vandrare i stormen
+273|441234|Corrado Giaquinto, 1760|Medea Makes an Old Man Young Again|Medea verjüngt einen alten Mann|Medea gör en gammal man ung igen
+274|441352|Jean-Joseph Benjamin-Constant|The Sultan's Tiger|Der Tiger des Sultans|Sultanens tiger
+275|441355|British Painter|Western Gentleman in Oriental Costume|Westlicher Herr in orientalischem Kostüm|Västerländsk herre i orientalisk dräkt
+276|442183|Ottavio Leoni, 1621|A Cardinal's Procession|Die Prozession eines Kardinals|En kardinals procession
+277|634108|Ferdinand Hodler, 1896|The Dream of the Shepherd|Der Traum des Hirten|Herdens dröm
+278|817124|Pier Francesco Mola, 1650–52|Cain Slaying Abel|Kain erschlägt Abel|Kain dräper Abel
+279|872016|Giuseppe Abbati, 1865|A Man Seated and Asleep|Ein Mann schläft im Sitzen|En man som sover sittande
+280|910384|Master of the Canesso Peddler, 1670–90|A Book Peddler|Ein Buchhändler auf Wanderschaft|En kringvandrande bokförsäljare
+281|925118|Johann Georg Platzer, 1738|Amusement at the Court|Vergnügen am Hof|Nöjen vid hovet
+282|670765|Guido Cagnacci, 1645–55|The Death of Cleopatra|Der Tod der Kleopatra|Kleopatras död
+283|435599|Dionisio Baixeras y Verdaguer, 1886|Boatmen of Barcelona|Bootsleute aus Barcelona|Båtkarlar från Barcelona
+284|435627|Charles-Edouard de Beaumont, 1875|In the Sun|In der Sonne|I solen
+285|10922|George Fuller, 1877–84|And She Was a Witch|Und sie war eine Hexe|Och hon var en häxa
+286|10447|William P. Chappel, 1870s|The Dog Killer|Der Hundefänger|Hunddödaren
+287|11103|Thomas Hewes Hinckley, 1850|The Rabbit Hunters|Die Kaninchenjäger|Kaninjägarna
+288|11759|Enoch Wood Perry, 1874|The True American|Der wahre Amerikaner|Den sanne amerikanen
+289|10371|John Carlin, 1857|After a Long Cruise|Nach einer langen Seefahrt|Efter en lång sjöresa
+290|10240|John George Brown, 1870|The Music Lesson|Die Musikstunde|Musiklektionen
+291|768547|Charles E. Weir, 1842|The Wood Sawyer|Der Holzsäger|Vedsågaren
+292|16743|Angelica Kauffmann, 1750–75|The Temptation of Eros|Die Versuchung des Eros|Eros frestelse
+293|54575|Isoda Koryūsai, 1760|Monkey Dance|Affentanz|Apdans
+294|54634|Kawanabe Kyōsai, 1887|Monkey Hanging from Grapevines|Affe hängt an Weinranken|Apa som hänger i vinrankor
+295|57306|Hokusai School|Monkey and Bee|Affe und Biene|Apa och bi
+296|54641|Kawanabe Kyōsai, 1887|Bird and Frog|Vogel und Frosch|Fågel och groda
+297|336141|Martin Schongauer, 1470–1491|The Elephant|Der Elefant|Elefanten
+298|336223|Albrecht Dürer, 1513|Knight, Death, and the Devil|Ritter, Tod und Teufel|Riddaren, döden och djävulen
+299|336235|Hans Baldung, 1510|The Witches|Die Hexen|Häxorna
+300|371790|Pieter Bruegel the Elder, after 1570|The Festival of Fools|Das Fest der Narren|Dårarnas fest
+301|336411|Andries Stock, 1610|Witches Preparing for the Sabbath|Hexen bereiten sich auf den Sabbat vor|Häxor förbereder sig för sabbaten
+302|786739|Thomas Rowlandson|A Barber's Shop|Ein Friseursalon|En barberarsalong
+303|401582|William Hogarth, 1733|A Midnight Conversation|Ein Gespräch um Mitternacht|Ett midnattssamtal

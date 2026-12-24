@@ -217,8 +217,9 @@ scene('Cats on a wall', s => { s.bg(BG.sky('#f9b98a', '#fdebcf'), at(960, 210, 1
 scene('Airport', s => { s.bg(BG.sky('#94cff2', '#eef8fd'), BG.city('#cddfeb', 470), r(0, 470, 1200, 280, '#8d95a5'), Array.from({ length: 7 }, (_, i) => r(40 + i * 180, 560, 100, 10, 'white', 3)).join('')); s.row('cloud', [[620, 80], [980, 180]], .9); s.put('plane', 380, 250, 2, { color: 'red' }).put('plane', 860, 480, 1.6, { color: 'blue' }); s.put('person', 190, 710, 1.35, P('blue', { hat: 'cap', hatColor: 'blue', arms: 'wave', pants: 'black' })).row('suitcase', [[330, 715], [440, 715], [550, 715], [660, 715]], 1.15, K('yellow', 'red', 'green', 'purple')).row('trafficcone', [[830, 710], [930, 710], [1030, 710]], 1.1); s.count('suitcase').count('plane').count('trafficcone').ask(['Which suitcase colour was NOT there?', 'Welche Kofferfarbe gab es NICHT?', 'Vilken resväskefärg fanns INTE?'], ['blue', 'red', 'green', 'yellow'].map(k => COL[k].map(cap))); });
 
 if (S.length !== 50) throw new Error('Expected 50 pictures, got ' + S.length);
+require('./more-pictures')({ V, COL, cap, scene, S, total: 250 });   // 200 more, put together by themes
 let seed = 20261222; const rnd = () => { seed = (Math.imul(seed ^ (seed >>> 15), 2246822507) + 0x6D2B79F5) >>> 0; return seed / 4294967296; };
-const out = path.join(__dirname, '..', 'public', 'pictures'); fs.rmSync(out, { recursive: true, force: true }); fs.mkdirSync(out, { recursive: true });
+const out = path.join(__dirname, '..', 'public', 'pictures'); fs.mkdirSync(out, { recursive: true }); for (const f of fs.readdirSync(out)) if (/\.svg$/.test(f)) fs.rmSync(path.join(out, f));
 const quiz = S.map((s, i) => {
   const file = `p${String(i + 1).padStart(2, '0')}.svg`; fs.writeFileSync(path.join(out, file), wrap(s.g));
   return { id: 'pz-' + (i + 1), file, title: s.name, q: s.q.map(({ t, options }) => {

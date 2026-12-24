@@ -12,7 +12,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 test('a broken or far too big message does not stop the server', async () => {
   const port = 4700 + Math.floor(Math.random() * 300), base = `http://127.0.0.1:${port}`;
-  const proc = spawn(process.execPath, ['server.js'], { cwd: path.join(__dirname, '..'), env: { ...process.env, PORT: port, DATA_DIR: tmp(), SONGS_DIR: tmp() }, stdio: 'ignore' });
+  const proc = spawn(process.execPath, ['server.js'], { cwd: path.join(__dirname, '..'), env: { ...process.env, NO_PICTURES: "1", PORT: port, DATA_DIR: tmp(), SONGS_DIR: tmp() }, stdio: 'ignore' });
   try {
     let up = false; for (let i = 0; i < 100 && !up; i++) { try { await fetch(base + '/api/info'); up = true; } catch { await sleep(100); } }
     assert.ok(up, 'server started');

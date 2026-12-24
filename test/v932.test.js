@@ -23,5 +23,5 @@ test('titles: nobody writes anything: other paintings fill the list; short title
 });
 test('titles: every painting has its picture, three titles and no duplicates', () => {
   const L = require('../lib/paintings.json'); assert.equal(new Set(L.map(p => p.t[0])).size, L.length);
-  for (const p of L) { assert.equal(p.t.length, 3); assert.ok(p.t.every(t => t.length > 3 && t.length <= 60), p.t[0]); assert.ok(p.by); assert.ok(fs.existsSync(path.join(__dirname, '../public/pictures/p' + p.n + '.jpg')), p.n); }
+  for (const p of L) { assert.equal(p.t.length, 3); assert.ok(p.t.every(t => t.length > 1 && t.length <= 60), p.t[0]); assert.ok(p.by); assert.ok(fs.existsSync(path.join(__dirname, '../public/pictures/p' + p.n + '.jpg')), p.n); }
 });

@@ -3,8 +3,37 @@ from shapely.geometry import Polygon,box
 from shapely.ops import unary_union
 G='/home/claude/game-night/'
 exec(open('/tmp/w/places.py').read().split("rows=")[0])
+
+# tiny countries: finer shapes from the 1:10m file
+import glob as _g
+T10=json.load(open(_g.glob('/tmp/w/geo/x_world-atlas*/package/countries-10m.json')[0]));wc10={x['ccn3']:x['cca2'] for x in json.load(open(_g.glob('/tmp/w/geo/x_world-countries*/package/countries.json')[0])) if x['ccn3']}
+_sx,_sy=T10['transform']['scale'];_tx,_ty=T10['transform']['translate'];A10=[]
+for a in T10['arcs']:
+    x=y=0;p=[]
+    for dx,dy in a: x+=dx;y+=dy;p.append((x*_sx+_tx,y*_sy+_ty))
+    A10.append(p)
+for g in T10['objects']['countries']['geometries']:
+    c=wc10.get(g.get('id'))
+    if c not in ('AD','LI','SM','SG','BH','BS','TT','MT'): continue
+    out=[]
+    for poly in ([g['arcs']] if g['type']=='Polygon' else g['arcs']):
+        r=[]
+        for i in poly[0]:
+            a=A10[i] if i>=0 else A10[~i][::-1];r+=a[1:] if r else a
+        q=[pr(*z) for z in r];pg=Polygon(q).simplify(1.2)
+        if pg.area<12: continue
+        pts=[(round(x),round(y)) for x,y in pg.exterior.coords];d=[pts[0][0],pts[0][1]]
+        for (x0,y0),(x1,y1) in zip(pts,pts[1:]): d+=[x1-x0,y1-y0]
+        out.append((pg.area,d))
+    out.sort(key=lambda t:-t[0]);M[c]=[d for _,d in out[:12]];P[c]=[]
+    for d in M[c]:
+        x,y=d[0],d[1];p=[(x,y)]
+        for i in range(2,len(d),2): x+=d[i];y+=d[i+1];p.append((x,y))
+        P[c].append(Polygon(p).buffer(0))
+    print(c,len(M[c]),sum(len(d)//2 for d in M[c]))
 wc={x['cca2']:x for x in json.load(open(glob.glob('/tmp/w/geo/x_world-countries*/package/countries.json')[0]))};c3={x['cca3']:k for k,x in wc.items()};c3['UNK']='XK'
-QUIZ='SE NO DK FI IS EE LV LT DE PL NL BE LU FR ES PT GB IE IT CH AT CZ SK HU SI HR BA RS ME AL MK GR BG RO MD UA BY RU TR GE AM AZ CY US CA MX CU JM HT DO GT HN NI CR PA CO VE GY SR EC PE BO BR PY UY AR CL GL EG LY TN DZ MA MR ML NE TD SD ET SO KE TZ UG RW CD AO ZM ZW BW NA ZA MZ MG GH NG CM SN CI SA YE OM AE QA IQ IR SY JO LB IL KZ UZ TM AF PK IN NP BD LK MM TH LA VN KH MY ID PH CN MN KP KR JP TW AU NZ PG'.split()
+QUIZ='SE NO DK FI IS EE LV LT DE PL NL BE LU FR ES PT GB IE IT CH AT CZ SK HU SI HR BA RS ME AL MK GR BG RO MD UA BY RU TR GE AM AZ CY US CA MX CU JM HT DO GT HN NI CR PA CO VE GY SR EC PE BO BR PY UY AR CL EG LY TN DZ MA MR ML NE TD SD ET SO KE TZ UG RW CD AO ZM ZW BW NA ZA MZ MG GH NG CM SN CI SA YE OM AE QA IQ IR SY JO LB IL KZ UZ TM AF PK IN NP BD LK MM TH LA VN KH MY ID PH CN MN KP KR JP TW AU NZ PG BI BJ BF BT CF CG ER GA GN GM GW GQ KG XK KW LR LS MW SL SV SS SZ TG TJ TL TT BN BZ DJ AD LI MC SM VA MT SG BH BS PS'.split()
+QUIZ=[c for c in QUIZ if P.get(c) and max(q.area for q in P[c])>0 or print('no shape',c)]
 codes=sorted(M);rnd=random.Random(99);rnd.shuffle(codes);idx={c:i for i,c in enumerate(codes)}
 EXTRA={'US':'contig'}
 info={}
@@ -14,6 +43,7 @@ for c in QUIZ:
         d=m.distance(q)
         if c=='US': ok=q.bounds[0]>14000 and q.bounds[1]>30000 and q.bounds[3]>34000 and d<2000
         elif c=='RU': ok=q.bounds[0]>65000 or q.area>m.area*.003
+        elif c in('MT','BS','SG','BH','TT'): ok=d<D*.9
         elif c in('ID','PH','JP','NZ','GB','MY','GR','PG','GL','CL','CA','AU','DK','IT','EC','TR'): ok=d<(D*.9 if c in('ID','PH','MY','JP','NZ') else D*.35) and not(c=='EC' and d>5000)
         else: ok=d<D*.35
         if ok: keep.append(q)

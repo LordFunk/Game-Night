@@ -1,0 +1,376 @@
+# Who is lying?: topic|T(rue) or L(ie)|English|German|Swedish. Three true ones and one lie of the same topic make a question.
+Animals|L|Elephants are the only animals that can laugh|Elefanten sind die einzigen Tiere, die lachen können|Elefanter är de enda djuren som kan skratta
+Animals|L|Cows sleep standing up all their lives|Kühe schlafen ihr Leben lang nur im Stehen|Kor sover stående hela livet
+Animals|L|A giraffe has 25 neck bones|Eine Giraffe hat 25 Halswirbel|En giraff har 25 halskotor
+Animals|L|Polar bears hunt penguins|Eisbären jagen Pinguine|Isbjörnar jagar pingviner
+Animals|L|Dogs sweat through their tongue|Hunde schwitzen über die Zunge|Hundar svettas genom tungan
+Animals|L|Lemmings jump off cliffs on purpose|Lemminge springen absichtlich von Klippen|Lämlar hoppar med flit från klippor
+Animals|L|A chameleon always changes colour to match the wall behind it|Ein Chamäleon nimmt immer die Farbe der Wand hinter sich an|En kameleont får alltid samma färg som väggen bakom
+Animals|L|Mice love cheese more than any other food|Mäuse mögen Käse lieber als alles andere|Möss älskar ost mer än all annan mat
+Animals|L|Male mosquitoes bite, females do not|Nur männliche Mücken stechen, weibliche nicht|Bara mygghanar sticks, inte honor
+Animals|L|An earthworm cut in half becomes two worms|Ein durchgeschnittener Regenwurm wird zu zwei Würmern|En daggmask som delas blir två maskar
+Animals|L|Koalas are small bears|Koalas sind kleine Bären|Koalor är små björnar
+Animals|L|The blue whale is a fish|Der Blauwal ist ein Fisch|Blåvalen är en fisk
+Animals|L|Frogs drink with their tongue|Frösche trinken mit der Zunge|Grodor dricker med tungan
+Animals|L|Hippos sweat blood|Nilpferde schwitzen echtes Blut|Flodhästar svettas riktigt blod
+Animals|L|Owls can turn their head all the way round, 360 degrees|Eulen können den Kopf ganz herum drehen, um 360 Grad|Ugglor kan vrida huvudet ett helt varv, 360 grader
+Animals|L|Snakes cannot sense sound at all|Schlangen sind taub und spüren keinen Schall|Ormar är döva och kan inte känna något ljud
+Animals|L|Porcupines shoot their quills at enemies|Stachelschweine schießen ihre Stacheln auf Feinde|Piggsvin skjuter sina taggar mot fiender
+Animals|L|Tortoises can leave their shell|Schildkröten können ihren Panzer verlassen|Sköldpaddor kan lämna sitt skal
+Animals|L|All bees die after they sting|Alle Bienenarten sterben nach einem Stich|Alla sorters bin dör när de har stuckits
+Animals|L|Wolves howl only at the full moon|Wölfe heulen nur bei Vollmond|Vargar ylar bara vid fullmåne
+Animals|L|A swan sings a beautiful song just before it dies|Ein Schwan singt ein schönes Lied, kurz bevor er stirbt|En svan sjunger vackert precis innan den dör
+Animals|L|No crocodile can live in salt water|Kein Krokodil kann in Salzwasser leben|Inga krokodiler kan leva i saltvatten
+Animals|L|Horses sleep only lying down|Pferde schlafen nur im Liegen|Hästar sover bara liggande
+Animals|L|Rabbits are rodents|Kaninchen sind Nagetiere|Kaniner är gnagare
+Animals|L|White tigers are a species of their own|Weiße Tiger sind eine eigene Tierart|Vita tigrar är en egen djurart
+Animals|L|Flamingos are born pink|Flamingos kommen rosa zur Welt|Flamingor är rosa när de föds
+Animals|L|Moles have no eyes|Maulwürfe haben keine Augen|Mullvadar har inga ögon
+Animals|L|Cats never dream|Katzen träumen nie|Katter drömmer aldrig
+Animals|L|Zebras and horses cannot have foals together|Zebras und Pferde können keine Jungen miteinander bekommen|Zebror och hästar kan inte få ungar ihop
+Animals|L|The ostrich lays the smallest egg of all birds|Der Strauß legt das kleinste Ei aller Vögel|Strutsen lägger det minsta ägget av alla fåglar
+Animals|L|A shark must turn on its back to bite|Ein Hai muss sich zum Beißen auf den Rücken drehen|En haj måste vända sig på rygg för att bita
+Animals|L|Goats can eat tin cans without a problem|Ziegen können problemlos Blechdosen fressen|Getter kan äta plåtburkar utan problem
+Animals|T|A shrimp has its heart in its head|Das Herz einer Garnele sitzt im Kopfbereich|En räka har hjärtat i huvudet
+Animals|T|Cows have a best friend and get stressed without her|Kühe haben beste Freundinnen und sind ohne sie gestresst|Kor har en bästa vän och blir stressade utan henne
+Animals|T|Sea otters hold hands while they sleep|Seeotter halten beim Schlafen Pfötchen|Havsuttrar håller varandra i tassen när de sover
+Animals|T|A hummingbird can fly backwards|Ein Kolibri kann rückwärts fliegen|En kolibri kan flyga baklänges
+Animals|T|Wombat poo is cube-shaped|Wombats machen würfelförmige Haufen|Vombater bajsar kuber
+Animals|T|An octopus has three hearts|Ein Oktopus hat drei Herzen|En bläckfisk har tre hjärtan
+Animals|T|A giraffe has the same number of neck bones as a human|Eine Giraffe hat genauso viele Halswirbel wie ein Mensch|En giraff har lika många halskotor som en människa
+Animals|T|Male seahorses give birth to the young|Bei Seepferdchen bekommen die Männchen die Jungen|Hos sjöhästar är det hanen som föder ungarna
+Animals|T|Elephants cannot jump|Elefanten können nicht springen|Elefanter kan inte hoppa
+Animals|T|A polar bear has black skin|Eisbären haben schwarze Haut|En isbjörn har svart hud
+Animals|T|Butterflies taste with their feet|Schmetterlinge schmecken mit den Füßen|Fjärilar smakar med fötterna
+Animals|T|Pigs can get sunburnt|Schweine können Sonnenbrand bekommen|Grisar kan bli brända av solen
+Animals|T|A snail can sleep for many months|Eine Schnecke kann viele Monate lang schlafen|En snigel kan sova i flera månader
+Animals|T|Goats have rectangular pupils|Ziegen haben rechteckige Pupillen|Getter har rektangulära pupiller
+Animals|T|A blue whale's heart weighs more than an adult human|Das Herz eines Blauwals wiegt mehr als ein erwachsener Mensch|En blåvals hjärta väger mer än en vuxen människa
+Animals|T|Crows remember human faces|Krähen merken sich Gesichter von Menschen|Kråkor kommer ihåg människors ansikten
+Animals|T|Swifts can stay in the air for months|Mauersegler können monatelang in der Luft bleiben|Tornseglare kan vara i luften i flera månader
+Animals|T|Every zebra has its own pattern of stripes|Jedes Zebra hat sein eigenes Streifenmuster|Varje zebra har sitt eget mönster
+Animals|T|A cockroach can live for days without its head|Eine Kakerlake kann tagelang ohne Kopf leben|En kackerlacka kan leva i flera dagar utan huvud
+Animals|T|Dogs have a nose print as unique as a fingerprint|Der Nasenabdruck eines Hundes ist einmalig wie ein Fingerabdruck|En hunds nosavtryck är unikt som ett fingeravtryck
+Animals|T|Rats laugh when they are tickled|Ratten lachen, wenn man sie kitzelt|Råttor skrattar när man kittlar dem
+Animals|T|Sloths can hold their breath longer than dolphins|Faultiere können länger die Luft anhalten als Delfine|Sengångare kan hålla andan längre än delfiner
+Animals|T|A tiger's skin is striped too, not only its fur|Nicht nur das Fell, auch die Haut des Tigers ist gestreift|Inte bara pälsen, även tigerns hud är randig
+Animals|T|The male platypus is venomous|Das männliche Schnabeltier ist giftig|Näbbdjurets hane är giftig
+Animals|T|Ants have no lungs|Ameisen haben keine Lunge|Myror har inga lungor
+Animals|T|A cat cannot taste sweet things|Katzen können Süßes nicht schmecken|Katter kan inte känna söt smak
+Animals|T|Some penguins give each other stones as gifts|Manche Pinguine schenken sich Steine|Vissa pingviner ger varandra stenar i present
+Animals|T|A flea can jump more than 100 times its own height|Ein Floh springt mehr als das Hundertfache seiner Größe|En loppa kan hoppa mer än hundra gånger sin egen längd
+Geography|L|Istanbul is the capital of Turkey|Istanbul ist die Hauptstadt der Türkei|Istanbul är Turkiets huvudstad
+Geography|L|Rio de Janeiro is the capital of Brazil|Rio de Janeiro ist die Hauptstadt von Brasilien|Rio de Janeiro är Brasiliens huvudstad
+Geography|L|Toronto is the capital of Canada|Toronto ist die Hauptstadt von Kanada|Toronto är Kanadas huvudstad
+Geography|L|Zurich is the capital of Switzerland|Zürich ist die Hauptstadt der Schweiz|Zürich är Schweiz huvudstad
+Geography|L|Africa is smaller than Europe|Afrika ist kleiner als Europa|Afrika är mindre än Europa
+Geography|L|Iceland has more ice than Greenland|Auf Island gibt es mehr Eis als auf Grönland|På Island finns det mer is än på Grönland
+Geography|L|Portugal borders France|Portugal grenzt an Frankreich|Portugal gränsar till Frankrike
+Geography|L|Norway is a member of the EU|Norwegen ist Mitglied der EU|Norge är med i EU
+Geography|L|Greenland is an independent country|Grönland ist ein unabhängiger Staat|Grönland är ett självständigt land
+Geography|L|The equator runs through Egypt|Der Äquator verläuft durch Ägypten|Ekvatorn går genom Egypten
+Geography|L|The Nile flows from north to south|Der Nil fließt von Norden nach Süden|Nilen rinner från norr till söder
+Geography|L|Finland borders Denmark|Finnland grenzt an Dänemark|Finland gränsar till Danmark
+Geography|L|Mount Kilimanjaro is in South Africa|Der Kilimandscharo liegt in Südafrika|Kilimanjaro ligger i Sydafrika
+Geography|L|The Dead Sea is an ocean|Das Tote Meer ist ein Ozean|Döda havet är en ocean
+Geography|L|Antarctica belongs to Norway|Die Antarktis gehört zu Norwegen|Antarktis tillhör Norge
+Geography|L|China uses five time zones|In China gelten fünf Zeitzonen|I Kina gäller fem tidszoner
+Geography|L|Alaska is an island|Alaska ist eine Insel|Alaska är en ö
+Geography|L|Venice is in the south of Italy|Venedig liegt in Süditalien|Venedig ligger i södra Italien
+Geography|L|The Danube flows through Paris|Die Donau fließt durch Paris|Donau rinner genom Paris
+Geography|L|New York is the capital of the USA|New York ist die Hauptstadt der USA|New York är USA:s huvudstad
+Geography|L|Peru is in Africa|Peru liegt in Afrika|Peru ligger i Afrika
+Geography|L|Hawaii is in the Atlantic Ocean|Hawaii liegt im Atlantik|Hawaii ligger i Atlanten
+Geography|L|Scotland is not part of the United Kingdom|Schottland gehört nicht zum Vereinigten Königreich|Skottland hör inte till Storbritannien
+Geography|L|Germany has more inhabitants than Russia|Deutschland hat mehr Einwohner als Russland|Tyskland har fler invånare än Ryssland
+Geography|L|Mont Blanc is higher than Mount Everest|Der Mont Blanc ist höher als der Mount Everest|Mont Blanc är högre än Mount Everest
+Geography|L|Sweden and Switzerland share a border|Schweden und die Schweiz haben eine gemeinsame Grenze|Sverige och Schweiz har en gemensam gräns
+Geography|T|Russia has eleven time zones|Russland hat elf Zeitzonen|Ryssland har elva tidszoner
+Geography|T|France borders Brazil, through French Guiana|Frankreich grenzt über Französisch-Guayana an Brasilien|Frankrike gränsar till Brasilien, genom Franska Guyana
+Geography|T|Canada has more lakes than any other country|Kanada hat mehr Seen als jedes andere Land|Kanada har fler sjöar än något annat land
+Geography|T|Istanbul lies on two continents|Istanbul liegt auf zwei Kontinenten|Istanbul ligger i två världsdelar
+Geography|T|Vatican City is the smallest country in the world|Die Vatikanstadt ist das kleinste Land der Welt|Vatikanstaten är världens minsta land
+Geography|T|Australia is wider than the Moon|Australien ist breiter als der Mond|Australien är bredare än månen
+Geography|T|There are more than 200,000 islands in Sweden|Schweden hat mehr als 200.000 Inseln|Sverige har mer än 200 000 öar
+Geography|T|Lake Baikal holds about a fifth of the world's liquid fresh water|Im Baikalsee liegt rund ein Fünftel des flüssigen Süßwassers der Erde|Bajkalsjön innehåller ungefär en femtedel av jordens flytande sötvatten
+Geography|T|Lesotho lies completely inside South Africa|Lesotho liegt komplett in Südafrika|Lesotho ligger helt inne i Sydafrika
+Geography|T|The driest place on Earth is in Antarctica|Der trockenste Ort der Erde liegt in der Antarktis|Jordens torraste plats ligger i Antarktis
+Geography|T|Nepal's flag is not a rectangle|Die Flagge von Nepal ist nicht rechteckig|Nepals flagga är inte rektangulär
+Geography|T|There are millions of saunas in Finland|In Finnland gibt es Millionen von Saunen|I Finland finns det flera miljoner bastur
+Geography|T|Monaco is smaller than Central Park in New York|Monaco ist kleiner als der Central Park in New York|Monaco är mindre än Central Park i New York
+Geography|T|Hawaii has a time zone of its own|Hawaii hat eine Zeitzone für sich|Hawaii har en egen tidszon
+Geography|T|Mexico City is slowly sinking|Mexiko-Stadt sinkt langsam ab|Mexico City sjunker långsamt
+Geography|T|Rome is further north than New York|Rom liegt weiter nördlich als New York|Rom ligger längre norrut än New York
+Geography|T|More people live in the Tokyo region than in all of Australia|In der Region Tokio wohnen mehr Menschen als in ganz Australien|I Tokyoregionen bor det fler än i hela Australien
+Geography|T|South Africa has three capital cities|Südafrika hat drei Hauptstädte|Sydafrika har tre huvudstäder
+Geography|T|Saudi Arabia has no permanent river|Saudi-Arabien hat keinen Fluss, der ständig Wasser führt|Saudiarabien har ingen flod som rinner året om
+Geography|T|Bolivia has a navy although it has no coast|Bolivien hat eine Marine, aber keine Küste|Bolivia har en flotta men ingen kust
+Geography|T|The highest waterfall in the world is in Venezuela|Der höchste Wasserfall der Welt ist in Venezuela|Världens högsta vattenfall ligger i Venezuela
+Geography|T|Denmark's highest point is under 200 metres|Der höchste Punkt Dänemarks liegt unter 200 Metern|Danmarks högsta punkt är under 200 meter
+Geography|T|Hamburg has more bridges than Venice|Hamburg hat mehr Brücken als Venedig|Hamburg har fler broar än Venedig
+Geography|T|There is a spot where Germany, Poland and Czechia meet|Es gibt einen Punkt, an dem Deutschland, Polen und Tschechien zusammentreffen|Det finns en punkt där Tyskland, Polen och Tjeckien möts
+History|L|The Titanic sank on its tenth voyage|Die Titanic sank auf ihrer zehnten Reise|Titanic sjönk på sin tionde resa
+History|L|The Berlin Wall fell in 1999|Die Berliner Mauer fiel 1999|Berlinmuren föll 1999
+History|L|Napoleon won the Battle of Waterloo|Napoleon gewann die Schlacht bei Waterloo|Napoleon vann slaget vid Waterloo
+History|L|Cleopatra ruled Greece|Kleopatra regierte in Griechenland|Kleopatra regerade i Grekland
+History|L|The Hundred Years' War lasted exactly 100 years|Der Hundertjährige Krieg dauerte genau 100 Jahre|Hundraårskriget varade i exakt 100 år
+History|L|Columbus sailed with ten ships in 1492|Kolumbus segelte 1492 mit zehn Schiffen los|Columbus seglade med tio skepp 1492
+History|L|The First World War began in 1918|Der Erste Weltkrieg begann 1918|Första världskriget började 1918
+History|L|The pyramids were built by the Romans|Die Pyramiden wurden von den Römern gebaut|Pyramiderna byggdes av romarna
+History|L|Marco Polo came from Spain|Marco Polo kam aus Spanien|Marco Polo kom från Spanien
+History|L|The Statue of Liberty was a gift from England|Die Freiheitsstatue war ein Geschenk von England|Frihetsgudinnan var en gåva från England
+History|L|Julius Caesar was the last emperor of Rome|Julius Cäsar war der letzte Kaiser von Rom|Julius Caesar var den siste kejsaren i Rom
+History|L|The warship Vasa sailed for 30 years|Das Kriegsschiff Vasa fuhr 30 Jahre zur See|Regalskeppet Vasa seglade i 30 år
+History|L|The Great Wall of China can be seen from the Moon|Die Chinesische Mauer sieht man vom Mond aus|Kinesiska muren syns från månen
+History|L|The guillotine was invented by the Vikings|Die Guillotine wurde von den Wikingern erfunden|Giljotinen uppfanns av vikingarna
+History|L|The Olympic Games were invented in Egypt|Die Olympischen Spiele stammen aus Ägypten|De olympiska spelen kommer från Egypten
+History|L|Gutenberg invented paper|Gutenberg hat das Papier erfunden|Gutenberg uppfann papperet
+History|L|Marie Antoinette was born in Paris|Marie Antoinette wurde in Paris geboren|Marie-Antoinette föddes i Paris
+History|T|Cleopatra lived closer in time to the iPhone than to the building of the Great Pyramid|Kleopatra lebte zeitlich näher am iPhone als am Bau der Cheops-Pyramide|Kleopatra levde närmare Iphonen i tid än bygget av Cheopspyramiden
+History|T|The shortest war in history lasted under an hour|Der kürzeste Krieg der Geschichte dauerte keine Stunde|Historiens kortaste krig varade i mindre än en timme
+History|T|Romans used urine to wash clothes|Die Römer wuschen Kleidung mit Urin|Romarna tvättade kläder med urin
+History|T|Oxford University is older than the Aztec Empire|Die Universität Oxford ist älter als das Aztekenreich|Universitetet i Oxford är äldre än aztekernas rike
+History|T|Vikings reached America before Columbus|Die Wikinger waren vor Kolumbus in Amerika|Vikingarna var i Amerika före Columbus
+History|T|Ketchup was once sold as medicine|Ketchup wurde früher als Medizin verkauft|Ketchup såldes en gång som medicin
+History|T|The Eiffel Tower was supposed to stand for only 20 years|Der Eiffelturm sollte nur 20 Jahre stehen bleiben|Eiffeltornet skulle bara stå i 20 år
+History|T|Australia once lost a "war" against emus|Australien verlor einen „Krieg“ gegen Emus|Australien förlorade ett ”krig” mot emuer
+History|T|Sweden switched from left to right-hand traffic in 1967|Schweden stellte 1967 von Links- auf Rechtsverkehr um|Sverige bytte till högertrafik 1967
+History|T|In 1518, people in Strasbourg danced for days and could not stop|1518 tanzten Menschen in Straßburg tagelang und konnten nicht aufhören|1518 dansade folk i Strasbourg i dagar utan att kunna sluta
+History|T|Tulip bulbs once cost as much as a house in Holland|Tulpenzwiebeln waren in Holland einmal so teuer wie ein Haus|Tulpanlökar kostade en gång lika mycket som ett hus i Holland
+History|T|Ancient Egyptians shaved off their eyebrows when their cat died|Im alten Ägypten rasierte man sich die Augenbrauen ab, wenn die Katze starb|I det gamla Egypten rakade man av ögonbrynen när katten dog
+History|T|The first computer bug on record was a real moth|Der erste dokumentierte Computer-„Bug“ war eine echte Motte|Den första dokumenterade datorbuggen var en riktig mal
+History|T|The Colosseum was sometimes filled with water for sea battles|Im Kolosseum gab es Seeschlachten mit echtem Wasser|I Colosseum hölls sjöslag med riktigt vatten
+History|T|The London Underground is older than the Eiffel Tower|Die Londoner U-Bahn ist älter als der Eiffelturm|Londons tunnelbana är äldre än Eiffeltornet
+History|T|In the Middle Ages, animals could be put on trial|Im Mittelalter wurden Tiere vor Gericht gestellt|På medeltiden kunde djur ställas inför rätta
+The body|L|You lose most of your body heat through your head|Man verliert die meiste Körperwärme über den Kopf|Man förlorar mest kroppsvärme genom huvudet
+The body|L|Shaving makes hair grow back thicker|Durch Rasieren wachsen Haare dicker nach|Hår växer ut tjockare om man rakar sig
+The body|L|Each part of the tongue tastes only one flavour|Jeder Teil der Zunge schmeckt nur eine Geschmacksrichtung|Varje del av tungan känner bara en smak
+The body|L|Swallowed chewing gum stays in the stomach for seven years|Verschluckter Kaugummi bleibt sieben Jahre im Magen|Ett svalt tuggummi stannar i magen i sju år
+The body|L|Cracking your knuckles gives you arthritis|Fingerknacken macht die Gelenke krank|Man får ledsjukdom av att knäcka fingrarna
+The body|L|Adults have more bones than babies|Erwachsene haben mehr Knochen als Babys|Vuxna har fler ben än bebisar
+The body|L|The heart is on the right side of the chest in most people|Das Herz sitzt bei den meisten Menschen rechts|Hjärtat sitter till höger hos de flesta
+The body|L|Reading in bad light ruins your eyes for ever|Lesen bei schlechtem Licht macht die Augen dauerhaft kaputt|Man förstör ögonen för alltid av att läsa i dåligt ljus
+The body|L|The strongest bone is in the little finger|Der stärkste Knochen sitzt im kleinen Finger|Det starkaste benet sitter i lillfingret
+The body|L|The liver is the smallest organ in the body|Die Leber ist das kleinste Organ des Körpers|Levern är kroppens minsta organ
+The body|L|Humans have four lungs|Menschen haben vier Lungenflügel|Människor har fyra lungor
+The body|L|Your heart always stops when you sneeze|Beim Niesen bleibt das Herz immer kurz stehen|Hjärtat stannar alltid när man nyser
+The body|L|Blond people have the fewest hairs on their head|Blonde haben die wenigsten Haare auf dem Kopf|Blonda har minst antal hårstrån på huvudet
+The body|L|Teeth are bones|Zähne sind Knochen|Tänder är ben
+The body|T|You are a little taller in the morning than in the evening|Morgens ist man etwas größer als abends|Man är lite längre på morgonen än på kvällen
+The body|T|The smallest bone is in the ear|Der kleinste Knochen sitzt im Ohr|Det minsta benet sitter i örat
+The body|T|Stomach acid can dissolve metal|Magensäure kann Metall angreifen|Magsyra kan fräta på metall
+The body|T|Your nose and ears look bigger as you get older|Nase und Ohren wirken im Alter größer|Näsan och öronen ser större ut när man blir gammal
+The body|T|Hands and feet contain more than half of all the bones|Mehr als die Hälfte der Knochen sitzt in Händen und Füßen|Mer än hälften av alla ben sitter i händerna och fötterna
+The body|T|You cannot tickle yourself properly|Man kann sich selbst nicht richtig kitzeln|Man kan inte kittla sig själv på riktigt
+The body|T|The skin is the largest organ|Die Haut ist das größte Organ|Huden är kroppens största organ
+The body|T|Your tongue print is unique|Der Abdruck der Zunge ist einzigartig|Tungans avtryck är unikt
+The body|T|A human makes about a litre of saliva a day|Ein Mensch produziert rund einen Liter Speichel am Tag|En människa gör ungefär en liter saliv om dagen
+The body|T|Fingernails grow faster than toenails|Fingernägel wachsen schneller als Fußnägel|Fingernaglar växer snabbare än tånaglar
+The body|T|The brain itself cannot feel pain|Das Gehirn selbst spürt keinen Schmerz|Själva hjärnan kan inte känna smärta
+The body|T|Everyone farts about 10 to 20 times a day|Jeder Mensch furzt etwa 10- bis 20-mal am Tag|Alla fiser ungefär 10 till 20 gånger om dagen
+The body|T|Humans glow very faintly in the dark|Menschen leuchten ganz schwach im Dunkeln|Människor lyser mycket svagt i mörkret
+The body|T|You blink about 15 times a minute|Man blinzelt etwa 15-mal pro Minute|Man blinkar ungefär 15 gånger i minuten
+The body|T|All your blood vessels in a line would reach further than from Berlin to New York|Alle Blutgefäße aneinandergereiht wären länger als die Strecke Berlin–New York|Alla blodkärl på rad vore längre än sträckan Berlin–New York
+Food|L|Carrots were always orange|Karotten waren schon immer orange|Morötter har alltid varit orange
+Food|L|Croissants were invented in Paris in 1980|Croissants wurden 1980 in Paris erfunden|Croissanten uppfanns i Paris 1980
+Food|L|Brown eggs are healthier than white eggs|Braune Eier sind gesünder als weiße|Bruna ägg är nyttigare än vita
+Food|L|White chocolate contains more cocoa powder than milk chocolate|Weiße Schokolade enthält mehr Kakaopulver als Milchschokolade|Vit choklad innehåller mer kakaopulver än mjölkchoklad
+Food|L|Rice grows on trees|Reis wächst auf Bäumen|Ris växer på träd
+Food|L|Pineapples grow on palm trees|Ananas wachsen auf Palmen|Ananas växer på palmer
+Food|L|Peanuts are nuts that grow on trees|Erdnüsse wachsen auf Bäumen|Jordnötter växer på träd
+Food|L|Coca-Cola was green at first|Coca-Cola war am Anfang grün|Coca-Cola var grön från början
+Food|L|Green and black olives come from two different trees|Grüne und schwarze Oliven wachsen an verschiedenen Bäumen|Gröna och svarta oliver kommer från olika sorters träd
+Food|L|Fortune cookies come from China|Glückskekse stammen aus China|Lyckokakor kommer från Kina
+Food|L|Potatoes came to Europe with the Romans|Kartoffeln kamen mit den Römern nach Europa|Potatisen kom till Europa med romarna
+Food|L|Cucumbers are 50 percent sugar|Gurken bestehen zur Hälfte aus Zucker|Gurkor består till hälften av socker
+Food|L|Decaf coffee contains no caffeine at all|Entkoffeinierter Kaffee enthält gar kein Koffein|Koffeinfritt kaffe innehåller inget koffein alls
+Food|L|Parmesan comes from Switzerland|Parmesan kommt aus der Schweiz|Parmesan kommer från Schweiz
+Food|L|Marzipan is made of peanuts|Marzipan wird aus Erdnüssen gemacht|Marsipan görs av jordnötter
+Food|L|Alcohol disappears completely when you cook with it|Beim Kochen verschwindet Alkohol immer vollständig|Alkohol försvinner alltid helt när man lagar mat
+Food|T|Bananas are berries, botanically|Botanisch gesehen sind Bananen Beeren|Botaniskt sett är bananer bär
+Food|T|Honey can last for thousands of years|Honig hält sich Tausende Jahre|Honung kan hålla i tusentals år
+Food|T|Nutmeg is poisonous in large amounts|Muskatnuss ist in großen Mengen giftig|Muskot är giftigt i stora mängder
+Food|T|Apples float because a quarter of them is air|Äpfel schwimmen, weil sie zu einem Viertel aus Luft bestehen|Äpplen flyter för att en fjärdedel är luft
+Food|T|Hawaiian pizza was invented in Canada|Die Pizza Hawaii wurde in Kanada erfunden|Hawaiipizzan uppfanns i Kanada
+Food|T|Finns drink more coffee per person than Italians|Finnen trinken pro Kopf mehr Kaffee als Italiener|Finländare dricker mer kaffe per person än italienare
+Food|T|Saffron comes from a crocus flower|Safran kommt aus einer Krokusblüte|Saffran kommer från en krokus
+Food|T|Ripe cranberries bounce|Reife Cranberrys hüpfen wie Bälle|Mogna tranbär studsar
+Food|T|Caesar salad was invented in Mexico|Der Caesar Salad wurde in Mexiko erfunden|Caesarsalladen uppfanns i Mexiko
+Food|T|Chilli only feels hot|Chili ist nur gefühlt heiß|Chili känns het men är inte varm på riktigt
+Food|T|An avocado is a fruit|Die Avocado ist eine Frucht|En avokado är en frukt
+Food|T|Potatoes were the first vegetable grown in space|Kartoffeln waren das erste Gemüse, das im All gezüchtet wurde|Potatis var den första grönsaken som odlades i rymden
+Food|T|Cashews grow outside the fruit|Cashewkerne wachsen außen an der Frucht|Cashewnötter växer utanpå frukten
+Food|T|There is a museum of disgusting food in Malmö|In Malmö gibt es ein Museum für ekliges Essen|I Malmö finns ett museum för äcklig mat
+Food|T|The can was invented decades before the can opener|Die Konservendose ist Jahrzehnte älter als der Dosenöffner|Konservburken uppfanns årtionden före konservöppnaren
+Food|T|Döner in bread became famous in Berlin|Der Döner im Brot wurde in Berlin berühmt|Döner i bröd blev känt i Berlin
+Space|L|The Sun is a planet|Die Sonne ist ein Planet|Solen är en planet
+Space|L|Mars is bigger than Earth|Der Mars ist größer als die Erde|Mars är större än jorden
+Space|L|It takes light from the Sun a whole day to reach us|Das Licht der Sonne braucht einen ganzen Tag bis zu uns|Solens ljus tar en hel dag på sig till oss
+Space|L|The first person in space was Neil Armstrong|Der erste Mensch im All war Neil Armstrong|Den första människan i rymden var Neil Armstrong
+Space|L|Jupiter is the smallest planet|Der Jupiter ist der kleinste Planet|Jupiter är den minsta planeten
+Space|L|The Moon has its own sea of water|Auf dem Mond gibt es ein Meer aus Wasser|På månen finns ett hav av vatten
+Space|L|A dog was the first animal on the Moon|Ein Hund war das erste Tier auf dem Mond|En hund var det första djuret på månen
+Space|L|You can hear explosions in space|Im All kann man Explosionen hören|I rymden kan man höra explosioner
+Space|L|Venus has twelve moons|Die Venus hat zwölf Monde|Venus har tolv månar
+Space|L|The Earth is closest to the Sun in July|Im Juli ist die Erde der Sonne am nächsten|Jorden är närmast solen i juli
+Space|L|People have walked on Mars|Auf dem Mars waren schon Menschen|Människor har gått på Mars
+Space|T|A day on Venus is longer than its year|Ein Tag auf der Venus ist länger als ihr Jahr|En dag på Venus är längre än dess år
+Space|T|There are footprints on the Moon that are over 50 years old|Auf dem Mond gibt es Fußabdrücke, die über 50 Jahre alt sind|På månen finns fotspår som är över 50 år gamla
+Space|T|The Sun makes up more than 99 percent of the mass of the solar system|Die Sonne macht über 99 Prozent der Masse des Sonnensystems aus|Solen utgör mer än 99 procent av solsystemets massa
+Space|T|Astronauts see about 16 sunrises a day on the ISS|Auf der ISS sieht man etwa 16 Sonnenaufgänge am Tag|På ISS ser man ungefär 16 soluppgångar per dygn
+Space|T|Saturn would float on water|Der Saturn würde auf Wasser schwimmen|Saturnus skulle flyta på vatten
+Space|T|The Moon moves away from us by a few centimetres every year|Der Mond entfernt sich jedes Jahr ein paar Zentimeter von uns|Månen flyttar sig några centimeter bort varje år
+Space|T|Someone played golf on the Moon|Auf dem Mond wurde schon Golf gespielt|Någon har spelat golf på månen
+Space|T|A sunset on Mars is blue|Sonnenuntergänge auf dem Mars sind blau|Solnedgången på Mars är blå
+Space|T|The highest known volcano is on Mars|Der höchste bekannte Vulkan steht auf dem Mars|Den högsta kända vulkanen finns på Mars
+Space|T|Uranus lies on its side as it orbits|Der Uranus liegt auf seiner Umlaufbahn auf der Seite|Uranus ligger på sidan i sin bana
+Space|T|Astronauts say that space smells of burnt meat|Astronauten sagen, das All rieche nach verbranntem Fleisch|Astronauter säger att rymden luktar bränt kött
+Space|T|There is a car orbiting the Sun|Um die Sonne kreist ein Auto|Det finns en bil som kretsar runt solen
+Space|T|Pluto is smaller than our Moon|Pluto ist kleiner als unser Mond|Pluto är mindre än vår måne
+Science|L|Lightning never strikes the same place twice|Der Blitz schlägt nie zweimal an derselben Stelle ein|Blixten slår aldrig ner två gånger på samma ställe
+Science|L|Water always boils at 100 degrees, even on Mount Everest|Wasser kocht überall bei 100 Grad, auch auf dem Mount Everest|Vatten kokar vid 100 grader överallt, även på Mount Everest
+Science|L|Gold is magnetic|Gold ist magnetisch|Guld är magnetiskt
+Science|L|Heavy things always fall faster than light things in a vacuum|Im Vakuum fallen schwere Dinge schneller als leichte|I vakuum faller tunga saker snabbare än lätta
+Science|L|Glass is made from salt|Glas wird aus Salz gemacht|Glas görs av salt
+Science|L|Air is mostly oxygen|Luft besteht zum größten Teil aus Sauerstoff|Luft består mest av syre
+Science|L|Sound travels faster in air than in water|Schall ist in der Luft schneller als im Wasser|Ljud går snabbare i luft än i vatten
+Science|L|Ice is heavier than water, so it sinks|Eis ist schwerer als Wasser und geht unter|Is är tyngre än vatten och sjunker
+Science|L|Diamonds are made of glass|Diamanten bestehen aus Glas|Diamanter består av glas
+Science|L|A coin dropped from the Eiffel Tower can kill|Eine Münze vom Eiffelturm kann einen Menschen töten|Ett mynt från Eiffeltornet kan döda en människa
+Science|T|Hot water can sometimes freeze faster than cold water|Heißes Wasser kann manchmal schneller gefrieren als kaltes|Varmt vatten kan ibland frysa snabbare än kallt
+Science|T|Lightning is hotter than the surface of the Sun|Ein Blitz ist heißer als die Oberfläche der Sonne|En blixt är hetare än solens yta
+Science|T|Helium makes your voice sound higher|Mit Helium klingt die Stimme höher|Helium får rösten att låta ljusare
+Science|T|The Eiffel Tower grows by several centimetres in summer|Der Eiffelturm wächst im Sommer um einige Zentimeter|Eiffeltornet växer några centimeter på sommaren
+Science|T|Diamonds and pencil lead are both carbon|Diamanten und Bleistiftminen bestehen beide aus Kohlenstoff|Diamanter och blyerts består båda av kol
+Science|T|A banana is very slightly radioactive|Eine Banane ist ganz leicht radioaktiv|En banan är mycket svagt radioaktiv
+Science|T|There is one metal that is liquid at room temperature|Es gibt ein Metall, das bei Zimmertemperatur flüssig ist|Det finns en metall som är flytande i rumstemperatur
+Science|T|A shuffled deck of cards is almost certainly in an order that never existed before|Ein gut gemischtes Kartenspiel liegt fast sicher in einer nie da gewesenen Reihenfolge|En väl blandad kortlek ligger nästan säkert i en ordning som aldrig funnits förut
+Science|T|Trees can warn each other of insects|Bäume können sich gegenseitig vor Insekten warnen|Träd kan varna varandra för insekter
+Science|T|In a group of 23 people, two probably share a birthday|Unter 23 Leuten haben wahrscheinlich zwei am selben Tag Geburtstag|Bland 23 personer har troligen två samma födelsedag
+Science|T|Bubble wrap was first meant to be wallpaper|Luftpolsterfolie war zuerst als Tapete gedacht|Bubbelplast var först tänkt som tapet
+Science|T|Post-its came from a glue that was too weak|Der Post-it entstand aus einem zu schwachen Kleber|Post-it-lappen kom till tack vare ett för svagt lim
+Sports|L|A football match has three periods of 30 minutes|Ein Fußballspiel hat drei Drittel zu je 30 Minuten|En fotbollsmatch har tre perioder på 30 minuter
+Sports|L|Golf balls must be completely smooth|Golfbälle müssen ganz glatt sein|Golfbollar måste vara helt släta
+Sports|L|A basketball team has seven players on the court|Beim Basketball stehen sieben Spieler pro Team auf dem Feld|I basket har varje lag sju spelare på planen
+Sports|L|The black belt is the lowest belt in karate|Der schwarze Gürtel ist im Karate der niedrigste|Svart bälte är det lägsta i karate
+Sports|L|Germany won the first football World Cup|Deutschland gewann die erste Fußball-WM|Tyskland vann det första fotbolls-VM
+Sports|L|The Olympic flag has six rings|Die olympische Flagge hat sechs Ringe|Den olympiska flaggan har sex ringar
+Sports|L|The Tour de France traditionally ends in Marseille|Die Tour de France endet traditionell in Marseille|Tour de France slutar av tradition i Marseille
+Sports|L|Wimbledon is played on clay|Wimbledon wird auf Sand gespielt|Wimbledon spelas på grus
+Sports|L|A game of chess starts with 40 pieces|Beim Schach stehen am Anfang 40 Figuren auf dem Brett|Ett schackparti börjar med 40 pjäser
+Sports|L|In curling you must not touch the ice with the broom|Beim Curling darf der Besen das Eis nicht berühren|I curling får kvasten inte röra isen
+Sports|L|Usain Bolt comes from Trinidad and Tobago|Usain Bolt kommt aus Trinidad und Tobago|Usain Bolt kommer från Trinidad och Tobago
+Sports|T|Tug of war was once an Olympic sport|Tauziehen war früher olympisch|Dragkamp har varit en olympisk gren
+Sports|T|The longest tennis match lasted over 11 hours|Das längste Tennismatch dauerte über 11 Stunden|Den längsta tennismatchen varade i över 11 timmar
+Sports|T|Olympic gold medals are mostly silver|Olympische Goldmedaillen bestehen größtenteils aus Silber|Olympiska guldmedaljer består mest av silver
+Sports|T|There were Olympic medals for art and poetry|Es gab olympische Medaillen für Kunst und Gedichte|Man har kunnat få olympiska medaljer för konst och dikter
+Sports|T|Table tennis used to be played with champagne corks|Tischtennis wurde früher mit Sektkorken gespielt|Bordtennis spelades förr med champagnekorkar
+Sports|T|There is a world championship in wife carrying in Finland|In Finnland gibt es eine Weltmeisterschaft im Frauentragen|I Finland finns ett VM i kärringkånk
+Sports|T|Chess boxing is a real sport|Schachboxen ist ein echter Sport|Schackboxning är en riktig sport
+Sports|T|In cheese rolling, people chase a cheese down a hill|In England rennen Leute einem Käse den Berg hinunter nach|I England springer folk efter en ost nedför en backe
+Sports|T|Brazil has won the football World Cup five times|Brasilien war fünfmal Fußball-Weltmeister|Brasilien har vunnit fotbolls-VM fem gånger
+Sports|T|A football pitch may be of different sizes|Fußballplätze dürfen verschieden groß sein|Fotbollsplaner får vara olika stora
+Sports|T|There is a world championship in swamp football|Es gibt eine Weltmeisterschaft im Schlammfußball|Det finns ett VM i träskfotboll
+Sports|T|Yellow and red cards came only in 1970|Gelbe und rote Karten gibt es bei der Fußball-WM erst seit 1970|Gula och röda kort kom till fotbolls-VM först 1970
+Movies|L|Darth Vader is Luke's uncle|Darth Vader ist Lukes Onkel|Darth Vader är Lukes farbror
+Movies|L|James Bond has the number 008|James Bond hat die Nummer 008|James Bond har nummer 008
+Movies|L|Titanic did not win a single Oscar|„Titanic“ gewann keinen einzigen Oscar|”Titanic” fick inte en enda Oscar
+Movies|L|Mickey Mouse always wears blue gloves|Micky Maus trägt immer blaue Handschuhe|Musse Pigg har alltid blå handskar
+Movies|L|Harry Potter is in Slytherin|Harry Potter ist im Haus Slytherin|Harry Potter bor i elevhemmet Slytherin
+Movies|L|Shrek is a dragon|Shrek ist ein Drache|Shrek är en drake
+Movies|L|Nemo is a goldfish|Nemo ist ein Goldfisch|Nemo är en guldfisk
+Movies|L|Batman can fly without any gadgets|Batman kann ohne Hilfsmittel fliegen|Batman kan flyga utan hjälpmedel
+Movies|T|The snow in The Wizard of Oz was asbestos|Der Schnee im „Zauberer von Oz“ war aus Asbest|Snön i ”Trollkarlen från Oz” var asbest
+Movies|T|The sound of the velociraptors in Jurassic Park partly comes from mating tortoises|Für die Raptoren in „Jurassic Park“ nahm man Schildkröten bei der Paarung auf|Raptorernas läten i ”Jurassic Park” kommer delvis från sköldpaddor som parar sig
+Movies|T|Three films share the record of 11 Oscars|Drei Filme teilen sich den Rekord von 11 Oscars|Tre filmer delar rekordet på 11 Oscar
+Movies|T|Donald Duck wears no trousers|Donald Duck trägt keine Hose|Kalle Anka har inga byxor
+Movies|T|Toy Story was the first feature film made entirely on computers|„Toy Story“ war der erste Kinofilm komplett aus dem Computer|”Toy Story” var den första långfilmen helt gjord i dator
+Movies|T|In Psycho, the blood was chocolate syrup|Das Blut in „Psycho“ war Schokoladensirup|Blodet i ”Psycho” var chokladsås
+Movies|T|The Lion King has a lot in common with Hamlet|„Der König der Löwen“ hat viel mit „Hamlet“ gemeinsam|”Lejonkungen” har mycket gemensamt med ”Hamlet”
+Movies|T|Daniel Radcliffe went through more than 100 pairs of glasses as Harry Potter|Daniel Radcliffe verbrauchte als Harry Potter mehr als 100 Brillen|Daniel Radcliffe gjorde av med över 100 par glasögon som Harry Potter
+Movies|T|M&M's said no to being in the film E.T.|M&M's lehnten es ab, im Film „E.T.“ vorzukommen|M&M's tackade nej till att vara med i ”E.T.”
+Movies|T|The Lumière brothers' first film was under a minute long|Der erste Film der Brüder Lumière war kürzer als eine Minute|Bröderna Lumières första film var kortare än en minut
+Music|L|Beethoven was blind when he wrote his Ninth|Beethoven war blind, als er seine Neunte schrieb|Beethoven var blind när han skrev sin nia
+Music|L|ABBA come from Norway|ABBA kommen aus Norwegen|ABBA kommer från Norge
+Music|L|A normal piano has 60 keys|Ein normales Klavier hat 60 Tasten|Ett vanligt piano har 60 tangenter
+Music|L|The Beatles came from London|Die Beatles kamen aus London|The Beatles kom från London
+Music|L|Freddie Mercury was the drummer of Queen|Freddie Mercury war der Schlagzeuger von Queen|Freddie Mercury var trummis i Queen
+Music|L|Mozart wrote "Für Elise"|„Für Elise“ ist von Mozart|”Für Elise” är av Mozart
+Music|L|A violin has six strings|Die Violine hat sechs Saiten|En fiol har sex strängar
+Music|L|Elvis Presley was British|Elvis Presley war Brite|Elvis Presley var britt
+Music|T|Mozart wrote music when he was five years old|Mozart komponierte schon mit fünf Jahren|Mozart skrev musik redan när han var fem
+Music|T|The saxophone is named after a man called Sax|Das Saxofon ist nach einem Mann namens Sax benannt|Saxofonen är uppkallad efter en man som hette Sax
+Music|T|Finland has the most metal bands per person|Finnland hat pro Kopf die meisten Metal-Bands|Finland har flest metalband per invånare
+Music|T|A company earned money from "Happy Birthday" until a few years ago|An „Happy Birthday“ verdiente eine Firma bis vor wenigen Jahren Geld|”Happy Birthday” gav pengar till ett företag tills för några år sedan
+Music|T|The shortest song in the world lasts about one second|Das kürzeste Lied der Welt dauert etwa eine Sekunde|Världens kortaste låt är ungefär en sekund lång
+Music|T|"All I Want for Christmas Is You" was written in the summer|„All I Want for Christmas Is You“ entstand im Sommer|”All I Want for Christmas Is You” skrevs på sommaren
+Music|T|Sweden is one of the biggest exporters of pop music|Schweden ist einer der größten Exporteure von Popmusik|Sverige är en av världens största exportörer av popmusik
+Music|T|A concert by John Cage in Halberstadt will last 639 years|In Halberstadt läuft ein Orgelkonzert, das 639 Jahre dauert|I Halberstadt pågår en orgelkonsert som varar i 639 år
+Music|T|The words of "Yesterday" began as a song about scrambled eggs|Der Text von „Yesterday“ begann als Lied über Rührei|Texten till ”Yesterday” började som en låt om äggröra
+Music|T|The Beatles used a real alarm clock in one of their songs|In einem Lied der Beatles klingelt ein echter Wecker|I en låt av The Beatles ringer en riktig väckarklocka
+Technology|L|The internet was invented by Google|Google hat das Internet erfunden|Google uppfann internet
+Technology|L|The first iPhone had real number keys|Das erste iPhone hatte echte Tasten für Zahlen|Den första Iphonen hade riktiga sifferknappar
+Technology|L|Bluetooth is named after a blue whale|Bluetooth ist nach einem Blauwal benannt|Bluetooth är uppkallat efter en blåval
+Technology|L|The first mobile phones weighed less than 50 grams|Die ersten Handys wogen weniger als 50 Gramm|De första mobilerna vägde mindre än 50 gram
+Technology|L|YouTube started as a music shop|YouTube begann als Musikgeschäft|Youtube började som en musikaffär
+Technology|L|Apple was founded by Bill Gates|Apple wurde von Bill Gates gegründet|Apple grundades av Bill Gates
+Technology|L|The computer ENIAC fitted in a trouser pocket|Der Computer ENIAC passte in eine Hosentasche|Datorn ENIAC fick plats i en byxficka
+Technology|T|The first webcam watched a coffee machine|Die erste Webcam filmte eine Kaffeemaschine|Den första webbkameran filmade en kaffebryggare
+Technology|T|Bluetooth is named after a Viking king|Bluetooth ist nach einem Wikingerkönig benannt|Bluetooth är uppkallat efter en vikingakung
+Technology|T|The first computer mouse was made of wood|Die erste Computermaus war aus Holz|Den första datormusen var av trä
+Technology|T|Nokia once made rubber boots|Nokia stellte früher Gummistiefel her|Nokia tillverkade förr gummistövlar
+Technology|T|The name Google comes from a very large number|Der Name Google kommt von einer riesigen Zahl|Namnet Google kommer från ett enormt stort tal
+Technology|T|Nintendo started with playing cards|Nintendo begann mit Spielkarten|Nintendo började med spelkort
+Technology|T|The first YouTube video was filmed at a zoo|Das erste YouTube-Video wurde im Zoo gedreht|Den första videon på Youtube filmades på ett zoo
+Technology|T|The computer of Apollo 11 was weaker than a mobile phone of today|Der Bordcomputer von Apollo 11 war schwächer als ein heutiges Handy|Datorn i Apollo 11 var svagare än en mobil i dag
+Technology|T|Samsung once sold noodles and dried fish|Samsung verkaufte früher Nudeln und Trockenfisch|Samsung sålde en gång nudlar och torkad fisk
+Technology|T|The order of the keys on a keyboard comes from old typewriters|Die Anordnung der Tasten stammt von alten Schreibmaschinen|Tangenternas ordning kommer från gamla skrivmaskiner
+Language|L|People in Austria mostly speak Dutch|In Österreich spricht man hauptsächlich Niederländisch|I Österrike talar man mest nederländska
+Language|L|"Ciao" is a Swedish word|„Ciao“ ist ein schwedisches Wort|”Ciao” är ett svenskt ord
+Language|L|Chinese has an alphabet of 26 letters|Chinesisch hat ein Alphabet mit 26 Buchstaben|Kinesiska har ett alfabet med 26 bokstäver
+Language|L|People in Argentina speak Portuguese|In Argentinien spricht man Portugiesisch|I Argentina talar man portugisiska
+Language|L|Hungarian is a close relative of German|Ungarisch ist eng mit Deutsch verwandt|Ungerska är nära släkt med tyska
+Language|L|Arabic is written from left to right|Arabisch schreibt man von links nach rechts|Arabiska skrivs från vänster till höger
+Language|T|Papua New Guinea has over 800 languages|In Papua-Neuguinea gibt es über 800 Sprachen|I Papua Nya Guinea finns över 800 språk
+Language|T|"Kindergarten" is also an English word|„Kindergarten“ ist auch ein englisches Wort|”Kindergarten” är också ett engelskt ord
+Language|T|"Ombudsman" and "smorgasbord" are Swedish words used in English|Die Wörter „Ombudsmann“ und „Smörgåsbord“ kommen aus dem Schwedischen|”Ombudsman” och ”smörgåsbord” används även på engelska
+Language|T|On an island of the Canaries people whistle a language|Auf La Gomera gibt es eine gepfiffene Sprache|På La Gomera finns ett språk som man visslar
+Language|T|The word "robot" comes from Czech|Das Wort „Roboter“ kommt aus dem Tschechischen|Ordet ”robot” kommer från tjeckiskan
+Language|T|Finnish and Hungarian are related|Finnisch und Ungarisch sind miteinander verwandt|Finska och ungerska är släkt med varandra
+Language|T|Hawaiian has only 13 letters|Hawaiianisch hat nur 13 Buchstaben|Hawaiiska har bara 13 bokstäver
+Language|T|In Swedish, the @ sign is called an "elephant trunk a"|Das @-Zeichen heißt auf Schwedisch „Elefantenrüssel-a“|Tecknet @ kallas ”snabel-a” på svenska
+Animals|L|Whales breathe under water|Wale atmen unter Wasser|Valar andas under vatten
+Animals|L|A spider has six legs|Eine Spinne hat sechs Beine|En spindel har sex ben
+Animals|L|The cheetah is the slowest of the big cats|Der Gepard ist die langsamste Großkatze|Geparden är det långsammaste kattdjuret
+Animals|L|A horse is not grown up until it is 30 years old|Ein Pferd ist erst mit 30 Jahren erwachsen|En häst är vuxen först vid 30 års ålder
+Animals|L|Bees make honey from leaves|Bienen machen Honig aus Blättern|Bin gör honung av löv
+Animals|L|The dodo still lives in New Zealand|Der Dodo lebt noch in Neuseeland|Dronten lever fortfarande i Nya Zeeland
+Animals|L|Squirrels find every nut they bury|Eichhörnchen finden jede vergrabene Nuss wieder|Ekorrar hittar alla nötter de gömmer
+Geography|L|Vienna lies on the Rhine|Wien liegt am Rhein|Wien ligger vid Rhen
+Geography|L|Madagascar belongs to South America|Madagaskar gehört zu Südamerika|Madagaskar hör till Sydamerika
+Geography|L|Belgium is bigger than Spain|Belgien ist größer als Spanien|Belgien är större än Spanien
+Geography|L|Stockholm is further south than Copenhagen|Stockholm liegt südlicher als Kopenhagen|Stockholm ligger längre söderut än Köpenhamn
+History|L|The Second World War ended in 1955|Der Zweite Weltkrieg endete 1955|Andra världskriget slutade 1955
+History|L|Mozart and Elvis lived at the same time|Mozart und Elvis lebten zur gleichen Zeit|Mozart och Elvis levde samtidigt
+History|L|Dinosaurs and humans lived at the same time|Dinosaurier und Menschen lebten zur gleichen Zeit|Dinosaurier och människor levde samtidigt
+History|L|The first Moon landing was in 1949|Die erste Mondlandung war 1949|Den första månlandningen var 1949
+The body|L|The skeleton is fully renewed every week|Das Skelett erneuert sich jede Woche|Skelettet förnyas varje vecka
+The body|L|A grown-up has 52 teeth|Ein Erwachsener hat 52 Zähne|En vuxen har 52 tänder
+The body|L|The appendix sits in the throat|Der Blinddarm sitzt im Hals|Blindtarmen sitter i halsen
+Food|L|Feta comes from Norway|Feta kommt aus Norwegen|Fetaost kommer från Norge
+Food|L|Tofu is made from potatoes|Tofu wird aus Kartoffeln gemacht|Tofu görs av potatis
+Food|L|Tiramisu is made with beer|Tiramisu wird mit Bier gemacht|Tiramisu görs med öl
+Space|L|Saturn is closer to the Sun than Mercury|Der Saturn ist näher an der Sonne als der Merkur|Saturnus är närmare solen än Merkurius
+Space|L|The Moon is as big as the Earth|Der Mond ist so groß wie die Erde|Månen är lika stor som jorden
+Science|L|Iron is lighter than water|Eisen ist leichter als Wasser|Järn är lättare än vatten
+Science|L|Water consists of three different gases|Wasser besteht aus drei verschiedenen Gasen|Vatten består av tre olika gaser
+Sports|L|A tennis match can end in a draw|Ein Tennismatch kann unentschieden enden|En tennismatch kan sluta oavgjort
+Sports|L|An ice hockey match lasts 90 minutes|Ein Eishockeyspiel dauert 90 Minuten Spielzeit|En ishockeymatch har 90 minuters speltid
+Movies|L|Frozen takes place in the desert|„Die Eiskönigin“ spielt in der Wüste|”Frost” utspelar sig i öknen
+Movies|L|Spider-Man was bitten by a snake|Spider-Man wurde von einer Schlange gebissen|Spider-Man blev biten av en orm
+Music|L|Michael Jackson was a member of the Beatles|Michael Jackson war Mitglied der Beatles|Michael Jackson var med i The Beatles
+Music|L|"Bohemian Rhapsody" is by the Rolling Stones|„Bohemian Rhapsody“ ist von den Rolling Stones|”Bohemian Rhapsody” är av The Rolling Stones
+Technology|L|Spotify was invented in Australia|Spotify wurde in Australien erfunden|Spotify uppfanns i Australien
+Technology|L|A byte has 100 bits|Ein Byte hat 100 Bits|En byte har 100 bitar
+Language|L|"Tack" means "goodbye" in Swedish|„Tack“ heißt auf Schwedisch „Tschüss“|”Tack” betyder ”hej då” på svenska
+Language|L|Portuguese is the official language of Cuba|In Kuba ist Portugiesisch die Amtssprache|I Kuba är portugisiska officiellt språk

@@ -291,6 +291,8 @@ function Live({ s, act }) {
         ${ph === 'ended' && html`<h3>🏆 Final ceremony</h3><${Ceremony} s=${s} act=${act} />`}
       </div>
     </div>`}
+    ${['ready', 'playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${BadQuestion} s=${s} act=${act} />`}
+    ${!s.practice && ['intro', 'ready', 'playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${MoreRounds} s=${s} act=${act} />`}
     ${ph === 'ended' && s.final?.fav && html`<div class="card"><h3>❤️ <span>Best game of the evening</span></h3><p class="small muted">Everybody votes on the phone.</p><p>${s.final.fav.voted}/${s.players.filter(p => !p.bot).length} <span>votes</span></p>
       ${s.final.fav.result.map(x => html`<div class="row" key=${x.key}><span>${x.icon}</span><span class="grow">${x.name}</span><b>❤️ ${x.votes}</b></div>`)}</div>`}
     ${ph === 'ended' && html`<${SouvenirCard} s=${s} />`}
@@ -302,7 +304,6 @@ function Live({ s, act }) {
     ${ph === 'ready' && r && r.kind !== 'manual' && html`<${RoundSetup} s=${s} act=${act} />`}
     ${r && r.kind === 'manual' && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${ManualPanel} s=${s} act=${act} />`}
     ${r && r.kind !== 'manual' && !(r.hilo && ph !== 'revealed') && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${Answers} s=${s} act=${act} />`}
-    ${['closed', 'revealed'].includes(ph) && html`<${BadQuestion} s=${s} act=${act} />`}
     ${['lobby', 'ready', 'revealed', 'closed', 'intro'].includes(ph) && html`<details class="card"><summary>Pick a single round by hand</summary><${Picker} s=${s} act=${act} /></details>`}
     <${ActionBar} s=${s} act=${act} sort=${sort} openAsk=${() => { setAsk(true); setTimeout(() => document.querySelector('.music-ask')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }} />
   </div>`;
@@ -446,13 +447,21 @@ function History({ s, act }) {
         <label class="inl small mt"><input type="checkbox" checked=${h.counts} onChange=${e => act('history.count', { id: h.id, on: e.target.checked })} /> <span>Counts for the all-time table</span></label>
         <button class="block sm bad mt" onClick=${() => confirm(tt('Delete this evening for good?') + '\n' + h.name) && act('history.delete', { id: h.id }, 'Removed')}>🗑 <span>Delete this evening</span></button></div>`}</div>`)}</div></div>`;
 }
-// "Never ask this again", with the offer to take the points of that round away too.
+// "Never play this again": always there, before, during and after a round. The question goes into the box for bad questions (Library).
 function BadQuestion({ s, act }) {
-  const r = s.round; if (!r || r.practice || ['manual'].includes(r.kind)) return null;
-  const bad = !!r.bad, there = s.rounds.some(x => x.no === r.no);
-  return html`<div class="card"><p class="small mb0">${bad ? html`🚩 <b>This question never comes back.</b>` : html`<span class="muted">Something wrong with this question?</span>`}</p>
-    <button class=${'block sm mt ' + (bad ? 'ghost' : 'sec')} onClick=${() => act('item.flag', { off: bad }, bad ? 'It can come again' : 'This question never comes back')}>${bad ? html`<span>Undo</span>` : html`🚩 <span>Bad question</span>`}</button>
-    ${bad && s.phase === 'revealed' && there && html`<button class="block sm ghost mt" onClick=${() => confirm(tt('Remove this round and all its points?')) && act('round.remove', { no: r.no }, 'Round removed')}>🗑 <span>Take this round's points away too</span></button>`}</div>`;
+  const r = s.round, ev = s.evening && !s.evening.done; if (!r || r.kind === 'manual' || (r.practice && !ev)) return null;
+  const bad = !!r.bad, open = s.phase !== 'revealed', there = s.rounds.some(x => x.no === r.no);
+  if (!bad) return html`<button class="block ghost badq" onClick=${() => act('item.flag', s.phase === 'ready' ? { swap: true } : {}, 'It is in the box for bad questions now')}>🚩 <span>Bad one? Never play it again</span></button>`;
+  return html`<div class="card" style="border:1px solid var(--warn)"><p class="mb0">🚩 <b>This one never comes back.</b></p><p class="small muted">It is in the box for bad questions (Library).</p>
+    ${open && html`<button class="block mt" onClick=${() => act('round.swap', {}, 'Round cancelled, no points')}>⏭ <span>Stop this round and play a different one</span></button>`}
+    ${!open && there && html`<button class="block sm sec mt" onClick=${() => confirm(tt('Remove this round and all its points?')) && act('round.remove', { no: r.no }, 'Round removed')}>🗑 <span>Take this round's points away too</span></button>`}
+    <button class="block sm ghost mt" onClick=${() => act('item.flag', { off: true }, 'It can come again')}>↩ <span>Undo</span></button></div>`;
+}
+// "One more!": the running game gets longer.
+function MoreRounds({ s, act }) {
+  const c = s.evening && !s.evening.done ? s.evening.current : null; if (!c || c.spare === undefined || s.phase === 'ended') return null;
+  return html`<div class="card more"><b>➕ <span>More rounds of this game?</span></b><p class="small muted">${c.icon} ${c.name}: ${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · ${c.spare} <span>unplayed left</span></p>
+    ${c.spare > 0 ? html`<div class="grid3">${[1, 3, 5].filter(n => n === 1 || c.spare >= n).map(n => html`<button key=${n} class="sec" onClick=${() => act('evening.addRounds', { n }, 'Rounds added')}>+${n}</button>`)}</div>` : html`<p class="small">No unplayed questions left in this game.</p>`}</div>`;
 }
 
 function Game({ s, act, toast }) {

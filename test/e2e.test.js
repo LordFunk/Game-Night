@@ -13,7 +13,7 @@ const base = `http://127.0.0.1:${PORT}`;
 const post = async (url, body, headers = {}) => { const r = await fetch(base + url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) }); return { status: r.status, body: await r.json() }; };
 
 async function startServer() {
-  proc = spawn(process.execPath, ['server.js'], { env: { ...process.env, PORT, DATA_DIR: DATA }, cwd: path.join(__dirname, '..') });
+  proc = spawn(process.execPath, ['server.js'], { env: { ...process.env, NO_PICTURES: "1", PORT, DATA_DIR: DATA }, cwd: path.join(__dirname, '..') });
   for (let i = 0; i < 50; i++) { try { await fetch(base + '/api/info'); return; } catch { await sleep(100); } }
   throw new Error('server did not start');
 }
@@ -208,7 +208,7 @@ test('live game: host enters results, ledger + visibility + team awards; bulk im
   await host.settle();
   const mc = host.state.library.items.find(i => i.title.startsWith('Which is a fruit'));
   assert.equal(mc.kind, 'choice'); assert.equal(mc.options[mc.correctIndex], 'Apple');
-  assert.equal(host.state.library.items.find(i => i.title.startsWith('Moon')).kind, 'guess');
+  assert.equal(host.state.library.items.find(i => i.title.startsWith('Moon distance')).kind, 'guess');
   await host.rpc('item.save', { item: { kind: 'manual', title: 'Darts weak hand', prompt: 'Throw with your weak hand!' } }); await host.settle();
   const item = host.state.library.items.find(i => i.kind === 'manual');
   await host.rpc('round.load', { itemId: item.id }); await host.rpc('round.update', { countdownSec: 0 }); await host.rpc('round.start'); await host.settle();

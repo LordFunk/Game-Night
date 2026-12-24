@@ -91,17 +91,18 @@ function Trivia({ s, act }) {
     <button class="block mt" disabled=${busy} onClick=${go}>${busy ? 'Downloading…' : '⬇ Download trivia questions (500 takes about a minute)'}</button>${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
-function Pictures() {
-  const [cats, setCats] = useState({ places: true, landmarks: true, animals: true, things: true }), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
+function Pictures({ s }) {
+  const [cats, setCats] = useState({ places: true, landmarks: true, animals: true, things: true, food: true }), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
   const go = async () => {
     setBusy(true); setMsg('');
-    try { const r = await fetch('/api/host/pictures', { method: 'POST', headers: { 'content-type': 'application/json', 'x-host': '1' }, body: JSON.stringify({ categories: Object.keys(cats).filter(k => cats[k]) }) }); const d = await r.json(); setMsg(r.ok ? `✅ ${d.added} pictures added to the game "Blurry reveal"${d.skipped ? ' (' + d.skipped + ' had no usable photo)' : ''}` : '⚠ ' + d.error); }
+    try { const r = await fetch('/api/host/pictures', { method: 'POST', headers: { 'content-type': 'application/json', 'x-host': '1' }, body: JSON.stringify({ categories: Object.keys(cats).filter(k => cats[k]) }) }); const d = await r.json(); setMsg(r.ok ? `✅ ${d.added} pictures added to the game "Blurry reveal"${d.skipped ? ' (' + d.skipped + ' could not be loaded)' : ''}` : '⚠ ' + d.error); }
     catch (e) { setMsg('Could not download: ' + e.message); }
     setBusy(false);
   };
   return html`<details class="card mt"><summary>Pictures for the Blurry reveal game: download</summary>
-    <p class="small muted"><b>Needs internet.</b> Downloads the lead photo of about 180 Wikipedia articles (about 60 cities and places with the zoom-out reveal, the most famous landmarks, animals, and everyday things like cable cars and lighthouses). Each becomes a 4-choice question with a smooth reveal. Photos are free-licence Wikimedia pictures; the credit is stored in each question. Delete any you dislike in the list below. Takes about a minute.</p>
-    ${[['places', 'Cities and places from above (zoom out)'], ['landmarks', 'Famous landmarks'], ['animals', 'Animals'], ['things', 'Houses, vehicles & things']].map(([k, l]) => html`<label class="inl"><input type="checkbox" checked=${cats[k]} onChange=${e => setCats({ ...cats, [k]: e.target.checked })} /> ${l}</label>`)}
+    <p class="mt"><b>${s.items.filter(i => i.id.startsWith('pic-')).length}</b> pictures are ready.${s.info?.pictures?.busy ? html` <span>Downloading more: ${s.info.pictures.done} / ${s.info.pictures.total || '…'}</span>` : ''}</p>
+    <p class="small muted">You do not have to do anything: as soon as the laptop has internet, the game fetches about 350 photos from Wikipedia by itself (cities, landmarks, animals, things and food). That takes a few minutes, once. Photos are free-licence Wikimedia pictures; the credit is stored in each question. If you delete one in the list below it stays deleted, unless you press this button.</p>
+    ${[['places', 'Cities and places from above (zoom out)'], ['landmarks', 'Famous landmarks'], ['animals', 'Animals'], ['things', 'Houses, vehicles & things'], ['food', 'Food']].map(([k, l]) => html`<label class="inl"><input type="checkbox" checked=${cats[k]} onChange=${e => setCats({ ...cats, [k]: e.target.checked })} /> ${l}</label>`)}
     <button class="block mt" disabled=${busy} onClick=${go}>${busy ? 'Downloading… (about a minute)' : '⬇ Download pictures'}</button>${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
@@ -134,18 +135,25 @@ function Spotify({ s }) {
     ${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
+// The box for bad questions: nothing in it is ever played.
+function BadBox({ s, act, setEdit }) {
+  const L = s.badBox || [], [n, setN] = useState(30);
+  return html`<details class="card mt"><summary>🚩 <b>Box for bad questions</b> <span class="muted small">(${L.length})</span></summary><p class="small muted">Nothing in this box is ever played again, also after an update. Put something in with the 🚩 button during the game or in the list of questions.</p>
+    ${L.length === 0 && html`<p class="muted">The box is empty.</p>`}
+    <div class="list">${L.slice(0, n).map(i => html`<div key=${i.id}><b>${i.title}</b><div class="small muted">${i.category}</div>${i.about && html`<div class="small">${i.about}</div>`}<div class="row gap mt" style="justify-content:flex-end">${setEdit && s.library.items.some(x => x.id === i.id) && html`<button class="xs sec" onClick=${() => setEdit(s.library.items.find(x => x.id === i.id))}>Edit</button>`}<button class="xs ghost" onClick=${() => act('item.flag', { itemId: i.id, off: true }, 'It can come again')}>↩ <span>Let it back in</span></button></div></div>`)}</div>
+    ${L.length > n && html`<button class="block sm sec mt" onClick=${() => setN(n + 100)}>Show more</button>`}</details>`;
+}
 function Items({ s, act }) {
   const [edit, setEdit] = useState(null); const [q, setQ] = useState('');
-  if (s.libraryLocked) return html`<div class="card"><h3>🙈 Questions are hidden</h3><p>The game master plays along: while the programme runs, the host screen does not show questions or answers. Leave the programme (Live tab) or finish the evening to see and edit them again. Media, scoring and the other Library tabs still work.</p></div>`;
+  if (s.libraryLocked) return html`<div><div class="card"><h3>🙈 Questions are hidden</h3><p>The game master plays along: while the programme runs, the host screen does not show questions or answers. Leave the programme (Live tab) or finish the evening to see and edit them again. Media, scoring and the other Library tabs still work.</p></div><${BadBox} s=${s} act=${act} /></div>`;
   if (edit) return html`<${ItemEditor} s=${s} act=${act} item=${edit === 'new' ? null : edit} onDone=${() => setEdit(null)} />`;
   const items = s.library.items.filter(i => !q || (i.title + i.category + i.tags.join(' ')).toLowerCase().includes(q.toLowerCase()));
   return html`<div><button class="block" onClick=${() => setEdit('new')}>+ New question</button>
-    <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} /><${Pictures} /><${Spotify} s=${s} />
-    ${Object.keys(s.library.flagged || {}).length > 0 && html`<details class="card mt"><summary>🚩 <b>Bad questions</b> <span class="muted small">(${Object.keys(s.library.flagged).length})</span></summary><p class="small muted">These questions never come up. Correct them with "Edit" or let them back in.</p>
-      <div class="list">${Object.keys(s.library.flagged).map(id => { const i = s.library.items.find(x => x.id === id); return html`<div key=${id}><b>${i?.title || id}</b><div class="small muted">${i?.category || ''}</div><div class="row gap mt" style="justify-content:flex-end">${i && html`<button class="xs sec" onClick=${() => setEdit(i)}>Edit</button>`}<button class="xs ghost" onClick=${() => act('item.flag', { itemId: id, off: true }, 'It can come again')}>↩ <span>Let it back in</span></button></div></div>`; })}</div></details>`}
+    <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} /><${Pictures} s=${s} /><${Spotify} s=${s} />
+    <${BadBox} s=${s} act=${act} setEdit=${setEdit} />
     <input class="mt" placeholder="Search…" value=${q} onInput=${e => setQ(e.target.value)} />
     <div class="card mt">${items.length > 80 && html`<p class="small muted">Showing 80 of ${items.length} questions. Search to find the others.</p>`}<div class="list">${items.slice(0, 80).map(i => html`<div key=${i.id}><div class="row"><div class="grow"><b>${i.title}</b><div class="small muted">${KIND[i.kind]}${i.category ? ' · ' + i.category : ''}${i.mediaId || i.art || i.sound || i.doodle ? ' · has media' : ''}</div></div></div>
-      <div class="row gap mt" style="justify-content:flex-end"><button class="xs" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => act('round.load', { itemId: i.id }, 'Loaded on the Live tab')}>Load</button><button class="xs sec" onClick=${() => setEdit(i)}>Edit</button><button class="xs sec" onClick=${() => act('item.duplicate', { id: i.id })}>Copy</button><button class="xs ghost" onClick=${() => confirm(`Delete "${i.title}"?`) && act('item.delete', { id: i.id })}>Delete</button></div></div>`)}
+      <div class="row gap mt" style="justify-content:flex-end"><button class="xs" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => act('round.load', { itemId: i.id }, 'Loaded on the Live tab')}>Load</button><button class="xs sec" onClick=${() => setEdit(i)}>Edit</button><button class="xs sec" onClick=${() => act('item.duplicate', { id: i.id })}>Copy</button>${i.kind !== 'manual' && html`<button class=${'xs ' + (s.library.flagged?.[i.id] ? 'warn' : 'sec')} aria-label="Never play it again" onClick=${() => act('item.flag', { itemId: i.id, off: !!s.library.flagged?.[i.id] }, s.library.flagged?.[i.id] ? 'It can come again' : 'It is in the box for bad questions now')}>🚩</button>`}<button class="xs ghost" onClick=${() => confirm(`Delete "${i.title}"?`) && act('item.delete', { id: i.id })}>Delete</button></div></div>`)}
       ${items.length === 0 && html`<p class="muted">No questions yet.</p>`}</div></div>
     <details class="card mt"><summary>Credits</summary><p class="small muted"><b>Guess the doodle:</b> The Quick, Draw! Dataset, made available by Google under CC BY 4.0 (creativecommons.org/licenses/by/4.0). A selection, shown centred and with rounded lines.<br/><b>Guess the sound:</b> public domain recordings from freesound.org, collected in ESC-50 by Karol J. Piczak.<br/><b>General knowledge:</b> open-quiz-bank by Tamino Martinius (public domain); downloads from Open Trivia DB (CC BY-SA 4.0).<br/><b>Pin it on the map, Guess the country:</b> maps from Natural Earth (public domain). Neighbours: mledoze/countries (ODbL).<br/><b>What is it called?:</b> paintings from The Metropolitan Museum of Art, New York (Open Access, CC0).<br/><b>Higher or lower:</b> country numbers from the World Bank, World Development Indicators (CC BY 4.0), rounded.<br/><b>Flags:</b> flag-icons by Panayiotis Lipiridis (MIT licence).</p></details></div>`;
 }
