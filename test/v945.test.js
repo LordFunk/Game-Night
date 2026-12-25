@@ -40,10 +40,10 @@ test('test players: at most 3 seconds after the last real answer', async () => {
     await wait(3100); assert.equal(new Set(r.answers.map(a => a.playerId)).size, 5, g); e.clearBots();
   }
 });
-test('higher or lower: every topic is a full question in three languages and says if the size of the country matters', () => {
+test('higher or lower: every topic is a full question in three languages and big numbers of a whole country say so', () => {
   const { Q } = require('../lib/hilo-topics'), all = require('../lib/hilo.json');
   for (const s of all) { const q = Q[s.id]; assert.ok(q, s.id); assert.ok(['T', 'S', 'M'].includes(q[0]) && q.length === 4 && q.slice(1).every(x => x.length > 8), s.id); }
-  assert.match(Q.ag_lnd_frst_zs[1], /PERCENTAGE/); const e = mk([]); e.loadItem(e.lib.items.find(i => i.kind === 'hilo' && /frst_zs/.test(JSON.stringify(i))).id); e.startRound(); const v = viewFor(e, 'player', { playerId: P(e, 'Anna') }, {}).round.hilo; assert.equal(v.note.sort, 'S'); assert.match(v.note.text, /does NOT matter/);
+  assert.match(Q.ag_lnd_frst_zs[1], /PERCENTAGE/); const e = mk([]); e.loadItem(e.lib.items.find(i => i.kind === 'hilo' && /frst_zs/.test(JSON.stringify(i))).id); e.startRound(); const v = viewFor(e, 'player', { playerId: P(e, 'Anna') }, {}).round.hilo; assert.ok(!v.note.text, 'no note about the size');
 });
 test('older libraries get the new rules once', () => {
   const e = mk([]), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); pl.rules = 'old'; delete e.lib.contentV11; e.syncSeed(); assert.match(pl.rules, /right place/); assert.ok(e.lib.contentV11);

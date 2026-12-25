@@ -61,14 +61,14 @@ export function FillPad({ r, text, setText, submit, mine, lock, paused, el }) {
 // ---------- Higher or lower: the result ----------
 export function HiloResultTV({ s }) {
   const r = s.round, h = r.hilo, byId = Object.fromEntries(s.players.map(p => [p.id, p])), rows = [...r.results].sort((a, b) => (b.alive ? 1 : 0) - (a.alive ? 1 : 0) || (b.points || 0) - (a.points || 0)), last = rows.filter(a => a.alive), many = rows.length > 8;
-  return html`<div class="tv-main"><${RoundTable} s=${s} /><div class="tv-sub">${h.icon} ${h.q}</div><div class="tv-title small">${last.length === 1 ? 'Last one standing!' : last.length ? 'They made it to the end!' : 'Everybody is out!'}</div>
+  return html`<div class="tv-main"><${RoundTable} s=${s} /><div class="tv-sub">${h.icon} ${h.q}</div><div class="tv-title small">${last.length === 1 ? 'The most right answers!' : last.length ? 'All of them have the most right answers!' : 'Nobody got one right!'}</div>
     ${last.length > 0 && html`<div class="aw-who hl-win">${last.slice(0, 6).map(a => html`<div class="spot" key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${last.length > 3 ? 90 : 130} ring="var(--gold)" /><div class="spot-name" style="font-size:clamp(18px,2.8vw,52px)">${byId[a.playerId]?.name}</div></div>`)}</div>`}
-    <div class=${'tv-rows c' + (rows.length > 14 ? 3 : many ? 2 : 1)}>${rows.map((a, i) => html`<div class=${'trow pts' + (a.alive ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.alive ? ' 👑' : ''}</span><span class="tx">${a.text} ✓</span></div>`)}</div></div>`;
+    <div class=${'tv-rows c' + (rows.length > 14 ? 3 : many ? 2 : 1)}>${rows.map((a, i) => html`<div class=${'trow pts' + (a.alive ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.alive ? ' 👑' : ''}</span><span class="tx">${a.text} / ${h.n}</span></div>`)}</div></div>`;
 }
 export function HiloResult({ s }) {
-  const r = s.round, h = r.hilo, m = (r.results || []).find(x => x.playerId === s.me.id), out = h.outAt[s.me.id];
+  const r = s.round, h = r.hilo, m = (r.results || []).find(x => x.playerId === s.me.id);
   useEffect(() => { vibrate(m?.alive ? [50, 50, 50, 50, 120] : m ? 80 : 0); }, [r.id]);
-  return html`<div class="card center"><div class=${'result pop ' + (!m ? 'neutral' : m.alive ? 'good' : m.points > 0 ? 'neutral' : 'bad')}>${!m ? 'You were not in this round' : m.alive ? 'Still standing! 👑' : html`<span>You were out in question</span> ${out}`}</div>
-    ${m?.alive && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt">${m.points ? '+' : ''}${fmtPts(m.points || 0)} <span>points</span></p><p class="muted">${m.text} <span>right in a row</span></p>`}</div>`;
+  return html`<div class="card center"><div class=${'result pop ' + (!m ? 'neutral' : m.alive ? 'good' : m.points > 0 ? 'neutral' : 'bad')}>${!m ? 'You were not in this round' : m.alive ? 'The most right answers! 👑' : html`${m.text} <span>of</span> ${h.n} <span>right</span>`}</div>
+    ${m?.alive && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt">${m.points ? '+' : ''}${fmtPts(m.points || 0)} <span>points</span></p>${m.alive && html`<p class="muted">${m.text} <span>of</span> ${h.n} <span>right</span></p>`}`}</div>`;
 }
-export const HiloHost = ({ h }) => html`<p><b>${hiloName(h.a)}</b> → <b>${hiloName(h.b)}</b> <span class="muted">· ${h.i + 1}/${h.n} · ${h.alive.length} <span>still in</span></span></p>`;
+export const HiloHost = ({ h }) => html`<p><b>${hiloName(h.a)}</b> → <b>${hiloName(h.b)}</b> <span class="muted">· ${h.i + 1}/${h.n}</span></p>`;

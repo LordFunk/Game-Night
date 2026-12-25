@@ -1,10 +1,10 @@
 // All sound effects. They come from the TV (or from the host's device when no TV is connected). Volume and mute are set by the host.
 // The buzzers are real recordings in /sounds/buzzers (sources: docs/SOUND-CREDITS.md).
-let ctx = null, master = null, volume = 0.7, muted = false, tapped = false;
+let ctx = null, master = null, voice = null, volume = 0.7, muted = false, tapped = false;
 function ac() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = muted ? 0 : volume;
-    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 12; master.connect(lim); lim.connect(ctx.destination);
+    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 12; master.connect(lim); lim.connect(ctx.destination); voice = ctx.createGain(); voice.gain.value = volume; voice.connect(lim);   // the narrator has its own switch
   }
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   return ctx;
@@ -13,7 +13,7 @@ addEventListener('pointerdown', () => { tapped = true; try { ac(); } catch {} },
 // The TV window of the Windows program may play sound at once; a browser needs one click first.
 export const soundUnlocked = () => tapped || ctx?.state === 'running';
 export function probeSound() { try { ac(); } catch {} }
-export function setSfx(vol, mute) { volume = Math.max(0, Math.min(1, (vol ?? 70) / 100)); muted = !!mute; if (master) master.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02); }
+export function setSfx(vol, mute) { volume = Math.max(0, Math.min(1, (vol ?? 70) / 100)); muted = !!mute; if (master) { master.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02); voice.gain.setTargetAtTime(volume, ctx.currentTime, 0.02); } }
 
 function tone(freq, at, dur, { type = 'sawtooth', vol = 0.12, attack = 0.02, to = 0, cut = 2600 } = {}) {
   const c = ac(), o = c.createOscillator(), g = c.createGain(), f = c.createBiquadFilter(), t = c.currentTime + at;
@@ -55,7 +55,7 @@ export async function narrate(id, { off = false, pace = '', wait = 0, force = fa
   const dir = '/voice/', load = [clip(dir + encodeURIComponent(id) + '.mp3'), pace ? clip(`${dir}_${pace}.mp3`) : null], t0 = performance.now(), parts = (await Promise.all(load));
   if (!parts[0]) return;   // a game of your own has no recording
   await new Promise(r => setTimeout(r, Math.max(0, wait - (performance.now() - t0))));
-  for (const b of parts.filter(Boolean)) { if (my !== turn) return; await new Promise(done => { const s = ac().createBufferSource(), g = ac().createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g); g.connect(master); s.onended = done; speech = s; s.start(); }); await new Promise(r => setTimeout(r, 350)); }
+  for (const b of parts.filter(Boolean)) { if (my !== turn) return; await new Promise(done => { const s = ac().createBufferSource(), g = ac().createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g); g.connect(voice); s.onended = done; speech = s; s.start(); }); await new Promise(r => setTimeout(r, 350)); }
 }
 // Real recordings for the party games (/sounds/party)
 const PF = new Map(), pfLoad = n => { if (!PF.has(n)) PF.set(n, fetch(`/sounds/party/${n}.mp3`).then(r => r.arrayBuffer()).then(a => ac().decodeAudioData(a)).catch(() => { PF.delete(n); return null; })); return PF.get(n); };
@@ -89,7 +89,7 @@ export const sounds = {
 // ---- the director: compares the last screen with the new one and plays what happened ----
 const musicRound = r => r && (r.spotify || ['audio', 'video'].includes(r.mediaType) || r.party?.game === 'chairs');
 export function makeDirector() {
-  let prev = null, tickKey = ''; const settle = new Map();
+  let prev = null, tickKey = '', rang = { id: '', who: new Set() }; const settle = new Map();
   return {
     state(s) {
       const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); preload(['trombone', ...s.players.map(x => x.buzzer)]); if (!p) return;
@@ -103,7 +103,7 @@ export function makeDirector() {
       if (s.phase === 'intro' && (p.phase !== 'intro' || p.evening?.gi !== s.evening?.gi)) this.tell(400);   // only the voice, no tune before it
       else if (p.phase === 'intro' && s.phase !== 'intro') narrate(null);
       if (s.phase === 'playing' && p.phase !== 'playing' && p.phase !== 'paused' && !musicRound(r)) sounds.start();
-      if (same && s.phase !== 'revealed' && r.kind !== 'manual') { const had = new Set(pr.answeredIds); for (const id of r.answeredIds) if (!had.has(id)) { const q = byId.get(id); if (musicRound(r) || r.hilo) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }
+      if (same && s.phase !== 'revealed' && r.kind !== 'manual') { const had = new Set(pr.answeredIds); if (rang.id !== r.id) rang = { id: r.id, who: new Set() }; for (const id of r.answeredIds) if (!had.has(id) && (r.hilo || !rang.who.has(id))) { rang.who.add(id); const q = byId.get(id); if (musicRound(r) || r.hilo) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }
       if (same && s.phase === 'closed' && ['playing', 'paused'].includes(p.phase) && r.kind !== 'manual' && !r.hilo && !r.party) sounds.timeUp();
       if (same && s.phase === 'closed' && r.quip && (r.quip.shown > (pr.quip?.shown || 0))) sounds.pop();
       if (s.gameResult?.shown && !(p.gameResult?.shown && p.gameResult.key === s.gameResult.key)) sounds.fanfare(1);

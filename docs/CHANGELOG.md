@@ -4,6 +4,17 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.50
+- **Rounds end right after the last answer** (about one second, not four). If somebody deletes or rewrites an answer at that moment, the round waits until the new one is sent. Only the clock can end a round earlier.
+- **Guess the country:** the phone no longer says if an answer is right or wrong. It can be changed until everybody has answered; the last one counts.
+- **Higher or lower:** always 15 questions, nobody is out any more, one point for every right answer. Countries come from the whole world, not from one continent. The note about the size of the country is gone. A round is longer now, so the game starts with 2 rounds instead of 4. New planets and moons.
+- **Phones that lose the connection** notice it within a few seconds, connect again by themselves and send the answer once more. Before, a phone could be stuck on an old question.
+- **Blurry reveal:** the pictures get clear step by step instead of only at the very end.
+- **Musical chairs:** outlines of the chairs from the start, in the same place and size as the chairs later, and they fill the screen of every phone.
+- **Host page:** a bar that is always on top, also when you scroll: look of the evening, sounds, voice of the narrator (its own switch), totals and notes. Two QR codes to choose from: players or game master. The all-time table is in *Scores*.
+- **Log:** the laptop writes down what happens. If something goes wrong: *Game → Something went wrong? → Download the log*.
+- The game no longer waits for a slow disk when it saves.
+
 ## v0.9.49
 - **Five more looks.** 🎨 Together with the 1920s and *Classic* there are now seven to choose from:
   - **Quiz show in a tux:** midnight blue, cream and gold, everybody behind a desk.

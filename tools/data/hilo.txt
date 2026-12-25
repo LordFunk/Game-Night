@@ -151,6 +151,15 @@
 ⚫|Mercury|Merkur|Merkurius|4879
 ❄️|Pluto|Pluto|Pluto|2377
 🌑|Jupiter's moon Ganymede|Jupiters Mond Ganymed|Jupiters måne Ganymedes|5268
+🔷|Uranus|Uranus|Uranus|50724
+🌘|Saturn's moon Titan|Saturns Mond Titan|Saturnus måne Titan|5150
+🌒|Jupiter's moon Io|Jupiters Mond Io|Jupiters måne Io|3643
+🌑|Jupiter's moon Europa|Jupiters Mond Europa|Jupiters måne Europa|3122
+🌖|Neptune's moon Triton|Neptuns Mond Triton|Neptunus måne Triton|2707
+🪨|The dwarf planet Ceres|Der Zwergplanet Ceres|Dvärgplaneten Ceres|940
+🌗|Pluto's moon Charon|Plutos Mond Charon|Plutos måne Charon|1212
+⭐|The star Sirius|Der Stern Sirius|Stjärnan Sirius|2381000
+🥔|Mars' moon Phobos|Der Marsmond Phobos|Marsmånen Phobos|22
 #SET river|🌊|Length: is it longer?|Länge: Ist er länger?|Längd: är den längre?|km|km|km
 🌊|The Nile|Der Nil|Nilen|6650
 🌊|The Danube|Die Donau|Donau|2850

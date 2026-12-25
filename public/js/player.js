@@ -173,10 +173,9 @@ function Round({ s }) {
     ${!flashHide && (r.kind === 'text' || r.kind === 'guess' || (r.kind === 'quip' && !r.draw && !r.cards)) && html`<form class="card" onSubmit=${submit}>
       ${r.canAnswer
         ? html`<input ref=${el} value=${text} onInput=${e => setText(e.target.value)} maxlength=${r.kind === 'quip' ? 120 : undefined} placeholder=${before ? 'Get ready…' : r.kind === 'guess' ? 'Your guess (a number)' : r.kind === 'quip' ? 'Your funniest answer' : 'Type your answer'} inputmode=${r.kind === 'guess' ? 'decimal' : 'text'} readonly=${paused} autocomplete="off" enterkeyhint="send" />
-          <button class="block mt" disabled=${lock || !text.trim()}>${mine.length > 0 && mine[0].status !== 'wrong' ? 'Change my answer' : 'Send answer'}</button>`
-        : mine.some(a => a.status === 'right') ? html`<div class="result good">Right! You got it ✓</div>` : mine.length > 0 ? html`<div class="result good">Answer received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}
-      ${r.canAnswer && mine.length > 0 && mine[0].status === 'wrong' && html`<div class="result bad mt" key=${mine[0].id}>Not right. Try again!</div>`}
-      ${r.canAnswer && mine.length > 0 && mine[0].status !== 'wrong' && html`<div class="result good mt">Answer received ✓</div><p class="small muted mt">You can still change it until time is up. Your latest answer counts.</p>`}
+          <button class="block mt" disabled=${lock || !text.trim()}>${mine.length > 0 ? 'Change my answer' : 'Send answer'}</button>`
+        : mine.length > 0 ? html`<div class="result good">Answer received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}
+      ${r.canAnswer && mine.length > 0 && html`<div class="result good mt">Answer received ✓</div><p class="small muted mt">You can still change it until time is up. Your latest answer counts.</p>`}
     </form>`}
     ${r.kind === 'manual' && html`<div class="card center"><div class="mid">🎲 Playing live!</div><p class="muted">Look up — no phone needed. The host will enter the scores.</p></div>`}
     ${r.kind === 'choice' && html`<div class=${'answers' + optClass(r) + (compact ? ' compact' : '')}>${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span><${Shape} i=${i} /></span><em>${o}</em></button>`)}</div>

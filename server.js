@@ -21,6 +21,7 @@ const PORT = Number(process.env.PORT || 3000);
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const store = new Store(DATA_DIR);
+const log = new (require('./lib/log').Log)(DATA_DIR);
 // There is no PIN: everybody in the home network may open the host page. Only pages from other addresses are kept out.
 const ownPage = req => { const o = req.headers.origin; if (!o) return true; try { return new URL(o).host === req.headers.host; } catch { return false; } };
 const sockets = new Set();
@@ -30,7 +31,8 @@ function scheduleBroadcast() {
   setTimeout(() => { pending = false; broadcast(); }, 25);
 }
 const engine = new Engine(store, scheduleBroadcast);
-store.onProblem = scheduleBroadcast;
+store.onProblem = () => { log.add(store.problem ? 'PROBLEM: the game cannot be saved' : 'saving works again'); scheduleBroadcast(); };
+engine.log = t => log.add(t);
 engine.syncSeed();
 engine.onFx = m => sendFx(m);
 const spotify = new Spotify(DATA_DIR);
@@ -81,7 +83,8 @@ function sendState(ws, nfo = info()) {
   for (const k of HEAVY) { if (k === 'items' && ws.sentItems === items) { keep.push(k); delete state[k]; continue; } if (k === 'items') ws.sentItems = items; const s = JSON.stringify(state[k]); if (ws.sent[k] === s) { keep.push(k); delete state[k]; } else ws.sent[k] = s; }
   send(ws, { type: 'state', state, keep }, !!state.items);
 }
-function broadcast() { const n = info(); for (const ws of sockets) sendState(ws, n); }
+function oops(where, e) { console.error(where, e); log.add(`ERROR in ${where}: ${e?.stack || e}`); }
+function broadcast() { const n = info(); for (const ws of sockets) try { sendState(ws, n); } catch (e) { oops('state for ' + ws.role, e); } }   // one broken screen must never stop the others
 function sendFx(msg) { for (const ws of sockets) if (ws.role === 'display' || ws.role === 'host') send(ws, { type: 'fx', ...msg }); }
 
 const locked = () => { if (engine.blindLocked()) throw new GameError('Questions are hidden while the game master plays along (programme running). Leave the programme or finish the evening first.'); return true; };
@@ -113,16 +116,19 @@ const hostOps = {
 };
 const playerOps = { voteGame: (ws, a) => engine.voteGame(ws.playerId, a), profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), draft: (ws, a) => engine.saveDraft(ws.playerId, a), bluffVote: (ws, a) => engine.bluffVote(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
 
+const replies = new Map(), QUIET = new Set(['notes.save', 'scoring.preview', 'item.save', 'playlist.save', 'preset.save', 'items.import']);
+
 const app = express();
 const server = http.createServer(app);
 server.on('upgrade', (req, socket, head) => wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req)));
 
 wss.on('connection', (ws, req) => {
   ws.own = ownPage(req);
-  ws.alive = true; ws.role = null; sockets.add(ws);
+  ws.role = null; sockets.add(ws);
   ws.on('error', e => console.warn('Connection dropped:', e.message));   // e.g. a message that is too big; without this handler the whole server would stop
-  ws.on('pong', () => { ws.alive = true; });
-  ws.on('close', () => { sockets.delete(ws); if (ws.role === 'display') broadcast(); if (ws.role === 'player') engine.setConnected(ws.playerId, [...sockets].some(s => s.playerId === ws.playerId)); });
+  ws.on('pong', () => { ws.missed = 0; });
+  const who = () => (ws.role === 'player' ? engine.g.players.find(p => p.id === ws.playerId)?.name || 'a player' : ws.role === 'display' ? 'TV' : ws.role || '?');
+  ws.on('close', code => { if (ws.role) log.add(`${who()} disconnected (${ws.why || code})`); sockets.delete(ws); if (ws.role === 'display') broadcast(); if (ws.role === 'player') engine.setConnected(ws.playerId, [...sockets].some(s => s.playerId === ws.playerId)); });
   ws.on('message', raw => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
@@ -132,25 +138,33 @@ wss.on('connection', (ws, req) => {
       else if (m.role === 'player' && engine.authPlayer(m.playerId, m.secret)) { ws.role = 'player'; ws.playerId = m.playerId; engine.setConnected(m.playerId, true); }
       else if (m.role === 'display') { ws.role = 'display'; setTimeout(broadcast, 50); }
       else return send(ws, { type: 'denied' });
+      log.add(`${who()} connected${m.why ? ' again: ' + String(m.why).slice(0, 80) : ''}${m.role !== 'player' ? '' : ' · ' + String(req.headers['user-agent'] || '').replace(/^Mozilla\/5\.0 /, '').slice(0, 60)}`);
       return sendState(ws);
     }
+    if (m.type === 'oops') { if ((ws.oops = (ws.oops || 0) + 1) < 15) log.add(`ERROR on the screen of ${who()}: ${String(m.text).slice(0, 500)}`); return; }   // a page that broke tells us why
     if (m.type === 'time') return send(ws, { type: 'time', id: m.id, t: Date.now() });
     if (m.type !== 'rpc' || !ws.role) return;
     const arrived = Date.now();
+    // A phone with a shaky connection sends the same answer twice: it gets the first reply again.
+    const cid = ws.role === 'player' && typeof m.cid === 'string' ? ws.playerId + m.cid.slice(0, 40) : null; if (cid && replies.has(cid)) { log.add(`${who()} sent "${m.op}" again after a break in the connection`); return send(ws, { ...replies.get(cid), id: m.id }); }
+    const reply = x => { if (cid) { replies.set(cid, x); if (replies.size > 400) replies.delete(replies.keys().next().value); } send(ws, { ...x, id: m.id }); };
     let result;
     try {
       if (ws.role === 'host' && hostOps[m.op]) result = hostOps[m.op](m.args || {});
       else if (ws.role === 'player' && playerOps[m.op]) result = playerOps[m.op](ws, m.args || {});
       else throw new GameError('Not allowed');
-      send(ws, { type: 'res', id: m.id, ok: true, data: result ?? null, arrived });
+      if (ws.role === 'host' && !QUIET.has(m.op)) log.add(`host: ${m.op} ${JSON.stringify(m.args || {}).slice(0, 160)}`);
+      reply({ type: 'res', ok: true, data: result ?? null, arrived });
     } catch (e) {
-      if (!(e instanceof GameError)) console.error(e);
-      send(ws, { type: 'res', id: m.id, ok: false, error: e instanceof GameError ? e.message : 'Server error' });
+      if (!(e instanceof GameError)) oops(m.op, e); else log.add(`${who()}: ${m.op} was refused: ${e.message}`);
+      reply({ type: 'res', ok: false, error: e instanceof GameError ? e.message : 'Server error' });
     }
   });
 });
-setInterval(() => { for (const ws of sockets) { if (!ws.alive) { ws.terminate(); continue; } ws.alive = false; ws.ping(); } }, 6000);   // a phone that went away is noticed after about ten seconds
-setInterval(() => engine.tick(), 100);
+setInterval(() => { for (const ws of sockets) { if (ws.missed >= 2) { ws.why = 'no sign of life'; ws.terminate(); continue; } ws.missed = (ws.missed || 0) + 1; ws.ping(); } }, 5000);   // a phone that went away is noticed after 10 to 15 seconds
+// The clock of the game. A slow laptop shows up in the log.
+let beat = Date.now();
+setInterval(() => { const t = Date.now(), late = t - beat - 100; beat = t; if (late > 700) log.add(`the laptop was busy for ${(late / 1000).toFixed(1)} s`); try { engine.tick(); } catch (e) { const k = String(e?.message); if (engine._tickError !== k) { engine._tickError = k; oops('tick', e); } } }, 100);
 
 // ---------- HTTP ----------
 app.use(express.json({ limit: '1mb' }));
@@ -262,14 +276,15 @@ app.post('/api/host/trivia', hostAuth, async (req, res) => {
   try { const list = await require('./lib/trivia').fetchMany(req.body || {}); if (!list.length) throw new GameError('No questions came back — try another category.'); res.json(engine.importTrivia(list)); }
   catch (e) { res.status(400).json({ error: e.message }); }
 });
+app.get('/api/host/log', hostAuth, (req, res) => res.type('text/plain').set('Content-Disposition', 'attachment; filename="game-night-log.txt"').send(`Game Night v${VERSION} · ${process.platform} ${os.release()} · Node ${process.versions.node} · ${new Date().toISOString()}\nSettings: ${JSON.stringify(engine.g.settings)}\n\nNOTES OF THE GAME MASTER\n${engine.lib.notes || '-'}\n\n${log.read()}`));
 app.get('/api/host/export', hostAuth, (req, res) => { res.setHeader('Content-Disposition', 'attachment; filename="game-night-export.json"'); res.json(store.state); });
 app.use((err, req, res, next) => res.status(400).json({ error: err.code === 'LIMIT_FILE_SIZE' ? 'File too large' : 'Upload failed' }));
 app.get('*', (req, res) => res.sendFile(path.join(ROOT, 'public', 'index.html')));
 
-function shutdown() { store.flushNow(); process.exit(0); }
+function shutdown() { log.add('the program was closed'); log.flushNow(); store.flushNow(); process.exit(0); }
 process.on('SIGINT', shutdown); process.on('SIGTERM', shutdown); process.on('SIGHUP', shutdown);   // SIGHUP: the Terminal window was closed on a Mac
 server.listen(PORT, '0.0.0.0', () => {
-  const i = info();
+  const i = info(); log.add(`Game Night v${VERSION} started, ${engine.g.players.length} players, phase ${engine.g.phase}`);
   console.log(`\nGame Night v${VERSION} is running\n  Host (your phone): ${i.base}/?view=host\n  TV display:        ${i.base}/?view=display\n  Players join:      ${i.joinUrl}\n`);
 });
-module.exports = { saveNow: () => store.flushNow() };   // the Windows program saves before it closes
+module.exports = { saveNow: () => { log.add('the program was closed'); log.flushNow(); store.flushNow(); } };   // the Windows program saves before it closes

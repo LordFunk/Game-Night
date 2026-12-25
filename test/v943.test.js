@@ -7,7 +7,8 @@ const P = (e, n) => e.g.players.find(p => p.name === n).id, L = ['en', 'de', 'sv
 test('every game has at least 250 rounds in every language; general knowledge 1,000 or more', () => {
   const e = mk(), n = (id, l) => e.availableIds(e.lib.playlists.find(p => p.id === id), l).length;
   for (const l of L) {
-    for (const g of ['countries', 'anagram', 'emoji', 'lying', 'intruder', 'first', 'flash', 'sound', 'doodle', 'timeline', 'art', 'map', 'hilo', 'cards', 'majority', 'quip', 'draw']) assert.ok(n('game-' + g, l) >= 250, `${g} ${l} ${n('game-' + g, l)}`);
+    for (const g of ['countries', 'anagram', 'emoji', 'lying', 'intruder', 'first', 'flash', 'sound', 'doodle', 'timeline', 'art', 'map', 'cards', 'majority', 'quip', 'draw']) assert.ok(n('game-' + g, l) >= 250, `${g} ${l} ${n('game-' + g, l)}`);
+    assert.equal(n('game-hilo', l), 78);   // a new row of 15 every time
     assert.ok(n('game-gk', l) >= 1000, 'gk ' + l); assert.equal(n('game-outline', l), 171);
   }
   assert.ok(n('game-gk', 'en') >= 1700);
@@ -58,10 +59,9 @@ test('blurry reveal: about 350 pictures; only the missing ones are fetched, a de
   assert.equal(await get(), 39); assert.equal(loads, 39); const it = e.item('pic-sushi'); assert.equal(it.options.length, 4); assert.equal(it.options[it.correctIndex], 'Sushi'); assert.equal(new Set(it.i18n.sv.options).size, 4);
   e.deleteItem('pic-sushi'); assert.equal(await get(), 0); assert.ok(!e.item('pic-sushi')); assert.equal(e.lib.playlists.find(p => p.id === 'game-blur').itemIds.length, 38);
 });
-test('guess the country: wrong = the phone says so and you can try again; the round goes on until everybody has it', () => {
-  const e = mk(); e.loadItem('co-NO'); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round, T = r.startAt, me = n => viewFor(e, 'player', { playerId: P(e, n) }, {}).round;
-  e.submitAnswer(P(e, 'Anna'), { text: 'Sweden' }, T + 1000); e.submitAnswer(P(e, 'Ben'), { text: 'Norwegen' }, T + 1500); assert.equal(e.g.phase, 'playing');
-  assert.equal(me('Anna').myAnswers[0].status, 'wrong'); assert.ok(me('Anna').canAnswer); assert.equal(me('Ben').myAnswers[0].status, 'right'); assert.ok(!me('Ben').canAnswer); assert.throws(() => e.submitAnswer(P(e, 'Ben'), { text: 'x' }, T + 2000));
-  assert.deepEqual(viewFor(e, 'display', {}, {}).round.answeredIds, [P(e, 'Ben')]);
-  e.submitAnswer(P(e, 'Anna'), { text: 'Norge' }, T + 9000); assert.equal(e.g.phase, 'closed'); const pts = n => r.answers.find(a => a.playerId === P(e, n) && a.status === 'correct').points; assert.ok(pts('Ben') > pts('Anna') && pts('Anna') > 0);
+test('guess the country: the phone does not tell whether it is right, every answer can be changed, and the round ends when all have answered', () => {
+  const e = mk(); e.g.settings.changeGraceSec = 0; e.loadItem('co-NO'); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round, T = r.startAt, me = n => viewFor(e, 'player', { playerId: P(e, n) }, {}).round;
+  e.submitAnswer(P(e, 'Anna'), { text: 'Sweden' }, T + 1000); assert.equal(me('Anna').myAnswers[0].status, 'received'); assert.ok(me('Anna').canAnswer); assert.deepEqual(viewFor(e, 'display', {}, {}).round.answeredIds, [P(e, 'Anna')]);
+  e.submitAnswer(P(e, 'Anna'), { text: 'Norway' }, T + 2000); assert.equal(me('Anna').myAnswers[0].status, 'received'); assert.ok(me('Anna').canAnswer); assert.equal(e.g.phase, 'playing');
+  e.submitAnswer(P(e, 'Ben'), { text: 'Finland' }, T + 3000); assert.equal(e.g.phase, 'closed'); assert.deepEqual(['Anna', 'Ben'].map(n => r.answers.filter(a => a.playerId === P(e, n)).pop().status), ['correct', 'incorrect']);
 });

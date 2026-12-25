@@ -25,7 +25,7 @@ module.exports = {
   'game-art': 'We enter the museum, where nobody knows what they are looking at. You will see a strange old picture. First, everybody invents a title that sounds real. Then you try to find the true title among all the fakes.',
   'game-map': 'Every autumn, millions of birds find their way across the planet. Let us see how the humans do. You will see the name of a place. Put your pin on the map. The closest gets the most points. Being fast does not help.',
   'game-outline': 'From high above, our world looks peaceful, and strangely hard to recognise. Look at the television. First you see the outline of a country, then its neighbours, one by one. Type the name of the country as early as you can.',
-  'game-hilo': 'Only the strongest survive. Or the luckiest. First you see a country and its number. Then a second country appears. Is its number higher, or lower? Read the question carefully. One mistake, and you are out.',
+  'game-hilo': 'In nature, size is not everything. First you see a country and its number. Then a second country appears. Is its number higher, or lower? Fifteen questions, and every right answer is a point.',
   'game-cards': 'A sentence has lost a piece of itself. It is your task to make things worse. Fill the gap with the funniest words you can think of. Then everybody votes for first, second and third place.',
   'game-majority': 'The herd offers safety. Leave it, and you stand alone. Everybody secretly chooses an answer. You only score if most of the others chose the same one. So do not ask what you like. Ask what the others will pick.',
   'game-gk': 'After years at school, the human now has a chance to use what it learned. You will see a question and several answers. Only one is right. Tap it on your phone.',

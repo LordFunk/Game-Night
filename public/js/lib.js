@@ -60,7 +60,7 @@ export function connect(hello, onDenied) {
   const open = () => {
     clearTimeout(timer); const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}`);
     conn.ws = ws; conn.samples = {}; conn.heard = Date.now();   // old clock questions must never be answered on a new connection
-    ws.onopen = () => { if (conn.ws !== ws) return; conn.heard = Date.now(); ws.send(JSON.stringify({ type: 'hello', delta: true, ...conn.hello })); syncClock(); };
+    ws.onopen = () => { if (conn.ws !== ws) return; conn.heard = Date.now(); ws.send(JSON.stringify({ type: 'hello', delta: true, why: conn.why || undefined, ...conn.hello })); conn.why = ''; syncClock(); };
     ws.onmessage = e => {
       if (conn.ws !== ws) return; conn.heard = Date.now();
       const m = JSON.parse(e.data);
@@ -77,7 +77,7 @@ export function connect(hello, onDenied) {
     ws.onclose = () => { if (conn.ws !== ws) return; lost(); if (!conn.denied) timer = setTimeout(open, 800); };
   };
   // After a call or a locked screen the old connection often looks alive but is dead: always start a fresh one.
-  const again = () => { if (conn.denied) return; const old = conn.ws; conn.ws = null; try { old?.close(); } catch { /* gone */ } lost(); open(); };
+  const again = why => { if (conn.denied) return; conn.why = why || 'the page woke up'; const old = conn.ws; conn.ws = null; try { old?.close(); } catch { /* gone */ } lost(); open(); };
   open();
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; } if (conn.ws?.readyState !== 1 || (hiddenAt && Date.now() - hiddenAt > 2500)) again(); hiddenAt = 0; });
   addEventListener('pageshow', e => { if (e.persisted) again(); });
@@ -85,19 +85,31 @@ export function connect(hello, onDenied) {
   let n = 0;
   setInterval(() => {
     if (document.visibilityState === 'hidden') { conn.heard = Date.now(); return; }
-    if (Date.now() - conn.heard > 12000) return again();
-    if (conn.ws?.readyState === 1) { if (++n % 8 === 0) syncClock(); else ask(); }
-  }, 4000);
+    // The laptop answers a question from this page every two seconds. Silence = the connection is dead, even if it looks alive: start a fresh one at once.
+    const big = conn.hello.role !== 'player' || conn.ws?.bufferedAmount > 0; if (Date.now() - conn.heard > (big ? 12000 : 5000)) return again('no reply from the laptop');
+    if (conn.ws?.readyState === 1) { if (++n % 15 === 0) syncClock(); else ask(); }
+  }, 2000);
+  conn.again = again;
+  const tell = t => { try { if (conn.ws?.readyState === 1) conn.ws.send(JSON.stringify({ type: 'oops', text: `${t} · ${conn.state?.phase} ${conn.state?.round?.kind || ''} ${conn.state?.round?.no || ''}` })); } catch { /* no connection */ } };
+  addEventListener('error', e => e.message && tell(`${e.message} ${(e.error?.stack || '').split('\n').slice(1, 3).join(' ')}`)); addEventListener('unhandledrejection', e => tell(`promise: ${e.reason?.message || e.reason}`));
 }
 function ask() { if (conn.ws?.readyState !== 1) return; const id = 't' + Math.random(); conn.samples[id] = { t0: performance.now(), d0: Date.now() }; conn.ws.send(JSON.stringify({ type: 'time', id })); }
 function syncClock() { conn.best = null; for (let i = 0; i < 6; i++) setTimeout(ask, i * 120); }
+// Answers and votes must arrive: without a reply within three seconds the phone connects again and sends the same thing once more (the laptop recognises it).
+const SURE = new Set(['answer', 'draft', 'quipVote', 'bluffVote', 'voteGame', 'profile']);
 export async function rpc(op, args = {}) {
+  if (conn.hello?.role !== 'player' || !SURE.has(op) || args.party) return once(op, args);
+  const cid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+  for (let k = 0; ; k++) try { return await once(op, args, cid); } catch (e) { if (k >= 4 || !/^(Connection lost|Not connected)$/.test(e.message)) throw e; }
+}
+async function once(op, args, cid) {
   // a phone that is just reconnecting: wait a moment instead of losing the answer
   if (conn.hello?.role === 'player') for (let i = 0; i < 80 && (conn.ws?.readyState !== 1 || conn.status !== 'online'); i++) await new Promise(r => setTimeout(r, 100));
   return new Promise((res, rej) => {
     if (conn.ws?.readyState !== 1) return rej(new Error('Not connected'));
     const id = ++conn.n; conn.pending.set(id, { res, rej });
-    conn.ws.send(JSON.stringify({ type: 'rpc', id, op, args }));
+    const ws = conn.ws; ws.send(JSON.stringify({ type: 'rpc', id, op, args, cid }));
+    if (cid) { const look = () => { if (!conn.pending.has(id) || conn.ws !== ws) return; if (ws.bufferedAmount > 0) return setTimeout(look, 1500); conn.again('an answer got no reply'); }; setTimeout(look, 3000); }
     setTimeout(() => { if (conn.pending.has(id)) { conn.pending.delete(id); rej(new Error('Timed out')); } }, 15000);
   });
 }
@@ -267,16 +279,17 @@ export function pointsNow(round) {
   const el = Math.max(0, c.sinceStart / 1000 - (cfg.graceSec || 0)), steps = cfg.intervalSec > 0 ? Math.floor(el / cfg.intervalSec) : 0;
   return Math.max(cfg.minPoints || 0, cfg.maxPoints - steps * (cfg.deduction || 0));
 }
+// The picture gets clearer evenly: most people know it somewhere between a third and two thirds of the time, not only at the very end.
 export function drawReveal(cv, img, style, p, seed) {
   const W = cv.width, H = cv.height, g = cv.getContext('2d'), R = rng(seed), iw = img.naturalWidth, ih = img.naturalHeight;
   // "cover" crop of the picture to the canvas shape
   const sw = iw, sh = ih, sx = 0, sy = 0;   // the whole picture is always used (canvas has the picture's own shape — nothing is cropped)
   g.imageSmoothingEnabled = true; g.clearRect(0, 0, W, H);
   if (style === 'blur') {
-    const px = 70 * Math.pow(1 - p, 1.6) * (W / 640), pad = px * 2;
+    const px = 42 * Math.exp(-3.7 * p) * (1 - p ** 6) * (W / 640), pad = px * 2;
     g.filter = `blur(${px.toFixed(1)}px)`; g.drawImage(img, sx, sy, sw, sh, -pad, -pad, W + 2 * pad, H + 2 * pad); g.filter = 'none';
   } else if (style === 'pixel') {
-    const cell = Math.max(1, 4 + (W / 4 - 4) * Math.pow(1 - p, 2.2)), cw = Math.max(1, Math.round(W / cell)), ch = Math.max(1, Math.round(H / cell));
+    const cell = p > 0.97 ? 1 : W / (6 * Math.pow(W / 18, p)), cw = Math.max(1, Math.round(W / cell)), ch = Math.max(1, Math.round(H / cell));
     const t = document.createElement('canvas'); t.width = cw; t.height = ch; const tg = t.getContext('2d'); tg.imageSmoothingEnabled = true; tg.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
     g.imageSmoothingEnabled = p > 0.97; g.drawImage(t, 0, 0, cw, ch, 0, 0, W, H);
   } else if (style === 'mosaic') {
@@ -288,7 +301,7 @@ export function drawReveal(cv, img, style, p, seed) {
     for (let k = 0; k < shown; k++) { const i = order[k], cx = i % cols, cy = Math.floor(i / cols); g.imageSmoothingEnabled = true; g.drawImage(img, sx + cx * sw / cols, sy + cy * sh / rows, sw / cols, sh / rows, Math.floor(cx * tw), Math.floor(cy * th), Math.ceil(tw), Math.ceil(th)); }
     g.strokeStyle = 'rgba(0,0,0,.18)'; g.lineWidth = 1; for (let k = shown; k < order.length; k++) { const i = order[k]; g.strokeRect((i % cols) * tw + .5, Math.floor(i / cols) * th + .5, tw, th); }
   } else {  // zoom: start deep inside the picture at a random spot, zoom out to the full view
-    const z = 1 + 9 * Math.pow(1 - p, 2), fx = .25 + R() * .5, fy = .25 + R() * .5, vw = sw / z, vh = sh / z;
+    const z = 1 + 5 * Math.pow(1 - p, 2.2), fx = .33 + R() * .34, fy = .33 + R() * .34, vw = sw / z, vh = sh / z;
         const x = Math.min(sx + sw - vw, Math.max(sx, (sw * fx - vw / 2) * (1 - p) + (sw - vw) / 2 * p + sx)), y = Math.min(sy + sh - vh, Math.max(sy, (sh * fy - vh / 2) * (1 - p) + (sh - vh) / 2 * p + sy));
     g.drawImage(img, x, y, vw, vh, 0, 0, W, H);
   }

@@ -31,7 +31,7 @@ export function BluffPad({ s, Thinking }) {
   const r = s.round, mine = r.myAnswers?.[0], [t, setT] = useState(r.draft?.text || ''), [edit, setEdit] = useState(false), [err, setErr] = useState(''), [busy, setBusy] = useState(false); useTick(250);
   const wait = clock(r).sinceStart < 0, lock = s.phase === 'paused' || wait || !r.canAnswer;
   const send = async e => { e.preventDefault(); if (!t.trim() || busy || lock) return; setBusy(true); setErr(''); try { await rpc('answer', { text: t }); vibrate(30); setEdit(false); } catch (x) { setErr(x.message); } finally { setBusy(false); } };
-  const form = !mine || edit; useDraft(r, form && t.trim() ? { text: t } : null); const el = useKeyboard(form && !!r.canAnswer && s.phase !== 'paused' ? r.id : '');
+  const form = !mine || edit; useDraft(r, t.trim() ? { text: t } : null); const el = useKeyboard(form && !!r.canAnswer && s.phase !== 'paused' ? r.id : '');
   return html`<div class="card art-ph"><div class="tv-only"><span>📺</span><b>The picture is only on the TV!</b></div><h2 class="mt" style="font-size:1.15rem">${r.prompt}</h2><${TimerBar} round=${r} />
       ${form ? html`<form class="mt" onSubmit=${send}><input ref=${el} value=${t} onInput=${e => { setT(e.target.value); setErr(''); }} maxlength="60" placeholder=${tt('Your invented title')} readonly=${s.phase === 'paused'} autocomplete="off" enterkeyhint="send" />
         <button class="block good mt" disabled=${lock || busy || !t.trim()}>Send my title</button></form><p class="small muted center mt">Make it sound real. You get 2 points for everybody who falls for it.</p>`

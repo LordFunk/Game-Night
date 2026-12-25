@@ -7,14 +7,14 @@
 ## Before the evening
 
 - **TV:** press **F2** on the laptop to open the TV screen, move it to the TV and press **F11** for full screen. In a browser instead, open the TV address from the **People** tab and click the page once so it can play sound.
-- **Host from your phone:** open the host address from the **People** tab on your phone. There is no password: anybody in your Wi-Fi who knows this address can open it and see the answers, so keep it to yourself.
+- **Host from your phone:** tap **For the game master** in the Live tab and scan the QR code with your phone. There is no password: anybody in your Wi-Fi who knows this address can open it and see the answers, so keep it to yourself.
 - **Language:** People tab → Language. It changes the screens and the questions. Choose it before you start the programme.
 - **Try it alone:** People tab → *Add 4 test players*. They play like real people and are done at most 3 seconds after you. Remove them before the real evening.
 - **Short test:** *Quick test: 2 rounds per game* in the programme.
 - **Test evenings leave nothing behind.** With the quick test or with test players, nothing is saved: no history, no all-time table, no played questions. A yellow line on the host screen says so.
-- **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. Switch it off in the Game tab.
+- **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. 🎙 *Voice on/off* at the top switches it, without touching the other sounds.
 - **More time or no timer:** Game tab → *Time for all games*.
-- **Look of the evening** 🎨: tap a picture in the Live tab: 1920s, quiz show in a tux, seventies, steampunk, cyberpunk, light grid or classic. The TV and all phones change at once; your own screen stays as it is. You can also change it between two games (Game tab).
+- **Look of the evening** 🎨: tap **🎨 Look** at the top and choose a picture: 1920s, quiz show in a tux, seventies, steampunk, cyberpunk, light grid or classic. The TV and all phones change at once; your own screen stays as it is. You can also change it between two games.
 
 ## During the evening
 
@@ -25,8 +25,10 @@
 Good to know:
 
 - **You can play too.** The host screen hides the answers until they are revealed. Switch this off in the Game tab.
+- **A round ends** about a second after the last answer. Somebody rewriting an answer is waited for, until the time is up.
 - **Pressed too early?** *Back one step* undoes it, as long as nobody has answered.
 - **Wrong decision?** Scores tab → *Review all answers*. You can accept any answer or give any number of points, also later.
+- **Notes:** 📝 at the top opens your notepad on every page, wherever you have scrolled.
 - **Totals are secret** until you press *Totals* at the top.
 - **A phone lost the connection?** Open the page again and type the same name.
 - **A bad question?** Press **🚩 Bad question** after the round. It never comes back. You find these questions again under Library → Questions.
@@ -53,11 +55,11 @@ Good to know:
 | ✏️ Guess the doodle | A doodle draws itself, line by line. Pick what it is. Faster = more points. |
 | ⏳ Timeline | Drag 5 events into the right order. 2 points for every event in the right place. |
 | 📍 Pin it on the map | Put your pin on the map on the phone. The closest gets the most points, the farthest the fewest. Speed does not matter. |
-| 🏳️ Guess the country | The country is only on the TV: first the outline, then the neighbours one by one. Type the name. Faster = more points. Wrong? Try again. At the end the name appears letter by letter. |
+| 🏳️ Guess the country | The country is only on the TV: first the outline, then the neighbours one by one. Type the name. Faster = more points. You can change your answer until everybody has answered. At the end the name appears letter by letter. |
 | 🪑 Musical chairs | On the phones or for real, the host chooses. The music stops: grab a chair. Placement points. |
 | 🚦 Red light, green light | Hold the button to run, let go when the butler turns around. First at the finish wins. |
 | 🐊 Bad tooth | One after the other presses a tooth. The bad one and you are out. The last one left wins. |
-| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? One mistake and you are out. 1 point for every right answer. |
+| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, 1 point for every right answer. |
 | ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3 (3, 2 and 1 points). The dark and dirty sentences can be switched off in the Game tab. |
 | 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. 3 points if you find it, 2 for everybody who falls for yours. |
 | 👀 Blink quiz | See a picture for 1, 2 or 3 seconds, then answer a question about it. You set the time before every round. |
@@ -127,7 +129,7 @@ A question that was played doesn't come back until you move it back with the **�
 ## Sound
 
 - The sound effects come from the TV. Without a TV they come from the host's device.
-- 🔊 at the top switches the effects and the narrator off and on. The volume is in the Game tab. Songs keep their own volume.
+- 🔊 at the top switches the buzzers and sound effects off and on, 🎙 the narrator. The volume is in the Game tab. Songs keep their own volume.
 - Every player picks one of 20 buzzer noises. You can switch them off in the Game tab.
 
 ## Problems
@@ -136,9 +138,10 @@ A question that was played doesn't come back until you move it back with the **�
 |---|---|
 | Phones can't open the page | Check that the phones and the laptop are on the same Wi-Fi, not a guest Wi-Fi. Allow *Game Night* for private networks in the Windows firewall. |
 | No sound on the TV | Click the TV page once. Check 🔊 at the top of the host screen. |
+| A round ended too early, a phone was stuck, or anything else went wrong | Game tab → *Something went wrong?* → **Download the log** and send the file. |
 | No buzzer sound on an iPhone | Turn off silent mode. |
 | A video doesn't play | Use MP4 (H.264). iPhone videos (.mov) often don't work. |
-| An update changed nothing | Close the game completely first, then unzip over the old folder and choose **Replace the files**. **⋯** on the host screen shows the version. |
+| An update changed nothing | Close the game completely first, then unzip over the old folder and choose **Replace the files**. The version is at the very bottom of the Game tab. |
 | The laptop crashed in the middle of a round | Start the game again. The round is paused and the points are still there. |
 
 Your players, points and questions are stored in your Windows user profile, so an update doesn't delete them. Your songs stay in the `Songs` folder when you unzip a new version over the old one and replace the files.

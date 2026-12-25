@@ -268,6 +268,7 @@ function Live({ s, act }) {
   return html`<div>
     ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>${s.evening && !s.evening.done ? '🧪 Test round — no points are awarded.' : '🧪 Practice round — no points are awarded.'}</b><p class="small muted">Use the big button at the bottom (start, close, reveal). When everybody knows how it works:</p>
       <div class="grid2"><button class="sec" onClick=${() => act('practice.start')}>${s.evening && !s.evening.done ? '🔁 Another test round' : '🔁 Another practice round'}</button><button class="good" onClick=${() => act('practice.end', {}, 'Practice finished — points count again')}>✔ <span>${s.evening && !s.evening.done ? 'Test done, now for real' : 'Finish practice'}</span></button></div></div>`}
+    ${ph === 'lobby' && html`<${Codes} s=${s} />`}
     ${!s.practice && !s.evening && ['lobby', 'revealed'].includes(ph) && html`<div class="card"><b>🧪 Practice round</b><p class="small muted">Let everybody test their phone before the real game starts. Nothing is scored.</p><button class="block sec" onClick=${() => act('practice.start')}>▶ Play a practice round (no points)</button></div>`}
     ${ph === 'intro' && html`<${Intro} s=${s} act=${act} />`}
     ${!['intro', 'lobby'].includes(ph) && html`<div class="card">
@@ -304,8 +305,6 @@ function Live({ s, act }) {
     ${ph === 'ended' && s.final?.fav && html`<div class="card"><h3>❤️ <span>Best game of the evening</span></h3><p class="small muted">Everybody votes on the phone.</p><p>${s.final.fav.voted}/${s.players.filter(p => !p.bot).length} <span>votes</span></p>
       ${s.final.fav.result.map(x => html`<div class="row" key=${x.key}><span>${x.icon}</span><span class="grow">${x.name}</span><b>❤️ ${x.votes}</b></div>`)}</div>`}
     ${ph === 'ended' && html`<${SouvenirCard} s=${s} />`}
-    ${['lobby', 'ended'].includes(ph) && s.allTime?.rows.length > 0 && html`<${AllTime} s=${s} act=${act} />`}
-    ${(!ev || ev.done) && ph === 'lobby' && html`<${LookCard} s=${s} act=${act} />`}
     ${(!ev || ev.done) && ph === 'lobby' && html`<div class="card"><${HostPlays} s=${s} act=${act} /></div>`}
     ${(!ev || ev.done || ['lobby', 'ended'].includes(ph)) && html`<${Planner} s=${s} act=${act} />`}
     ${ev && !ev.done && !['lobby', 'ended'].includes(ph) && html`<details class="card"><summary>Programme (${ev.gi + 1}/${ev.total})</summary><${Planner} s=${s} act=${act} /></details>`}
@@ -319,6 +318,12 @@ function Live({ s, act }) {
   </div>`;
 }
 
+// Two QR codes, one for the players and one for the game master. One tap shows one of them.
+function Codes({ s }) {
+  const [k, setK] = useState(''), url = k === 'host' ? s.info.base + '/?view=host' : s.info.joinUrl;
+  return html`<div class="card center codes"><h3>📱 <span>QR codes</span></h3><div class="grid2"><button class=${k === 'player' ? '' : 'sec'} aria-pressed=${k === 'player'} onClick=${() => setK(k === 'player' ? '' : 'player')}>👥 <span>For the players</span></button><button class=${k === 'host' ? '' : 'sec'} aria-pressed=${k === 'host'} onClick=${() => setK(k === 'host' ? '' : 'host')}>🎛 <span>For the game master</span></button></div>
+    ${k && html`<div key=${k}><img class="qr" src=${'/api/qr.png?u=' + encodeURIComponent(url)} alt="QR" /><p class="mt mb0"><b>${url}</b></p><p class="small muted">${k === 'host' ? 'Scan it with your phone or tablet and you control the game from there. The laptop can stay in the background.' : 'Scan it to join the game. The same code is on the TV.'}</p></div>`}</div>`;
+}
 function People({ s, act, toast }) {
   const [n, setN] = useState(2), [edit, setEdit] = useState(null), [name, setName] = useState('');
   const unassigned = s.players.filter(p => !p.teamId);
@@ -330,10 +335,8 @@ function People({ s, act, toast }) {
     ${edit === p.id ? html`<button class="xs" onClick=${() => { act('player.rename', { playerId: p.id, name }); setEdit(null); }}>Save</button>` : html`<button class="xs sec" onClick=${() => { setEdit(p.id); setName(p.name); }}>✎</button>`}
     <button class="xs ghost" onClick=${() => confirm(`Remove ${p.name}?`) && act('player.remove', { playerId: p.id })}>✕</button></div>`;
   return html`<div>
-    <div class="card center"><h3>Join the game</h3>
-      <img class="qr" src=${'/api/qr.png?u=' + encodeURIComponent(s.info.joinUrl)} alt="QR" /><p class="mt"><b>${s.info.joinUrl}</b></p>
-      <p class="small muted">TV: <b>${s.info.base}/?view=display</b></p>
-      <p class="small muted">Host from a tablet or another phone: open <b>${s.info.base}/?view=host</b> there. Several devices can host at the same time — the laptop can stay in the background.</p>
+    <${Codes} s=${s} />
+    <div class="card center"><p class="small muted mb0">TV: <b>${s.info.base}/?view=display</b></p>
       <div class="grid2 mt"><button class=${s.settings.lobbyLocked ? 'warn' : 'sec'} onClick=${() => act('settings.set', { lobbyLocked: !s.settings.lobbyLocked })}>${s.settings.lobbyLocked ? '🔒 Lobby locked' : '🔓 Lobby open'}</button>
         <button class="sec" onClick=${() => act('settings.set', { joinCode: s.joinCode ? '' : String(Math.floor(1000 + Math.random() * 9000)) })}>${s.joinCode ? `Code ${s.joinCode} ✕` : 'Require join code'}</button></div></div>
     <div class="card"><div class="row"><h3 class="grow mb0">Teams</h3><label class="inl" style="margin:0"><input type="checkbox" checked=${s.settings.teamsEnabled} onChange=${e => act('settings.set', { teamsEnabled: e.target.checked })} />Team mode</label></div>
@@ -444,8 +447,8 @@ function TimeCard({ s, act }) {
     <p class="small muted mt">${tt(m === 'normal' ? 'Every game has its own time.' : m === 'relaxed' ? 'Half as much time again in every game. Points also drop more slowly.' : 'No clock: a round ends when everybody has answered or when you close it. Being slow costs no points. Games where a picture appears bit by bit are played relaxed instead.')}</p><p class="small muted">It counts from the next round on.</p></div>`;
 }
 // The look of the evening: TV and phones change at once, this page stays as it is.
-function LookCard({ s, act }) {
-  return html`<div class="card"><h3>🎨 <span>Look of the evening</span></h3><p class="small muted">The TV and all phones change at once. This screen stays as it is.</p>
+function LookCard({ s, act, onClose }) {
+  return html`<div class="card"><div class="row"><h3 class="grow mb0">🎨 <span>Look of the evening</span></h3><button class="xs" aria-label="Close" onClick=${onClose}>✕</button></div><p class="small muted">The TV and all phones change at once. This screen stays as it is.</p>
     <div class="themes">${THEMES.map(t => html`<button type="button" key=${t.id} class=${s.settings.theme === t.id ? 'on' : ''} aria-pressed=${s.settings.theme === t.id} onClick=${() => act('settings.set', { theme: t.id })}><img src=${`/themes/${t.id}.jpg`} alt="" /><b>${s.settings.theme === t.id ? '✓ ' : ''}<span>${t.name}</span></b><small>${t.about}</small></button>`)}</div></div>`;
 }
 function NarratorCard({ s, act }) {
@@ -489,6 +492,7 @@ function MoreRounds({ s, act }) {
 function Game({ s, act, toast }) {
   const [nm, setNm] = useState(s.gameName);
   useEffect(() => setNm(s.gameName), [s.gameName]);
+  const logFile = async () => { const b = await (await fetch('/api/host/log', { headers: { 'x-host': '1' } })).blob(), a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `game-night-log-${new Date().toISOString().slice(0, 10)}.txt`; a.click(); };
   const exportAll = async () => { const r = await fetch('/api/host/export', { headers: { 'x-host': '1' } }); const b = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'game-night-export.json'; a.click(); };
   return html`<div>
     <div class="card"><h3>This game</h3><label>Name</label><div class="row gap"><input value=${nm} onInput=${e => setNm(e.target.value)} /><button class="sm" onClick=${() => act('settings.set', { name: nm })}>Save</button></div></div>
@@ -503,7 +507,6 @@ function Game({ s, act, toast }) {
       <button class="block ghost mt" onClick=${() => confirm('Start a new game and remove everyone?') && act('game.new', { keepPlayers: false })}>New game (empty lobby)</button></div>
     <${History} s=${s} act=${act} />
     <${TimeCard} s=${s} act=${act} />
-    <${LookCard} s=${s} act=${act} />
     <${NarratorCard} s=${s} act=${act} />
     <${SoundCard} s=${s} act=${act} />
     <div class="card"><h3>Automatic flow</h3><p class="small muted">Answers are always scored automatically. Show the correct answer this many seconds after the last answer, and carry on to the next question after this many seconds unless you press “Dispute / hold” or an answer needs your judgement. 0 = off.</p>
@@ -513,7 +516,9 @@ function Game({ s, act, toast }) {
       <label class="small">Next question after (s)<input type="number" min="0" max="120" value=${s.settings.autoContinueSec} onChange=${e => act('settings.set', { autoContinueSec: e.target.value })} /></label></div></div>
     <div class="card"><h3>🃏 Fill in the blank</h3><label class="inl"><input type="checkbox" checked=${s.settings.adultCards} onChange=${e => act('settings.set', { adultCards: e.target.checked })} /> 🔞 Also use the adult sentences (sex, alcohol, rude words)</label></div>
     <div class="card"><h3>Safety</h3><p class="small muted">Everything saves automatically. ${s.backups} automatic backups are kept on the laptop.</p>
-      <div class="grid2"><button class="sec" onClick=${() => act('backup.now', {}, 'Backup saved')}>Back up now</button><button class="sec" onClick=${exportAll}>Download export</button></div></div></div>`;
+      <div class="grid2"><button class="sec" onClick=${() => act('backup.now', {}, 'Backup saved')}>Back up now</button><button class="sec" onClick=${exportAll}>Download export</button></div></div>
+    <div class="card"><h3>🔎 <span>Something went wrong?</span></h3><p class="small muted">The laptop writes down what happens in every round: answers, times, lost connections and errors. Download the file and send it along with a short description. It contains the names and answers of the players and your notes.</p>
+      <button class="block sec" onClick=${logFile}>⬇ <span>Download the log</span></button><p class="small muted center mt mb0">Game Night v${s.info?.version || '?'}</p></div></div>`;
 }
 
 // Notepad for the game master: saved on the laptop (survives closing the program).
@@ -529,7 +534,7 @@ function Notes({ s, onClose }) {
 
 function HostApp() {
   const s = useGame(); const [tab, setTab] = useState(() => { try { return sessionStorage.getItem('gn-tab') || 'live'; } catch { return 'live'; } });
-  const [msg, toast] = useToast(); const [notes, setNotes] = useState(false), [menu, setMenu] = useState(false), dir = useRef(null);
+  const [msg, toast] = useToast(); const [sheet, setSheet] = useState(''), dir = useRef(null);
   // no TV connected: the sound effects come from this device
   useEffect(() => { if (!s || s.role !== 'host' || s.displays > 0) { dir.current = null; return; } const was = dir.current?.phase; if (!dir.current) dir.current = { d: makeDirector() }; dir.current.d.state(s); if (s.phase === 'revealed' && was && was !== 'revealed') sounds.reveal(); dir.current.phase = s.phase; }, [s]);
   useEffect(() => { const f = m => { if (m.fx === 'narrate') dir.current?.d.tell(); }; conn.fx.add(f); return () => conn.fx.delete(f); }, []);
@@ -538,14 +543,17 @@ function HostApp() {
   useEffect(() => { if (s?.gameResult?.key) toast('🏁 ' + tt('Game finished') + ': ' + s.gameResult.name); }, [s?.gameResult?.key]);
   if (!s || s.role !== 'host') return html`<p class="boot">${conn.status === 'denied' ? 'Session expired' : 'Connecting…'}</p>`;
   const tabs = [['live', '🎮', 'Live'], ['people', '👥', 'People'], ['library', '📚', 'Library'], ['scores', '🏆', 'Scores'], ['game', '⚙️', 'Game']];
-  const props = { s, act, toast };
+  const props = { s, act, toast }, snd = !s.settings.sfxMuted, voice = s.settings.narrator !== 'off';
   return html`<div class="host-wide"><div class=${"wrap" + (tab === "live" ? " has-action" : "")}>
-    <div class="top sticky"><${ConnBadge} /><div class="grow"><b>${s.evening?.current && !s.evening.done && s.phase !== 'ended' ? `${s.evening.current.icon} ${s.evening.current.name}` : s.gameName}</b><span class="muted small">${s.roundNo > 0 ? html`<span>Round</span> ${s.roundNo} · ` : ''}${tt(PHASE[s.phase])}</span></div>
-      <button class=${'sm ' + (s.settings.sfxMuted ? 'warn' : 'sec')} title="Sound effects on or off" aria-label="Sound effects on or off" onClick=${() => act('settings.set', { sfxMuted: !s.settings.sfxMuted }, s.settings.sfxMuted ? 'Sound on' : 'Sound off')}>${s.settings.sfxMuted ? '🔇' : '🔊'}</button>
-      <button class=${'sm ' + (s.settings.showTotals ? 'warn' : 'sec')} title="Totals are hidden from players and the TV until you show them" onClick=${() => act('settings.set', { showTotals: !s.settings.showTotals }, s.settings.showTotals ? 'Totals hidden' : 'Totals visible to everyone')}>${s.settings.showTotals ? '🙈 Totals' : '👁 Totals'}</button>
-      <button class=${'sm ' + (menu ? '' : 'sec')} title="More" aria-label="More" onClick=${() => setMenu(!menu)}>⋯</button></div>
-    ${menu && html`<div class="card menu"><div class="grid2"><button class="sec" onClick=${() => { setNotes(true); setMenu(false); }}>📝 Notes</button><button class="sec" onClick=${() => { go('scores'); setMenu(false); setTimeout(() => document.querySelector('.alltime')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 80); }}>🏅 <span>All-time table</span></button></div><p class="small muted center mt">Game Night v${s.info?.version || '?'}</p></div>`}
-    ${notes && html`<${Notes} s=${s} onClose=${() => setNotes(false)} />`}
+    <div class="sticky headbar"><div class="top"><${ConnBadge} /><div class="grow"><b>${s.evening?.current && !s.evening.done && s.phase !== 'ended' ? `${s.evening.current.icon} ${s.evening.current.name}` : s.gameName}</b><span class="muted small">${s.roundNo > 0 ? html`<span>Round</span> ${s.roundNo} · ` : ''}${tt(PHASE[s.phase])}</span></div></div>
+    <div class="tools">
+      <button class=${sheet === 'look' ? 'on' : ''} onClick=${() => setSheet(sheet === 'look' ? '' : 'look')}>🎨<small>Look</small></button>
+      <button class=${snd ? '' : 'off'} aria-pressed=${snd} title="Buzzers and sound effects on or off" onClick=${() => act('settings.set', { sfxMuted: snd }, snd ? 'Sounds off' : 'Sounds on')}>${snd ? '🔊' : '🔇'}<small>${snd ? 'Sounds on' : 'Sounds off'}</small></button>
+      <button class=${voice ? '' : 'off'} aria-pressed=${voice} title="The narrator on or off" onClick=${() => { act('settings.set', { narrator: voice ? 'off' : 'on' }, voice ? 'Narrator off' : 'Narrator on'); if (voice) narrate(null); }}>${voice ? '🎙' : '🤐'}<small>${voice ? 'Voice on' : 'Voice off'}</small></button>
+      <button class=${s.settings.showTotals ? 'on' : ''} title="Totals are hidden from players and the TV until you show them" onClick=${() => act('settings.set', { showTotals: !s.settings.showTotals }, s.settings.showTotals ? 'Totals hidden' : 'Totals visible to everyone')}>${s.settings.showTotals ? '👁' : '🙈'}<small>${s.settings.showTotals ? 'Totals on' : 'Totals off'}</small></button>
+      <button class=${sheet === 'notes' ? 'on' : ''} onClick=${() => setSheet(sheet === 'notes' ? '' : 'notes')}>📝<small>Notes</small></button></div></div>
+    ${sheet === 'notes' && html`<${Notes} s=${s} onClose=${() => setSheet('')} />`}
+    ${sheet === 'look' && html`<div class="sheet" onClick=${e => e.target === e.currentTarget && setSheet('')}><div><${LookCard} s=${s} act=${act} onClose=${() => setSheet('')} /></div></div>`}
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting to the laptop…</div>`}
     ${s.saveProblem && html`<div class="banner danger"><b>⚠️ The game cannot be saved right now!</b><br /><span>Is the disk of the laptop full? You can go on playing, but do not close the program until this message is gone.</span></div>`}
     ${s.test && html`<div class="banner">🧪 <span>Test evening: nothing is saved. No history, no played questions.</span></div>`}

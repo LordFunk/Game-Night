@@ -30,24 +30,23 @@ export function HiloBar({ h, startAt }) {
 }
 export function HiloTV({ s }) {
   useTick(150); const r = s.round, h = r.hilo, seen = useRef(''), b = asking(h) && now() >= r.startAt;
-  useEffect(() => { const k = h.i + h.stage + b; if (seen.current === k) return; const first = !seen.current; seen.current = k; if (h.stage === 'show') { if (h.alive.length) sounds.reveal(); else sounds.nobody(); } else if (!first && b) sounds.ding(); }, [h.i, h.stage, b]);
+  useEffect(() => { const k = h.i + h.stage + b; if (seen.current === k) return; const first = !seen.current; seen.current = k; if (h.stage === 'show') { if ((h.wrong || []).length < h.alive.length) sounds.reveal(); else sounds.nobody(); } else if (!first && b) sounds.ding(); }, [h.i, h.stage, b]);
   const n = s.players.length, size = n > 14 ? 40 : n > 8 ? 52 : 64;
   return html`<div class="tv-main hl-tv"><div class="tv-prompt">${h.icon} ${h.q}</div><${HiloNote} h=${h} /><${HiloCards} h=${h} b=${b} /><${HiloAsk} h=${h} b=${b} />
     <div class="tv-time"><${HiloBar} h=${h} startAt=${r.startAt} /></div>
-    <div class="hl-row"><span class="tv-sub">${tt('Question')} ${h.i + 1}/${h.n}</span><span class="tv-sub"><b class="hi">${h.alive.length}</b> ${tt('still in')}</span></div>
-    <div class="tv-players hl-alive">${s.players.map(p => { const inn = h.alive.includes(p.id), outNow = h.outAt[p.id] === h.i + 1 && h.open; return html`<div class=${'tv-pl' + (inn ? '' : ' out') + (outNow ? ' fall' : '') + (inn && h.stage === 'ask' && r.answeredIds.includes(p.id) ? ' set' : '')} key=${p.id}><${Avatar} p=${p} size=${size} /><span class="nm">${p.name}</span></div>`; })}</div>
+    <div class="hl-row"><span class="tv-sub">${tt('Question')} ${h.i + 1}/${h.n}</span></div>
+    <div class="tv-players hl-alive">${s.players.map(p => { const inn = h.alive.includes(p.id), bad = h.open && inn && h.wrong?.includes(p.id); return html`<div class=${'tv-pl' + (inn ? '' : ' out') + (h.open && inn ? (bad ? ' no' : ' yes') : '') + (inn && h.stage === 'ask' && r.answeredIds.includes(p.id) ? ' set' : '')} key=${p.id}><${Avatar} p=${p} size=${size} /><span class="nm">${p.name} <b>${h.right[p.id] || 0}</b></span></div>`; })}</div>
     ${h.y && html`<div class="hl-src">World Bank, ${h.y}</div>`}</div>`;
 }
 export function HiloPad({ s }) {
-  const r = s.round, h = r.hilo, me = s.me.id, inn = h.alive.includes(me), out = h.outAt[me], [err, setErr] = useState(''), [mine, setMine] = useState(h.mine); useTick(120);
+  const r = s.round, h = r.hilo, me = s.me.id, ok = h.open && h.alive.includes(me) && !h.wrong?.includes(me), [err, setErr] = useState(''), [mine, setMine] = useState(h.mine); useTick(120);
   useEffect(() => { setMine(h.mine); setErr(''); }, [h.i, h.mine]);
-  useEffect(() => { if (h.stage === 'show') vibrate(out === h.i + 1 ? 250 : inn ? 40 : 0); }, [h.i, h.stage]);
+  useEffect(() => { if (h.stage === 'show') vibrate(ok ? 40 : 250); }, [h.i, h.stage]);
   const pick = async up => { setMine(up); vibrate(20); try { setErr(''); await rpc('answer', { up }); } catch (e) { setErr(e.message); setMine(h.mine); } };
   const wait = now() < r.startAt, b = asking(h) && !wait, lock = s.phase === 'paused' || h.stage !== 'ask' || !b, right = h.right?.[me] || 0;
-  return html`<div class="card hl-ph"><div class="row"><span class="pill acc">${h.i + 1}/${h.n}</span><span class="grow"></span><span class="small muted">${h.alive.length} ${tt('still in')}</span></div><h2 class="mt" style="font-size:1.1rem">${h.icon} ${h.q}</h2><${HiloNote} h=${h} />
+  return html`<div class="card hl-ph"><div class="row"><span class="pill acc">${h.i + 1}/${h.n}</span><span class="grow"></span><span class="small muted">${right} ✓</span></div><h2 class="mt" style="font-size:1.1rem">${h.icon} ${h.q}</h2><${HiloNote} h=${h} />
     <${HiloCards} h=${h} b=${b} /><${HiloAsk} h=${h} b=${b} /><${HiloBar} h=${h} startAt=${r.startAt} /></div>
-    ${inn || (out === h.i + 1 && h.open) ? (h.open ? html`<div class=${'result pop ' + (inn ? 'good' : 'bad')}>${inn ? 'Correct! You are still in.' : 'Out! 😵'}</div>`
-      : html`<div class="hl-btns"><button class=${'up' + (mine === 1 || mine === true ? ' picked' : '')} disabled=${lock} onClick=${() => pick(true)}><span>▲</span>${tt('Higher')}<small>${b ? hiloName(h.b) : ''}</small></button><button class=${'down' + (mine === 0 || mine === false ? ' picked' : '')} disabled=${lock} onClick=${() => pick(false)}><span>▼</span>${tt('Lower')}<small>${b ? hiloName(h.b) : ''}</small></button></div>`)
-      : html`<div class="card center"><div class="mid">😵 ${out ? html`<span>You are out. Question</span> ${out}` : tt('You are not in this round')}</div><p class="muted">${tt('Watch who lasts the longest!')}</p></div>`}
-    ${err && html`<div class="err center">${err}</div>`}${right > 0 && !h.open && html`<p class="small muted center mt">${right} ✓</p>`}`;
+    ${h.open ? html`<div class=${'result pop ' + (ok ? 'good' : 'bad')}>${ok ? 'Correct! +1 point' : h.mine === undefined ? 'No answer' : 'Not this time'}</div>`
+      : html`<div class="hl-btns"><button class=${'up' + (mine === 1 || mine === true ? ' picked' : '')} disabled=${lock} onClick=${() => pick(true)}><span>▲</span>${tt('Higher')}<small>${b ? hiloName(h.b) : ''}</small></button><button class=${'down' + (mine === 0 || mine === false ? ' picked' : '')} disabled=${lock} onClick=${() => pick(false)}><span>▼</span>${tt('Lower')}<small>${b ? hiloName(h.b) : ''}</small></button></div>`}
+    ${err && html`<div class="err center">${err}</div>`}`;
 }

@@ -40,20 +40,21 @@ test('guess the country: every name is accepted in every language', () => {
   const { e, id } = mk(3);
   for (const l of ['en', 'de', 'sv']) { e.setSettings({ lang: l }); for (const i of e.lib.items.filter(x => Number.isInteger(x.outline))) { const r = open(e, i.id); e.submitAnswer(id(0), { text: r.answer }); e.closeRound(); assert.equal(r.answers.at(-1).status, 'correct', l + ' ' + r.answer); e.revealRound(); } }
 });
-test('higher or lower: chains are long, fair and never have two equal neighbours', () => {
-  assert.ok(hilo.SETS.length >= 250);
-  for (const s of hilo.SETS) for (let k = 0; k < 5; k++) { const c = hilo.chain(s.id, 'sv'); assert.ok(c.items.length >= 8 && c.items.length <= 11, s.id); c.items.forEach((x, i) => { if (i) assert.notEqual(x.v, c.items[i - 1].v, s.id); assert.ok(x.cc || x.name); }); assert.equal(new Set(c.items.map(x => x.cc || x.name)).size, c.items.length); }
+test('higher or lower: 15 fair questions from the whole world, never two equal neighbours, nothing twice', () => {
+  assert.ok(hilo.SETS.length >= 75); const c0 = hilo.chain('sh_prv_smok', 'en').items.map(x => x.cc); assert.ok(c0.length === 16);
+  for (const s of hilo.SETS) for (let k = 0; k < 10; k++) { const c = hilo.chain(s.id, 'sv'); assert.equal(c.items.length, 16, s.id); c.items.forEach((x, i) => { if (i) assert.notEqual(x.v, c.items[i - 1].v, s.id); assert.ok(x.cc || x.name); }); assert.equal(new Set(c.items.map(x => x.cc || x.name)).size, c.items.length); }
 });
-test('higher or lower: wrong or no answer = out, last one standing ends the chain, points = right answers', () => {
+test('higher or lower: everybody plays all 15 questions, one point per right answer, a mistake costs nothing', () => {
   const { e, id } = mk(3), r = open(e, 'hl-' + hilo.SETS[0].id), h = r.hilo, up = () => h.items[h.i + 1].v > h.items[h.i].v; r.startAt = Date.now() - 1;
   assert.equal(see(e, 'player', id(0)).hilo.b.v, undefined); assert.equal(see(e, 'host').hilo.b.v, undefined);
   for (const i of [0, 1, 2]) e.submitAnswer(id(i), { up: up() }); e.submitAnswer(id(0), { up: !up() }); e.submitAnswer(id(0), { up: up() });   // changed twice
-  e.hiloTick(Date.now()); assert.equal(h.stage, 'ask', 'waits a moment so that a pick can be changed'); e.hiloTick(Date.now() + 1000); assert.equal(h.stage, 'show'); assert.equal(h.alive.length, 3);
+  e.hiloTick(Date.now()); assert.equal(h.stage, 'ask', 'waits a moment so that a pick can be changed'); e.hiloTick(Date.now() + 1000); assert.equal(h.stage, 'show');
   assert.equal(see(e, 'player', id(0)).hilo.b.v, h.items[1].v); assert.throws(() => e.submitAnswer(id(0), { up: true }), /Too late/);
   e.hiloTick(h.until); assert.equal(h.i, 1); e.submitAnswer(id(0), { up: up() }); e.submitAnswer(id(1), { up: !up() });   // Cecilia sleeps
-  e.hiloTick(h.until); assert.deepEqual(h.alive, [id(0)]); assert.equal(h.out[id(2)], 2); assert.throws(() => e.submitAnswer(id(1), { up: true }), /You are out/);
-  e.hiloTick(h.until); assert.equal(e.g.phase, 'closed'); assert.deepEqual([0, 1, 2].map(i => r.answers.find(a => a.playerId === id(i)).points), [2, 1, 1]);
-  e.revealRound(); assert.equal(see(e, 'display').results.find(a => a.alive).playerId, id(0));
+  e.hiloTick(h.until); assert.deepEqual(see(e, 'display').hilo.wrong, [id(1), id(2)]); let n = 2;
+  while (e.g.phase === 'playing') { e.hiloTick(h.until); if (h.stage === 'ask' && e.g.phase === 'playing') { n++; e.submitAnswer(id(1), { up: up() }); e.hiloTick(h.until); } }
+  assert.equal(n, 15); assert.deepEqual([0, 1, 2].map(i => r.answers.find(a => a.playerId === id(i)).points), [2, 14, 1]);
+  e.revealRound(); assert.equal(see(e, 'display').results.find(a => a.alive).playerId, id(1));
 });
 test('higher or lower: pause stops the clock; it survives a restart', () => {
   const { e, id, store } = mk(2), r = open(e, 'hl-' + hilo.SETS[3].id), left = r.hilo.until; e.pauseRound(); r.pausedAt -= 5000; assert.throws(() => e.submitAnswer(id(0), { up: true })); e.resumeRound(); assert.ok(r.hilo.until - left >= 5000);
