@@ -1,4 +1,5 @@
 // The world map: used by "Pin it on the map" (phones, TV, host) and "Guess the country" (outline). Data: public/map.json (Natural Earth, public domain).
+import { cssVar } from './themes.js';
 import { html, useState, useEffect, useRef, useTick, clock, Avatar, countryName, tt } from './lib.js';
 
 let MAP = null, loading = null;
@@ -108,19 +109,19 @@ export function Outline({ round, live, className = '', flag = false }) {
     const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); if (before) return;
     const b = q[0], a = fit(b, w, h, Math.min(w, h) * 0.07), far = Math.min(a.k, Math.max(a.k * (N.length ? 0.5 : 0.26), w / S), Math.max(b[2] - b[0], b[3] - b[1]) < 700 ? Math.min(w, h) / 2600 : 1e9)   /* tiny countries: zoom out until the surroundings are recognisable */, z = ease(wide, 2.5), k = a.k * (far / a.k) ** z;
     g.setTransform(k * r, 0, 0, k * r, (w / 2 - a.x * k) * r, (h / 2 - a.y * k) * r); g.lineJoin = 'round';
-    const land = alpha => `rgba(148,163,200,${alpha})`, me = M.c[idx], main = new Path2D(q[1].map(i => ringPath(me.rings[i])).join(''));
+    const land = alpha => `rgba(${cssVar('--out-land', '148,163,200')},${alpha})`, me = M.c[idx], main = new Path2D(q[1].map(i => ringPath(me.rings[i])).join(''));
     // the world is round: at the left and right edge of the map it simply goes on
     const W = r * k * S, all = fn => { for (const off of [-1, 0, 1]) { const x0 = (w / 2 - a.x * k) * r + off * W; if (x0 + W < -W * 0.1 || x0 > w * r + W * 0.1) continue; g.setTransform(k * r, 0, 0, k * r, x0, (h / 2 - a.y * k) * r); fn(); } };
     g.save(); if (W < w * r) { g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect((w * r - W) / 2, 0, W, h * r); g.clip(); }   // never the same country twice
     all(() => {
       if (z > 0) for (const x of M.c) if (x.i !== idx && !N.includes(x.i)) { g.fillStyle = land(0.22 * z); g.fill(x.path, 'evenodd'); g.strokeStyle = land(0.4 * z); g.lineWidth = 0.7 / k; g.stroke(x.path); }
-      N.forEach((n, j) => { const e = ease(first + j * gap, 0.6); if (e <= 0) return; g.fillStyle = land(0.5 * e); g.fill(M.c[n].path, 'evenodd'); g.strokeStyle = `rgba(220,228,250,${0.8 * e})`; g.lineWidth = 1.2 / k; g.stroke(M.c[n].path); });
-      if (z > 0) { g.globalAlpha = z; g.fillStyle = '#ffc94d'; g.fill(me.path, 'evenodd'); g.globalAlpha = 1; }
-      g.fillStyle = '#ffc94d'; g.fill(main, 'evenodd'); g.strokeStyle = '#fff'; g.lineWidth = 2.4 / k; g.stroke(main);
+      N.forEach((n, j) => { const e = ease(first + j * gap, 0.6); if (e <= 0) return; g.fillStyle = land(0.5 * e); g.fill(M.c[n].path, 'evenodd'); g.strokeStyle = `rgba(${cssVar('--out-line', '220,228,250')},${0.8 * e})`; g.lineWidth = 1.2 / k; g.stroke(M.c[n].path); });
+      if (z > 0) { g.globalAlpha = z; g.fillStyle = cssVar('--out-hit', '#ffc94d'); g.fill(me.path, 'evenodd'); g.globalAlpha = 1; }
+      g.fillStyle = cssVar('--out-hit', '#ffc94d'); g.fill(main, 'evenodd'); g.strokeStyle = '#fff'; g.lineWidth = 2.4 / k; g.stroke(main);
     }); g.restore();
     const s = ease(names, 0.6); if (s > 0) {   // the names of ALL neighbours (or of what lies around an island), each one inside the part of the country that can be seen
       const near = N.length ? N : M.c.filter(x => x.i !== idx && x.rings.length && !['IM', 'JE', 'GG', 'AX'].includes(x.cc)).map(x => [Math.hypot(x.label[0] - a.x, x.label[1] - a.y) - 0.6 * Math.max(...(b => (b ? [b[2] - b[0], b[3] - b[1]] : [0]))(M.q[x.i]?.[0])), x.i]).sort((p, o) => p[0] - o[0]).slice(0, 5).map(x => x[1]);
-      const key = [w, h, k.toFixed(6), idx].join(), size = Math.max(12, Math.min(26, h * (near.length > 9 ? 0.037 : 0.045))), font = `700 ${size}px Inter, system-ui, sans-serif`; g.setTransform(r, 0, 0, r, 0, 0); g.font = font;
+      const key = [w, h, k.toFixed(6), idx].join(), size = Math.max(12, Math.min(26, h * (near.length > 9 ? 0.037 : 0.045))), font = `700 ${size}px ${cssVar('--font', 'system-ui, sans-serif')}`; g.setTransform(r, 0, 0, r, 0, 0); g.font = font;
       if (z >= 1 && spots.current.key !== key) spots.current = { key, list: labels(g, M, near, [idx], a, k, w, h, size) };
       const list = z >= 1 ? spots.current.list : labels(g, M, near, [idx], a, k, w, h, size);
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; for (const L of list) { if (L.line) { g.beginPath(); g.moveTo(...L.line); g.lineTo(L.x, L.y); g.lineWidth = 1.5; g.strokeStyle = `rgba(255,255,255,${0.7 * s})`; g.stroke(); g.beginPath(); g.arc(...L.line, 3, 0, 7); g.fillStyle = `rgba(255,255,255,${s})`; g.fill(); } }

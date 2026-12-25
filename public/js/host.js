@@ -3,6 +3,7 @@ import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
 import { Letters } from './map.js';
 import { makeDirector, narrate } from './sounds.js';
+import { THEMES } from './themes.js';
 import { SouvenirCard } from './souvenir.js';
 import { Library, ScoringEditor } from './host-library.js';
 
@@ -299,6 +300,7 @@ function Live({ s, act }) {
       ${s.final.fav.result.map(x => html`<div class="row" key=${x.key}><span>${x.icon}</span><span class="grow">${x.name}</span><b>❤️ ${x.votes}</b></div>`)}</div>`}
     ${ph === 'ended' && html`<${SouvenirCard} s=${s} />`}
     ${['lobby', 'ended'].includes(ph) && s.allTime?.rows.length > 0 && html`<${AllTime} s=${s} act=${act} />`}
+    ${(!ev || ev.done) && ph === 'lobby' && html`<${LookCard} s=${s} act=${act} />`}
     ${(!ev || ev.done) && ph === 'lobby' && html`<div class="card"><${HostPlays} s=${s} act=${act} /></div>`}
     ${(!ev || ev.done || ['lobby', 'ended'].includes(ph)) && html`<${Planner} s=${s} act=${act} />`}
     ${ev && !ev.done && !['lobby', 'ended'].includes(ph) && html`<details class="card"><summary>Programme (${ev.gi + 1}/${ev.total})</summary><${Planner} s=${s} act=${act} /></details>`}
@@ -436,6 +438,11 @@ function TimeCard({ s, act }) {
   return html`<div class="card"><h3>⏱ <span>Time for all games</span></h3><div class="grid3">${TIME.map(([k, n]) => html`<button key=${k} class=${m === k ? '' : 'sec'} onClick=${() => act('settings.set', { timeMode: k })}>${n}</button>`)}</div>
     <p class="small muted mt">${tt(m === 'normal' ? 'Every game has its own time.' : m === 'relaxed' ? 'Half as much time again in every game. Points also drop more slowly.' : 'No clock: a round ends when everybody has answered or when you close it. Being slow costs no points. Games where a picture appears bit by bit are played relaxed instead.')}</p><p class="small muted">It counts from the next round on.</p></div>`;
 }
+// The look of the evening: TV and phones change at once, this page stays as it is.
+function LookCard({ s, act }) {
+  return html`<div class="card"><h3>🎨 <span>Look of the evening</span></h3><p class="small muted">The TV and all phones change at once. This screen stays as it is.</p>
+    <div class="themes">${THEMES.map(t => html`<button type="button" key=${t.id} class=${s.settings.theme === t.id ? 'on' : ''} aria-pressed=${s.settings.theme === t.id} onClick=${() => act('settings.set', { theme: t.id })}><img src=${`/themes/${t.id}.jpg`} alt="" /><b>${s.settings.theme === t.id ? '✓ ' : ''}<span>${t.name}</span></b><small>${t.about}</small></button>`)}</div></div>`;
+}
 function NarratorCard({ s, act }) {
   const on = s.settings.narrator !== 'off';
   return html`<div class="card"><h3>🎙 <span>Narrator</span></h3><p class="small muted">Before every game the TV reads the rules aloud, always in English.</p>
@@ -491,6 +498,7 @@ function Game({ s, act, toast }) {
       <button class="block ghost mt" onClick=${() => confirm('Start a new game and remove everyone?') && act('game.new', { keepPlayers: false })}>New game (empty lobby)</button></div>
     <${History} s=${s} act=${act} />
     <${TimeCard} s=${s} act=${act} />
+    <${LookCard} s=${s} act=${act} />
     <${NarratorCard} s=${s} act=${act} />
     <${SoundCard} s=${s} act=${act} />
     <div class="card"><h3>Automatic flow</h3><p class="small muted">Answers are always scored automatically. Show the correct answer this many seconds after the last answer, and carry on to the next question after this many seconds unless you press “Dispute / hold” or an answer needs your judgement. 0 = off.</p>

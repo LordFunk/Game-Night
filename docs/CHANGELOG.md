@@ -4,6 +4,11 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.47
+- **The first new look: the 1920s.** 🎨 Black, dark green and gold, towers and rays on the TV, answers on plaques, and a pearl necklace that shows the time. The phones and the picture of the night wear it too.
+- **Look of the evening:** the host picks it before the evening starts (Live tab, or later in the Game tab). The TV and all phones change at once and keep it. The host's own screen stays plain. The look from before is still there: *Classic*.
+- More looks are coming; all colours, letters and shapes now live in one place for that.
+
 ## v0.9.46
 - **Test players play like real people.** Everybody has a name, a face and a character: some know a lot, some are slow, some type sloppily, some guess too early. Easy questions are known by most, hard ones by few, and wrong answers make sense (a neighbour country, a similar film, a wrong place on the map).
 - They write funny answers that fit the question, invent believable titles for paintings, draw what is asked for, send emojis and vote.

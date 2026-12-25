@@ -10,7 +10,7 @@ const goal = (r, show = true) => ({ ...r.pin, show, name: r.answer });
 export function PinTV({ s }) {
   const r = s.round;
   return html`<div class="tv-main pin-tv"><div class="tv-prompt">${r.prompt}</div><${WorldMap} scope=${r.scope} className="tv-map" />
-    <div style="width:min(900px,80vw)"><${TimerBar} round=${r} /></div>
+    <div class="tv-time"><${TimerBar} round=${r} /></div>
     <div class="tv-players">${s.players.map(p => html`<div class=${'tv-pl ' + (r.answeredIds.includes(p.id) ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}</div>`)}</div></div>`;
 }
 // The pins drop one after the other, the farthest first. Then the right place, and the distances.
@@ -62,7 +62,7 @@ export function FillPad({ r, text, setText, submit, mine, lock, paused, el }) {
 export function HiloResultTV({ s }) {
   const r = s.round, h = r.hilo, byId = Object.fromEntries(s.players.map(p => [p.id, p])), rows = [...r.results].sort((a, b) => (b.alive ? 1 : 0) - (a.alive ? 1 : 0) || (b.points || 0) - (a.points || 0)), last = rows.filter(a => a.alive), many = rows.length > 8;
   return html`<div class="tv-main"><${RoundTable} s=${s} /><div class="tv-sub">${h.icon} ${h.q}</div><div class="tv-title small">${last.length === 1 ? 'Last one standing!' : last.length ? 'They made it to the end!' : 'Everybody is out!'}</div>
-    ${last.length > 0 && html`<div class="aw-who hl-win">${last.slice(0, 6).map(a => html`<div class="spot" key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${last.length > 3 ? 90 : 130} ring="#ffd24a" /><div class="spot-name" style="font-size:clamp(18px,2.8vw,52px)">${byId[a.playerId]?.name}</div></div>`)}</div>`}
+    ${last.length > 0 && html`<div class="aw-who hl-win">${last.slice(0, 6).map(a => html`<div class="spot" key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${last.length > 3 ? 90 : 130} ring="var(--gold)" /><div class="spot-name" style="font-size:clamp(18px,2.8vw,52px)">${byId[a.playerId]?.name}</div></div>`)}</div>`}
     <div class=${'tv-rows c' + (rows.length > 14 ? 3 : many ? 2 : 1)}>${rows.map((a, i) => html`<div class=${'trow pts' + (a.alive ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.alive ? ' 👑' : ''}</span><span class="tx">${a.text} ✓</span></div>`)}</div></div>`;
 }
 export function HiloResult({ s }) {

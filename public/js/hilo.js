@@ -1,9 +1,9 @@
 // Higher or lower: the two cards (TV and phones) and the buttons.
-import { html, conn, useState, useEffect, useRef, useTick, now, countryName, getLang, Avatar, tt, rpc, vibrate, sounds } from './lib.js';
+import { html, conn, useState, useEffect, useRef, useTick, now, countryName, getLang, Avatar, tt, rpc, vibrate, sounds, Bar } from './lib.js';
 
 const fmt = (v, d) => { const D = Math.abs(v) >= 100 ? 0 : v % 1 === 0 && d < 1 ? 0 : d; return new Intl.NumberFormat(getLang() === 'en' ? 'en-GB' : getLang(), { maximumFractionDigits: D === 0 && v % 1 !== 0 ? 1 : D, minimumFractionDigits: 0 }).format(v); };
 export const hiloName = x => (x?.cc ? countryName(x.cc) : x?.name || '');
-const Face = ({ x }) => (x.cc ? html`<img class="flag" src=${`/flags/${x.cc.toLowerCase()}.svg`} alt="" />` : html`<div class="hl-emo">${x.e}</div>`);
+const Face = ({ x }) => (x.cc ? html`<img class="flag" src=${`/flags/${x.cc.toLowerCase()}.svg`} alt="" />` : html`<div class="hl-emo emo">${x.e}</div>`);
 // the secret number counts up when it is revealed
 function Num({ v, d, u, run }) {
   const t0 = useRef(run ? performance.now() : 0); useTick(run ? 40 : 1000); const p = run ? Math.min(1, (performance.now() - t0.current) / 1100) : 1, e = 1 - (1 - p) ** 3;
@@ -26,15 +26,15 @@ export function HiloAsk({ h, b }) {
 }
 export function HiloBar({ h, startAt }) {
   useTick(60); const left = Math.max(0, h.until - at()), all = total(h) - SHOW; if (startAt && at() < startAt) return html`<div class="countdown">${Math.ceil((startAt - at()) / 1000)}</div>`;
-  return html`<div class="timer"><div class="bar"><i style=${`width:${h.stage === 'ask' ? Math.min(100, left / all * 100) : 0}%`}></i></div><span>${h.stage === 'ask' && left < all ? Math.ceil(left / 1000) + 's' : ''}</span></div>`;
+  return html`<${Bar} pct=${h.stage === 'ask' ? Math.min(100, left / all * 100) : 0} label=${h.stage === 'ask' && left < all ? Math.ceil(left / 1000) + 's' : ''} sec=${left / 1000} />`;
 }
 export function HiloTV({ s }) {
   useTick(150); const r = s.round, h = r.hilo, seen = useRef(''), b = asking(h) && now() >= r.startAt;
   useEffect(() => { const k = h.i + h.stage + b; if (seen.current === k) return; const first = !seen.current; seen.current = k; if (h.stage === 'show') { if (h.alive.length) sounds.reveal(); else sounds.nobody(); } else if (!first && b) sounds.ding(); }, [h.i, h.stage, b]);
   const n = s.players.length, size = n > 14 ? 40 : n > 8 ? 52 : 64;
   return html`<div class="tv-main hl-tv"><div class="tv-prompt">${h.icon} ${h.q}</div><${HiloNote} h=${h} /><${HiloCards} h=${h} b=${b} /><${HiloAsk} h=${h} b=${b} />
-    <div style="width:min(900px,80vw)"><${HiloBar} h=${h} startAt=${r.startAt} /></div>
-    <div class="hl-row"><span class="tv-sub">${tt('Question')} ${h.i + 1}/${h.n}</span><span class="tv-sub"><b style="color:#fff">${h.alive.length}</b> ${tt('still in')}</span></div>
+    <div class="tv-time"><${HiloBar} h=${h} startAt=${r.startAt} /></div>
+    <div class="hl-row"><span class="tv-sub">${tt('Question')} ${h.i + 1}/${h.n}</span><span class="tv-sub"><b class="hi">${h.alive.length}</b> ${tt('still in')}</span></div>
     <div class="tv-players hl-alive">${s.players.map(p => { const inn = h.alive.includes(p.id), outNow = h.outAt[p.id] === h.i + 1 && h.open; return html`<div class=${'tv-pl' + (inn ? '' : ' out') + (outNow ? ' fall' : '') + (inn && h.stage === 'ask' && r.answeredIds.includes(p.id) ? ' set' : '')} key=${p.id}><${Avatar} p=${p} size=${size} /><span class="nm">${p.name}</span></div>`; })}</div>
     ${h.y && html`<div class="hl-src">World Bank, ${h.y}</div>`}</div>`;
 }

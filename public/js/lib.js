@@ -4,6 +4,8 @@ import { NEW } from './i18n-new.js';
 for (const [en, de, sv] of NEW) { DICT.de[en] ??= de; DICT.sv[en] ??= sv; }
 import { sounds, soundUnlocked } from './sounds.js';
 import { Outline } from './map.js';
+import { theme, applyTheme, confettiColors } from './themes.js';
+import { Pearls } from './gatsby.js';
 export { sounds, soundUnlocked };
 export { render, useState, useEffect, useRef, useMemo };
 
@@ -119,6 +121,7 @@ export function useKeyboard(on) {
 export function useGame() {
   const [, set] = useState(0);
   if (conn.state?.settings?.lang) setLang(conn.state.settings.lang);
+  if (conn.hello?.role !== 'host' && conn.state?.settings?.theme) applyTheme(conn.state.settings.theme);
   useEffect(() => { const f = () => set(x => x + 1); listeners.add(f); return () => listeners.delete(f); }, []);
   return conn.state;
 }
@@ -351,7 +354,12 @@ export function TimerBar({ round }) {
   if (c.countdown > 0 && !round.pausedAt) return html`<div class="countdown">${Math.ceil(c.countdown / 1000)}</div>`;
   if (c.remaining == null) return null;
   const pct = round.timeLimitSec ? (c.remaining / (round.timeLimitSec * 1000)) * 100 : 0;
-  return html`<div class="timer"><div class="bar"><i style=${`width:${pct}%`}></i></div><span>${fmtSec(c.remaining)}s</span></div>`;
+  return html`<${Bar} pct=${pct} label=${fmtSec(c.remaining) + 's'} sec=${c.remaining / 1000} />`;
+}
+// The time that is left: a bar, or whatever the look makes of it
+export function Bar({ pct, label, sec }) {
+  if (theme() === 'gatsby') return html`<${Pearls} pct=${pct} sec=${label ? Math.ceil(sec) : ''} />`;
+  return html`<div class="timer"><div class="bar"><i style=${`width:${pct}%`}></i></div><span>${label}</span></div>`;
 }
 
 // Stop-the-clock display: the running clock is visible only for the first hideAfterSec seconds.
@@ -361,10 +369,13 @@ export function StopClock({ round, big }) {
   return html`<div class=${'stopclock ' + (big ? 'big' : '')}><div class="tgt">Stop at <b>${round.target} s</b></div><div class="num">${c.sinceStart < 0 ? '0.00' : shown ? sec.toFixed(2) : '? ? ?'}</div></div>`;
 }
 
-export const OPT_COLORS = ['#e5484d', '#3e63dd', '#f5b324', '#30a46c', '#8e4ec6', '#12a594'];
+export const OPT_COLORS = ['#e5484d', '#3e63dd', '#f5b324', '#30a46c', '#8e4ec6', '#12a594'].map((c, i) => `var(--c${i},${c})`);   // a look may bring its own colours
 // Answer button colours; if the answers are colours themselves, every button has its own colour (dark text on light ones).
-export const optStyle = (r, i) => { const t = r.tints?.[i]; if (!t) return 'background:' + OPT_COLORS[i]; const n = parseInt(t.slice(1), 16), light = (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 150; return `background:${t};color:${light ? '#1b1d2a' : '#fff'}${light ? ';text-shadow:none' : ''}`; };
+export const optStyle = (r, i) => { const t = r.tints?.[i]; if (!t) return `background:var(--o,${OPT_COLORS[i]})`; const n = parseInt(t.slice(1), 16), light = (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 150; return `background:${t};color:${light ? '#1b1d2a' : '#fff'}${light ? ';text-shadow:none' : ''}`; };
 export const OPT_SHAPES = ['▲', '◆', '●', '■', '★', '⬟'];
+export const Shape = ({ i }) => html`<i class="shape">${OPT_SHAPES[i]}</i>`;
+// Four short answers fit next to each other in some looks
+export const optClass = r => (r.options.length === 4 && r.options.every(o => String(o).length <= 15 && !/\S{12}/.test(o)) ? ' short' : '') + (r.options.length > 4 ? ' six' : '') + (r.tints?.length ? ' tinted' : '');
 export async function resizeImage(file, max = 480) {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
   if (!bmp) return file;
@@ -392,7 +403,7 @@ export function Confetti({ power = 1 }) {
   const ref = useRef(null);
   useEffect(() => {
     const cv = ref.current; if (!cv) return; const c = cv.getContext('2d'); const W = cv.width = innerWidth, H = cv.height = innerHeight;
-    const colors = ['#ffd24a', '#ff6b6b', '#4dd4ac', '#6c8cff', '#ff8be0', '#ffffff'], P = [];
+    const colors = confettiColors(), P = [];
     const burst = (x, y, ang, n, speed) => { for (let i = 0; i < n; i++) { const a = ang + (Math.random() - 0.5) * 0.9, v = speed * (0.4 + Math.random() * 0.8); P.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, w: 6 + Math.random() * 8, h: 10 + Math.random() * 10, r: Math.random() * 6, vr: (Math.random() - 0.5) * 0.4, col: colors[i % colors.length], life: 1 }); } };
     const dur = [3500, 5500, 11000][power - 1], t0 = performance.now(); let last = 0, raf;
     if (power === 1) burst(W / 2, H * 0.35, -Math.PI / 2, 90, 16);

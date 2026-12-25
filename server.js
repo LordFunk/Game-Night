@@ -7,6 +7,7 @@ const crypto = require('crypto');
 const multer = require('multer');
 const QRCode = require('qrcode');
 const { WebSocketServer } = require('ws');
+const { themeOf } = require('./lib/themes');
 const { Store, uid } = require('./lib/store');
 const { Engine, GameError } = require('./lib/engine');
 const { viewFor } = require('./lib/views');
@@ -150,6 +151,8 @@ app.use(express.json({ limit: '1mb' }));
 app.use('/songs', express.static(SONGS_DIR, { maxAge: '1h' }));
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '1h' }));
 app.use('/vendor/htm', express.static(path.join(ROOT, 'node_modules', 'htm')));
+// Tells the TV and the phones the look before anything is drawn (also on the page where a player joins)
+app.get('/theme.js', (req, res) => res.set('Cache-Control', 'no-store').type('js').send(`(function(){var v=new URLSearchParams(location.search).get('view');try{if(!v&&localStorage.getItem('gn-player'))v='player'}catch(e){}if(v==='join'||v==='player'||v==='display')document.documentElement.dataset.theme=${JSON.stringify(themeOf(engine.g.settings))}})()`));
 app.use(express.static(path.join(ROOT, 'public')));
 
 const hostAuth = (req, res, next) => (req.headers['x-host'] && ownPage(req) ? next() : res.status(401).json({ error: 'Not allowed' }));

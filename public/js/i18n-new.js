@@ -1,5 +1,7 @@
 // Interface texts added in v0.9.27: [English, German, Swedish]
 export const NEW = [
+["Look of the evening","Aussehen des Abends","Kvällens utseende"],["The TV and all phones change at once. This screen stays as it is.","Der TV und alle Handys wechseln sofort. Dieser Bildschirm bleibt, wie er ist.","TV:n och alla mobiler byter direkt. Den här skärmen förblir som den är."],
+["1920s","1920er","1920-talet"],["Black, gold and pearls","Schwarz, Gold und Perlen","Svart, guld och pärlor"],["Classic","Klassisch","Klassiskt"],["The look from before","So wie bisher","Som det såg ut förut"],
 ["Does the game master play too?","Spielt der Spielleiter mit?","Spelar spelledaren också?"],["Yes, I play too","Ja, ich spiele mit","Ja, jag spelar också"],["No, I only host","Nein, ich leite nur","Nej, jag leder bara"],
 ["Every round starts 2 seconds after you tap, so you can grab your own phone. The answers stay hidden on this screen.","Jede Runde startet 2 Sekunden nach dem Tippen, damit du dein eigenes Handy nehmen kannst. Die Antworten bleiben auf diesem Bildschirm versteckt.","Varje runda börjar 2 sekunder efter att du tryckt, så att du hinner ta din egen mobil. Svaren är dolda på den här skärmen."],
 ["Every round starts at once. You see the answers on this screen.","Jede Runde startet sofort. Du siehst die Antworten auf diesem Bildschirm.","Varje runda börjar direkt. Du ser svaren på den här skärmen."],

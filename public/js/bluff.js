@@ -14,14 +14,14 @@ export function BluffVoteTV({ s }) {
   const r = s.round, b = r.bluff;
   return html`<div class=${'tv-main art-tv' + (b.opts.length > 8 ? ' wide' : '')}><${Art} r=${r} /><div class="art-side"><div class="tv-title small">${tt('Which title is real?')}</div>
     <div class=${'art-opts' + (b.opts.length > 8 ? ' many' : '')}>${b.opts.map((o, i) => html`<div key=${o.id} style=${`animation-delay:${i * 0.12}s`}><b>${LET(i)}</b><span>${o.text}</span></div>`)}</div>
-    <div class="tv-sub">🗳 <b style="color:#fff">${b.votedIds.length}/${s.players.length}</b> ${tt('have voted')}</div></div></div>`;
+    <div class="tv-sub">🗳 <b class="hi">${b.votedIds.length}/${s.players.length}</b> ${tt('have voted')}</div></div></div>`;
 }
 // The fakes are exposed one by one (the ones that fooled somebody), then the real title.
 export function BluffReveal({ s }) {
   useTick(120); const r = s.round, by = Object.fromEntries(s.players.map(p => [p.id, p])), plan = bluffPlan(r), ms = bluffMs(r), many = r.bluff.opts.length > 8, t = r.revealedAt ? now() - r.revealedAt : 1e9, step = Math.floor((t - 900) / ms), last = plan.length - 1, open = id => plan.findIndex(x => x.includes(id)) <= step, done = step > last || t > 900 + last * ms + 2200;
   useEffect(() => { if (step >= 0 && step < last) sounds.pop(); if (step === last) { const real = r.bluff.opts.find(o => o.truth); if (real.votes.length) sounds.reveal(); else sounds.nobody(); } }, [Math.min(step, last)]);
   const res = [...r.results].sort((a, b) => (b.points || 0) - (a.points || 0));
-  const points = html`<div class=${'art-info' + (done ? ' in' : '')}><div class="tv-players">${res.map(a => html`<div class="tv-pl" key=${a.playerId} style="font-size:clamp(12px,1.3vw,22px)"><${Avatar} p=${by[a.playerId]} size=${many ? 32 : 40} />${by[a.playerId]?.name} <b style=${'color:' + (a.points ? '#4ade80' : 'var(--muted)')}>${a.points ? '+' + fmtPts(a.points) : 0}</b></div>`)}</div></div>`;
+  const points = html`<div class=${'art-info' + (done ? ' in' : '')}><div class="tv-players">${res.map(a => html`<div class="tv-pl" key=${a.playerId} style="font-size:clamp(12px,1.3vw,22px)"><${Avatar} p=${by[a.playerId]} size=${many ? 32 : 40} />${by[a.playerId]?.name} <b style=${'color:' + (a.points ? 'var(--ok)' : 'var(--muted)')}>${a.points ? '+' + fmtPts(a.points) : 0}</b></div>`)}</div></div>`;
   return html`<div class=${'tv-main art-tv' + (many ? ' wide' : '')}><div class="art-left">${many && points}<${Art} r=${r} /></div><div class="art-side">${!many && points}<div class=${'art-opts rev' + (r.bluff.opts.length > 8 ? ' many' : r.bluff.opts.length > 5 ? ' mid' : '')}>${r.bluff.opts.map((o, i) => { const on = open(o.id), cur = plan[step]?.includes(o.id);
       return html`<div key=${o.id} class=${on ? (o.truth ? 'real' : 'fake') + (cur && !done ? ' cur' : '') : 'shut'}><b>${on ? (o.truth ? '✓' : '✗') : LET(i)}</b><span>${o.text}${on ? html`<small>${o.truth ? html`<span>${tt('The real title')}</span>${r.explanation ? html` · <span>${r.explanation}</span>` : ''}` : o.by.length ? html`${tt('invented by')} ${o.by.map(x => by[x]?.name).join(' & ')}` : tt('from another painting')}</small>` : ''}</span>
         ${on && html`<span class="who">${o.votes.map(v => html`<${Avatar} key=${v} p=${by[v]} size=${s.players.length > 9 ? 32 : 42} />`)}</span>`}</div>`; })}</div></div></div>`;
