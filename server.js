@@ -159,7 +159,7 @@ app.use('/chairs-music', express.static(CHAIRS_DIR, { maxAge: '1h' }));
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '1h' }));
 app.use('/vendor/htm', express.static(path.join(ROOT, 'node_modules', 'htm')));
 // Tells the TV and the phones the look before anything is drawn (also on the page where a player joins)
-app.get('/theme.js', (req, res) => res.set('Cache-Control', 'no-store').type('js').send(`(function(){var v=new URLSearchParams(location.search).get('view');try{if(!v&&localStorage.getItem('gn-player'))v='player'}catch(e){}if(v==='join'||v==='player'||v==='display')document.documentElement.dataset.theme=${JSON.stringify(themeOf(engine.g.settings))}})()`));
+app.get('/theme.js', (req, res) => res.set('Cache-Control', 'no-store').type('js').send(`(function(){var v=new URLSearchParams(location.search).get('view');try{if(!v&&localStorage.getItem('gn-player'))v='player'}catch(e){}if(v==='join'||v==='player'||v==='display'){var d=document.documentElement.dataset,t=${JSON.stringify(themeOf(engine.g.settings))};d.theme=t;if(t!=='classic'&&t!=='gatsby')d.kit=''}})()`));
 app.use(express.static(path.join(ROOT, 'public')));
 
 const hostAuth = (req, res, next) => (req.headers['x-host'] && ownPage(req) ? next() : res.status(401).json({ error: 'Not allowed' }));

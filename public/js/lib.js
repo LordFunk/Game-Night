@@ -5,7 +5,7 @@ for (const [en, de, sv] of NEW) { DICT.de[en] ??= de; DICT.sv[en] ??= sv; }
 import { sounds, soundUnlocked } from './sounds.js';
 import { Outline } from './map.js';
 import { theme, applyTheme, confettiColors } from './themes.js';
-import { Pearls } from './gatsby.js';
+import { Clock } from './looks.js';
 export { sounds, soundUnlocked };
 export { render, useState, useEffect, useRef, useMemo };
 
@@ -358,7 +358,7 @@ export function TimerBar({ round }) {
 }
 // The time that is left: a bar, or whatever the look makes of it
 export function Bar({ pct, label, sec }) {
-  if (theme() === 'gatsby') return html`<${Pearls} pct=${pct} sec=${label ? Math.ceil(sec) : ''} />`;
+  if (theme() !== 'classic') return html`<${Clock} pct=${pct} sec=${label ? Math.ceil(sec) : ''} />`;
   return html`<div class="timer"><div class="bar"><i style=${`width:${pct}%`}></i></div><span>${label}</span></div>`;
 }
 
@@ -371,11 +371,11 @@ export function StopClock({ round, big }) {
 
 export const OPT_COLORS = ['#e5484d', '#3e63dd', '#f5b324', '#30a46c', '#8e4ec6', '#12a594'].map((c, i) => `var(--c${i},${c})`);   // a look may bring its own colours
 // Answer button colours; if the answers are colours themselves, every button has its own colour (dark text on light ones).
-export const optStyle = (r, i) => { const t = r.tints?.[i]; if (!t) return `background:var(--o,${OPT_COLORS[i]})`; const n = parseInt(t.slice(1), 16), light = (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 150; return `background:${t};color:${light ? '#1b1d2a' : '#fff'}${light ? ';text-shadow:none' : ''}`; };
+export const optStyle = (r, i) => { const t = r.tints?.[i]; if (!t) return `background:var(--o,${OPT_COLORS[i]})`; const n = parseInt(t.slice(1), 16), light = (n >> 16) * .3 + (n >> 8 & 255) * .59 + (n & 255) * .11 > 150; return `--tint:${t};background:${t};color:${light ? '#1b1d2a' : '#fff'}${light ? ';text-shadow:none' : ''}`; };
 export const OPT_SHAPES = ['▲', '◆', '●', '■', '★', '⬟'];
 export const Shape = ({ i }) => html`<i class="shape">${OPT_SHAPES[i]}</i>`;
 // Four short answers fit next to each other in some looks
-export const optClass = r => (r.options.length === 4 && r.options.every(o => String(o).length <= 15 && !/\S{12}/.test(o)) ? ' short' : '') + (r.options.length > 4 ? ' six' : '') + (r.tints?.length ? ' tinted' : '');
+export const optClass = r => (r.options.length === 4 && r.options.every(o => String(o).length <= 15 && !/\S{12}/.test(o)) ? ' short' : '') + (r.options.length > 4 ? ' six' : '') + (r.options.some(o => String(o).length > 24 || /\S{11}/.test(o)) ? ' wordy' : '') + (r.tints?.length ? ' tinted' : '');
 export async function resizeImage(file, max = 480) {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
   if (!bmp) return file;
@@ -422,7 +422,7 @@ export function Confetti({ power = 1 }) {
 export function CountUp({ to, ms = 1600 }) {
   const [v, setV] = useState(0);
   useEffect(() => { const t0 = performance.now(); let raf; const f = now => { const k = Math.min(1, (now - t0) / ms); setV(to * (1 - Math.pow(1 - k, 3))); if (k < 1) raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf); }, [to]);
-  return fmtPts(Math.round(v * 100) / 100);
+  return fmtPts(v !== to && Number.isInteger(to) ? Math.round(v) : Math.round(v * 100) / 100);
 }
 
 // ---------- photo cutout editor: shows exactly the circle that will be used; drag to move, slider to zoom ----------

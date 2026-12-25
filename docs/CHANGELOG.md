@@ -4,6 +4,17 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.49
+- **Five more looks.** 🎨 Together with the 1920s and *Classic* there are now seven to choose from:
+  - **Quiz show in a tux:** midnight blue, cream and gold, everybody behind a desk.
+  - **Seventies TV show:** the brown studio with the rainbow arch; the time is a row of light bulbs.
+  - **Steampunk:** brass plates, cogwheels, and a pressure gauge as the clock.
+  - **Cyberpunk:** a city in the rain with two neon signs, everybody with a name badge.
+  - **Light grid:** glowing lines in the dark.
+- Every look has its own letters, clock, answer buttons, confetti and picture of the night, on the TV and on the phones. The host can still switch at any time between two games.
+- Long answers get the full width of the phone in the new looks, so words are no longer cut in the middle.
+- The winner's points count up in whole numbers.
+
 ## v0.9.48
 - **Three new games**, without any questions:
   - **Musical chairs** 🪑 Before every round the host chooses: *on the phones* (when the music stops, tap a free chair) or *for real, with chairs* (the TV plays and stops the music, the host enters the places at the end).

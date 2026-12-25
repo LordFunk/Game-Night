@@ -4,7 +4,7 @@ import { Outline, Letters } from './map.js';
 import { BluffTV, BluffVoteTV, BluffReveal } from './bluff.js';
 import { HiloTV } from './hilo.js';
 import { PartyTV, PartyReadyTV, PartyResultTV, PartySound } from './party.js';
-import { Decor } from './gatsby.js';
+import { Decor } from './looks.js';
 import { PinTV, PinReveal, CardsTV, Fill, HiloResultTV } from './newgames.js';
 import { makeDirector, probeSound } from './sounds.js';
 
@@ -57,7 +57,7 @@ function Playing({ s }) {
   if (r.kind === 'stopclock') return html`<div class="tv-main">${r.gameName && html`<div class="tv-sub">${r.gameName}</div>`}<${StopClock} round=${r} big=${true} />
     
     <div class="tv-players">${s.players.map(p => html`<div class="tv-pl" key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}${r.answeredIds.includes(p.id) ? ' ⏹' : ''}</div>`)}</div></div>`;
-  return html`<div class=${'tv-main' + (r.mediaType === 'doodle' ? ' doodle-play' : '')}>
+  return html`<div class=${'tv-main' + (r.mediaType === 'doodle' ? ' doodle-play' : ' std' + (r.mediaUrl && r.mediaType !== 'audio' ? ' med' : ''))}>
     ${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className=${'tv-media' + (r.flashSec ? ' blink-media' : '')} reversible=${true} />`}
     ${r.spotify && html`<div class="tv-title">🎵</div>`}
     ${r.mediaType === 'audio' && html`<${Media} round=${r} phase=${s.phase} reversible=${true} /><div class="tv-title">${r.reverse ? '⏪' : r.gameId === 'game-sound' ? html`<span class="listen"><i></i><i></i><i></i>👂</span>` : '🎵'}</div>`}
@@ -71,7 +71,7 @@ function Playing({ s }) {
     ${r.kind !== 'quip' && !(r.kind === 'list' && r.listSize) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
     <div class="tv-time"><${TimerBar} round=${r} /></div>
     
-    <div class="tv-players">${s.players.map(p => html`<div class=${'tv-pl ' + (r.answeredIds.includes(p.id) ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}</div>`)}</div>
+    <div class=${'tv-players desks' + (s.players.length > 8 ? ' many' : '')}>${s.players.map(p => html`<div class=${'tv-pl ' + (r.answeredIds.includes(p.id) ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} /><span class="nm">${p.name}</span></div>`)}</div>
   </div>`;
 }
 
@@ -230,6 +230,8 @@ function AllTimeTV({ t }) {
 }
 const FavTV = ({ f }) => { const best = f.fav?.result?.[0]; if (!best) return null; const all = f.fav.result.filter(x => x.votes === best.votes); return html`<div class="tv-sub fav-tv">❤️ <span>Best game of the evening</span>: <b>${all.map(x => x.icon + ' ' + x.name).join(' & ')}</b></div>`; };
 
+// The usual question with everybody behind their desks (some looks have a floor for that)
+const isShow = s => { const r = s.round; return ['playing', 'paused'].includes(s.phase) && !!r && !r.party && !r.hilo && r.mediaType !== 'doodle' && !['pin', 'bluff', 'reaction', 'manual', 'stopclock'].includes(r.kind); };
 // Which screens need the whole width? (some looks have towers or curtains at the sides)
 function isWide(s, table, board) {
   if (table) return s.allTime.rows.length > 6; if (board) return false;
@@ -249,7 +251,7 @@ function Display() {
   const f = s.final, winTop = f && !f.drumroll && f.revealed.length ? Math.min(...f.revealed.map(r => r.rank)) : 0, party = winTop > 0 && winTop <= 3 ? 4 - winTop : 0;
   const table = s.tvTable && s.allTime && !['playing', 'paused'].includes(s.phase);
   const showBoard = s.settings.showTotals && !['playing', 'paused', 'ended', 'intro'].includes(s.phase);
-  return html`<div class=${'tv-stage' + (isWide(s, table, showBoard) ? ' wide-stage' : '')} data-phase=${s.phase} style=${`--hue:${gameHue(gid)}`}>
+  return html`<div class=${'tv-stage' + (isWide(s, table, showBoard) ? ' wide-stage' : '') + (isShow(s) ? ' show-stage' : '')} data-phase=${s.phase} style=${`--hue:${gameHue(gid)}`}>
     <${Decor} />
     <div class="backdrop" key=${gid + icon}>${Array.from({ length: 14 }, (_, i) => html`<span key=${i} style=${`left:${(i * 37 + 5) % 96}%;font-size:${4 + (i * 7) % 7}vh;animation-duration:${26 + (i * 11) % 22}s;animation-delay:-${(i * 17) % 40}s`}>${icon || '🎲'}</span>`)}</div>
     <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${s.gameName}</span><span class="grow"></span>${s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>

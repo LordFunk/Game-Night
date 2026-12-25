@@ -10,6 +10,10 @@ A party game for your living room. The laptop runs the game, the TV is the big s
 
 ![Everybody joins with a QR code](docs/images/tv-lobby.jpg)
 
+Pick the look of the evening: 1920s, quiz show in a tux, seventies, steampunk, cyberpunk, light grid or classic.
+
+![Six of the seven looks](docs/images/looks.jpg)
+
 ## 💾 Installation, step by step
 
 **You need:** a laptop with Windows 10 or 11, about 1.5 GB of free space, and Wi-Fi. Only the laptop needs the game. The other players install nothing.

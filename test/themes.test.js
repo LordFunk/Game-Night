@@ -24,10 +24,15 @@ test('every look has its picture, its style sheet and its texts in three languag
   }
 });
 test('style sheets only use files that exist, and never touch the plain page of the host', () => {
-  for (const id of THEMES.filter(x => x !== 'classic')) {
+  for (const id of ['kit', ...THEMES.filter(x => x !== 'classic')]) {
     const css = fs.readFileSync(path.join(PUB, 'themes', id + '.css'), 'utf8');
     for (const [, u] of css.matchAll(/url\((\/[^)]+)\)/g)) assert.ok(fs.existsSync(path.join(PUB, u)), u);
     const bare = css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/@font-face\{[^}]*\}/g, '').replace(/@keyframes[^{]*\{(?:[^{}]*\{[^}]*\})*\}/g, '').replace(/url\("[^"]*"\)/g, '');
-    for (const [, sel] of bare.matchAll(/(?:^|\})\s*([^{}@]+)\{/g)) for (const part of sel.replace(/\((?:[^()]|\([^()]*\))*\)/g, '').split(',')) assert.ok(part.trim().startsWith(`html[data-theme=${id}]`), part);
+    for (const [, sel] of bare.matchAll(/(?:^|\})\s*([^{}@]+)\{/g)) for (const part of sel.replace(/\((?:[^()]|\([^()]*\))*\)/g, '').split(',')) assert.ok(part.trim().startsWith(id === 'kit' ? 'html[data-kit]' : `html[data-theme=${id}]`), part);
   }
+});
+test('the server and the page agree on which looks share the frame, and all of them have a clock, a background and a picture of the night', () => {
+  const js = f => fs.readFileSync(path.join(PUB, 'js', f), 'utf8'), looks = js('looks.js'), souvenir = js('souvenir.js');
+  for (const id of THEMES.filter(x => !['classic', 'gatsby'].includes(x))) { assert.ok((looks.match(new RegExp(`\\b${id}:`, 'g')) || []).length >= 2, id); assert.ok(new RegExp(`^  ${id}: \\{`, 'm').test(souvenir), id); assert.ok(js('themes.js').includes(`'${id}'`), id); }
+  assert.ok(fs.readFileSync(path.join(PUB, 'index.html'), 'utf8').includes('/themes/kit.css'));
 });

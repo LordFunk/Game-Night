@@ -14,7 +14,7 @@
 - **Test evenings leave nothing behind.** With the quick test or with test players, nothing is saved: no history, no all-time table, no played questions. A yellow line on the host screen says so.
 - **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. Switch it off in the Game tab.
 - **More time or no timer:** Game tab → *Time for all games*.
-- **Look of the evening** 🎨: tap a picture in the Live tab. The TV and all phones change at once; your own screen stays as it is. You can also change it between two games (Game tab).
+- **Look of the evening** 🎨: tap a picture in the Live tab: 1920s, quiz show in a tux, seventies, steampunk, cyberpunk, light grid or classic. The TV and all phones change at once; your own screen stays as it is. You can also change it between two games (Game tab).
 
 ## During the evening
 
