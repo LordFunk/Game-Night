@@ -40,6 +40,12 @@ engine.music = c => { spotify.command(c).then(() => scheduleBroadcast(), e => en
 const SONGS_DIR = process.env.SONGS_DIR || path.join(ROOT, 'Songs');
 const songFolder = require('./lib/songfolder');
 const songsOk = songFolder.ensureFolder(SONGS_DIR);
+// Musical chairs has its own folder, next to "Songs". Empty = the built-in piano music.
+const CHAIRS_DIR = process.env.CHAIRS_DIR || path.join(path.dirname(path.resolve(SONGS_DIR)), 'Musical chairs music');
+songFolder.ensureChairs(CHAIRS_DIR);
+async function rescanChairs() { try { engine.chairSongs = await songFolder.scanChairs(CHAIRS_DIR); scheduleBroadcast(); } catch { /* the built-in music plays */ } }
+setTimeout(rescanChairs, 300);
+try { let t; fs.watch(CHAIRS_DIR, { recursive: true }, () => { clearTimeout(t); t = setTimeout(rescanChairs, 2500); }); } catch { /* looked at again with Rescan */ }
 let songBusy = false, songAgain = false, songInfo = { dir: SONGS_DIR, last: null };
 async function rescanSongs() {
   if (!songsOk) return songInfo.last;
@@ -58,7 +64,7 @@ const VERSION = require('./package.json').version;
 function info() {
   const base = process.env.PUBLIC_URL || `http://${lanAddress()}:${PORT}`;
   const code = engine.g.settings.joinCode;
-  return { version: VERSION, lang: engine.g.settings.lang || 'en', base, joinUrl: `${base}/?view=join${code ? `&code=${code}` : ''}`, code: code || null, songsDir: SONGS_DIR, songs: songInfo.last, pictures: picInfo, spotify: { connected: spotify.status().connected, device: spotify.status().device }, displays: [...sockets].filter(s => s.role === 'display').length };
+  return { version: VERSION, lang: engine.g.settings.lang || 'en', base, joinUrl: `${base}/?view=join${code ? `&code=${code}` : ''}`, code: code || null, songsDir: SONGS_DIR, chairsDir: CHAIRS_DIR, songs: songInfo.last, pictures: picInfo, spotify: { connected: spotify.status().connected, device: spotify.status().device }, displays: [...sockets].filter(s => s.role === 'display').length };
 }
 
 // ---------- websocket protocol ----------
@@ -87,7 +93,7 @@ const hostOps = {
   'player.rename': a => engine.renamePlayer(a), 'player.remove': a => engine.removePlayer(a.playerId),
   'score.adjust': a => engine.adjust(a), 'score.reverse': a => engine.reverseEntry(a.entryId, a.reason),
   'round.load': a => locked() && engine.loadItem(a.itemId, a), 'round.update': a => engine.updateRound(a), 'round.start': () => engine.startRound({ byHost: true }),
-  'closecall.dismiss': () => engine.dismissCloseCall(), 'round.hold': () => engine.holdRound(), 'round.pause': () => engine.pauseRound(), 'round.resume': () => engine.resumeRound(), 'round.close': () => engine.closeRound('Closed by host'),
+  'closecall.dismiss': () => engine.dismissCloseCall(), 'round.hold': () => engine.holdRound(), 'party.mode': a => engine.partyMode(a), 'party.next': () => engine.partyNext(), 'party.rank': a => engine.partyRank(a), 'round.pause': () => engine.pauseRound(), 'round.resume': () => engine.resumeRound(), 'round.close': () => engine.closeRound('Closed by host'),
   'round.reveal': () => engine.revealRound(), 'quip.next': () => engine.quipNext(), 'quip.open': () => engine.quipOpenVoting(), 'answer.review': a => engine.reviewAnswer(a), 'answer.award': a => engine.awardCustom(a), 'answer.reset': a => engine.resetPlayerAnswers(a.playerId),
   'playlist.play': a => engine.playPlaylist(a), 'playlist.next': () => engine.nextInPlaylist(),
   'game.end': () => engine.endGame(), 'game.revealNext': () => engine.revealNext(), 'game.revealReset': () => engine.revealReset(), 'game.autoReveal': () => engine.autoReveal(), 'game.new': a => engine.newGame(a),
@@ -101,7 +107,7 @@ const hostOps = {
   'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),
   'item.save': a => locked() && engine.saveItem(a.item), 'item.delete': a => locked() && engine.deleteItem(a.id), 'item.duplicate': a => locked() && engine.duplicateItem(a.id),
-  'practice.start': () => engine.startPractice(), 'practice.end': () => engine.endPractice(), 'round.extend': a => engine.extendRound(a || {}), 'notes.save': a => engine.saveNotes(a.text), 'played.restore': a => engine.restorePlayed(a), 'songs.rescan': () => { rescanSongs(); return null; }, 'media.songs': a => engine.makeSongQuestions(a), 'media.rename': a => engine.renameMedia(a), 'media.delete': a => engine.deleteMedia(a.id),
+  'practice.start': () => engine.startPractice(), 'practice.end': () => engine.endPractice(), 'round.extend': a => engine.extendRound(a || {}), 'notes.save': a => engine.saveNotes(a.text), 'played.restore': a => engine.restorePlayed(a), 'songs.rescan': () => { rescanSongs(); rescanChairs(); return null; }, 'media.songs': a => engine.makeSongQuestions(a), 'media.rename': a => engine.renameMedia(a), 'media.delete': a => engine.deleteMedia(a.id),
   'playlist.save': a => engine.savePlaylist(a), 'playlist.delete': a => engine.deletePlaylist(a.id),
   'preset.save': a => engine.savePreset(a), 'preset.delete': a => engine.deletePreset(a.id)
 };
@@ -149,6 +155,7 @@ setInterval(() => engine.tick(), 100);
 // ---------- HTTP ----------
 app.use(express.json({ limit: '1mb' }));
 app.use('/songs', express.static(SONGS_DIR, { maxAge: '1h' }));
+app.use('/chairs-music', express.static(CHAIRS_DIR, { maxAge: '1h' }));
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '1h' }));
 app.use('/vendor/htm', express.static(path.join(ROOT, 'node_modules', 'htm')));
 // Tells the TV and the phones the look before anything is drawn (also on the page where a player joins)

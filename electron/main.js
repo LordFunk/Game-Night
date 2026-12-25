@@ -40,6 +40,7 @@ app.whenReady().then(async () => {
   process.env.PORT = String(port);
   // Songs folder: "Game Night\Songs" next to the "app" folder (zip the whole Game Night folder to share the game with its songs)
   process.env.SONGS_DIR = app.isPackaged ? path.join(path.dirname(process.execPath), '..', 'Songs') : path.join(__dirname, '..', 'Songs');
+  process.env.CHAIRS_DIR = path.join(path.dirname(process.env.SONGS_DIR), 'Musical chairs music');
   fs.mkdirSync(process.env.DATA_DIR, { recursive: true });
   saveNow = require(path.join(__dirname, '..', 'server.js')).saveNow;
   await new Promise(r => setTimeout(r, 600));
@@ -50,6 +51,7 @@ app.whenReady().then(async () => {
       { label: 'Toggle full screen (TV)', accelerator: 'F11', click: () => { const w = BrowserWindow.getFocusedWindow(); if (w) w.setFullScreen(!w.isFullScreen()); } },
       { label: 'How players join…', accelerator: 'F3', click: showJoinInfo },
       { label: 'Open Songs folder', click: () => { try { fs.mkdirSync(process.env.SONGS_DIR, { recursive: true }); } catch { /* server creates it */ } shell.openPath(path.resolve(process.env.SONGS_DIR)); } },
+      { label: 'Open musical chairs music folder', click: () => { try { fs.mkdirSync(process.env.CHAIRS_DIR, { recursive: true }); } catch { /* server creates it */ } shell.openPath(path.resolve(process.env.CHAIRS_DIR)); } },
       { label: 'Open data folder', click: () => shell.openPath(process.env.DATA_DIR) },
       { type: 'separator' }, { role: 'quit', label: 'Quit' } ] },
     { label: 'View', submenu: [{ role: 'reload' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'resetZoom' }] }

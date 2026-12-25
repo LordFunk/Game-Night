@@ -57,9 +57,12 @@ export async function narrate(id, { off = false, pace = '', wait = 0, force = fa
   await new Promise(r => setTimeout(r, Math.max(0, wait - (performance.now() - t0))));
   for (const b of parts.filter(Boolean)) { if (my !== turn) return; await new Promise(done => { const s = ac().createBufferSource(), g = ac().createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g); g.connect(master); s.onended = done; speech = s; s.start(); }); await new Promise(r => setTimeout(r, 350)); }
 }
+// Real recordings for the party games (/sounds/party)
+const PF = new Map(), pfLoad = n => { if (!PF.has(n)) PF.set(n, fetch(`/sounds/party/${n}.mp3`).then(r => r.arrayBuffer()).then(a => ac().decodeAudioData(a)).catch(() => { PF.delete(n); return null; })); return PF.get(n); };
+const party = { load: n => { try { pfLoad(n); } catch { /* later */ } }, play: n => { if (soundUnlocked()) pfLoad(n)?.then(b => { if (b) try { ring(b, { vol: 1, queue: false }); } catch { /* ignore */ } }); } };
 let lastPop = 0;
 export const sounds = {
-  buzz: safe(buzz),
+  buzz: safe(buzz), party,
   pling: safe((quiet) => tone(N.E6, 0, 0.14, { type: 'sine', vol: quiet ? 0.05 : 0.16 })),
   tick: safe(last => tone(last ? 1500 : 1050, 0, 0.06, { type: 'square', vol: last ? 0.12 : 0.07, attack: 0.003, cut: 5000 })),
   ten: safe(() => [0, 0.2].forEach(t => tone(880, t, 0.28, { type: 'triangle', vol: 0.26 }))),
@@ -84,7 +87,7 @@ export const sounds = {
 };
 
 // ---- the director: compares the last screen with the new one and plays what happened ----
-const musicRound = r => r && (r.spotify || ['audio', 'video'].includes(r.mediaType));
+const musicRound = r => r && (r.spotify || ['audio', 'video'].includes(r.mediaType) || r.party?.game === 'chairs');
 export function makeDirector() {
   let prev = null, tickKey = ''; const settle = new Map();
   return {
@@ -101,7 +104,7 @@ export function makeDirector() {
       else if (p.phase === 'intro' && s.phase !== 'intro') narrate(null);
       if (s.phase === 'playing' && p.phase !== 'playing' && p.phase !== 'paused' && !musicRound(r)) sounds.start();
       if (same && s.phase !== 'revealed' && r.kind !== 'manual') { const had = new Set(pr.answeredIds); for (const id of r.answeredIds) if (!had.has(id)) { const q = byId.get(id); if (musicRound(r) || r.hilo) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }
-      if (same && s.phase === 'closed' && ['playing', 'paused'].includes(p.phase) && r.kind !== 'manual' && !r.hilo) sounds.timeUp();
+      if (same && s.phase === 'closed' && ['playing', 'paused'].includes(p.phase) && r.kind !== 'manual' && !r.hilo && !r.party) sounds.timeUp();
       if (same && s.phase === 'closed' && r.quip && (r.quip.shown > (pr.quip?.shown || 0))) sounds.pop();
       if (s.gameResult?.shown && !(p.gameResult?.shown && p.gameResult.key === s.gameResult.key)) sounds.fanfare(1);
     },

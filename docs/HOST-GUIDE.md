@@ -54,6 +54,9 @@ Good to know:
 | ⏳ Timeline | Drag 5 events into the right order. 2 points for every event in the right place. |
 | 📍 Pin it on the map | Put your pin on the map on the phone. The closest gets the most points, the farthest the fewest. Speed does not matter. |
 | 🏳️ Guess the country | The country is only on the TV: first the outline, then the neighbours one by one. Type the name. Faster = more points. Wrong? Try again. At the end the name appears letter by letter. |
+| 🪑 Musical chairs | On the phones or for real, the host chooses. The music stops: grab a chair. Placement points. |
+| 🚦 Red light, green light | Hold the button to run, let go when the butler turns around. First at the finish wins. |
+| 🐊 Bad tooth | One after the other presses a tooth. The bad one and you are out. The last one left wins. |
 | 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? One mistake and you are out. 1 point for every right answer. |
 | ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3 (3, 2 and 1 points). The dark and dirty sentences can be switched off in the Game tab. |
 | 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. 3 points if you find it, 2 for everybody who falls for yours. |
@@ -74,6 +77,15 @@ Good to know:
 **Test round:** on the intro screen of every game, tap 🧪 *Play a test round first*. Nothing counts, and it uses a question that is not planned for tonight.
 
 Games that need songs stay off until you add some. Blurry reveal switches itself on when its pictures are there.
+
+## Musical chairs, Red light green light, Bad tooth
+
+- **Musical chairs:** first tap *On the phones* or *For real, with chairs*, then start the round.
+  - *On the phones:* when the music stops, chairs appear on the phones, always in a different place. Whoever taps too early may only start later. With ten or more players, two are out at a time.
+  - *For real:* put the chairs in a circle, one fewer than players. The TV stops the music by chance after 10 to 30 seconds. Take a chair away and tap *Next song*. At the end tap the names, the winner first, the first one out last, and *Save the places and finish*.
+- **Music for musical chairs:** put your songs into the folder **Musical chairs music** in the *Game Night* folder (menu *Game Night* → *Open musical chairs music folder*). The names of the files do not matter. An empty folder = built-in piano music.
+- **Red light, green light:** everybody has to see the TV. Whoever is still running when the butler looks is out.
+- **Bad tooth:** 8 seconds per turn, then a tooth is chosen by itself. With 12 players one round takes about 4 minutes.
 
 ## Songs
 

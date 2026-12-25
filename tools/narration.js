@@ -31,5 +31,8 @@ module.exports = {
   'game-gk': 'After years at school, the human now has a chance to use what it learned. You will see a question and several answers. Only one is right. Tap it on your phone.',
   'game-chop': 'Food is scarce, and the tools are difficult. Carry ten peanuts with chopsticks from one side to the other. If you drop one, go back and fetch a new one. The fastest wins. Please do not eat the prey.',
   'game-quip': 'Laughter holds the group together. Usually. You will see a question. Write the funniest answer you can think of. Then all the answers are read out, and you vote for your three favourites.',
+  'game-chairs': 'When food is scarce, animals fight. When chairs are scarce, so do humans. The music plays. As soon as it stops, grab a chair. There is always one too few. Whoever is left standing, is out.',
+  'game-light': 'The prey approaches in complete silence. The butler must not notice a thing. Hold the button on your phone, and you run. When he turns around, let go at once. If he sees you move, you are out. The first one at the finish wins.',
+  'game-croc': 'The crocodile has survived for two hundred million years. Tonight, it has a toothache. One after the other, you press down a tooth. One of them hurts. Press that one, and the jaws snap shut. The last one left wins.',
   'game-draw': 'The male bird impresses with bright feathers. You only have a finger and a telephone. Draw what is written on your phone. Then everybody chooses their three favourite drawings.'
 };

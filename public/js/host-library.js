@@ -1,7 +1,7 @@
 import { WorldMap } from './map.js';
 import { html, useState, useEffect, useRef, rpc, tt, fmtPts, Toast, mediaDuration } from './lib.js';
 
-const KIND = { text: '⌨️ Written answer', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)', pin: '📍 Pin on the map', hilo: '📈 Higher or lower', bluff: '🖼 Invent a title' };
+const KIND = { text: '⌨️ Written answer', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', party: '🪑 Party game', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)', pin: '📍 Pin on the map', hilo: '📈 Higher or lower', bluff: '🖼 Invent a title' };
 export function ScoringEditor({ value, onChange, reaction }) {
   const v = value; const set = (k, x) => onChange({ ...v, [k]: x });
   const [bands, setBands] = useState([]);
@@ -23,7 +23,7 @@ function ItemEditor({ s, act, item, onDone }) {
   const set = (k, v) => setD(x => ({ ...x, [k]: v }));
   const save = async e => { e.preventDefault(); const ok = await act('item.save', { item: { ...d, mediaId: d.mediaId || null } }, 'Saved'); if (ok !== undefined) onDone(); };
   return html`<form class="card" onSubmit=${save}><h3>${item ? 'Edit' : 'New'} question</h3>
-    <label>Type</label><div class="seg wrap">${Object.entries(KIND).filter(([k]) => k !== 'hilo' || d.kind === 'hilo').map(([k, l]) => html`<button type="button" key=${k} class=${d.kind === k ? 'on' : ''} onClick=${() => { set('kind', k); if (k === 'bluff') setD(x => ({ ...x, videoOnPhones: true, prompt: x.prompt || tt('What is this picture called?'), presetId: lib.presets.find(p => p.id === 'preset-art')?.id || x.presetId })); }}>${l.split(' ')[0]}</button>`)}</div><p class="small muted">${KIND[d.kind]}</p>
+    <label>Type</label><div class="seg wrap">${Object.entries(KIND).filter(([k]) => !['hilo', 'party'].includes(k) || d.kind === k).map(([k, l]) => html`<button type="button" key=${k} class=${d.kind === k ? 'on' : ''} onClick=${() => { set('kind', k); if (k === 'bluff') setD(x => ({ ...x, videoOnPhones: true, prompt: x.prompt || tt('What is this picture called?'), presetId: lib.presets.find(p => p.id === 'preset-art')?.id || x.presetId })); }}>${l.split(' ')[0]}</button>`)}</div><p class="small muted">${KIND[d.kind]}</p>
     <label>Title (only you see this until the reveal)</label><input value=${d.title} onInput=${e => set('title', e.target.value)} required />
     <label>Question shown to players</label><textarea value=${d.prompt} onInput=${e => set('prompt', e.target.value)} placeholder=${d.kind === 'reaction' ? 'Wait for GO — then tap!' : d.kind === 'guess' ? 'How tall is the Eiffel Tower in metres?' : 'Which country is this?'}></textarea>
     <label>Read aloud by the host (optional — players don't see it)</label><input value=${d.readAloud || ''} onInput=${e => set('readAloud', e.target.value)} placeholder="e.g. a sentence that sounds like something else" />

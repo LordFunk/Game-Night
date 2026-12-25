@@ -20,7 +20,7 @@ async function startServer() {
 const stop = () => new Promise(r => { proc.once('exit', r); proc.kill('SIGINT'); });
 
 class Client {
-  constructor(hello) { this.hello = hello; this.state = null; this.pend = new Map(); this.n = 0; this.raw = ''; }
+  constructor(hello) { Client.all.add(this); this.hello = hello; this.state = null; this.pend = new Map(); this.n = 0; this.raw = ''; }
   async open() {
     this.ws = new WebSocket(`ws://127.0.0.1:${PORT}`);
     this.ws.on('message', d => {
@@ -34,8 +34,10 @@ class Client {
     return this;
   }
   rpc(op, args = {}) { const id = ++this.n; return new Promise((res, rej) => { this.pend.set(id, { res, rej }); this.ws.send(JSON.stringify({ type: 'rpc', id, op, args })); }); }
-  async settle() { await sleep(180); }
-  close() { this.ws.close(); }
+  // Everything the server has to tell has arrived at everybody: a question asked after the last update is answered after it. (A fixed wait failed on slow machines.)
+  async settle() { await sleep(120); for (let i = 0; i < 2; i++) { await Promise.all([...Client.all].filter(c => c.ws?.readyState === 1 && c.state).map(c => new Promise(r => { const f = d => { if (JSON.parse(d).type === 'time') { c.ws.off('message', f); r(); } }; c.ws.on('message', f); c.ws.send(JSON.stringify({ type: 'time', id: 's' })); setTimeout(r, 4000).unref(); }))); await sleep(40); } }
+  static all = new Set();
+  close() { Client.all.delete(this); this.ws.close(); }
 }
 
 let host, players = [], secrets = [];

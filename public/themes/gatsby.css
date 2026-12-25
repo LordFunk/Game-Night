@@ -137,4 +137,13 @@ html[data-theme=gatsby] .fb-prompt{font-weight:400;font-size:1.35rem;color:#fbee
 html[data-theme=gatsby] .banner,html[data-theme=gatsby] .ph-paused{border-radius:0;border:1px solid #d3aa57}html[data-theme=gatsby] .boot{color:#a5b3a8}
 html[data-theme=gatsby] .confetti{opacity:.95}
 html[data-theme=gatsby] body:not(.tv) :is(.hl-name,.hl-num){font-family:var(--font);font-weight:700}html[data-theme=gatsby] .card.tight h2,html[data-theme=gatsby] .hl-ph h2,html[data-theme=gatsby] .art-ph h2{font-family:var(--font);font-weight:700}
+/* party games */
+html[data-theme=gatsby] .pt-msg.alarm,html[data-theme=gatsby] .croc-top .alarm{color:#e9c87c}
+html[data-theme=gatsby]{--ch-w:#d3aa57;--ch-s:#1f5f50;--cr-skin:#2f6d53;--cr-gum:#1c4a38;--cr-in:#2a0d14;--cr-tongue:#8d3b48;--cr-tooth:#f6eed9;--cr-spot:#235743;--cr-bow:#0b0d0d}
+html[data-theme=gatsby] .c-bow{stroke:#d3aa57;stroke-width:4}html[data-theme=gatsby] .c-eye{fill:#e9c87c}html[data-theme=gatsby] .croc{filter:drop-shadow(0 1.2vh 3vh #000a)}html[data-theme=gatsby] .tooth:nth-child(1) path{stroke:#0002}
+html[data-theme=gatsby] .floor{background:repeating-conic-gradient(from 0deg at 50% 48%,#d3aa570d 0 3deg,transparent 3deg 9deg),radial-gradient(ellipse at 50% 45%,#1b5a4955,transparent 66%);box-shadow:inset 0 0 0 .25vh #d3aa5766,inset 0 0 0 1vh transparent,inset 0 0 0 1.15vh #d3aa5733}
+html[data-theme=gatsby] .pt-lamp b{font-family:var(--disp);font-weight:400;color:#fbeec4}html[data-theme=gatsby] .pt-lamp i{box-shadow:0 0 0 .4vh #d3aa57}html[data-theme=gatsby] .pt-lamp .on.g{background:#3f927c;box-shadow:0 0 0 .4vh #d3aa57,0 0 5vh #3f927ccc}html[data-theme=gatsby] .pt-lamp .on.r{background:#b3423a;box-shadow:0 0 0 .4vh #d3aa57,0 0 5vh #b3423acc}
+html[data-theme=gatsby] .lanes{background:#0b1514cc;border-color:#d3aa57}html[data-theme=gatsby] .finish{background:repeating-conic-gradient(#e2bd6d 0 25%,#0b1514 0 50%) 0 0/1.6vw 1.6vw}html[data-theme=gatsby] .disc i{background:conic-gradient(#d3aa57 0 25%,#16463c 0 50%,#d3aa57 0 75%,#16463c 0)}
+html[data-theme=gatsby] .listen-pad,html[data-theme=gatsby] .chair-grid button{background:#0c1716f2;color:#f8efd8;border:1px solid #d3aa57;outline:1px solid #d3aa5747;outline-offset:-6px}html[data-theme=gatsby] .listen-pad.early{background:#43201d;color:#f0aca0}html[data-theme=gatsby] .listen-pad b,html[data-theme=gatsby] .run-pad b{font-family:var(--disp);font-weight:400}
+html[data-theme=gatsby] .run-pad{background:#16463c;color:#fbeec4;box-shadow:inset 0 0 0 2px #d3aa57,inset 0 0 0 7px #16463c,inset 0 0 0 8px #d3aa5788}html[data-theme=gatsby] .run-pad.on{background:var(--G);color:#0d1413;filter:none;box-shadow:none}
 @media(max-width:360px){html[data-theme=gatsby] .answers button{font-size:1.05rem}}

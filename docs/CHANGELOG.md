@@ -4,6 +4,13 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.48
+- **Three new games**, without any questions:
+  - **Musical chairs** 🪑 Before every round the host chooses: *on the phones* (when the music stops, tap a free chair) or *for real, with chairs* (the TV plays and stops the music, the host enters the places at the end).
+  - **Red light, green light** 🚦 Hold the button to run, let go when the butler turns around.
+  - **Bad tooth** 🐊 One after the other presses a tooth. The wrong one, and the jaws snap shut. The number of teeth fits the number of players, and there is always one winner.
+- **Own folder for the music:** *Musical chairs music*, next to *Songs*. The game picks a song by chance, starts somewhere in it and stops it after 10 to 30 seconds. As long as the folder is empty, real ragtime piano plays.
+
 ## v0.9.47
 - **The first new look: the 1920s.** 🎨 Black, dark green and gold, towers and rays on the TV, answers on plaques, and a pearl necklace that shows the time. The phones and the picture of the night wear it too.
 - **Look of the evening:** the host picks it before the evening starts (Live tab, or later in the Game tab). The TV and all phones change at once and keep it. The host's own screen stays plain. The look from before is still there: *Classic*.

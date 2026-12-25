@@ -4,10 +4,11 @@ import { HiloHost } from './newgames.js';
 import { Letters } from './map.js';
 import { makeDirector, narrate } from './sounds.js';
 import { THEMES } from './themes.js';
+import { PartyAsk, PartyHost, PartySound } from './party.js';
 import { SouvenirCard } from './souvenir.js';
 import { Library, ScoringEditor } from './host-library.js';
 
-const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)', pin: '📍 Pin on the map', hilo: '📈 Higher or lower', bluff: '🖼 Invent a title' };
+const KIND = { text: '⌨️ Written', choice: '🔤 Multiple choice', reaction: '⚡ Reaction', guess: '🎯 Closest guess', manual: '🎲 Live game (you score it)', list: '📝 Write a list', majority: '🤫 Secret majority', party: '🪑 Party game', stopclock: '⏱️ Stop the clock', quip: '😂 Funniest answer (players vote)', order: '⏳ Timeline (put in order)', pin: '📍 Pin on the map', hilo: '📈 Higher or lower', bluff: '🖼 Invent a title' };
 const PHASE = { lobby: 'Lobby', ready: 'Ready', intro: 'Game intro', playing: 'Playing', paused: 'Paused', closed: 'Closed', revealed: 'Revealed', ended: 'Game over' };
 
 function Picker({ s, act }) {
@@ -214,8 +215,11 @@ function nextAction(s, act, openAsk, sort) {
     return { label: '▶ ' + tt('Start the evening'), cls: 'good', run: () => { if (s.spotifySongs > 0) { sort.open(); openAsk(); } else act('evening.start', { order: sort.on ? SORTED.ids : on.map(g => g.id) }); } };
   };
   if (ph === 'intro') return go('▶ ' + tt('Start') + ' ' + (ev?.current?.name || ''), 'evening.next');
+  if (ph === 'ready' && r.party && !r.party.mode) return { label: '👆 ' + tt('Choose: on the phones or for real?'), cls: 'sec', wait: true, run: () => {} };
   if (ph === 'ready') return go('▶ ' + tt('Start round'), 'round.start');
   if (ph === 'paused') return go('▶ ' + tt('Resume'), 'round.resume');
+  if (ph === 'playing' && r.party?.mode === 'live') return r.party.stage === 'stopped' ? go('🎵 ' + tt('Next song'), 'party.next') : { label: '🎵 ' + tt('It stops by itself …'), cls: 'sec', wait: true, run: () => {} };
+  if (ph === 'playing' && r.party) return { ...go('■ ' + tt('Close round'), 'round.close', {}, 'bad'), sure: true };
   if (ph === 'playing') return { ...go('■ ' + tt(r.kind === 'manual' ? 'Finish game' : 'Close round') + (r.kind !== 'manual' && left > 0 ? ` (${s.players.length - left}/${s.players.length})` : ''), 'round.close', {}, 'bad'), sure: r.kind !== 'manual' && left > 0 };
   if (ph === 'closed') {
     if (r.kind === 'quip' && r.quip?.stage === 'show') return go(r.quip.shown < r.quip.total ? `▶ ${tt(r.draw ? 'Show drawing' : 'Show answer')} ${r.quip.shown + 1}/${r.quip.total}` : '🗳 ' + tt('Open voting'), 'quip.next');
@@ -234,13 +238,13 @@ function nextAction(s, act, openAsk, sort) {
   return start();
 }
 function ActionBar({ s, act, openAsk, sort }) {
-  const a = nextAction(s, act, openAsk, sort), [block, setBlock] = useState(false), [sure, setSure] = useState(false), key = `${s.phase}|${s.round?.id}|${s.evening?.gi}|${s.final?.step}|${s.final?.awardStep}|${s.round?.quip?.shown}|${s.gameResult?.shown}|${sort.on}`;
+  const a = nextAction(s, act, openAsk, sort), [block, setBlock] = useState(false), [sure, setSure] = useState(false), key = `${s.phase}|${s.round?.id}|${s.round?.party?.mode}|${s.round?.party?.mode === 'live' && s.round.party.stage}|${s.evening?.gi}|${s.final?.step}|${s.final?.awardStep}|${s.round?.quip?.shown}|${s.gameResult?.shown}|${sort.on}`;
   // a second tap right after the screen changed is almost always an accident
   useEffect(() => { setBlock(true); setSure(false); const t = setTimeout(() => setBlock(false), s.phase === 'playing' ? 1500 : 600); return () => clearTimeout(t); }, [key]);
   useEffect(() => { if (!sure) return; const t = setTimeout(() => setSure(false), 3000); return () => clearTimeout(t); }, [sure]);
   if (!a) return null;
   const pause = s.phase === 'playing' && !['reaction', 'manual'].includes(s.round?.kind);
-  return html`<div class=${'action' + (pause ? ' two' : '')}>${pause && html`<button class="warn pause" onClick=${() => act('round.pause')}>⏸ <span>Pause</span></button>`}<button class=${'block ' + (sure ? 'warn' : a.cls)} disabled=${block || a.wait} onClick=${() => { if (a.sure && !sure) { setSure(true); return; } a.run(); }}>${sure ? 'Not everybody has answered. Tap again to close' : a.label}</button></div>`;
+  return html`<div class=${'action' + (pause ? ' two' : '')}>${pause && html`<button class="warn pause" onClick=${() => act('round.pause')}>⏸ <span>Pause</span></button>`}<button class=${'block ' + (sure ? 'warn' : a.cls)} disabled=${block || a.wait} onClick=${() => { if (a.sure && !sure) { setSure(true); return; } a.run(); }}>${sure ? s.round?.party ? 'The game is still running. Tap again to end it' : 'Not everybody has answered. Tap again to close' : a.label}</button></div>`;
 }
 
 // Blink quiz: how long the picture is shown, decided before every round.
@@ -271,14 +275,15 @@ function Live({ s, act }) {
       ${r && ph !== 'lobby' && ph !== 'ended' && html`<div class="mt"><div class="muted small">Round ${r.no} · ${tt(KIND[r.kind])}</div><h2>${/^Round \d+$/.test(r.title) ? html`Round ${r.no}` : r.title}</h2>
         ${r.prompt && html`<${AfterFlash} round=${r} phase=${ph}><p>${r.prompt}</p><//>`}
         ${r.hilo && html`<${HiloHost} h=${r.hilo} />`}
+        ${r.party && ph === 'ready' && html`<${PartyAsk} s=${s} act=${act} />`}${r.party && ph !== 'ready' && html`<${PartyHost} s=${s} act=${act} />`}
         ${r.flashSec > 0 && ph === 'ready' && html`<${BlinkSlider} r=${r} act=${act} />`}
         ${r.flashSec > 0 && ['playing', 'paused'].includes(ph) && html`<div class="small muted">🖼️ The picture is shown to the players only (not on this screen). The question appears after ${r.flashSec} seconds.</div>`}
         ${r.readAloud && html`<div class="card" style="background:var(--bg);border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read this out loud (players don't see it)</b><p style="font-size:1.5rem;font-weight:700;margin:6px 0 0">${r.readAloud}</p></div>`}
         ${r.spotify && html`<div class="small muted">🟢 The music plays from Spotify on this laptop.</div>`}
         ${s.musicError && html`<div class="banner">⚠ Spotify: ${s.musicError}</div>`}
         ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image', 'doodle', 'outline'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} /><${Letters} round=${r} />`}
-        ${!['manual', 'quip', 'hilo'].includes(r.kind) && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
-        ${['playing', 'paused'].includes(ph) && !['manual', 'hilo'].includes(r.kind) && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
+        ${!['manual', 'quip', 'hilo', 'party'].includes(r.kind) && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
+        ${['playing', 'paused'].includes(ph) && !['manual', 'hilo', 'party'].includes(r.kind) && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
         ${r.note && html`<p class="small muted">${r.note}</p>`}</div>`}
       <div class="stack mt">
         ${['playing', 'paused'].includes(ph) && r.kind !== 'reaction' && r.kind !== 'manual' && html`<div class="grid2">${ph === 'paused' && html`<button class="sec" onClick=${() => act('round.close')}>■ Close round</button>`}
@@ -306,9 +311,9 @@ function Live({ s, act }) {
     ${ev && !ev.done && !['lobby', 'ended'].includes(ph) && html`<details class="card"><summary>Programme (${ev.gi + 1}/${ev.total})</summary><${Planner} s=${s} act=${act} /></details>`}
     <${Tiebreak} s=${s} act=${act} />
     ${s.gameResult && (ph === 'intro' || (ph === 'revealed' && r && s.gameResult.roundNo === r.no)) && html`<${GameResult} s=${s} act=${act} />`}
-    ${ph === 'ready' && r && r.kind !== 'manual' && html`<${RoundSetup} s=${s} act=${act} />`}
+    ${ph === 'ready' && r && !['manual', 'party'].includes(r.kind) && html`<${RoundSetup} s=${s} act=${act} />`}
     ${r && r.kind === 'manual' && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${ManualPanel} s=${s} act=${act} />`}
-    ${r && r.kind !== 'manual' && !(r.hilo && ph !== 'revealed') && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${Answers} s=${s} act=${act} />`}
+    ${r && r.kind !== 'manual' && !(r.party) && !(r.hilo && ph !== 'revealed') && ['playing', 'paused', 'closed', 'revealed'].includes(ph) && html`<${Answers} s=${s} act=${act} />`}
     ${['lobby', 'ready', 'revealed', 'closed', 'intro'].includes(ph) && html`<details class="card"><summary>Pick a single round by hand</summary><${Picker} s=${s} act=${act} /></details>`}
     <${ActionBar} s=${s} act=${act} sort=${sort} openAsk=${() => { setAsk(true); setTimeout(() => document.querySelector('.music-ask')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }} />
   </div>`;
@@ -466,7 +471,7 @@ function History({ s, act }) {
 }
 // "Never play this again": always there, before, during and after a round. The question goes into the box for bad questions (Library).
 function BadQuestion({ s, act }) {
-  const r = s.round, ev = s.evening && !s.evening.done; if (!r || r.kind === 'manual' || (r.practice && !ev)) return null;
+  const r = s.round, ev = s.evening && !s.evening.done; if (!r || ['manual', 'party'].includes(r.kind) || (r.practice && !ev)) return null;
   const bad = !!r.bad, open = s.phase !== 'revealed', there = s.rounds.some(x => x.no === r.no);
   if (!bad) return html`<button class="block ghost badq" onClick=${() => act('item.flag', s.phase === 'ready' ? { swap: true } : {}, 'It is in the box for bad questions now')}>🚩 <span>Bad one? Never play it again</span></button>`;
   return html`<div class="card" style="border:1px solid var(--warn)"><p class="mb0">🚩 <b>This one never comes back.</b></p><p class="small muted">It is in the box for bad questions (Library).</p>
@@ -548,6 +553,7 @@ function HostApp() {
     ${tab === 'scores' && html`<${Scores} ...${props} />`}${tab === 'game' && html`<${Game} ...${props} />`}
   </div>
   ${s.closeCall && html`<div class="card" style="border:2px solid var(--warn,#f5b942);margin:8px"><b>⚠ Close call in "${s.closeCall.game}"</b><p class="small"><span>${s.closeCall.names.join(' / ')}</span> <span>finished within</span> <span>${s.closeCall.gap}</span> <span>s of each other.</span><br/><span>Consider a decider round (e.g. banana in the box). Then add a bonus point in Scores → Adjust points if you like.</span></p><button class="sm" onClick=${() => act('closecall.dismiss')}>OK, no decider</button></div>`}
+  ${s.displays === 0 && html`<${PartySound} s=${s} />`}
   <nav class="tabs">${tabs.map(([k, i, l]) => html`<button key=${k} class=${tab === k ? 'on' : ''} onClick=${() => go(k)}><b>${i}</b>${tt(l)}${k === 'live' && s.pendingReviews > 0 ? ' •' : ''}</button>`)}</nav><${Toast} msg=${msg} /></div>`;
 }
 
