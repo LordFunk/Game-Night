@@ -1,6 +1,6 @@
 import { ruleText } from './draw.js';
-import { html, render, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt } from './lib.js';
-import { Outline } from './map.js';
+import { html, render, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
+import { Outline, Letters } from './map.js';
 import { BluffTV, BluffVoteTV, BluffReveal } from './bluff.js';
 import { HiloTV } from './hilo.js';
 import { PinTV, PinReveal, CardsTV, Fill, HiloResultTV } from './newgames.js';
@@ -55,7 +55,8 @@ function Playing({ s }) {
     ${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className=${'tv-media' + (r.flashSec ? ' blink-media' : '')} reversible=${true} />`}
     ${r.spotify && html`<div class="tv-title">🎵</div>`}
     ${r.mediaType === 'audio' && html`<${Media} round=${r} phase=${s.phase} reversible=${true} /><div class="tv-title">${r.reverse ? '⏪' : r.gameId === 'game-sound' ? html`<span class="listen"><i></i><i></i><i></i>👂</span>` : '🎵'}</div>`}
-    ${r.prompt && !r.cards && html`<${AfterFlash} round=${r} phase=${s.phase}><div class="tv-prompt">${r.prompt}</div><//>`}
+    ${r.letters && html`<${Letters} round=${r} />`}
+    ${r.prompt && !r.cards && !r.letters && html`<${AfterFlash} round=${r} phase=${s.phase}><div class="tv-prompt">${r.prompt}</div><//>`}
     ${r.cards && html`<${CardsTV} r=${r} /><div class="tv-sub">${tt('✍️ Write your funniest words on your phone!')}</div>`}
     ${r.kind === 'quip' && !r.cards && html`<div class="tv-sub">${r.draw ? '🎨 Draw it on your phone!' + (r.drawRule ? ' · ' + ruleText(r.drawRule) : '') : 'Write your funniest answer on your phone!'}</div>`}
     ${r.kind === 'list' && r.listSize && html`<div class="tv-sub">${r.listSize} correct answers exist — write them down on your phone!</div>`}
@@ -93,14 +94,13 @@ function Revealed({ s }) {
   }
   if (r.kind === 'majority') {
     const tot = (r.votes || []).reduce((a, b) => a + b, 0), top = Math.max(0, ...(r.votes || []));
-    return html`<div class="tv-main"><div class="tv-sub">Secret majority — the results</div><div class="tv-prompt">${r.prompt}</div>
-      <div class="tv-votes">${r.options.map((o, i) => html`<div class=${'vrow ' + (r.votes[i] === top && top > 0 ? 'win' : '')} key=${i}><span class="vl">${OPT_SHAPES[i]} ${o}</span><span class="vb"><i style=${`width:${tot ? (r.votes[i] / tot) * 100 : 0}%;background:${OPT_COLORS[i]}`}></i></span><b>${r.votes[i]}</b></div>`)}</div>
-      <div class="tv-players">${r.results.filter(a => a.won).map(a => html`<div class="tv-pl" key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${56} />${byId[a.playerId]?.name} ✓</div>`)}</div></div>`;
+    return html`<div class="tv-main"><${RoundTable} s=${s} /><div class="tv-prompt">${r.prompt}</div>
+      <div class="tv-votes who">${r.options.map((o, i) => html`<div class=${'vrow ' + (r.votes[i] === top && top > 0 ? 'win' : '')} key=${i}><span class="vl">${OPT_SHAPES[i]} ${o}</span><span class="vb"><i style=${`width:${tot ? (r.votes[i] / tot) * 100 : 0}%;background:${OPT_COLORS[i]}`}></i></span><b>${r.votes[i]}</b><span class="faces">${r.results.filter(a => a.optionIndex === i).map(a => html`<span class="fc" key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${38} /><small>${byId[a.playerId]?.name}</small></span>`)}</span></div>`)}</div></div>`;
   }
   if (r.kind === 'list') {
     const rows = [...r.results].map(a => ({ ...a, n: (a.items || []).filter(i => i.status === 'correct').length })).sort((a, b) => b.n - a.n);
-    return html`<div class="tv-main"><div class="tv-sub">Possible answers</div><div class="tv-prompt" style="font-size:clamp(14px,1.8vw,30px)">${(r.answerList || []).join(' · ')}</div>
-      <div ...${two(rows.length)}>${rows.map(a => html`<div class="rank" key=${a.playerId} style="font-size:clamp(16px,2.2vw,36px)"><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="grow">${byId[a.playerId]?.name}</span><span>${a.n} ✓</span></div>`)}</div></div>`;
+    return html`<div class="tv-main"><${RoundTable} s=${s} /><div class="tv-sub">Possible answers</div><div class="tv-prompt" style=${'font-size:' + ((r.answerList || []).length > 40 ? 'clamp(12px,1.3vw,22px)' : 'clamp(14px,1.8vw,30px)')}>${(r.answerList || []).join(' · ')}</div>
+      <div class=${'said' + (rows.length > 3 ? ' two' : '')}>${rows.map(a => html`<div key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${40} /><b>${byId[a.playerId]?.name} <small>${a.n} ✓</small></b><span>${(a.items || []).map((i, k) => html`<i key=${k} class=${i.status === 'correct' ? 'y' : i.status === 'duplicate' ? 'd' : 'n'}>${i.text}</i>`)}</span></div>`)}</div></div>`;
   }
   if (r.kind === 'pin') return html`<${PinReveal} key=${r.id} s=${s} />`;
   if (r.hilo) return html`<${HiloResultTV} s=${s} />`;
@@ -117,8 +117,8 @@ function TimelineTV({ s }) {
   const rows = [...r.results].sort((a, b) => (b.points || 0) - (a.points || 0) || a.elapsedMs - b.elapsedMs);
   // how many players had this event in the right place
   const hit = k => r.results.filter(a => a.order?.[k] === r.order[k]).length;
-  return html`<div class="tv-main"><div class="tl-line">${r.order.map((o, k) => html`<div key=${o} class=${'tl-ev' + (k < shown ? ' in' : '')} style=${'--c:' + OPT_COLORS[o % 6]}><b>${k < shown ? yearText(r.years[o]) : '?'}</b><i></i><div>${k < shown ? r.options[o] : ''}</div><small>${done && r.results.length ? `${hit(k)}/${r.results.length} ✓` : ''}</small></div>`)}</div>
-    ${done && html`<div class=${'tv-rows c' + (rows.length > 12 ? 3 : rows.length > 4 ? 2 : 1)}>${rows.map((a, i) => html`<div class=${'trow' + (a.perfect ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.perfect ? ' ⭐' : ''}</span><span class="tx tl-dots">${(a.order || []).map((o, k) => html`<i key=${k} class=${r.order[k] === o ? 'y' : 'n'} style=${'--c:' + OPT_COLORS[o % 6]}></i>`)}</span><b>${a.points ? '+' + fmtPts(a.points) : 0}</b></div>`)}</div>`}
+  return html`<div class="tv-main">${done && html`<${RoundTable} s=${s} />`}<div class="tl-line">${r.order.map((o, k) => html`<div key=${o} class=${'tl-ev' + (k < shown ? ' in' : '')} style=${'--c:' + OPT_COLORS[o % 6]}><b>${k < shown ? yearText(r.years[o]) : '?'}</b><i></i><div>${k < shown ? r.options[o] : ''}</div><small>${done && r.results.length ? `${hit(k)}/${r.results.length} ✓` : ''}</small></div>`)}</div>
+    ${done && html`<div class=${'tv-rows c' + (rows.length > 12 ? 3 : rows.length > 4 ? 2 : 1)}>${rows.map((a, i) => html`<div class=${'trow' + (a.perfect ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.perfect ? ' ⭐' : ''}</span><span class="tx tl-dots">${(a.order || []).map((o, k) => html`<i key=${k} class=${r.order[k] === o ? 'y' : 'n'} style=${'--c:' + OPT_COLORS[o % 6]}>${yearText(r.years[o])}</i>`)}</span><b>${a.hit}/${r.order.length}</b></div>`)}</div>`}
     ${done && !rows.length && html`<div class="tv-sub">Nobody sent an order</div>`}</div>`;
 }
 
@@ -145,14 +145,14 @@ function Suspense({ s }) {
   const all = [...r.results, ...s.players.filter(p => !r.results.some(x => x.playerId === p.id)).map(p => ({ playerId: p.id, text: tt('no answer'), status: 'none', elapsedMs: 1e12 }))];
   const rows = [...all].sort((a, b) => guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
   const fast = !guess && rows.filter(a => a.status === 'correct').length > 1 ? rows[0].playerId : null;
-  return html`<div class=${'tv-main' + (pic ? ' with-pic' : '')}>
+  return html`<div class=${'tv-main' + (pic ? ' with-pic' : '')}><${RoundTable} s=${s} />
     ${pic && html`<div class="pic-side"><${Pic} r=${r} caption=${true} /><div class="tv-sub">${r.prompt}</div></div>`}
     ${r.icon && html`<div class="snd-icon">${r.icon}</div>`}
     ${r.kind !== 'reaction' && html`<div class="tv-sub">${r.kind === 'stopclock' ? 'The target' : 'The answer'}</div><div class="tv-title" style="color:var(--good)">${right}${unit}</div>`}
     ${r.explanation && html`<div class="tv-sub" style="max-width:80vw;font-size:clamp(14px,1.7vw,30px)">${r.explanation}</div>`}
     <div class=${'tv-rows c' + (rows.length > 14 ? 3 : rows.length > 5 ? 2 : 1)}>${rows.map((a, i) => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'trow' + (ok ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}>
       <${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.playerId === fast ? ' ⚡' : ''}${ok && n >= 3 ? html` <i class="streak">🔥${n}</i>` : ''}</span>
-      <span class="tx">${a.text || ''}${guess && a.text && a.status !== 'none' ? unit : ''}</span><b>${guess ? (a.rank ? '#' + a.rank : '') + (a.points ? '  +' + fmtPts(a.points) : '') : a.status === 'correct' ? '+' + fmtPts(a.points) : a.status === 'review' ? '…' : '✗'}</b></div>`; })}</div>
+      <span class="tx">${a.text || ''}${guess && a.text && a.status !== 'none' ? unit : ''}</span><b>${guess ? (a.rank ? '#' + a.rank : '') : a.status === 'correct' ? '✓' : a.status === 'review' ? '…' : a.status === 'none' ? '–' : '✗'}</b></div>`; })}</div>
   </div>`;
 }
 

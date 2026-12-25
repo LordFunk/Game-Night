@@ -4,6 +4,18 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.45
+- **After every round:** first the table of the round, then the right answer, then what everybody answered. On the TV and on the phones, in all quiz games.
+- **The answer always comes by itself**, also when the host closes the round by hand. After the last round of a game the table comes by itself too. The host's button waits until the TV has shown everything, so nobody skips the answers by accident.
+- **Does the game master play too?** A button before the evening starts. Yes: every round starts 2 seconds after the tap, enough to grab the own phone. No: it starts at once.
+- **Timeline:** 2 points for every event in the right place.
+- **Pin it on the map:** the closest pin gets the most points, the farthest the fewest. Speed never counts.
+- **Guess the country:** all neighbours have their names, the map is always in the middle, and one letter appears every 2 seconds.
+- **Higher or lower:** every question says exactly what is counted, and a coloured line says if the size of the country matters.
+- **What is it called?** The painting is only on the TV.
+- **Test players** are done at most 3 seconds after the last real player.
+- No more tune before the voice explains a game.
+
 ## v0.9.44
 - **Works on a Mac.** The [guide for the Mac](../README-MAC.md) shows every step and every warning.
 - **Box for bad questions** 🚩 Every question has a button *Never play it again*: before, during and after the round, in test rounds and in the list of questions. It goes into a box in the Library and is never played again, also after an update. If the round is still running, one more tap stops it and brings a different question, without points.

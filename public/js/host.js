@@ -1,6 +1,7 @@
-import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate } from './lib.js';
+import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate, now, showMs } from './lib.js';
 import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
+import { Letters } from './map.js';
 import { makeDirector, narrate } from './sounds.js';
 import { SouvenirCard } from './souvenir.js';
 import { Library, ScoringEditor } from './host-library.js';
@@ -220,6 +221,7 @@ function nextAction(s, act, openAsk, sort) {
     return go('📺 ' + tt(r.kind === 'manual' ? 'Show results' : r.kind === 'quip' ? 'Reveal votes & results' : r.kind === 'bluff' ? 'Reveal the real title' : 'Reveal answer & results') + (s.pendingReviews ? ` (${s.pendingReviews} ?)` : ''), 'round.reveal');
   }
   if (ph === 'revealed') {
+    if (s.displays > 0 && r?.revealedAt && now() - r.revealedAt < showMs(r)) return { label: '👀 ' + tt('Look at the TV!'), cls: 'sec', wait: true, run: () => {} };   // nobody skips the answers by accident
     const gr = s.gameResult;
     if (s.practice) return go('✔ ' + tt(ev && !ev.done ? 'Test done, now for real' : 'Finish practice'), 'practice.end');
     if (gr && r && gr.roundNo === r.no && !gr.shown) return go('🏁 ' + tt('Show the game table'), 'game.showResult');
@@ -237,7 +239,7 @@ function ActionBar({ s, act, openAsk, sort }) {
   useEffect(() => { if (!sure) return; const t = setTimeout(() => setSure(false), 3000); return () => clearTimeout(t); }, [sure]);
   if (!a) return null;
   const pause = s.phase === 'playing' && !['reaction', 'manual'].includes(s.round?.kind);
-  return html`<div class=${'action' + (pause ? ' two' : '')}>${pause && html`<button class="warn pause" onClick=${() => act('round.pause')}>⏸ <span>Pause</span></button>`}<button class=${'block ' + (sure ? 'warn' : a.cls)} disabled=${block} onClick=${() => { if (a.sure && !sure) { setSure(true); return; } a.run(); }}>${sure ? 'Not everybody has answered. Tap again to close' : a.label}</button></div>`;
+  return html`<div class=${'action' + (pause ? ' two' : '')}>${pause && html`<button class="warn pause" onClick=${() => act('round.pause')}>⏸ <span>Pause</span></button>`}<button class=${'block ' + (sure ? 'warn' : a.cls)} disabled=${block || a.wait} onClick=${() => { if (a.sure && !sure) { setSure(true); return; } a.run(); }}>${sure ? 'Not everybody has answered. Tap again to close' : a.label}</button></div>`;
 }
 
 // Blink quiz: how long the picture is shown, decided before every round.
@@ -273,7 +275,7 @@ function Live({ s, act }) {
         ${r.readAloud && html`<div class="card" style="background:var(--bg);border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read this out loud (players don't see it)</b><p style="font-size:1.5rem;font-weight:700;margin:6px 0 0">${r.readAloud}</p></div>`}
         ${r.spotify && html`<div class="small muted">🟢 The music plays from Spotify on this laptop.</div>`}
         ${s.musicError && html`<div class="banner">⚠ Spotify: ${s.musicError}</div>`}
-        ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image', 'doodle', 'outline'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} />`}
+        ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image', 'doodle', 'outline'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} /><${Letters} round=${r} />`}
         ${!['manual', 'quip', 'hilo'].includes(r.kind) && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
         ${['playing', 'paused'].includes(ph) && !['manual', 'hilo'].includes(r.kind) && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
         ${r.note && html`<p class="small muted">${r.note}</p>`}</div>`}
@@ -285,7 +287,7 @@ function Live({ s, act }) {
         ${s.canBack && html`<button class="block ghost" onClick=${() => act('step.back', {}, 'Went back one step')}>◀ Back one step (undo)</button>`}
         ${ph === 'ready' && ev && html`<button class="block ghost" onClick=${() => act('evening.next')}>Skip this round</button>`}
         ${needTable && html`<p class="small muted center">Everybody sees the answers now. The button below shows the game table on the TV and the phones.</p>`}
-        ${ph === 'revealed' && !needTable && s.autoContinueAt && html`<${AutoNext} at=${s.autoContinueAt} act=${act} />`}
+        ${ph === 'revealed' && s.autoContinueAt && html`<${AutoNext} at=${s.autoContinueAt} act=${act} table=${needTable} />`}
         ${ph === 'revealed' && ev?.done && html`<p class="muted center">🎉 Programme finished — go to the Game tab to end the game.</p>`}
         ${ph === 'revealed' && !ev && pl && !nextItem && html`<p class="muted center">End of "${pl.name}"</p>`}
         ${ph === 'ended' && html`<h3>🏆 Final ceremony</h3><${Ceremony} s=${s} act=${act} />`}
@@ -297,6 +299,7 @@ function Live({ s, act }) {
       ${s.final.fav.result.map(x => html`<div class="row" key=${x.key}><span>${x.icon}</span><span class="grow">${x.name}</span><b>❤️ ${x.votes}</b></div>`)}</div>`}
     ${ph === 'ended' && html`<${SouvenirCard} s=${s} />`}
     ${['lobby', 'ended'].includes(ph) && s.allTime?.rows.length > 0 && html`<${AllTime} s=${s} act=${act} />`}
+    ${(!ev || ev.done) && ph === 'lobby' && html`<div class="card"><${HostPlays} s=${s} act=${act} /></div>`}
     ${(!ev || ev.done || ['lobby', 'ended'].includes(ph)) && html`<${Planner} s=${s} act=${act} />`}
     ${ev && !ev.done && !['lobby', 'ended'].includes(ph) && html`<details class="card"><summary>Programme (${ev.gi + 1}/${ev.total})</summary><${Planner} s=${s} act=${act} /></details>`}
     <${Tiebreak} s=${s} act=${act} />
@@ -346,10 +349,17 @@ function People({ s, act, toast }) {
       <div class="list">${s.settings.teamsEnabled ? [...unassigned, ...s.players.filter(p => p.teamId)].map(PRow) : s.players.map(PRow)}</div></div></div>`;
 }
 
-function AutoNext({ at, act }) {
+// Does the game master play too? Asked before the evening starts.
+function HostPlays({ s, act }) {
+  const on = s.settings.hostBlind !== false;
+  return html`<div class="hostplays"><b>🎮 <span>Does the game master play too?</span></b>
+    <div class="grid2 mt"><button class=${on ? '' : 'sec'} aria-pressed=${on} onClick=${() => act('settings.set', { hostBlind: true })}>${on ? '✓ ' : ''}<span>Yes, I play too</span></button><button class=${on ? 'sec' : ''} aria-pressed=${!on} onClick=${() => act('settings.set', { hostBlind: false })}>${on ? '' : '✓ '}<span>No, I only host</span></button></div>
+    <p class="small muted">${on ? 'Every round starts 2 seconds after you tap, so you can grab your own phone. The answers stay hidden on this screen.' : 'Every round starts at once. You see the answers on this screen.'}</p></div>`;
+}
+function AutoNext({ at, act, table }) {
   useTick(500);
   const left = Math.max(0, Math.ceil((at - Date.now() - conn.offset) / 1000));
-  return html`<div class="card" style="border-color:var(--warn,#f5b942)"><div class="row"><div class="grow">Next question starts in <b>${left}</b> s</div><button class="warn" onClick=${() => act('round.hold')}>✋ Dispute / hold</button></div></div>`;
+  return html`<div class="card" style="border-color:var(--warn,#f5b942)"><div class="row"><div class="grow"><span>${table ? 'The game table comes in' : 'Next question starts in'}</span> <b>${left}</b> s</div><button class="warn" onClick=${() => act('round.hold')}>✋ Dispute / hold</button></div></div>`;
 }
 
 function ReviewAnswers({ s, act }) {
@@ -484,7 +494,7 @@ function Game({ s, act, toast }) {
     <${NarratorCard} s=${s} act=${act} />
     <${SoundCard} s=${s} act=${act} />
     <div class="card"><h3>Automatic flow</h3><p class="small muted">Answers are always scored automatically. Show the correct answer this many seconds after the last answer, and carry on to the next question after this many seconds unless you press “Dispute / hold” or an answer needs your judgement. 0 = off.</p>
-      <label class="inl" style="margin:8px 0"><input type="checkbox" checked=${s.settings.hostBlind !== false} onChange=${e => act('settings.set', { hostBlind: e.target.checked })} /> 🙈 Game master plays along: hide answers and upcoming questions on this screen until the round is revealed</label>
+      <${HostPlays} s=${s} act=${act} />
       <div class="grid2 mt"><label class="small">Show the answer after (s)<input type="number" min="0" max="60" value=${s.settings.autoRevealSec} onChange=${e => act('settings.set', { autoRevealSec: e.target.value })} /></label>
       <label class="small">Wait after the last answer (s)<input type="number" min="0" max="30" value=${s.settings.changeGraceSec} onChange=${e => act('settings.set', { changeGraceSec: e.target.value })} /></label>
       <label class="small">Next question after (s)<input type="number" min="0" max="120" value=${s.settings.autoContinueSec} onChange=${e => act('settings.set', { autoContinueSec: e.target.value })} /></label></div></div>

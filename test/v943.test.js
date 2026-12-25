@@ -34,10 +34,10 @@ test('an evening of general knowledge: easy first, some hard ones last; no topic
 test('guess the country: after the last picture the name comes letter by letter, then the round ends; nothing leaks before', () => {
   const e = mk(); e.g.settings.hostBlind = true; e.loadItem('co-GB'); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round, T = r.startAt, base = r.letters.base; e.submitAnswer(P(e, 'Anna'), { text: 'UK' }, T + 1000);
   const see = role => viewFor(e, role, { playerId: P(e, 'Ben') }, {}).round, n = x => (x.letters || []).filter(c => c !== '_' && c !== ' ').length;
-  assert.equal(r.answer, 'United Kingdom'); assert.ok(Math.abs(r.scoring.timeLimitSec - base - 1.3 * 13) < .01);
+  assert.equal(r.answer, 'United Kingdom'); assert.ok(Math.abs(r.scoring.timeLimitSec - base - 2 * 13) < .01);
   e.tick(T + (base - 1) * 1000); for (const role of ['display', 'player', 'host']) { const v = see(role); assert.equal(v.letters, undefined, role); assert.equal(v.outlineSec, base); assert.ok(!JSON.stringify(v).includes('Kingdom'), role); }
   e.tick(T + base * 1000 + 10); let v = see('display'); assert.equal(n(v), 1); assert.equal(v.letters[0], 'U'); assert.equal(v.letters[6], ' ', 'the gap between the words is visible'); assert.equal(v.letters.length, 14);
-  e.tick(T + (base + 1.3 * 6 + .1) * 1000); v = see('display'); assert.equal(n(v), 7); assert.ok(!JSON.stringify(v).includes('Kingdom'));
+  e.tick(T + (base + 2 * 6 + .1) * 1000); v = see('display'); assert.equal(n(v), 7); assert.ok(!JSON.stringify(v).includes('Kingdom'));
   assert.equal(e.g.phase, 'playing'); e.tick(T + (r.scoring.timeLimitSec - .1) * 1000); assert.equal(n(see('display')), 13);
   e.tick(T + r.scoring.timeLimitSec * 1000 + 5); assert.notEqual(e.g.phase, 'playing');
 });

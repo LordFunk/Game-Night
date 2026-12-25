@@ -81,28 +81,51 @@ export function boxAround(points, min = 5000) {
   const w = Math.max(min, b[2] - b[0]), h = Math.max(min * 0.6, b[3] - b[1]), cx = (b[0] + b[2]) / 2, cy = (b[1] + b[3]) / 2; return [cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2];
 }
 
+// The name of the country, letter by letter
+export const Letters = ({ round }) => (round.letters ? html`<div class="letters">${words(round.letters).map((w, i) => html`<span key=${i} class="w">${w.map((ch, k) => html`<b key=${k + ch} class=${ch === '_' ? 'off' : 'on'}>${ch === '_' ? '' : ch}</b>`)}</span>`)}</div>` : null);
+// A place for every name: a grid of points over the picture tells which part of each country can be seen. A name that does not fit gets a line to its country.
+function labels(g, M, ids, own, a, k, w, h, size) {
+  const probe = document.createElement('canvas').getContext('2d'), step = Math.max(5, Math.min(w, h) / 70), put = [], out = [], W = S * k;
+  const hits = ids.map(n => { const p = []; for (let y = step; y < h; y += step) for (let x = step; x < w; x += step) if (Math.abs(x - w / 2) < W / 2) for (const off of [0, -1, 1]) { const X = (x - w / 2 - off * W) / k + a.x; if (X < -S * 0.05 || X > S * 1.1) continue; if (probe.isPointInPath(M.c[n].path, X, (y - h / 2) / k + a.y, 'evenodd')) { p.push([x, y]); break; } } return { n, p }; });
+  const free = (x, y, tw) => x - tw / 2 > 4 && x + tw / 2 < w - 4 && y > size * 0.7 && y < h - size * 0.7 && !put.some(o => Math.abs(o[0] - x) < (o[2] + tw) / 2 + 5 && Math.abs(o[1] - y) < size * 1.12);
+  for (const { n, p } of hits.sort((x, y) => x.p.length - y.p.length)) {
+    const name = countryName(M.c[n].cc), tw = g.measureText(name).width; let c = [(M.c[n].label[0] - a.x) * k + w / 2, (M.c[n].label[1] - a.y) * k + h / 2]; if (p.length) c = [p.reduce((o, q) => o + q[0], 0) / p.length, p.reduce((o, q) => o + q[1], 0) / p.length];
+    const byDist = q => Math.hypot(q[0] - c[0], q[1] - c[1]); let best = [...p].sort((x, y) => byDist(x) - byDist(y)).find(q => free(q[0], q[1], tw)), line = null;
+    if (!best) { const from = p.length ? [...p].sort((x, y) => byDist(x) - byDist(y))[0] : [Math.max(8, Math.min(w - 8, c[0])), Math.max(8, Math.min(h - 8, c[1]))]; for (let d = size * 1.2; d < Math.max(w, h) && !best; d += size * 0.6) for (let t = 0; t < 24 && !best; t++) { const q = [from[0] + Math.cos(t * Math.PI / 12) * d * 1.4, from[1] + Math.sin(t * Math.PI / 12) * d]; if (free(q[0], q[1], tw)) best = q; } line = from; }
+    if (best) { put.push([best[0], best[1], tw]); out.push({ name, x: best[0], y: best[1], line }); }
+  }
+  return out;
+}
 const words = L => L.reduce((o, ch) => { if (ch === ' ') o.push([]); else o[o.length - 1].push(ch); return o; }, [[]]);
 // ---- Guess the country: first only the outline, then the neighbours one by one, then the surroundings, at the end some names ----
 export function Outline({ round, live, className = '', flag = false }) {
-  const M = useMap(), cv = useRef(null), wrap = useRef(null); useTick(live ? 60 : 500);
+  const M = useMap(), cv = useRef(null), wrap = useRef(null), spots = useRef({}); useTick(live ? 60 : 500);
   const idx = Number(round.mediaUrl?.split('#')[1]), t = live ? Math.max(0, clock(round).sinceStart / 1000) : 1e6, T = round.outlineSec || round.timeLimitSec || 30, q = M?.q[idx], before = live && clock(round).sinceStart < 0;
   const N = q ? q[2] : [], first = T * 0.14, gap = Math.min(2.2, T * 0.42 / Math.max(1, N.length)), wide = T * (N.length ? 0.6 : 0.3), names = T * 0.78;
   const ease = (a, d) => { const u = Math.max(0, Math.min(1, (t - a) / d)); return 1 - (1 - u) ** 3; };
   useEffect(() => {
     const el = wrap.current, c = cv.current; if (!el || !c || !q) return; const w = el.clientWidth, h = el.clientHeight, r = Math.min(2, devicePixelRatio || 1); if (c.width !== Math.round(w * r) || c.height !== Math.round(h * r)) { c.width = Math.round(w * r); c.height = Math.round(h * r); }
     const g = c.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, c.width, c.height); if (before) return;
-    const b = q[0], a = fit(b, w, h, Math.min(w, h) * 0.07), far = Math.min(a.k * (N.length ? 0.5 : 0.26), Math.max(b[2] - b[0], b[3] - b[1]) < 700 ? Math.min(w, h) / 2600 : 1e9)   /* tiny countries: zoom out until the surroundings are recognisable */, z = ease(wide, 2.5), k = a.k * (far / a.k) ** z;
+    const b = q[0], a = fit(b, w, h, Math.min(w, h) * 0.07), far = Math.min(a.k, Math.max(a.k * (N.length ? 0.5 : 0.26), w / S), Math.max(b[2] - b[0], b[3] - b[1]) < 700 ? Math.min(w, h) / 2600 : 1e9)   /* tiny countries: zoom out until the surroundings are recognisable */, z = ease(wide, 2.5), k = a.k * (far / a.k) ** z;
     g.setTransform(k * r, 0, 0, k * r, (w / 2 - a.x * k) * r, (h / 2 - a.y * k) * r); g.lineJoin = 'round';
     const land = alpha => `rgba(148,163,200,${alpha})`, me = M.c[idx], main = new Path2D(q[1].map(i => ringPath(me.rings[i])).join(''));
-    if (z > 0) for (const x of M.c) if (x.i !== idx && !N.includes(x.i)) { g.fillStyle = land(0.22 * z); g.fill(x.path, 'evenodd'); g.strokeStyle = land(0.4 * z); g.lineWidth = 0.7 / k; g.stroke(x.path); }
-    N.forEach((n, j) => { const e = ease(first + j * gap, 0.6); if (e <= 0) return; g.fillStyle = land(0.5 * e); g.fill(M.c[n].path, 'evenodd'); g.strokeStyle = `rgba(220,228,250,${0.8 * e})`; g.lineWidth = 1.2 / k; g.stroke(M.c[n].path); });
-    if (z > 0) { g.globalAlpha = z; g.fillStyle = '#ffc94d'; g.fill(me.path, 'evenodd'); g.globalAlpha = 1; }
-    g.fillStyle = '#ffc94d'; g.fill(main, 'evenodd'); g.strokeStyle = '#fff'; g.lineWidth = 2.4 / k; g.stroke(main);
-    const s = ease(names, 0.6); if (s > 0) {   // names of the neighbours (or of what lies around an island)
-      const near = N.length ? N : M.c.filter(x => x.i !== idx && x.rings.length).map(x => [Math.hypot(x.label[0] - a.x, x.label[1] - a.y), x.i]).sort((p, o) => p[0] - o[0]).slice(0, 5).map(x => x[1]);
-      g.setTransform(r, 0, 0, r, 0, 0); g.font = `700 ${Math.max(12, Math.min(26, h * 0.045))}px Inter, system-ui, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 4; g.strokeStyle = `rgba(14,20,36,${0.85 * s})`; g.fillStyle = `rgba(255,255,255,${s})`; const put = [];
-      for (const n of near) { const x = (M.c[n].label[0] - a.x) * k + w / 2, y = (M.c[n].label[1] - a.y) * k + h / 2, name = countryName(M.c[n].cc), tw = g.measureText(name).width; const px = Math.max(tw / 2 + 6, Math.min(w - tw / 2 - 6, x)), py = Math.max(16, Math.min(h - 16, y)); if (Math.abs(px - x) > w * 0.3 || Math.abs(py - y) > h * 0.3 || put.some(o => Math.abs(o[0] - px) < (o[2] + tw) / 2 + 4 && Math.abs(o[1] - py) < h * 0.055)) continue; put.push([px, py, tw]); g.strokeText(name, px, py); g.fillText(name, px, py); }
+    // the world is round: at the left and right edge of the map it simply goes on
+    const W = r * k * S, all = fn => { for (const off of [-1, 0, 1]) { const x0 = (w / 2 - a.x * k) * r + off * W; if (x0 + W < -W * 0.1 || x0 > w * r + W * 0.1) continue; g.setTransform(k * r, 0, 0, k * r, x0, (h / 2 - a.y * k) * r); fn(); } };
+    g.save(); if (W < w * r) { g.setTransform(1, 0, 0, 1, 0, 0); g.beginPath(); g.rect((w * r - W) / 2, 0, W, h * r); g.clip(); }   // never the same country twice
+    all(() => {
+      if (z > 0) for (const x of M.c) if (x.i !== idx && !N.includes(x.i)) { g.fillStyle = land(0.22 * z); g.fill(x.path, 'evenodd'); g.strokeStyle = land(0.4 * z); g.lineWidth = 0.7 / k; g.stroke(x.path); }
+      N.forEach((n, j) => { const e = ease(first + j * gap, 0.6); if (e <= 0) return; g.fillStyle = land(0.5 * e); g.fill(M.c[n].path, 'evenodd'); g.strokeStyle = `rgba(220,228,250,${0.8 * e})`; g.lineWidth = 1.2 / k; g.stroke(M.c[n].path); });
+      if (z > 0) { g.globalAlpha = z; g.fillStyle = '#ffc94d'; g.fill(me.path, 'evenodd'); g.globalAlpha = 1; }
+      g.fillStyle = '#ffc94d'; g.fill(main, 'evenodd'); g.strokeStyle = '#fff'; g.lineWidth = 2.4 / k; g.stroke(main);
+    }); g.restore();
+    const s = ease(names, 0.6); if (s > 0) {   // the names of ALL neighbours (or of what lies around an island), each one inside the part of the country that can be seen
+      const near = N.length ? N : M.c.filter(x => x.i !== idx && x.rings.length && !['IM', 'JE', 'GG', 'AX'].includes(x.cc)).map(x => [Math.hypot(x.label[0] - a.x, x.label[1] - a.y) - 0.6 * Math.max(...(b => (b ? [b[2] - b[0], b[3] - b[1]] : [0]))(M.q[x.i]?.[0])), x.i]).sort((p, o) => p[0] - o[0]).slice(0, 5).map(x => x[1]);
+      const key = [w, h, k.toFixed(6), idx].join(), size = Math.max(12, Math.min(26, h * (near.length > 9 ? 0.037 : 0.045))), font = `700 ${size}px Inter, system-ui, sans-serif`; g.setTransform(r, 0, 0, r, 0, 0); g.font = font;
+      if (z >= 1 && spots.current.key !== key) spots.current = { key, list: labels(g, M, near, [idx], a, k, w, h, size) };
+      const list = z >= 1 ? spots.current.list : labels(g, M, near, [idx], a, k, w, h, size);
+      g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round'; for (const L of list) { if (L.line) { g.beginPath(); g.moveTo(...L.line); g.lineTo(L.x, L.y); g.lineWidth = 1.5; g.strokeStyle = `rgba(255,255,255,${0.7 * s})`; g.stroke(); g.beginPath(); g.arc(...L.line, 3, 0, 7); g.fillStyle = `rgba(255,255,255,${s})`; g.fill(); } }
+      for (const L of list) { g.lineWidth = 4; g.strokeStyle = `rgba(14,20,36,${0.85 * s})`; g.fillStyle = `rgba(255,255,255,${s})`; g.strokeText(L.name, L.x, L.y); g.fillText(L.name, L.x, L.y); }
     }
   });
-  return html`<div class=${'outline ' + className} ref=${wrap}><canvas ref=${cv}></canvas>${before && html`<div class="map-wait">${tt('Get ready…')}</div>`}${round.letters && html`<div class="letters">${words(round.letters).map((w, i) => html`<span key=${i} class="w">${w.map((ch, k) => html`<b key=${k + ch} class=${ch === '_' ? 'off' : 'on'}>${ch === '_' ? '' : ch}</b>`)}</span>`)}</div>`}${flag && M && html`<img class="flag" src=${`/flags/${M.c[idx].cc.toLowerCase()}.svg`} alt="" />`}</div>`;
+  return html`<div class=${'outline ' + className} ref=${wrap}><canvas ref=${cv}></canvas>${before && html`<div class="map-wait">${tt('Get ready…')}</div>`}${flag && M && html`<img class="flag" src=${`/flags/${M.c[idx].cc.toLowerCase()}.svg`} alt="" />`}</div>`;
 }

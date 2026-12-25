@@ -17,6 +17,8 @@ export function HiloCards({ h, b = true }) {
     ${h.open && html`<div class=${'hl-vs' + (up ? ' up' : ' down')}>${up ? '▲' : '▼'}</div>`}
     ${b ? html`<div class="hl-card b"><${Face} x=${h.b} /><div class="hl-name">${hiloName(h.b)}</div>${h.open ? html`<${Num} v=${h.b.v} d=${h.d} u=${h.u} run=${true} />` : html`<div class="hl-num q">?</div>`}</div>` : html`<div class="hl-card soon"></div>`}</div>`;
 }
+// Total of the country, or per person / share? Always written under the question.
+export const HiloNote = ({ h }) => (h.note?.text ? html`<div class=${'hl-note ' + h.note.sort}>${h.note.sort === 'T' ? '🌍' : '⚖️'} ${h.note.text}</div>` : null);
 export function HiloAsk({ h, b }) {
   if (!b) return html`<div class="hl-ask">${tt('Remember this number!')}</div>`;
   if (h.open) { const up = h.b.v > h.a.v; return html`<div class=${'hl-ask ' + (up ? 'up' : 'down')}><b>${hiloName(h.b)}</b>: ${up ? '▲ ' + tt('higher') : '▼ ' + tt('lower')}</div>`; }
@@ -30,7 +32,7 @@ export function HiloTV({ s }) {
   useTick(150); const r = s.round, h = r.hilo, seen = useRef(''), b = asking(h) && now() >= r.startAt;
   useEffect(() => { const k = h.i + h.stage + b; if (seen.current === k) return; const first = !seen.current; seen.current = k; if (h.stage === 'show') { if (h.alive.length) sounds.reveal(); else sounds.nobody(); } else if (!first && b) sounds.ding(); }, [h.i, h.stage, b]);
   const n = s.players.length, size = n > 14 ? 40 : n > 8 ? 52 : 64;
-  return html`<div class="tv-main hl-tv"><div class="tv-prompt">${h.icon} ${h.q}</div><${HiloCards} h=${h} b=${b} /><${HiloAsk} h=${h} b=${b} />
+  return html`<div class="tv-main hl-tv"><div class="tv-prompt">${h.icon} ${h.q}</div><${HiloNote} h=${h} /><${HiloCards} h=${h} b=${b} /><${HiloAsk} h=${h} b=${b} />
     <div style="width:min(900px,80vw)"><${HiloBar} h=${h} startAt=${r.startAt} /></div>
     <div class="hl-row"><span class="tv-sub">${tt('Question')} ${h.i + 1}/${h.n}</span><span class="tv-sub"><b style="color:#fff">${h.alive.length}</b> ${tt('still in')}</span></div>
     <div class="tv-players hl-alive">${s.players.map(p => { const inn = h.alive.includes(p.id), outNow = h.outAt[p.id] === h.i + 1 && h.open; return html`<div class=${'tv-pl' + (inn ? '' : ' out') + (outNow ? ' fall' : '') + (inn && h.stage === 'ask' && r.answeredIds.includes(p.id) ? ' set' : '')} key=${p.id}><${Avatar} p=${p} size=${size} /><span class="nm">${p.name}</span></div>`; })}</div>
@@ -42,7 +44,7 @@ export function HiloPad({ s }) {
   useEffect(() => { if (h.stage === 'show') vibrate(out === h.i + 1 ? 250 : inn ? 40 : 0); }, [h.i, h.stage]);
   const pick = async up => { setMine(up); vibrate(20); try { setErr(''); await rpc('answer', { up }); } catch (e) { setErr(e.message); setMine(h.mine); } };
   const wait = now() < r.startAt, b = asking(h) && !wait, lock = s.phase === 'paused' || h.stage !== 'ask' || !b, right = h.right?.[me] || 0;
-  return html`<div class="card hl-ph"><div class="row"><span class="pill acc">${h.i + 1}/${h.n}</span><span class="grow"></span><span class="small muted">${h.alive.length} ${tt('still in')}</span></div><h2 class="mt" style="font-size:1.1rem">${h.icon} ${h.q}</h2>
+  return html`<div class="card hl-ph"><div class="row"><span class="pill acc">${h.i + 1}/${h.n}</span><span class="grow"></span><span class="small muted">${h.alive.length} ${tt('still in')}</span></div><h2 class="mt" style="font-size:1.1rem">${h.icon} ${h.q}</h2><${HiloNote} h=${h} />
     <${HiloCards} h=${h} b=${b} /><${HiloAsk} h=${h} b=${b} /><${HiloBar} h=${h} startAt=${r.startAt} /></div>
     ${inn || (out === h.i + 1 && h.open) ? (h.open ? html`<div class=${'result pop ' + (inn ? 'good' : 'bad')}>${inn ? 'Correct! You are still in.' : 'Out! 😵'}</div>`
       : html`<div class="hl-btns"><button class=${'up' + (mine === 1 || mine === true ? ' picked' : '')} disabled=${lock} onClick=${() => pick(true)}><span>▲</span>${tt('Higher')}<small>${b ? hiloName(h.b) : ''}</small></button><button class=${'down' + (mine === 0 || mine === false ? ' picked' : '')} disabled=${lock} onClick=${() => pick(false)}><span>▼</span>${tt('Lower')}<small>${b ? hiloName(h.b) : ''}</small></button></div>`)

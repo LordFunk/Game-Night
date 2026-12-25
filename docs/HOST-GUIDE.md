@@ -50,8 +50,8 @@ Good to know:
 | 🖼️ Blurry reveal | The picture slowly becomes clear. *Needs internet once, to load the pictures.* |
 | 👂 Guess the sound | The TV plays a noise. Pick the right one of 4 answers. Faster = more points. *Needs sound on the TV.* |
 | ✏️ Guess the doodle | A doodle draws itself, line by line. Pick what it is. Faster = more points. |
-| ⏳ Timeline | Drag 5 events into the right order. Perfect = 10 points, every pair the wrong way round costs 2. |
-| 📍 Pin it on the map | Put your pin on the map on the phone. The closer, the more points, up to 10. |
+| ⏳ Timeline | Drag 5 events into the right order. 2 points for every event in the right place. |
+| 📍 Pin it on the map | Put your pin on the map on the phone. The closest gets the most points, the farthest the fewest. Speed does not matter. |
 | 🏳️ Guess the country | The country is only on the TV: first the outline, then the neighbours one by one. Type the name. Faster = more points. Wrong? Try again. At the end the name appears letter by letter. |
 | 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? One mistake and you are out. 1 point for every right answer. |
 | ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3 (3, 2 and 1 points). The dark and dirty sentences can be switched off in the Game tab. |

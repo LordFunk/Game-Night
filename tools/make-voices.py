@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Turns tools/narration.js into public/voice/<game>.mp3 (needs node, ffmpeg, pip install numpy onnxruntime soundfile).
-Usage: make-voices.py <folder with the unpacked voice models>
+Usage: make-voices.py <folder with the unpacked voice models> [only these games ...]
 Model: github.com/k2-fsa/sherpa-onnx, release "tts-models": kokoro-multi-lang-v1_0 (Apache 2.0)."""
 import json, os, subprocess, sys, tempfile, numpy as np, soundfile as sf
 M = sys.argv[1]; ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -27,7 +27,7 @@ class Kokoro:
         return np.concatenate(out + [x[last:]])
 import re
 tts = Kokoro(26); sr = tts.sample_rate; out = f'{ROOT}/public/voice'; os.makedirs(out, exist_ok=True)      # 26 = George
-for game in T:
+for game in (sys.argv[2:] or T):
     x = tts.whole(game, .98)
     with tempfile.NamedTemporaryFile(suffix='.wav') as f:
         sf.write(f.name, x, sr); fx = 'highpass=f=55'      # one fixed volume per file: a volume that moves during the text sounds broken

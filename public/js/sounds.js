@@ -58,7 +58,6 @@ export async function narrate(id, { off = false, pace = '', wait = 0, force = fa
   for (const b of parts.filter(Boolean)) { if (my !== turn) return; await new Promise(done => { const s = ac().createBufferSource(), g = ac().createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g); g.connect(master); s.onended = done; speech = s; s.start(); }); await new Promise(r => setTimeout(r, 350)); }
 }
 let lastPop = 0;
-const SCALE = [0, 2, 4, 7, 9, 12, 14, 16];
 export const sounds = {
   buzz: safe(buzz),
   pling: safe((quiet) => tone(N.E6, 0, 0.14, { type: 'sine', vol: quiet ? 0.05 : 0.16 })),
@@ -74,13 +73,6 @@ export const sounds = {
   climb: safe(() => tone(420, 0, 0.7, { type: 'triangle', vol: 0.12, to: 1250 })),
   ding: safe(() => { tone(N.E5, 0, 0.25, { type: 'triangle', vol: 0.18 }); tone(N.C6, 0.12, 0.45, { type: 'triangle', vol: 0.16 }); }),
   pop: safe(() => { const t = performance.now(); if (t - lastPop < 90) return; lastPop = t; tone(500 + Math.random() * 500, 0, 0.09, { type: 'sine', vol: 0.1, to: 1500, attack: 0.004 }); }),
-  // A short tune per game, always the same one for the same game.
-  jingle: safe(id => {
-    let h = 2166136261; for (const c of String(id)) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; const R = () => { h = (Math.imul(h, 1664525) + 1013904223) >>> 0; return h / 4294967296; };
-    const root = 262 * 2 ** (Math.floor(R() * 6) / 12), beat = 0.12 + R() * 0.05, type = ['square', 'triangle', 'sawtooth'][Math.floor(R() * 3)], vol = type === 'triangle' ? 0.2 : 0.07; let t = 0;
-    for (let i = 0; i < 7; i++) { const d = i < 6 ? (R() < 0.3 ? 2 : 1) * beat : 0.7, n = i === 6 ? 12 : SCALE[Math.floor(R() * SCALE.length)]; tone(root * 2 ** (n / 12), t, d * 0.95, { type, vol }); if (i % 2 === 0) tone(root / 2, t, 0.14, { type: 'triangle', vol: 0.2 }); t += d; }
-    for (const n of [0, 4, 7]) tone(root * 2 ** (n / 12), t - 0.7, 0.8, { type: 'triangle', vol: 0.07 });
-  }),
   // level 1 = 3rd place, 2 = 2nd place, 3 = the winner
   fanfare: safe(level => {
     const seq = level === 1 ? [[N.G4, 0, .18], [N.C5, .18, .18], [N.E5, .36, .6]] : level === 2 ? [[N.G4, 0, .16], [N.C5, .16, .16], [N.E5, .32, .16], [N.G5, .48, .8]] : [[N.G4, 0, .15], [N.G4, .15, .15], [N.G4, .3, .15], [N.C5, .45, .5], [N.E5, .95, .22], [N.D5, 1.2, .22], [N.G5, 1.45, 1.4]];
@@ -105,7 +97,7 @@ export function makeDirector() {
         else if (s.phase === 'lobby' && o.buzzer !== q.buzzer && !q.bot) { clearTimeout(settle.get(q.id)); settle.set(q.id, setTimeout(() => sounds.buzz(q.buzzer), 900)); }   // somebody is trying buzzers: only the last pick is heard
       }
       const r = s.round, pr = p.round, same = r && pr && r.id === pr.id;
-      if (s.phase === 'intro' && (p.phase !== 'intro' || p.evening?.gi !== s.evening?.gi)) { sounds.jingle(s.evening?.current?.id || ''); this.tell(1900); }
+      if (s.phase === 'intro' && (p.phase !== 'intro' || p.evening?.gi !== s.evening?.gi)) this.tell(400);   // only the voice, no tune before it
       else if (p.phase === 'intro' && s.phase !== 'intro') narrate(null);
       if (s.phase === 'playing' && p.phase !== 'playing' && p.phase !== 'paused' && !musicRound(r)) sounds.start();
       if (same && s.phase !== 'revealed' && r.kind !== 'manual') { const had = new Set(pr.answeredIds); for (const id of r.answeredIds) if (!had.has(id)) { const q = byId.get(id); if (musicRound(r) || r.hilo) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }

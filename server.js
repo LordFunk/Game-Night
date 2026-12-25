@@ -84,7 +84,7 @@ const hostOps = {
   'team.assign': a => engine.assign(a), 'team.random': a => engine.randomTeams(a),
   'player.rename': a => engine.renamePlayer(a), 'player.remove': a => engine.removePlayer(a.playerId),
   'score.adjust': a => engine.adjust(a), 'score.reverse': a => engine.reverseEntry(a.entryId, a.reason),
-  'round.load': a => locked() && engine.loadItem(a.itemId, a), 'round.update': a => engine.updateRound(a), 'round.start': () => engine.startRound(),
+  'round.load': a => locked() && engine.loadItem(a.itemId, a), 'round.update': a => engine.updateRound(a), 'round.start': () => engine.startRound({ byHost: true }),
   'closecall.dismiss': () => engine.dismissCloseCall(), 'round.hold': () => engine.holdRound(), 'round.pause': () => engine.pauseRound(), 'round.resume': () => engine.resumeRound(), 'round.close': () => engine.closeRound('Closed by host'),
   'round.reveal': () => engine.revealRound(), 'quip.next': () => engine.quipNext(), 'quip.open': () => engine.quipOpenVoting(), 'answer.review': a => engine.reviewAnswer(a), 'answer.award': a => engine.awardCustom(a), 'answer.reset': a => engine.resetPlayerAnswers(a.playerId),
   'playlist.play': a => engine.playPlaylist(a), 'playlist.next': () => engine.nextInPlaylist(),

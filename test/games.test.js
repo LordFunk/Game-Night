@@ -405,7 +405,7 @@ test('automatic flow: no dispute means the next question starts by itself', asyn
   e.nextStep(); e.updateRound({ countdownSec: 0 }); e.startRound();
   const r = e.g.round;
   e.submitAnswer(id(0), { optionIndex: r.correctIndex }, r.startAt + 500); e.submitAnswer(id(1), { optionIndex: r.correctIndex }, r.startAt + 600);
-  await new Promise(res => setTimeout(res, 500));
+  await new Promise(res => setTimeout(res, 300)); assert.equal(e.g.phase, 'revealed'); assert.ok(r.autoContinueAt > r.revealedAt + 4000, 'first everybody sees the answers'); e.flow(r.autoContinueAt + 1);
   assert.notEqual(e.g.round, r); assert.equal(e.g.round.no, r.no + 1); assert.ok(['playing', 'ready'].includes(e.g.phase));
 });
 
@@ -652,7 +652,7 @@ test('guess the sound and guess the doodle: every file exists, four different an
   const all = e.lib.items.filter(i => i.id.startsWith('sn-')), first = i => i.variants[0]; assert.ok(all.every(i => i.variants.every(v => v.options[v.correctIndex] === first(i).options[first(i).correctIndex])), 'the right answer is the same thing in every variant');
 });
 
-test('timeline: order on the phone, 10 points for the perfect order, 2 less per swapped pair, nothing leaks', () => {
+test('timeline: order on the phone, 2 points per event in the right place, nothing leaks', () => {
   const { e, id } = mk(4), { viewFor } = require('../lib/views'), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); assert.equal(pl.itemIds.length, 250);
   for (const i of pl.itemIds) { const it = e.item(i), ys = s => s.split('\n').map(l => Number(l.split('|')[0])); const y = ys(it.answer); assert.equal(y.length, 5); assert.deepEqual(y, [...new Set(y)].sort((a, b) => a - b)); for (const l of ['de', 'sv']) assert.deepEqual(ys(it.i18n[l].answer), y); }
   e.g.settings.hostBlind = true; e.loadItem(pl.itemIds[0]); const r = e.g.round; assert.equal(r.options.length, 5); assert.notDeepEqual(r.order, [0, 1, 2, 3, 4]);
@@ -663,7 +663,7 @@ test('timeline: order on the phone, 10 points for the perfect order, 2 less per 
   for (const role of ['player', 'display', 'host']) { const v = viewFor(e, role, { playerId: id(1) }, {}).round; assert.ok(!v.years && !v.order && !JSON.stringify({ ...v, options: 0 }).includes(r.answer), role); }
   e.closeRound(); { const v = viewFor(e, 'player', { playerId: id(1) }, {}).round; assert.ok(!v.years && v.myAnswers.every(a => !a.text)); }
   e.revealRound(); const sc = e.scores().raw?.players || e.scores().players, pts = i => r.answers.find(a => a.playerId === id(i) && a.status !== 'voided')?.points || 0; void sc;
-  assert.equal(pts(0), 10); assert.equal(pts(1), 8); assert.equal(pts(2), 0); assert.ok(r.answers.find(a => a.playerId === id(0) && a.status !== 'voided').perfect);
+  assert.equal(pts(0), 10); assert.equal(pts(1), 6); assert.equal(pts(2), 2); assert.ok(r.answers.find(a => a.playerId === id(0) && a.status !== 'voided').perfect);
   const v = viewFor(e, 'display', {}, {}).round; assert.deepEqual(v.order, r.order); assert.equal(v.years.length, 5);
   // own timeline
   const own = e.saveItem({ kind: 'order', title: 'Mine', prompt: 'Order!', answer: '2007 | iPhone\n-776 | Olympia\n1969; Moon' }); assert.equal(e.item(own).answer, '-776 | Olympia\n1969 | Moon\n2007 | iPhone');

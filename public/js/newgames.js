@@ -1,5 +1,5 @@
 // Screens for "Pin it on the map" and "Fill in the blank" (TV and phones).
-import { html, useState, useEffect, useRef, useTick, now, clock, Avatar, TimerBar, countryName, fmtPts, sounds, vibrate, Confetti, rpc, tt, getLang, pinGap, useDraft } from './lib.js';
+import { html, useState, useEffect, useRef, useTick, now, clock, Avatar, TimerBar, countryName, fmtPts, sounds, vibrate, Confetti, rpc, tt, getLang, pinGap, useDraft, RoundTable } from './lib.js';
 import { WorldMap, boxAround, viewBox } from './map.js';
 import { hiloName } from './hilo.js';
 
@@ -23,10 +23,10 @@ export function PinReveal({ s }) {
   const marks = far.map((a, i) => ({ id: a.playerId, ...a.pin, p: byId[a.playerId], show: i < shown, size: n > 10 ? 36 : 46 })), near = [...far].reverse();
   const zoom = target ? boxAround([r.pin, ...(list ? near.filter((a, i) => i < 3 || a.km < 3 * near[Math.floor(n / 2)].km) : near).map(a => a.pin)], r.scope === 'E' ? 1500 : 4000) : n ? boxAround(far.map(a => a.pin), r.scope === 'E' ? 9000 : 42000) : viewBox(r.scope);
   const none = s.players.filter(p => !r.results.some(a => a.playerId === p.id));
-  return html`<div class="tv-main pin-tv pin-rev"><div class="tv-prompt">${r.prompt}</div><div class="pin-grid"><${WorldMap} scope=${r.scope} className="tv-map" marks=${marks} target=${goal(r, target)} box=${zoom} />
+  return html`<div class="tv-main pin-tv pin-rev">${list && html`<${RoundTable} s=${s} />`}<div class="tv-prompt">${r.prompt}</div><div class="pin-grid"><${WorldMap} scope=${r.scope} className="tv-map" marks=${marks} target=${goal(r, target)} box=${zoom} />
     <div class="pin-side"><div class=${'pin-goal' + (target ? ' in' : '')}>${target ? html`${r.pin.cc && html`<img class="flag" src=${`/flags/${r.pin.cc.toLowerCase()}.svg`} alt="" onError=${e => { e.target.style.display = 'none'; }} />`}<div><b>${r.answer}</b><small>${countryName(r.pin.cc)}</small></div>` : html`<div><b>?</b></div>`}</div>
-      <div class=${'pin-list' + (list ? ' in' : '') + (near.length > 9 ? ' tight' : '')}>${near.map((a, i) => html`<div class="trow" key=${a.playerId} style=${`animation-delay:${i * 0.06}s`}><span class="n">${a.rank}</span><${Avatar} p=${byId[a.playerId]} size=${36} /><span class="nm">${byId[a.playerId]?.name}</span><span class="tx">${kmText(a.km)}</span><b>${a.points ? '+' + fmtPts(a.points) : 0}</b></div>`)}
-        ${none.map(p => html`<div class="trow off" key=${p.id}><span class="n">–</span><${Avatar} p=${p} size=${36} /><span class="nm">${p.name}</span><span class="tx">${tt('no answer')}</span><b>0</b></div>`)}</div></div></div></div>`;
+      <div class=${'pin-list' + (list ? ' in' : '') + (near.length > 9 ? ' tight' : '')}>${near.map((a, i) => html`<div class="trow" key=${a.playerId} style=${`animation-delay:${i * 0.06}s`}><span class="n">${a.rank}</span><${Avatar} p=${byId[a.playerId]} size=${36} /><span class="nm">${byId[a.playerId]?.name}</span><span class="tx">${kmText(a.km)}</span></div>`)}
+        ${none.map(p => html`<div class="trow off" key=${p.id}><span class="n">–</span><${Avatar} p=${p} size=${36} /><span class="nm">${p.name}</span><span class="tx">${tt('no answer')}</span></div>`)}</div></div></div></div>`;
 }
 export function PinPad({ r, paused, before, mine, send, remaining }) {
   const [pin, setPin] = useState(r.draft?.pin || mine?.pin || null), same = !!pin && !!mine?.pin && Math.abs(pin.lat - mine.pin.lat) < 0.02 && Math.abs(pin.lon - mine.pin.lon) < 0.02, lock = paused || before || !r.canAnswer;
@@ -41,7 +41,7 @@ export function PinResult({ s }) {
   useEffect(() => { vibrate(top ? [50, 50, 50, 50, 120] : m ? 80 : 0); }, [r.id]);
   return html`<div class="card center"><div class=${'result pop ' + (!m ? 'neutral' : m.points > 0 ? 'good' : 'bad')}>${!m ? 'No answer' : top && n > 1 ? 'You were the closest! 🎯' : html`${kmText(m.km)} <span>away</span>`}</div>
     ${top && m.points > 0 && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt">${m.points ? '+' : ''}${fmtPts(m.points || 0)} <span>points</span></p>${top && n > 1 ? html`<p class="muted">${kmText(m.km)} <span>away</span></p>` : html`<p class="muted"><span>Place</span> ${m.rank}/${n}</p>`}`}
-    <${WorldMap} scope=${r.scope} className="res" marks=${m ? [{ id: 'me', ...m.pin, p: s.me, show: true, size: 34 }] : []} target=${{ ...goal(r), name: '' }} box=${boxAround(m ? [r.pin, m.pin] : [r.pin], r.scope === 'E' ? 1500 : 5000)} />
+    <${WorldMap} scope=${r.scope} className="res" marks=${r.results.filter(a => a.pin).map(a => ({ id: a.playerId, ...a.pin, p: s.players.find(p => p.id === a.playerId), show: true, size: a.playerId === s.me.id ? 38 : 26 }))} target=${{ ...goal(r), name: '' }} box=${boxAround([r.pin, ...r.results.filter(a => a.pin).map(a => a.pin)], r.scope === 'E' ? 1500 : 5000)} />
     <h2 class="mt">${r.answer}</h2><p class="muted">${countryName(r.pin.cc)}</p></div>`;
 }
 
@@ -61,9 +61,9 @@ export function FillPad({ r, text, setText, submit, mine, lock, paused, el }) {
 // ---------- Higher or lower: the result ----------
 export function HiloResultTV({ s }) {
   const r = s.round, h = r.hilo, byId = Object.fromEntries(s.players.map(p => [p.id, p])), rows = [...r.results].sort((a, b) => (b.alive ? 1 : 0) - (a.alive ? 1 : 0) || (b.points || 0) - (a.points || 0)), last = rows.filter(a => a.alive), many = rows.length > 8;
-  return html`<div class="tv-main"><div class="tv-sub">${h.icon} ${h.q}</div><div class="tv-title small">${last.length === 1 ? 'Last one standing!' : last.length ? 'They made it to the end!' : 'Everybody is out!'}</div>
+  return html`<div class="tv-main"><${RoundTable} s=${s} /><div class="tv-sub">${h.icon} ${h.q}</div><div class="tv-title small">${last.length === 1 ? 'Last one standing!' : last.length ? 'They made it to the end!' : 'Everybody is out!'}</div>
     ${last.length > 0 && html`<div class="aw-who hl-win">${last.slice(0, 6).map(a => html`<div class="spot" key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${last.length > 3 ? 90 : 130} ring="#ffd24a" /><div class="spot-name" style="font-size:clamp(18px,2.8vw,52px)">${byId[a.playerId]?.name}</div></div>`)}</div>`}
-    <div class=${'tv-rows c' + (rows.length > 14 ? 3 : many ? 2 : 1)}>${rows.map((a, i) => html`<div class=${'trow pts' + (a.alive ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.alive ? ' 👑' : ''}</span><span class="tx">${a.text} ✓</span><b>${a.points ? '+' + fmtPts(a.points) : 0}</b></div>`)}</div></div>`;
+    <div class=${'tv-rows c' + (rows.length > 14 ? 3 : many ? 2 : 1)}>${rows.map((a, i) => html`<div class=${'trow pts' + (a.alive ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.alive ? ' 👑' : ''}</span><span class="tx">${a.text} ✓</span></div>`)}</div></div>`;
 }
 export function HiloResult({ s }) {
   const r = s.round, h = r.hilo, m = (r.results || []).find(x => x.playerId === s.me.id), out = h.outAt[s.me.id];

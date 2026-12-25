@@ -454,6 +454,18 @@ export const bluffPlan = r => { const o = r.bluff?.opts || [], hit = o.filter(x 
 // Many exposed fakes go faster, so the reveal never drags on.
 export const bluffMs = r => Math.min(BLUFF_MS, 14000 / Math.max(1, bluffPlan(r).length - 1));
 export const answerAfterMs = r => (r?.kind === 'bluff' ? 900 + (bluffPlan(r).length - 1) * bluffMs(r) + 1200 : r?.kind === 'pin' ? 1700 + (r.results?.length || 0) * pinGap(r.results?.length || 0) : r?.kind === 'order' ? 700 + r.options.length * EVENT_MS : hasSuspense(r) ? REVEAL_ANSWER_MS : 0);
+// How long the TV needs until everything is on the screen (the host's button waits for it)
+export const showMs = r => (!r ? 0 : r.kind === 'pin' ? answerAfterMs(r) + 2400 : ['order', 'bluff'].includes(r.kind) ? answerAfterMs(r) + 1200 : hasSuspense(r) ? REVEAL_POINTS_MS : 0);
+// How the round went: everybody with the points of this round, best first; the same points = the same place
+export function roundRows(s) {
+  const sum = {}; for (const a of s.round.results || []) sum[a.playerId] = (sum[a.playerId] || 0) + (a.points || 0);
+  const rows = s.players.map(p => ({ p, pts: sum[p.id] || 0 })).sort((a, b) => b.pts - a.pts); for (const x of rows) x.rank = 1 + rows.filter(y => y.pts > x.pts).length; return rows;
+}
+// Always on top after a round: how it went.
+export function RoundTable({ s }) {
+  const rows = roundRows(s), n = rows.length;
+  return html`<div class=${'rt' + (n > 12 ? ' many' : '')}>${rows.map((x, i) => html`<div key=${x.p.id} class=${x.pts > 0 ? (x.rank === 1 ? 'top' : '') : 'zero'} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><span class="n">${x.pts > 0 ? x.rank : '–'}</span><${Avatar} p=${x.p} size=${n > 12 ? 30 : 40} /><span class="nm">${x.p.name}</span><b>${x.pts > 0 ? '+' : ''}${fmtPts(x.pts)}</b></div>`)}</div>`;
+}
 export function revealStage(r) { if (!hasSuspense(r) || !r.revealedAt) return 2; const t = now() - r.revealedAt; return t < REVEAL_ANSWER_MS ? 0 : t < REVEAL_POINTS_MS ? 1 : 2; }
 // Shrinks its content just enough to fit the space, so nothing is ever cut off with many players or a small TV.
 export function Fit({ children, className = '' }) {

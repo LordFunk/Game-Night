@@ -3,7 +3,7 @@ import { BluffPad, BluffVote, BluffResult } from './bluff.js';
 import { HiloPad } from './hilo.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, FillPad, Fill, HiloResult, kmText } from './newgames.js';
-import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard } from './lib.js';
+import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows } from './lib.js';
 import { SouvenirCard } from './souvenir.js';
 
 const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
@@ -91,9 +91,11 @@ function Thinking({ s }) {
 // What everybody else answered.
 function Others({ s }) {
   const r = s.round, byId = Object.fromEntries(s.players.map(p => [p.id, p])), guess = r.kind === 'guess' || r.kind === 'stopclock';
-  if (!['text', 'choice', 'guess', 'stopclock', 'reaction', 'order', 'pin', 'hilo'].includes(r.kind) || (r.results || []).length < 2) return null;
-  const rows = [...r.results].sort((a, b) => ['order', 'pin', 'hilo'].includes(r.kind) ? (b.points || 0) - (a.points || 0) || (a.km || 0) - (b.km || 0) : guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
-  return html`<div class="card"><h3>What the others said</h3>${rows.map(a => { const ok = a.status === 'correct' || a.points > 0, n = r.streaks?.[a.playerId] || 0; return html`<div class=${'orow' + (a.playerId === s.me.id ? ' me' : '')} key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${30} /><b>${byId[a.playerId]?.name}${n >= 3 && ok && !['order', 'pin', 'hilo'].includes(r.kind) ? ` 🔥${n}` : ''}</b><span>${r.kind === 'reaction' ? (a.status === 'correct' ? (a.elapsedMs / 1000).toFixed(2) + ' s' : '') : r.kind === 'order' ? html`<span class="tl-dots">${a.order.map((o, k) => html`<i key=${k} class=${r.order[k] === o ? 'y' : 'n'} style=${'--c:' + OC[o % 6]}></i>`)}</span>` : r.kind === 'pin' ? kmText(a.km) : r.kind === 'hilo' ? `${a.text} ✓${a.alive ? ' 👑' : ''}` : a.text}</span><i class=${ok ? 'pos' : 'neg'}>${a.points > 0 ? '+' + fmtPts(a.points) : ok ? '✓' : '✗'}</i></div>`; })}</div>`;
+  if (!['text', 'choice', 'guess', 'stopclock', 'reaction', 'order', 'pin', 'hilo', 'majority', 'list'].includes(r.kind) || !(r.results || []).length) return null;
+  const silent = s.players.filter(p => !r.results.some(a => a.playerId === p.id));
+  const rows = [...r.results].sort((a, b) => ['order', 'pin', 'hilo', 'list'].includes(r.kind) ? (b.points || 0) - (a.points || 0) || (a.km || 0) - (b.km || 0) : guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
+  return html`<div class="card"><h3>What everybody answered</h3>${rows.map(a => { const ok = a.status === 'correct' || a.points > 0, n = r.streaks?.[a.playerId] || 0; return html`<div class=${'orow' + (a.playerId === s.me.id ? ' me' : '')} key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${30} /><b>${byId[a.playerId]?.name}${n >= 3 && ok && !['order', 'pin', 'hilo'].includes(r.kind) ? ` 🔥${n}` : ''}</b><span>${r.kind === 'reaction' ? (a.status === 'correct' ? (a.elapsedMs / 1000).toFixed(2) + ' s' : '') : r.kind === 'order' ? html`<span class="tl-dots">${a.order.map((o, k) => html`<i key=${k} class=${r.order[k] === o ? 'y' : 'n'} style=${'--c:' + OC[o % 6]}>${yearText(r.years[o])}</i>`)}</span>` : r.kind === 'list' ? html`<span class="said-ph">${(a.items || []).map((i, k) => html`<i key=${k} class=${i.status === 'correct' ? 'y' : 'n'}>${i.text}</i> `)}</span>` : r.kind === 'pin' ? kmText(a.km) : r.kind === 'hilo' ? `${a.text} ✓${a.alive ? ' 👑' : ''}` : a.text}</span><i class=${ok ? 'pos' : 'neg'}>${['pin', 'hilo'].includes(r.kind) ? '' : r.kind === 'order' ? `${a.hit}/${r.order.length}` : r.kind === 'list' ? (a.items || []).filter(i => i.status === 'correct').length : guess ? '#' + a.rank : ok ? '✓' : '✗'}</i></div>`; })}
+    ${silent.map(p => html`<div class="orow" key=${p.id} style="opacity:.55"><${Avatar} p=${p} size=${30} /><b>${p.name}</b><span>${tt('no answer')}</span><i>–</i></div>`)}</div>`;
 }
 
 // Emojis that fly across the TV (never while a question is running).
@@ -221,8 +223,8 @@ function OrderPad({ r, paused, before, mine, send, remaining }) {
 function OrderResult({ s }) {
   const r = s.round, m = (r.results || []).find(x => x.playerId === s.me.id);
   useEffect(() => { vibrate(m?.perfect ? [50, 50, 50, 50, 120] : m ? 80 : 0); }, [r.id]);
-  return html`<div class="card"><div class=${'result pop ' + (!m ? 'neutral' : m.perfect ? 'good' : m.points > 0 ? 'neutral' : 'bad')}>${!m ? 'No answer' : m.perfect ? 'Perfect order! 🎉' : html`<span>Swapped pairs:</span> ${m.bad}`}</div>
-    ${m?.perfect && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt center">${m.points ? '+' : ''}${fmtPts(m.points || 0)} points</p>`}
+  return html`<div class="card"><div class=${'result pop ' + (!m ? 'neutral' : m.perfect ? 'good' : m.points > 0 ? 'neutral' : 'bad')}>${!m ? 'No answer' : m.perfect ? 'Perfect order! 🎉' : html`<span>In the right place:</span> ${m.hit}/${r.order.length}`}</div>
+    ${m?.perfect && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt center">${m.points ? '+' : ''}${fmtPts(m.points || 0)} points</p>`}<p class="small muted center">2 points for every event in the right place</p>
     <div class="tl-res mt">${r.order.map((o, k) => html`<div key=${o} class=${m ? (m.order[k] === o ? 'y' : 'n') : ''} style=${'--c:' + OC[o % 6]}><b>${yearText(r.years[o])}</b><span class="grow">${r.options[o]}</span>${m && html`<i>${m.order[k] === o ? '✓' : html`<span>your place:</span> ${m.order.indexOf(o) + 1}`}</i>`}</div>`)}</div></div>`;
 }
 
@@ -251,11 +253,16 @@ function GameResultCard({ s }) {
     <div class="stack mt" style="text-align:left">${g.rows.slice(0, 10).map(x => html`<div class="rank" key=${x.id}><span class="n">${x.rank}</span><span class="grow">${x.name}${x.id === id ? ' ←' : ''}</span><span class="muted" style="margin-right:10px">${x.raw === null ? '' : fmtPts(x.raw) + (g.lower ? ' s' : '')}</span><b style="color:var(--good)">+${fmtPts(x.points)}</b></div>`)}</div></div>`;
 }
 
+// First of all: how the round went.
+function RoundTableCard({ s }) {
+  if (['manual', 'quip'].includes(s.round.kind)) return null;
+  return html`<div class="card"><h3>This round</h3>${roundRows(s).map(x => html`<div class=${'orow rtp' + (x.p.id === s.me.id ? ' me' : '')} key=${x.p.id}><span class="n">${x.pts > 0 ? x.rank : '–'}</span><${Avatar} p=${x.p} size=${30} /><b>${x.p.name}</b><span></span><i class=${x.pts > 0 ? 'pos' : 'neg'}>${x.pts > 0 ? '+' : ''}${fmtPts(x.pts)}</i></div>`)}</div>`;
+}
 function Results({ s }) {
   useTick(200);
   // the TV shows the answer first, the phones follow
   if (s.displays > 0 && s.round.revealedAt && now() - s.round.revealedAt < answerAfterMs(s.round)) return html`<div class="card center"><div class="look-tv">📺</div><h2>Look at the TV!</h2><p class="muted">The answer is coming…</p></div>`;
-  return html`<div><${GameResultCard} s=${s} /><${RoundResults} s=${s} /><${Others} s=${s} /></div>`;
+  return html`<div><${GameResultCard} s=${s} /><${RoundTableCard} s=${s} /><${RoundResults} s=${s} /><${Others} s=${s} /></div>`;
 }
 
 function RoundResults({ s }) {
@@ -280,7 +287,7 @@ function RoundResults({ s }) {
   }
   if (r.kind === 'list') {
     const m = (r.results || []).find(x => x.playerId === s.me.id);
-    return html`<div class="card center"><div class=${'result ' + (m ? 'good' : 'neutral')}>${m ? `${m.items.filter(i => i.status === 'correct').length} correct` : 'No list sent'}</div>
+    return html`<div class="card center"><div class=${'result ' + (m ? 'good' : 'neutral')}>${m ? html`${m.items.filter(i => i.status === 'correct').length} <span>correct</span>` : 'No list sent'}</div>
       ${m?.points > 0 && html`<p class="mid mt">+${fmtPts(m.points)} points</p>`}
       ${m && html`<div class="chips mt" style="justify-content:center">${m.items.map((i, k) => html`<span key=${k} class=${'chip ' + (i.status === 'correct' ? 'ok' : i.status === 'review' ? 'warn' : 'no')}>${i.status === 'correct' ? '✓' : i.status === 'duplicate' ? '=' : i.status === 'review' ? '?' : '✗'} ${i.text}</span>`)}</div>`}
       <p class="mt muted small">Possible answers</p><p class="small">${(r.answerList || []).join(', ')}</p></div>`;

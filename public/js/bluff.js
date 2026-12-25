@@ -22,10 +22,9 @@ export function BluffReveal({ s }) {
   useEffect(() => { if (step >= 0 && step < last) sounds.pop(); if (step === last) { const real = r.bluff.opts.find(o => o.truth); if (real.votes.length) sounds.reveal(); else sounds.nobody(); } }, [Math.min(step, last)]);
   const res = [...r.results].sort((a, b) => (b.points || 0) - (a.points || 0));
   const points = html`<div class=${'art-info' + (done ? ' in' : '')}><div class="tv-players">${res.map(a => html`<div class="tv-pl" key=${a.playerId} style="font-size:clamp(12px,1.3vw,22px)"><${Avatar} p=${by[a.playerId]} size=${many ? 32 : 40} />${by[a.playerId]?.name} <b style=${'color:' + (a.points ? '#4ade80' : 'var(--muted)')}>${a.points ? '+' + fmtPts(a.points) : 0}</b></div>`)}</div></div>`;
-  return html`<div class=${'tv-main art-tv' + (many ? ' wide' : '')}><div class="art-left"><${Art} r=${r} />${many && points}</div><div class="art-side"><div class=${'art-opts rev' + (r.bluff.opts.length > 8 ? ' many' : r.bluff.opts.length > 5 ? ' mid' : '')}>${r.bluff.opts.map((o, i) => { const on = open(o.id), cur = plan[step]?.includes(o.id);
+  return html`<div class=${'tv-main art-tv' + (many ? ' wide' : '')}><div class="art-left">${many && points}<${Art} r=${r} /></div><div class="art-side">${!many && points}<div class=${'art-opts rev' + (r.bluff.opts.length > 8 ? ' many' : r.bluff.opts.length > 5 ? ' mid' : '')}>${r.bluff.opts.map((o, i) => { const on = open(o.id), cur = plan[step]?.includes(o.id);
       return html`<div key=${o.id} class=${on ? (o.truth ? 'real' : 'fake') + (cur && !done ? ' cur' : '') : 'shut'}><b>${on ? (o.truth ? '✓' : '✗') : LET(i)}</b><span>${o.text}${on ? html`<small>${o.truth ? html`<span>${tt('The real title')}</span>${r.explanation ? html` · <span>${r.explanation}</span>` : ''}` : o.by.length ? html`${tt('invented by')} ${o.by.map(x => by[x]?.name).join(' & ')}` : tt('from another painting')}</small>` : ''}</span>
-        ${on && html`<span class="who">${o.votes.map(v => html`<${Avatar} key=${v} p=${by[v]} size=${s.players.length > 9 ? 32 : 42} />`)}</span>`}</div>`; })}</div>
-    ${!many && points}</div></div>`;
+        ${on && html`<span class="who">${o.votes.map(v => html`<${Avatar} key=${v} p=${by[v]} size=${s.players.length > 9 ? 32 : 42} />`)}</span>`}</div>`; })}</div></div></div>`;
 }
 
 export function BluffPad({ s, Thinking }) {
@@ -33,7 +32,7 @@ export function BluffPad({ s, Thinking }) {
   const wait = clock(r).sinceStart < 0, lock = s.phase === 'paused' || wait || !r.canAnswer;
   const send = async e => { e.preventDefault(); if (!t.trim() || busy || lock) return; setBusy(true); setErr(''); try { await rpc('answer', { text: t }); vibrate(30); setEdit(false); } catch (x) { setErr(x.message); } finally { setBusy(false); } };
   const form = !mine || edit; useDraft(r, form && t.trim() ? { text: t } : null); const el = useKeyboard(form && !!r.canAnswer && s.phase !== 'paused' ? r.id : '');
-  return html`<div class="card art-ph"><${Art} r=${r} /><h2 class="mt" style="font-size:1.15rem">${r.prompt}</h2><${TimerBar} round=${r} />
+  return html`<div class="card art-ph"><div class="tv-only"><span>📺</span><b>The picture is only on the TV!</b></div><h2 class="mt" style="font-size:1.15rem">${r.prompt}</h2><${TimerBar} round=${r} />
       ${form ? html`<form class="mt" onSubmit=${send}><input ref=${el} value=${t} onInput=${e => { setT(e.target.value); setErr(''); }} maxlength="60" placeholder=${tt('Your invented title')} readonly=${s.phase === 'paused'} autocomplete="off" enterkeyhint="send" />
         <button class="block good mt" disabled=${lock || busy || !t.trim()}>Send my title</button></form><p class="small muted center mt">Make it sound real. You get 2 points for everybody who falls for it.</p>`
         : html`<div class="result good mt">“${mine.text}”</div>${r.canAnswer && html`<button class="block ghost mt" onClick=${() => { setT(mine.text); setEdit(true); }}>Change my title</button>`}`}
@@ -43,7 +42,7 @@ export function BluffPad({ s, Thinking }) {
 export function BluffVote({ s }) {
   const r = s.round, b = r.bluff, [err, setErr] = useState(''), [pick, setPick] = useState(null), cur = pick || b?.myVote; if (!b) return null;
   const vote = async id => { setPick(id); vibrate(20); try { setErr(''); await rpc('bluffVote', { id }); } catch (e) { setErr(e.message); setPick(null); } };
-  return html`<div class="card art-ph"><${Art} r=${r} className="low" /><h3 class="mb0 mt">🗳 Which title is real?</h3><p class="small muted">3 points if you find it.</p>
+  return html`<div class="card art-ph"><h3 class="mb0">🗳 Which title is real?</h3><p class="small muted">3 points if you find it.</p>
     <div class="stack">${b.opts.map((o, i) => html`<button key=${o.id} type="button" disabled=${o.own} class=${'quip-opt ' + (cur === o.id ? 'picked' : '') + (o.own ? ' own' : '')} onClick=${() => vote(o.id)}><span class="medal">${o.own ? '✍️' : cur === o.id ? '✓' : LET(i)}</span><span>${o.text}${o.own ? html` <span class="small muted">(your title)</span>` : ''}</span></button>`)}</div>
     <p class="small muted center mt">${cur ? tt('You can still change your vote.') + ' ' : ''}${b.votedIds.length}/${s.players.length} ${tt('have voted')}</p>${err && html`<div class="err center">${err}</div>`}</div>`;
 }
@@ -54,6 +53,7 @@ export function BluffResult({ s }) {
     ${m?.found && m.fooled > 0 && html`<${Confetti} power=${1} />`}<p class="mid mt">${m?.points ? '+' : ''}${fmtPts(m?.points || 0)} <span>points</span></p>
     ${fell && fell.by.length > 0 && html`<p class="muted">“${fell.text}” · <span>invented by</span> ${fell.by.map(x => by[x]?.name).join(' & ')}</p>`}
     ${my && html`<p>${my.votes.length ? html`<span>Your title fooled</span> <b>${my.votes.map(x => by[x]?.name).join(', ')}</b> 😈` : html`<span class="muted">Nobody fell for your title.</span>`}</p>`}
-    <p class="small muted mt">The real title</p><h2 style="margin:.1em 0">${real.text}</h2><p class="muted small" style="margin-bottom:10px">${r.explanation}</p><${Art} r=${r} className="low" /></div>`;
+    <p class="small muted mt">The real title</p><h2 style="margin:.1em 0">${real.text}</h2><p class="muted small" style="margin-bottom:10px">${r.explanation}</p></div>
+    <div class="card"><h3>What everybody wrote</h3>${[...r.bluff.opts].sort((a, b) => (b.truth ? 1 : 0) - (a.truth ? 1 : 0) || b.votes.length - a.votes.length).map(o => html`<div class="wrote" key=${o.id}><b>${o.truth ? '✓ ' : ''}${o.text}</b><small>${o.truth ? tt('The real title') : o.by.length ? html`${tt('invented by')} ${o.by.map(x => by[x]?.name).join(' & ')}` : tt('from another painting')}</small>${o.votes.length > 0 && html`<small>🗳 ${o.votes.map(x => by[x]?.name).join(', ')}</small>`}</div>`)}</div>`;
 }
 export const BluffHost = ({ s }) => html`<div class="card" style="background:var(--bg)"><b>🖼 <span>Which title is real?</span></b><p class="small">🗳 <b>${s.round.bluff.votedIds.length}/${s.players.length}</b> <span>have voted</span></p><div class="list mt">${s.round.bluff.opts.map((o, i) => html`<div class="small" key=${o.id}><b>${LET(i)}</b> ${o.text}</div>`)}</div></div>`;
