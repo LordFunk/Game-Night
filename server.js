@@ -31,6 +31,7 @@ function scheduleBroadcast() {
 const engine = new Engine(store, scheduleBroadcast);
 store.onProblem = scheduleBroadcast;
 engine.syncSeed();
+engine.onFx = m => sendFx(m);
 const spotify = new Spotify(DATA_DIR);
 engine.music = c => { spotify.command(c).then(() => scheduleBroadcast(), e => engine.musicFailed(e.message)); };
 

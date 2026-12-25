@@ -9,7 +9,7 @@
 - **TV:** press **F2** on the laptop to open the TV screen, move it to the TV and press **F11** for full screen. In a browser instead, open the TV address from the **People** tab and click the page once so it can play sound.
 - **Host from your phone:** open the host address from the **People** tab on your phone. There is no password: anybody in your Wi-Fi who knows this address can open it and see the answers, so keep it to yourself.
 - **Language:** People tab → Language. It changes the screens and the questions. Choose it before you start the programme.
-- **Try it alone:** People tab → *Add 4 test players*. They answer by themselves. Remove them before the real evening.
+- **Try it alone:** People tab → *Add 4 test players*. They play like real people and are done at most 3 seconds after you. Remove them before the real evening.
 - **Short test:** *Quick test: 2 rounds per game* in the programme.
 - **Test evenings leave nothing behind.** With the quick test or with test players, nothing is saved: no history, no all-time table, no played questions. A yellow line on the host screen says so.
 - **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. Switch it off in the Game tab.

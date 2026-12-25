@@ -1,0 +1,506 @@
+1|The queue at the tax office|Die Warteschlange beim Finanzamt|Kön på Skatteverket
+1|My ex's wedding|Die Hochzeit von meinem Ex|Mitt ex bröllop
+2|I know what you did in 1962|Ich weiß, was du 1962 getan hast|Jag vet vad du gjorde 1962
+2|The will. Where is it?|Wo ist das Testament?|Var är testamentet?
+3|Sushi|Sushi|Sushi
+3|Temporary|Vorübergehend|Tillfällig
+4|So which one of you snores?|Und wer von euch beiden schnarcht?|Vem av er är det som snarkar?
+4|She said you'd be thinner|Sie meinte, ihr wärt dünner|Hon sa att ni var smalare
+5|Wet dog|Nasser Hund|Blöt hund
+5|Garlic and regret|Knoblauch und Reue|Vitlök och ånger
+6|Does anyone have a charger?|Hat jemand ein Ladekabel?|Är det nån som har en laddare?
+6|Oops|Ups|Hoppsan
+7|A tiny note saying sorry|Ein kleiner Zettel mit "Entschuldigung"|En liten lapp där det står förlåt
+7|Someone else's bite marks|Fremde Bissspuren|Någon annans bitmärken
+8|Being invisible, but only when nobody is looking|Unsichtbar sein, aber nur wenn keiner guckt|Att vara osynlig, men bara när ingen tittar
+8|Talking to pigeons. They never stop.|Mit Tauben reden. Die hören nie auf.|Prata med duvor. De slutar aldrig.
+9|You stab them, we slab them|Wir bringen dich unter die Erde. Garantiert.|Vi får ner dig i jorden
+9|Our customers never complain|Unsere Kunden beschweren sich nie|Våra kunder klagar aldrig
+10|She calls it a walk. I call it checking my messages.|Sie nennt es Gassi. Ich nenne es Nachrichten lesen.|Hon kallar det promenad. Jag kollar mina meddelanden.
+10|Throw the ball. Throw it. THROW IT.|Wirf den Ball. Wirf ihn. WIRF.|Kasta bollen. Kasta. KASTA.
+11|BINGO!|BINGO!|BINGO!
+11|I found the dirty page!|Ich hab die Seite mit dem Sex gefunden!|Jag hittade snusksidan!
+12|The Unpaid Bills|Die Unbezahlten Rechnungen|De Obetalda Räkningarna
+12|Wet Socks|Nasse Socken|Blöta Strumpor
+13|Your mum|Deine Mama|Din mamma
+13|A hangover and a kebab|Einen Kater und einen Döner|En bakfylla och en kebab
+14|A gym membership|Ein Fitnessstudio-Abo|Ett gymkort
+14|A signed photo of myself|Ein signiertes Foto von mir|Ett signerat foto på mig själv
+15|So this is how the big boys do it|So machen das also die Großen|Jaha, det är så här cheferna gör
+15|Is that all?|Ist das alles?|Är det allt?
+16|Kevin who died twice|Kevin, der zweimal gestorben ist|Kevin som dog två gånger
+16|Boo-ris|Buhris|Bu-Bengt
+17|With a trombone|Mit einer Posaune|Med en trombon
+17|A cold fish on the face|Ein kalter Fisch ins Gesicht|En kall fisk i ansiktet
+18|Runs a poker night|Veranstaltet Pokerabende|Håller pokerkvällar
+18|Tries on my clothes|Probiert meine Klamotten an|Provar mina kläder
+19|Where Daddy Really Goes|Wo Papa wirklich hingeht|Vart pappa egentligen går
+19|Grandma Is in the Freezer|Oma ist in der Kühltruhe|Mormor ligger i frysen
+20|Has anyone seen my watch?|Hat jemand meine Uhr gesehen?|Har nån sett min klocka?
+20|YouTube is buffering|YouTube lädt gerade|YouTube laddar
+21|Synchronised sneezing|Synchronniesen|Synkroniserad nysning
+21|Running from the bill|Zeche prellen über 100 Meter|Springnota 100 meter
+22|I can see right into your bedroom|Ich kann genau in dein Schlafzimmer gucken|Jag ser rakt in i ditt sovrum
+22|Stop howling at me|Hört auf, mich anzuheulen|Sluta yla åt mig
+23|The last guest|Den letzten Gast|Förra gästen
+23|A warm spot|Eine warme Stelle|En varm fläck
+24|My cat was sleeping on me|Die Katze lag auf mir|Katten låg på mig
+24|I was at the pub and lost track of the days|Ich war in der Kneipe und hab die Tage verwechselt|Jag var på puben och tappade räkningen på dagarna
+25|Toothpaste|Zahnpasta|Tandkräm
+25|The delivery guy's hair|Die Haare vom Lieferanten|Budets hår
+26|It's only a small one|Ist nur eine kleine|Det är bara en liten
+26|Guess what's in my bag!|Ratet mal, was in meiner Tasche ist!|Gissa vad jag har i väskan!
+27|Toenails|Zehennägel|Tånaglar
+27|Photos of strangers eating|Fotos von Fremden beim Essen|Foton på främlingar som äter
+28|I slept with one of them|Mit einem von beiden hatte ich mal was|Jag har legat med en av dem
+28|Third time's the charm|Aller guten Dinge sind drei|Tredje gången gillt
+29|Yesterday's Fish|Der Fisch von gestern|Gårdagens Fisk
+29|The Loose Stomach|Zum flotten Otto|Lösa Magen
+30|In my day we married our cousins|Früher hat man noch die Cousine geheiratet|På min tid gifte man sig med kusinen
+30|I once arm-wrestled the king|Ich hab mal mit dem König Armdrücken gemacht|Jag har brutit arm med kungen
+31|Just my appetite|Nur meinen Hunger|Bara min hunger
+31|Soup without a bowl|Suppe ohne Schüssel|Soppa utan skål
+32|As a phone for calls from my boss|Als Telefon, wenn der Chef anruft|Som telefon när chefen ringer
+32|Self-defence|Selbstverteidigung|Självförsvar
+33|I have no idea, I looked out of the window|Keine Ahnung, ich hab aus dem Fenster geguckt|Ingen aning, jag tittade ut genom fönstret
+33|Stay in bed|Bleibt im Bett|Stanna i sängen
+34|Wifi|WLAN|Wifi
+34|Accident|Unfall|Olyckan
+35|A plaster|Ein Pflaster|Ett plåster
+35|The chef's teeth|Das Gebiss vom Koch|Kockens löständer
+36|My mum shouting my name|Meine Mama, die meinen Namen brüllt|Min mamma som skriker mitt namn
+36|A very long fart|Ein sehr langer Furz|En väldigt lång fis
+37|Bambi 2: The Barbecue|Bambi 2: Der Grillabend|Bambi 2: Grillfesten
+37|The Little Mermaid and the Net|Arielle und die Fischstäbchen|Den lilla sjöjungfrun och fiskpinnarna
+38|That was a nice jacket|Das war mal eine schöne Jacke|Det där var en fin jacka
+38|Nice chips. Mine now.|Schöne Pommes. Jetzt meine.|Fina pommes. Mina nu.
+39|Try it without first|Probier's erst mal ohne|Testa utan först
+39|If it doesn't open, read the manual|Wenn er nicht aufgeht, lies die Anleitung|Om den inte öppnas, läs manualen
+40|This side up|Hier oben|Denna sida upp
+40|Loading…|Lädt…|Laddar…
+41|My boss naked|Mein Chef nackt|Min chef naken
+41|How to get fired with full pay|Gefeuert werden mit vollem Gehalt|Hur får man sparken med full lön
+42|Is it over?|Ist es vorbei?|Är det klart nu?
+42|Hey Siri, play Despacito|Hey Siri, spiel Despacito|Hej Siri, spela Despacito
+43|Bus stop, August|Bushaltestelle im August|Busshållplats i augusti
+43|Eau de Gym Bag|Eau de Sporttasche|Eau de Gympapåse
+44|I'll steal your heart. And your sandwich.|Ich klau dein Herz. Und dein Fischbrötchen.|Jag stjäl ditt hjärta. Och din macka.
+44|Loves beach walks and screaming|Mag Strandspaziergänge und Schreien|Gillar strandpromenader och att skrika
+45|Close the door, it's cold|Tür zu, es zieht|Stäng dörren, det drar
+45|You again?|Du schon wieder?|Du igen?
+46|Breathing only on Tuesdays|Atmen nur dienstags|Andas bara på tisdagar
+46|Whoever finds a tooth in the soup keeps it|Wer einen Zahn in der Suppe findet, darf ihn behalten|Den som hittar en tand i soppan får behålla den
+47|I've lost my trousers. All of them.|Ich finde keine Hose. Keine einzige.|Jag hittar inga byxor. Inga alls.
+47|I'm allergic to Mondays|Ich bin allergisch gegen Montage|Jag är allergisk mot måndagar
+48|Wrong country, sorry|Falsches Land, sorry|Fel land, sorry
+48|Wow, that never works|Boah, das klappt sonst nie|Wow, det brukar aldrig funka
+49|Oops, wrong tooth|Ups, falscher Zahn|Oj, fel tand
+49|You'll hear from your nerves|Wir gehen dir auf den Nerv|Vi går dig på nerverna
+50|Stuffing the turkey|Die Gans stopfen|Smörja in kalkonen
+50|Polishing grandpa's trombone|Opas Posaune polieren|Putsa morfars trombon
+51|A man with an accordion|Ein Mann mit Akkordeon|En man med dragspel
+51|Me after beans|Ich nach Bohneneintopf|Jag efter ärtsoppan
+52|One that tells you that you're hungry|Eine, die dir sagt, dass du Hunger hast|En som säger att du är hungrig
+52|Tinder for ex-husbands|Tinder für Ex-Männer|Tinder för ex-män
+53|Say yes before the bride does|Vor der Braut Ja sagen|Säga ja före bruden
+53|Take the cake home|Die Torte mit nach Hause nehmen|Ta med sig tårtan hem
+54|Where did you get those shoes?|Woher hast du die Schuhe?|Var har du köpt skorna?
+54|Have you seen my nose?|Hast du meine Nase gesehen?|Har du sett min näsa?
+55|Tax returns|Steuererklärung|Deklaration
+55|The plague|Die Pest|Pesten
+56|A hairdryer|Ein Föhn|En hårtork
+56|Swimming trunks for work|Der Büroschlüssel|Kontorsnyckeln
+57|I told you so, 300 metres ago|Hab ich doch gesagt, vor 300 Metern|Vad var det jag sa, för 300 meter sen
+57|Do what you want, you always do|Mach doch, was du willst|Gör som du vill, det gör du ju alltid
+58|Whose screw is this?|Wem gehört die Schraube?|Vems är den här skruven?
+58|I had the fish soup!|Ich hatte die Fischsuppe!|Jag åt fisksoppan!
+59|How much longer do I have to work?|Wie lange muss ich noch arbeiten?|Hur länge till måste jag jobba?
+59|So who was it, the milkman?|War es doch der Postbote?|Så det var brevbäraren?
+60|What's free?|Was ist umsonst?|Vad är gratis?
+60|Surprise me. I'm driving.|Überrasch mich. Ich muss noch fahren.|Överraska mig. Jag kör.
+61|The Second Losers|Die Zweiten Verlierer|Näst Sist IF
+61|FC Knee Pain|FC Knieschaden|FC Ont i Knät
+62|She farted and nobody knows|Sie hat gepupst und keiner weiß es|Hon har fisit och ingen vet det
+62|No trousers|Keine Hose an|Inga byxor
+63|A frozen lamp post|Einen gefrorenen Laternenpfahl|En frusen lyktstolpe
+63|The bus window|Die Scheibe im Bus|Bussfönstret
+64|I ate eggs|Ich hatte Eier|Jag åt ägg
+64|Finally, we are alone|Endlich allein|Äntligen ensamma
+65|Titanic 2|Titanic 2|Titanic 2
+65|Glug Glug|Blubb Blubb|Blubb Blubb
+66|Works for DHL|Arbeitet bei DHL|Jobbar på Postnord
+66|Eats the evidence|Isst die Reste|Äter upp bevisen
+67|A one-way ticket|Ein Ticket ohne Rückflug|En enkelbiljett
+67|A mirror|Einen Spiegel|En spegel
+68|The food|Das Buffet|Buffén
+68|She has a car|Sie hat ein Auto|Hon har bil
+69|He takes me to the toilet every single time|Er nimmt mich jedes Mal mit aufs Klo|Han tar med mig på toa varje gång
+69|I've seen his search history|Ich kenne seinen Suchverlauf|Jag har sett hans sökhistorik
+70|St Oops|Sankt Ups|Sankt Oj
+70|Last Stop|Endstation|Slutstationen
+71|Who cut this last time? A blind man?|Wer war denn da dran?|Vem klippte dig sist? Du själv?
+71|Hm. It grows back.|Hm. Wächst ja wieder.|Hm. Det växer ut.
+72|A foot. Not mine.|Einen Fuß. Nicht meinen.|En fot. Inte min.
+72|Something soft and warm|Etwas Weiches, Warmes|Något mjukt och varmt
+73|Salami|Salami|Salami
+73|Orange juice|Orangensaft|Apelsinjuice
+74|The farmer's cold hands|Die kalten Hände vom Bauern|Bondens kalla händer
+74|Who farted the ozone layer away|Wer das mit dem Ozonloch war|Vem som fes sönder ozonlagret
+75|The bride|Die Braut|Bruden
+75|His name|Seinen Namen|Hans namn
+76|We usually land|Wir landen meistens|Vi brukar landa
+76|Up is free, down costs extra|Hoch ist gratis, runter kostet extra|Upp är gratis, ner kostar extra
+77|Bring your mother|Nimm deine Mutter mit|Ta med din mamma
+77|Ask for a nap room|Frag nach dem Schlafraum|Fråga efter vilrummet
+78|Please take a number|Bitte Nummer ziehen|Ta en nummerlapp
+78|No wifi|Kein WLAN|Inget wifi
+79|Can I still return them?|Kann man die umtauschen?|Går de att lämna tillbaka?
+79|Oh well, it's Friday|Na ja, ist ja Freitag|Nåja, det är ju fredag
+80|Never having opened a letter from the bank|Noch nie einen Brief vom Finanzamt geöffnet zu haben|Att aldrig ha öppnat ett brev från Kronofogden
+80|My left ear|Mein linkes Ohr|Mitt vänstra öra
+81|At the wheel|Am Steuer|Vid ratten
+81|In someone else's bed|Im Bett vom Nachbarn|I grannens säng
+82|Milk was mid today|Milch war heute so lala|Mjölken var sådär idag
+82|Look what I made (it's in the nappy)|Schaut, was ich gemacht hab (Windel)|Kolla vad jag gjort (blöjan)
+83|Last Chance|Resterampe|Sista Chansen
+83|Still Living With Mum|Wohnt noch bei Mama|Bor Hos Mamma
+84|…I only wanted to boil an egg|…ich wollte nur ein Ei kochen|…jag skulle bara koka ett ägg
+84|…the car is now a convertible|…das Auto ist jetzt ein Cabrio|…bilen är en cab nu
+85|Not you again|Nicht du schon wieder|Inte du igen
+85|I know you better than your doctor|Ich kenn dich besser als dein Arzt|Jag känner dig bättre än din läkare
+86|Captain Tomorrow|Captain Morgen Vielleicht|Kapten Imorgon
+86|The Man Who Is Always Right|Der Besserwisser|Besserwissermannen
+87|Keep the change|Stimmt so|Behåll växeln
+87|I thought you had to be fit for this job|Ich dachte, dafür muss man fit sein|Jag trodde man måste vara vältränad för det jobbet
+88|Dentist World|Zahnarztland|Tandläkarland
+88|Only queues|Nur Warteschlangen|Bara köer
+89|Oh look, a shooting star|Guck mal, eine Sternschnuppe|Kolla, ett stjärnfall
+89|Make a wish!|Wünsch dir was!|Önska dig något!
+90|Château Headache|Château Kopfweh|Château Huvudvärk
+90|Old Sponge|Alter Schwamm|Gammal Svamp
+91|Do you need this one?|Brauchen Sie den hier noch?|Behöver du den här?
+91|Wow. Come and look at this, everyone!|Wow. Kommt mal alle gucken!|Wow. Kom och titta allihop!
+92|Lies on the sofa in his pants|Liegt in Unterhose auf dem Sofa|Ligger i soffan i bara kalsongerna
+92|Returns gifts for cash|Tauscht Geschenke um|Byter julklappar mot pengar
+93|The eyelid|Das Augenlid|Ögonlocket
+93|Someone else's back|Der Rücken von jemand anderem|Någon annans rygg
+94|Heyyyy… you!|Heyyy… du!|Tjenaaa… du!
+94|And how do you spell that?|Und wie schreibt man das?|Hur stavar man det?
+95|Divorce|Scheidung|Skilsmässa
+95|Naked, but formal|Nackt, aber festlich|Naken, men finklädd
+96|What she's having, but from her plate|Das, was sie hat, aber von ihrem Teller|Samma som hon, men från hennes tallrik
+96|A glass of warm mayonnaise|Ein Glas warme Mayo|Ett glas varm majonnäs
+97|Her ex was on this side|Ihr Ex war auf dieser Seite|Hennes ex var på den här sidan
+97|KFC|KFC|KFC
+98|Do you want kids? I've got four in the car.|Willst du Kinder? Ich hab vier im Auto.|Vill du ha barn? Jag har fyra i bilen.
+98|You look like my mum|Du siehst aus wie meine Mama|Du ser ut som min mamma
+99|Women love it when you explain things|Frauen mögen es, wenn man ihnen was erklärt|Kvinnor gillar när man förklarar saker
+99|Just pull harder|Einfach fester ziehen|Dra hårdare bara
+100|Exactly what we are doing|Genau das, was wir gerade machen|Exakt det vi håller på med
+100|Slaughtering a pig|Ein Schwein schlachten|Slaktar en gris
+101|Little Criminals|Die kleinen Verbrecher|Små Skurkar
+101|Snot Palace|Rotznasen-Palast|Snorpalatset
+102|The dog, after beetroot|Den Hund, nach Roter Bete|Hunden, efter rödbetor
+102|The truth|Die Wahrheit|Sanningen
+103|Mum is here|Mama ist da|Mamma är här
+103|Wrong name, sorry|Falscher Name, sorry|Fel namn, förlåt
+104|I Was Also There|Ich war auch dabei|Jag var också med
+104|Mostly Naps|Meistens geschlafen|Mest tupplurar
+105|Rabbits|Hasen|Kaniner
+105|Hot flushes|Hitzewallungen|Klimakteriet
+106|You were better warmed up yesterday|Gestern warst du besser|Du var godare igår
+106|Needs more salt|Da fehlt Salz|Det behövs mer salt
+107|Is this all you have?|Haben Sie das auch in größer?|Har du inget större?
+107|Next, please!|Der Nächste bitte!|Nästa!
+108|Who did that on the carpet?|Wer hat da auf den Teppich gemacht?|Vem har gjort det där på mattan?
+108|Good girl, now sit|Braves Mädchen, sitz!|Duktig flicka, sitt!
+109|Did someone turn it off and on again?|Schon mal aus- und wieder angemacht?|Har ni testat att starta om den?
+109|I can see my house from here|Ich kann mein Haus sehen|Jag ser mitt hus härifrån
+110|He came with the wardrobe|Der war beim Schrank dabei|Han ingick i garderoben
+110|IKEA sent him|Den hat IKEA geschickt|IKEA skickade honom
+111|Carrying phones around|Handys herumtragen|Att bära runt på mobiler
+111|Snacks|Snacks|Snacks
+112|Another One Bites the Dust|Another One Bites the Dust|Another One Bites the Dust
+112|Stayin' Alive|Stayin' Alive|Stayin' Alive
+113|Trousers at your own risk|Hose auf eigene Gefahr|Byxor på egen risk
+113|No sweating|Schwitzen verboten|Svettas förbjudet
+114|Tell your dog to stop|Sag deinem Hund, er soll das lassen|Säg åt din hund att sluta
+114|My cousin is your table|Dein Tisch ist mein Cousin|Ditt bord är min kusin
+115|People sit on you|Leute setzen sich auf dich|Folk sätter sig på en
+115|Waiting for the automatic door|Automatische Türen|Automatiska dörrar
+116|Penguin flipper|Pinguin-Umdreher|Pingvinvändare
+116|Assistant to the coffee machine|Assistent der Kaffeemaschine|Assistent till kaffemaskinen
+117|Invite 1,000 rubber geese|1.000 Badewannen kaufen|Köpa 1 000 badkar
+117|Fill my boss's car|Das Auto vom Chef füllen|Fylla chefens bil
+118|Yeah, wait until you pay taxes|Warte, bis du Steuern zahlst|Vänta tills du ska betala skatt
+118|You're adopted|Du bist adoptiert|Du är adopterad
+119|Uranus 2|Uranus 2|Uranus 2
+119|Planet Kevin|Planet Kevin|Planeten Kevin
+120|Works in Australia|Arbeitet in Australien|Jobbar i Australien
+120|Moonlighting|Schwarzarbeit|Svartjobb
+121|No pockets, no phone|Keine Tasche, kein Handy|Inga fickor, ingen mobil
+121|She smelled the fish on him|Er roch nach Fisch|Han luktade fisk
+122|Ants, but trained ones|Ameisen, aber dressierte|Myror, fast dresserade
+122|My mother-in-law and rain|Regen und die Schwiegermutter|Regn och svärmor
+123|Your mum joined the chat|Mama ist der Gruppe beigetreten|Mamma gick med i chatten
+123|Battery: 1%|Akku: 1 %|Batteri: 1 %
+124|Do you come here often? I live here.|Bist du öfter hier? Ich wohne hier.|Är du här ofta? Jag bor här.
+124|You remind me of my toaster|Du erinnerst mich an meinen Toaster|Du påminner om min brödrost
+125|Dry water|Trockenes Wasser|Torrt vatten
+125|A solar-powered torch|Eine Solar-Taschenlampe|En soldriven ficklampa
+126|Too much|Zu viel|För mycket
+126|That rash from 2019|Den Ausschlag von 2019|Utslagen från 2019
+127|Pool party tonight|Heute Abend Poolparty|Poolparty ikväll
+127|The ice in the bar has arrived|Eis für die Bar ist da|Isen till baren har kommit
+128|And when does the training start?|Und wann fängst du mit dem Training an?|När börjar du träna då?
+128|Your legs are on holiday?|Sind die Beine im Urlaub?|Har benen semester?
+129|Hug|Umarmen|Kramas
+129|Grill sausages|Würstchen grillen|Grilla korv
+130|Compared to who?|Im Vergleich zu wem?|Jämfört med vem?
+130|Define "you"|Kommt drauf an, wer fragt|Det beror på vem som frågar
+131|That you gave up in March|Dass du im März aufgegeben hast|Att du gav upp i mars
+131|Three mustards, no future|Drei Sorten Senf, keine Zukunft|Tre sorters senap, ingen framtid
+132|Dog|Hund|Hund
+132|Mister Flat|Herr Platt|Herr Platt
+133|Mondays start on Tuesday|Der Montag fängt am Dienstag an|Måndagar börjar på tisdag
+133|Prison for people who chew loudly|Gefängnis für lautes Kauen|Fängelse för folk som smaskar
+134|National Wet Sock Day|Tag der nassen Socke|Blöta strumpans dag
+134|Second Monday|Der zweite Montag|Extramåndagen
+135|You're heavy, but you're worth it|Du bist schwer, aber du bist es wert|Tung är kronan, tyngre är rumpan
+135|Nobody noticed the trousers|Das mit der Hose hat keiner gemerkt|Ingen märkte det där med byxorna
+136|Thanks, that'll be fifty|Danke, macht fünfzig|Tack, det blir femhundra
+136|Garlic, right?|Knoblauch, oder?|Vitlök, va?
+137|I'm only here for the wine|Ich bin nur wegen dem Wein hier|Jag är bara här för vinet
+137|He's right behind you|Er steht hinter dir|Han står bakom dig
+138|My driving|Mein Fahrstil|Min bilkörning
+138|"Watch this!"|"Guck mal, was ich kann!"|"Kolla vad jag kan!"
+139|It was a dark and stormy Kevin|Es war ein dunkler und stürmischer Kevin|Det var en mörk och stormig Kevin
+139|I woke up dead|Ich wachte tot auf|Jag vaknade död
+140|He loaded the dishwasher wrong|Er hat die Spülmaschine falsch eingeräumt|Han lastade diskmaskinen fel
+140|She watched the next episode alone|Sie hat die Folge allein geguckt|Hon såg nästa avsnitt själv
+141|Beer|Bier|Öl
+141|Lying about your age|Beim Alter lügen|Att ljuga om åldern
+142|He is trying. Very trying.|Er bemüht sich. Leider.|Han försöker. Tyvärr.
+142|Please move house|Bitte ziehen Sie um|Snälla flytta
+143|Is the toilet free?|Ist das Klo frei?|Är toan ledig?
+143|I love what you've done with the place|Schön habt ihr's hier|Vad fint ni har det
+144|Offside United|FC Abseits|Offside BK
+144|Real Mediocre|Real Mittelmaß|Real Medelmåtta
+145|I forgot my glasses|Ich hab meine Brille vergessen|Jag glömde glasögonen
+145|What's for dinner?|Was gibt's heut zu essen?|Vad blir det för mat ikväll?
+146|Another grandpa|Noch ein Opa|En morfar till
+146|Handcuffs|Handschellen|Handbojor
+147|Meatballs in coffee|Köttbullar im Kaffee|Köttbullar i kaffe
+147|Herring ice cream|Heringseis|Sillglass
+148|Mondaybutsadness|Montagspopotraurigkeit|Montagspopotraurigkeit
+148|Sofanotgetupwill|Sofaaufstehverweigerung|Sofaaufstehverweigerung
+149|Another queue|Noch eine Schlange|En annan kö
+149|They don't know either|Wissen sie selber nicht|Det vet de inte själva
+150|The dog knows nothing|Der Hund weiß von nichts|Hunden vet ingenting
+150|Which bag do you mean?|Welche Tasche meinen Sie?|Vilken väska menar du?
+151|My dog liked it|Meinem Hund hat's geschmeckt|Min hund tyckte om det
+151|Was it alive this morning?|Hat das heute früh noch gelebt?|Levde det här i morse?
+152|What was I saying?|Was wollte ich sagen?|Vad var det jag skulle säga?
+152|I feel like I'm going in circles|Ich dreh mich nur im Kreis|Jag går bara runt i cirklar
+153|A tooth. Then another one.|Einen Zahn. Und noch einen.|En tand. Och en till.
+153|The candle from last year|Die Kerze vom letzten Jahr|Ljuset från förra året
+154|Local man finishes something he started|Mann bringt angefangene Sache zu Ende|Man blev klar med något han påbörjat
+154|Nobody remembers last night|Keiner erinnert sich an gestern|Ingen minns igår kväll
+155|No mirrors. One star.|Keine Spiegel. Ein Stern.|Inga speglar. En stjärna.
+155|Lovely neck at the reception|Netter Hals an der Rezeption|Fin hals i receptionen
+156|Bomb disposal|Beim Bombenentschärfen|När man desarmerar en bomb
+156|At the altar|Am Altar|Vid altaret
+157|Garage No. 5|Garage No. 5|Garage No. 5
+157|Wet Dad|Nasser Papa|Blöt Pappa
+158|Another handbag|Noch eine Handtasche|En handväska till
+158|A cooked potato|Eine gekochte Kartoffel|En kokt potatis
+159|Lip balm|Lippenpflege|Läppbalsam
+159|Fix a marriage|Eine Ehe retten|Laga ett äktenskap
+160|My tea is cold|Mir ist kalt|Jag fryser
+160|I like the uniform|Ich mag die Uniform|Jag gillar uniformen
+161|Sits down, finally|Setzt sich endlich hin|Sätter sig ner, äntligen
+161|Puts trousers on|Zieht sich eine Hose an|Tar på sig byxor
+162|Later|Später|Sen
+162|Why today?|Warum heute?|Varför idag?
+163|Did you lose a bet?|Wette verloren?|Förlorade du ett vad?
+163|When is it finished?|Wann ist es fertig?|När blir den klar?
+164|Someone gets the guitar|Jemand holt die Gitarre|Någon hämtar gitarren
+164|The host is in pyjamas|Der Gastgeber trägt Schlafanzug|Värden har pyjamas på sig
+165|Vote|Abstimmen|Rösta
+165|Talk about you, Peter|Über dich reden, Peter|Prata om dig, Peter
+166|Football|Fußball|Fotboll
+166|Us. (No.)|Uns. (Nein.)|Oss. (Nej.)
+167|Nothing. Really.|Nichts. Wirklich.|Ingenting. På riktigt.
+167|If I could beat a goose in a fight|Ob ich gegen eine Gans gewinnen würde|Om jag skulle vinna mot en gås
+168|Are you sure it's only one?|Sicher, dass es nur eins ist?|Är du säker på att det bara är en?
+168|Wow, you look tired|Du siehst aber müde aus|Oj, vad trött du ser ut
+169|Good enough|Reicht schon|Det duger
+169|Copy from the best|Abschreiben lohnt sich|Skriv av den bästa
+170|The one who never washes me|Der, der mich nie wäscht|Han som aldrig tvättar mig
+170|Brake!|Brems doch!|Bromsa!
+171|They're all named Steve|Die heißen alle Günther|Alla heter Stefan
+171|It's just two seagulls in a coat|Das sind nur zwei Möwen im Mantel|Det är bara två måsar i en rock
+172|Day 2,914. They still think I like them.|Tag 2.914. Sie denken immer noch, ich mag sie.|Dag 2 914. De tror fortfarande att jag gillar dem.
+172|Knocked over a glass. Felt nothing.|Glas umgeworfen. Nichts gefühlt.|Välte ett glas. Kände ingenting.
+173|BEST DAY EVER (again)|BESTER TAG (schon wieder)|BÄSTA DAGEN (igen)
+173|Ate a sock. No regrets.|Socke gegessen. Bereue nichts.|Åt en strumpa. Ångrar inget.
+174|Hm, that's new|Hm, das ist neu|Hm, det där är nytt
+174|Mummy|Mama|Mamma
+175|Wallet for one coin|Geldbeutel für arme Leute|Plånbok för fattiga
+175|Puppet for lonely evenings|Handpuppe für einsame Abende|Handdocka för ensamma kvällar
+176|A step for short people|Trittstufe für Kleine|En pall för korta
+176|A boat anchor|Bootsanker|Ett ankare
+177|He met his own kids|Er hat seine Enkel getroffen|Han träffade sina barnbarn
+177|No parking in 1743|Kein Parkplatz im Jahr 1743|Ingen parkering 1743
+178|Cancel Mondays|Montage abschaffen|Avskaffa måndagar
+178|Redecorate|Renovieren|Göra om hemma
+179|Myself in the mirror|Mich selbst im Spiegel|Mig själv i spegeln
+179|My dad eating cheese in the dark|Papa mit Käse im Dunkeln|Pappa som äter ost i mörkret
+180|Turns the heating down|Dreht die Heizung runter|Sänker värmen
+180|Loud techno|Lauter Techno|Hög techno
+181|How do you spell "forever"?|Wie schreibt man "für immer"?|Hur stavar man till "för evigt"?
+181|Surprise me|Überrasch mich|Överraska mig
+182|The washing-up|Den Abwasch|Disken
+182|The fire brigade|Die Feuerwehr|Brandkåren
+183|Do not climb|Nicht hochklettern|Klättra inte
+183|This is where grandpa stopped|Hier war für Opa Schluss|Hit kom morfar
+184|Gone & Sons|Weg & Söhne|Borta & Söner
+184|Trust Me|Vertrau Mir AG|Lita På Mig
+185|Soup|Suppe|Soppa
+185|Cheese for the armpits|Leberwurst|Leverpastej
+186|Sauna attendant|Bademeister|Badvakt
+186|Nobody has seen him work|Man hat ihn noch nie arbeiten sehen|Ingen har sett honom jobba
+187|Mind your head|Kopf einziehen|Akta huvudet
+187|I wanted a round one|Ich wollte eine runde|Jag ville ha en rund
+188|Is that your wife's helmet?|Ist das der Helm von deiner Frau?|Är det din frus hjälm?
+188|Calm down, sweetie|Beruhig dich, Süßer|Lugna dig, gumman
+189|Lice|Läuse|Löss
+189|Duty-free perfume|Parfüm aus dem Duty-free|Taxfree
+190|The Damp|Zum feuchten Keller|Fuktiga Hörnet
+190|Bates Family Inn|Zur letzten Nacht|Sista Natten
+191|Please don't feed the plumber|Bitte den Hausmeister nicht füttern|Mata inte vaktmästaren
+191|The noise is normal|Das Geräusch ist normal|Ljudet är normalt
+192|My sister throws well|Meine Schwester wirft gut|Min syster kastar bra
+192|Swedish crispbread|Knäckebrot von 1987|Knäckebröd från 1987
+193|Smile!|Bitte lächeln!|Säg omelett!
+193|Mum, there's a naked man here|Mama, da ist ein nackter Mann|Mamma, där är en naken gubbe
+194|They pay for water and complain about rain|Sie kaufen Wasser und schimpfen über Regen|De köper vatten och klagar på regn
+194|Eight hours on standby|Acht Stunden Standby|Åtta timmar i viloläge
+195|Someone pulls the plug|Jemand zieht den Stecker|Någon drar ur sladden
+195|Windows update|Windows-Update|Windowsuppdatering
+196|The Tax Return|Die Steuererklärung|Deklarationen
+196|Falling Uncle|Der fallende Onkel|Fallande Farbrorn
+197|His name tag, on the counter|Sein Namensschild am Schalter|Sin namnskylt på disken
+197|Where he parked|Wo er geparkt hat|Var han parkerat
+198|A bus. With three stops.|Der Bus. Mit drei Haltestellen.|Bussen. Med tre hållplatser.
+198|A pedal boat|Ein Tretboot|En trampbåt
+199|I brought my poems|Ich hab meine Gedichte dabei|Jag har med mig mina dikter
+199|Who wants to see holiday photos?|Wer will Urlaubsfotos sehen?|Vem vill se semesterbilder?
+200|It attacked me|Der hat angefangen|Den började
+200|I was saving you from it|Ich wollte dich nur beschützen|Jag räddade dig från den
+201|My PIN|Meine PIN|Min pinkod
+201|To sound like the smoke alarm|Den Rauchmelder nachmachen|Att låta som brandvarnaren
+202|Sun not included|Sonne nicht inklusive|Solen ingår ej
+202|Two weeks with your own family|Zwei Wochen mit der eigenen Familie|Två veckor med din egen familj
+203|Speedos|Zu kleine Badehosen|För små badbyxor
+203|Uncles diving|Onkel beim Köpper|Farbröder som dyker
+204|Your bathrobe|Den Bademantel|Badrocken
+204|The interviewer's jacket|Die Jacke vom Chef|Chefens kavaj
+205|Highway to Hell|Highway to Hell|Highway to Hell
+205|Crazy Frog|Crazy Frog|Crazy Frog
+206|Black pudding|Blutwurst|Blodpudding
+206|Neck fillet|Nackensteak|Halsfläsk
+207|Thanks|Danke|Tack
+207|Since when?|Seit wann?|Sen när då?
+208|Who else have you asked?|Wen hast du noch gefragt?|Vilka mer har du frågat?
+208|Let me check my calendar|Ich guck mal in den Kalender|Jag ska kolla kalendern
+209|Which part?|Welche Stelle?|Vilken del?
+209|Not the dress, no|Das Kleid ist unschuldig|Det är inte klänningens fel
+210|Hiding from you|Mich vor dir verstecken|Gömmer mig för dig
+210|I live here now|Ich wohne jetzt hier|Jag bor här nu
+211|Yes. Get out.|Ja. Aussteigen.|Ja. Kliv ur.
+211|We passed it an hour ago|Vor einer Stunde vorbeigefahren|Vi åkte förbi för en timme sen
+212|Come closer, I'm shy|Komm näher, ich bin schüchtern|Kom närmare, jag är blyg
+212|Is that bag real?|Ist die Tasche echt?|Är väskan äkta?
+213|Now I have to work|Jetzt muss ich arbeiten gehen|Nu måste jag jobba
+213|You taste of ham|Du schmeckst nach Schinken|Du smakar skinka
+214|Slow down for the camera!|Und jetzt in Zeitlupe!|Ta det i repris!
+214|WHEEEEEE|WIIIIIIE|WIIIIII
+215|Looking for the exit|Sucht den Ausgang|Letar efter utgången
+215|Building a shelf|Baut ein Regal auf|Monterar en hylla
+216|Texting|Nachrichten schreiben|Att sms:a
+216|Cutting your own fringe|Sich selbst den Pony schneiden|Klippa sin egen lugg
+217|A sixth|Ein sechstes|En sjätte
+217|Kebab|Döner|Kebab
+218|Watching other people fish|Anderen beim Angeln zugucken|Titta på när andra fiskar
+218|Ironing socks|Socken bügeln|Stryka strumpor
+219|Trampoline|Trampolin|Studsmatta
+219|Online shopping|Online-Shopping|Näthandel
+220|A smaller chest|Eine kleinere Truhe|En mindre kista
+220|An unpaid bill|Eine Rechnung|En räkning
+221|I wish you were taller|Ich wünschte, du wärst größer|Jag önskar att du var längre
+221|Another lamp|Noch eine Lampe|En lampa till
+222|A receipt|Einen Kassenbon|Ett kvitto
+222|"Just one more wish" – 4,000 times|"Nur noch einen" – 4.000 Mal|"Bara en till" – 4 000 gånger
+223|We don't talk about it|Darüber reden wir nicht|Det pratar vi inte om
+223|Someone finally breathes out|Einer kann's nicht mehr halten|Någon kan inte hålla sig längre
+224|You can have him back|Du kannst ihn zurückhaben|Du kan få tillbaka honom
+224|Thanks for training him|Danke fürs Erziehen|Tack för att du uppfostrade honom
+225|I was his second choice too|Ich war auch nur zweite Wahl|Jag var också andrahandsvalet
+225|There are three things he never told her|Drei Dinge hat er ihr nie erzählt|Det finns tre saker han aldrig berättat för henne
+226|Maybe Air|Vielleicht Air|Kanske Air
+226|FlyBy|Fast Da Air|Nästan Framme Air
+227|Half a seatbelt|Einen halben Gurt|Ett halvt säkerhetsbälte
+227|Fear|Angst|Ångest
+228|The Slipped Disc|Der Bandscheibenvorfall|Diskbråcket
+228|The Wet Floor|Der nasse Boden|Halt Golv
+229|Better than nothing|Besser als nichts|Bättre än inget
+229|Cheaper than a pram|Billiger als ein Kinderwagen|Billigare än en barnvagn
+230|You'll be back|Sie kommen wieder|Du kommer tillbaka
+230|Now reusable|Jetzt wiederverwendbar|Nu återanvändbart
+231|Most of them are asleep|Die meisten schlafen|De flesta sover
+231|New: open cages|Neu: offene Käfige|Nyhet: öppna burar
+232|You'll get used to it|Man gewöhnt sich dran|Man vänjer sig
+232|Next exit in 2 km|Nächste Ausfahrt in 2 km|Nästa avfart 2 km
+233|The Ex on the Beach|Der Ex am Strand|Ex on the Beach
+233|Sorry Sunrise|Sorry Sunrise|Förlåt Sunrise
+234|The hamster is my brother's idea|Was in Prag war|Vad som hände i Prag
+234|The price of the band|Was die Band kostet|Vad bandet kostar
+235|Shave|Rasieren|Raka sig
+235|Drive home|Heimfahren|Köra hem
+236|My passport photo|Mein Passfoto|Mitt passfoto
+236|My haircut|Meine Frisur|Min frisyr
+237|A nap|Einen Mittagsschlaf|En tupplur
+237|Quiet leaf blowers|Leise Laubbläser|Tysta lövblåsare
+238|That they just googled it|Dass er heimlich googelt|Att de googlade nyss
+238|Who took the last beer|Wer das letzte Bier hatte|Vem som tog sista ölen
+239|The Hangover 4: At Home|Hangover 4: Daheim|Baksmällan 4: Hemma
+239|No Winners|Keine Gewinner|Inga vinnare
+240|The carpet|Der Teppich|Mattan
+240|We found the good wine|Wir haben den guten Wein gefunden|Vi hittade det fina vinet
+241|That answer|Diese Antwort|Det där svaret
+241|The incident with the fondue|Das mit dem Fondue|Det där med fonduen
+242|Washing-up duty|Den Abwasch|Disken
+242|A photo of the winner|Ein Foto vom Gewinner|Ett foto på vinnaren
+243|Congratulations!|Herzlichen Glückwunsch!|Grattis!
+243|Is this seat taken?|Ist die Kiste noch frei?|Är den här platsen ledig?
+244|Iron Hip|Eiserne Hüfte|Järnhöften
+244|Rollator Rage|Rollator des Todes|Dödens Rollator
+245|Everything|Alles|Allt
+245|The neighbour in a bikini, in March|Den Nachbarn im Bikini, im März|Grannen i bikini i mars
+246|Drill|Bohren|Borra
+246|Barbecue|Grillen|Grilla
+247|Always dressed for the occasion|Immer passend angezogen|Alltid finklädd
+247|Good in teams, bad at flying|Teamfähig, flugunfähig|Bra i grupp, dålig på att flyga
+248|Can I keep it?|Darf ich das behalten?|Får jag behålla den?
+248|Is it supposed to be blue?|Soll das so blau sein?|Ska den vara blå?
+249|Curl Up & Dye|Haarakiri|Hår Kommer Vi
+249|Whoops|Abgeschnitten|Oj Då
+250|They taste of sunscreen|Die schmecken nach Sonnencreme|De smakar solkräm
+250|They always want a selfie|Immer wollen die Selfies|De ska alltid ta selfies
+251|All the screws|Alle Schrauben|Alla skruvar
+251|A Swede|Einen Schweden|En svensk
+252|The Hamster|Der Hamster|Hamstern
+252|The Potato|Die Kartoffel|Potatisen
+253|Someone else pays|Jemand anders zahlt|Någon annan betalar
+253|Going home at ten|Um zehn heimgehen|Att gå hem klockan tio

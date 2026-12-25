@@ -1,0 +1,107 @@
+devil|The Uninvited Guest|Der ungebetene Gast|Den objudna gästen
+devil|A Bargain with the Devil|Ein Handel mit dem Teufel|En uppgörelse med djävulen
+devil|The Night of the Long Shadows|Die Nacht der langen Schatten|De långa skuggornas natt
+devil|Three Sinners Await Their Sentence|Drei Sünder erwarten ihr Urteil|Tre syndare väntar på sin dom
+devil|The Dream of the Guilty Monk|Der Traum des schuldigen Mönchs|Den skyldiga munkens dröm
+devil|Midnight at the Crossroads|Mitternacht am Kreuzweg|Midnatt vid korsvägen
+devil|The Last Visitor|Der letzte Besucher|Den sista besökaren
+devil|The Punishment of Vanity|Die Strafe der Eitelkeit|Fåfängans straff
+devil|A Warning to the Living|Eine Warnung an die Lebenden|En varning till de levande
+devil|The Alchemist's Mistake|Der Fehler des Alchemisten|Alkemistens misstag
+animal|The Miller's Revenge|Die Rache des Müllers|Mjölnarens hämnd
+animal|An Unexpected Encounter|Eine unerwartete Begegnung|Ett oväntat möte
+animal|The Thief Is Caught|Der Dieb wird ertappt|Tjuven tas på bar gärning
+animal|Hunger|Hunger|Hunger
+animal|The Farmer's Favourite|Der Liebling des Bauern|Bondens favorit
+animal|Disobedience|Der Ungehorsam|Olydnad
+animal|A Lesson in Patience|Eine Lektion in Geduld|En lektion i tålamod
+animal|The Escape|Die Flucht|Flykten
+animal|The New Master|Der neue Herr|Den nya husbonden
+animal|Two Old Enemies|Zwei alte Feinde|Två gamla fiender
+animal|Breakfast at the Farm|Frühstück auf dem Hof|Frukost på gården
+animal|The Duke's Pet|Das Haustier des Herzogs|Hertigens husdjur
+love|The Letter That Came Too Late|Der Brief, der zu spät kam|Brevet som kom för sent
+love|A Secret Meeting|Ein heimliches Treffen|Ett hemligt möte
+love|The Reluctant Bride|Die widerwillige Braut|Den motvilliga bruden
+love|The Second Husband|Der zweite Ehemann|Den andre maken
+love|Jealousy|Eifersucht|Svartsjuka
+love|After the Quarrel|Nach dem Streit|Efter grälet
+love|The Farewell|Der Abschied|Avskedet
+love|The Broken Promise|Das gebrochene Versprechen|Det brutna löftet
+love|An Unsuitable Match|Eine unpassende Verbindung|Ett opassande parti
+woman|Waiting for News|Warten auf Nachricht|I väntan på nyheter
+woman|The Merchant's Daughter|Die Tochter des Kaufmanns|Köpmannens dotter
+woman|A Moment Alone|Ein Moment für sich|En stund för sig själv
+woman|Boredom|Langeweile|Tristess
+woman|The Widow|Die Witwe|Änkan
+woman|The Morning After|Der Morgen danach|Morgonen efter
+woman|Lady with a Secret|Dame mit Geheimnis|Dam med hemlighet
+woman|The Governess|Die Gouvernante|Guvernanten
+woman|A Quiet Sunday|Ein stiller Sonntag|En stilla söndag
+woman|Regret|Reue|Ånger
+party|The Feast of the Lazy|Das Fest der Faulen|De latas fest
+party|One Glass Too Many|Ein Glas zu viel|Ett glas för mycket
+party|The Wedding of the Innkeeper|Die Hochzeit des Wirts|Värdshusvärdens bröllop
+party|Sunday at the Tavern|Sonntag in der Schenke|Söndag på krogen
+party|Who Pays the Bill?|Wer zahlt die Zeche?|Vem betalar notan?
+party|The Gluttons|Die Vielfraße|Storätarna
+party|A Village Celebrates|Ein Dorf feiert|En by firar
+party|The Uninvited Musician|Der ungebetene Musikant|Den objudne spelmannen
+party|Before the Fight|Vor der Schlägerei|Före slagsmålet
+party|The Baker's Birthday|Der Geburtstag des Bäckers|Bagarens födelsedag
+war|The Betrayal|Der Verrat|Förräderiet
+war|The Fall of the City|Der Fall der Stadt|Stadens fall
+war|Victory at Any Price|Sieg um jeden Preis|Seger till varje pris
+war|The Hero's Return|Die Rückkehr des Helden|Hjältens återkomst
+war|The Oath|Der Schwur|Eden
+war|The Last Defender|Der letzte Verteidiger|Den sista försvararen
+war|The Coward|Der Feigling|Ynkryggen
+war|The Revenge of the Brothers|Die Rache der Brüder|Brödernas hämnd
+war|The Night Before the Battle|Die Nacht vor der Schlacht|Natten före slaget
+sea|Men Lost at Sea|Verloren auf See|Förlorade till havs
+sea|The Smugglers|Die Schmuggler|Smugglarna
+sea|Before the Storm|Vor dem Sturm|Före stormen
+sea|The Captain's Last Journey|Die letzte Reise des Kapitäns|Kaptenens sista resa
+sea|The Long Way Home|Der lange Heimweg|Den långa vägen hem
+sea|The Forgotten Harbour|Der vergessene Hafen|Den glömda hamnen
+sea|Silence|Stille|Tystnad
+sea|The End of the World|Das Ende der Welt|Världens ände
+sea|Evening in the Valley|Abend im Tal|Kväll i dalen
+music|The False Note|Der falsche Ton|Den falska tonen
+music|A Visit from the Uncle|Der Besuch des Onkels|Farbrors besök
+music|The Bored Audience|Das gelangweilte Publikum|Den uttråkade publiken
+music|The Cheat|Der Falschspieler|Falskspelaren
+music|The Lesson|Der Unterricht|Lektionen
+music|An Evening Among Friends|Ein Abend unter Freunden|En kväll bland vänner
+music|The Loser Pays|Der Verlierer zahlt|Förloraren betalar
+work|The Honest Craftsman|Der ehrliche Handwerker|Den ärlige hantverkaren
+work|A Day's Wages|Der Tageslohn|En dagslön
+work|The Lazy Apprentice|Der faule Lehrling|Den late lärlingen
+work|Early in the Morning|Früh am Morgen|Tidigt på morgonen
+work|The Tax Collector's Visit|Der Besuch des Steuereintreibers|Skatteindrivarens besök
+work|Poverty|Armut|Fattigdom
+work|The Stubborn Customer|Der sture Kunde|Den envisa kunden
+work|The Doctor's Remedy|Das Heilmittel des Doktors|Doktorns botemedel
+myth|The Anger of the Gods|Der Zorn der Götter|Gudarnas vrede
+myth|The Riddle|Das Rätsel|Gåtan
+myth|The Curse|Der Fluch|Förbannelsen
+myth|The Sleeping King|Der schlafende König|Den sovande kungen
+myth|The Prophet Is Not Believed|Dem Propheten wird nicht geglaubt|Profeten blir inte trodd
+myth|A Gift from the Gods|Ein Geschenk der Götter|En gåva från gudarna
+myth|The Trial|Die Prüfung|Prövningen
+myth|The Queen's Decision|Die Entscheidung der Königin|Drottningens beslut
+man|The Mayor in His Best Coat|Der Bürgermeister im besten Rock|Borgmästaren i sin finaste rock
+man|Portrait of a Difficult Man|Bildnis eines schwierigen Mannes|Porträtt av en besvärlig man
+man|The Miser|Der Geizhals|Snålvargen
+man|The Philosopher's Afternoon|Der Nachmittag des Philosophen|Filosofens eftermiddag
+man|He Has Seen Better Days|Er hat bessere Tage gesehen|Han har sett bättre dagar
+man|The Village Idiot|Der Dorftrottel|Byfånen
+man|The Liar|Der Lügner|Lögnaren
+man|A Bad Conscience|Das schlechte Gewissen|Dåligt samvete
+man|The Inventor|Der Erfinder|Uppfinnaren
+child|The Broken Toy|Das kaputte Spielzeug|Den trasiga leksaken
+child|Innocence|Unschuld|Oskuld
+child|The Naughty Brothers|Die frechen Brüder|De busiga bröderna
+child|Too Quiet in the Nursery|Zu still im Kinderzimmer|För tyst i barnkammaren
+child|The Orphans|Die Waisen|De föräldralösa
+child|Grandmother's Favourite|Omas Liebling|Mormors favorit

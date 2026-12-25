@@ -1,0 +1,121 @@
+N|A slightly damp towel|Ein leicht feuchtes Handtuch|En lätt fuktig handduk
+N|My ex's new boyfriend|Der neue Freund von meiner Ex|Mitt ex nya kille
+N|Seventeen angry geese|Siebzehn wütende Gänse|Sjutton arga gäss
+N|Grandpa's secret folder|Opas geheimer Ordner|Morfars hemliga mapp
+N|A sweaty raccoon|Ein verschwitzter Waschbär|En svettig tvättbjörn
+N|Lukewarm shrimp|Lauwarme Shrimps|Ljumma räkor
+N|A very disappointed owl|Eine sehr enttäuschte Eule|En väldigt besviken uggla
+N|Aunt Gerda's hip|Tante Gerdas Hüfte|Moster Gerdas höft
+N|Half a kebab from yesterday|Ein halber Döner von gestern|En halv kebab från igår
+N|A man named Günther|Ein Mann namens Günther|En man som heter Göran
+N|The wrong hole|Das falsche Loch|Fel hål
+N|A trombone solo|Ein Posaunensolo|Ett trombonsolo
+N|Emergency cheese|Notfallkäse|Nödost
+N|My landlord in a bathrobe|Mein Vermieter im Bademantel|Min hyresvärd i badrock
+N|An expired coupon|Ein abgelaufener Gutschein|En utgången kupong
+N|The last beer|Das letzte Bier|Den sista ölen
+N|Too much garlic|Zu viel Knoblauch|För mycket vitlök
+N|A goat with opinions|Eine Ziege mit Meinung|En get med åsikter
+N|My browser history|Mein Browserverlauf|Min webbhistorik
+N|Someone else's tooth|Ein fremder Zahn|Någon annans tand
+N|Crocs|Crocs|Foppatofflor
+N|Three hours of small talk|Drei Stunden Smalltalk|Tre timmar kallprat
+N|A suspicious lasagne|Eine verdächtige Lasagne|En misstänkt lasagne
+N|The neighbour's hot tub|Der Whirlpool vom Nachbarn|Grannens bubbelpool
+S|Has anyone seen my trousers?|Hat jemand meine Hose gesehen?|Har nån sett mina byxor?
+S|It was like that when I got here|Das war schon so|Det var så när jag kom
+S|I can explain|Ich kann das erklären|Jag kan förklara
+S|Is it supposed to smell like that?|Soll das so riechen?|Ska det lukta så där?
+S|My mum says I'm special|Meine Mama sagt, ich bin besonders|Min mamma säger att jag är speciell
+S|Hold my beer|Halt mal mein Bier|Håll min öl
+S|Pretend you didn't see that|Das hast du nicht gesehen|Låtsas att du inte såg det
+S|I watched a video about it|Ich hab ein Video dazu gesehen|Jag har sett ett klipp om det
+S|That's not my hand|Das ist nicht meine Hand|Det där är inte min hand
+S|Nobody panic|Keine Panik|Ingen panik
+S|I licked it, so it's mine|Ich hab dran geleckt, jetzt gehört's mir|Jag slickade på den, så den är min
+S|Well, that escalated|Das ging jetzt schnell|Det där eskalerade
+S|Can we start again?|Können wir noch mal anfangen?|Kan vi börja om?
+S|Don't tell my wife|Sag's nicht meiner Frau|Säg inget till min fru
+S|It's bigger than I remember|Der war letztes Mal kleiner|Den var mindre sist
+S|I'm not drunk, I'm Finnish|Ich bin nicht betrunken, ich bin Finne|Jag är inte full, jag är finne
+P|Big Uncle Energy|Onkel Energy|Farbror Energi
+P|Karen's Revenge|Karins Rache|Karins Hämnd
+P|Regret|Reue|Ånger
+P|The Moist Ones|Die Feuchten|De Fuktiga
+P|Sir Farts-a-Lot|Sir Pups-a-Lot|Sir Pruttsalot
+P|Plan B|Plan B|Plan B
+P|Error 404|Fehler 404|Fel 404
+P|Almost|Fast|Nästan
+P|Mr Pickles|Herr Gürkchen|Herr Gurka
+P|Sweaty Betty|Schwitzende Heidi|Svettiga Berit
+P|Dieter|Dieter|Lennart
+P|Oh No|Oh Nein|Åh Nej
+A|Crying in the car|Im Auto weinen|Gråter i bilen
+A|Eating cheese in the dark|Käse essen im Dunkeln|Äter ost i mörkret
+A|Pretending to work|So tun, als ob man arbeitet|Låtsas jobba
+A|Dancing alone in the kitchen|Allein in der Küche tanzen|Dansar ensam i köket
+A|Calling their ex|Den Ex anrufen|Ringer sitt ex
+A|Stealing towels|Handtücher klauen|Snor handdukar
+A|Karaoke, with feelings|Karaoke mit Gefühl|Karaoke, med känsla
+A|A very slow striptease|Ein sehr langsamer Striptease|En väldigt långsam striptease
+A|Arguing with a seagull|Mit einer Möwe streiten|Bråkar med en mås
+A|Counting other people's toes|Fremde Zehen zählen|Räknar andras tår
+A|Nothing, but loudly|Nichts, aber laut|Ingenting, fast högt
+A|Looking for snacks|Snacks suchen|Letar efter snacks
+L|In my mum's bedroom|Im Schlafzimmer meiner Mama|I mammas sovrum
+L|Behind the bins|Hinter den Mülltonnen|Bakom soptunnorna
+L|At a funeral|Auf einer Beerdigung|På en begravning
+L|In the boot of a Volvo|Im Kofferraum von einem Passat|I bagageluckan på en Volvo
+L|In the lift with my boss|Im Aufzug mit dem Chef|I hissen med chefen
+L|The middle seat on a Ryanair flight|Mittelsitz bei Ryanair|Mittensätet på Ryanair
+L|On live TV|Live im Fernsehen|I direktsänd tv
+L|IKEA, on a Saturday|IKEA am Samstag|IKEA en lördag
+N|A half-inflated air mattress|Eine halb aufgeblasene Luftmatratze|En halvpumpad luftmadrass
+N|Cold ravioli from the tin|Kalte Ravioli aus der Dose|Kalla ravioli ur burken
+N|My uncle's toupee|Das Toupet von meinem Onkel|Min farbrors tupé
+N|An open umbrella|Ein offener Regenschirm|Ett uppfällt paraply
+N|The smell of a wet dog|Der Geruch von nassem Hund|Lukten av blöt hund
+N|Eleven missed calls from Mum|Elf verpasste Anrufe von Mama|Elva missade samtal från mamma
+N|A tiny horse|Ein winziges Pferd|En pytteliten häst
+N|Tap water, but fancy|Leitungswasser, aber in schick|Kranvatten, fast lyxigt
+N|Socks in sandals|Socken in Sandalen|Strumpor i sandaler
+N|A very loud whisper|Ein sehr lautes Flüstern|En väldigt hög viskning
+N|The good scissors|Die gute Schere|Den fina saxen
+N|Liver sausage|Leberwurst|Leverkorv
+N|A selfie stick|Eine Selfie-Stange|En selfiepinne
+N|A bald parrot|Ein Papagei mit Glatze|En flintskallig papegoja
+N|My old maths teacher|Mein alter Mathelehrer|Min gamla mattelärare
+N|A bag full of other bags|Eine Tüte voller Tüten|En påse full med påsar
+N|Expired sun cream|Abgelaufene Sonnencreme|Gammal solkräm
+N|The toilet brush|Die Klobürste|Toaborsten
+N|Beans|Bohnen|Bönor
+N|One wet sock|Eine nasse Socke|En blöt strumpa
+N|A broken karaoke machine|Eine kaputte Karaokemaschine|En trasig karaokemaskin
+N|Three grandmas on a scooter|Drei Omas auf einem Roller|Tre tanter på en elsparkcykel
+N|A pigeon called Steve|Eine Taube namens Horst|En duva som heter Roger
+N|Raisins|Rosinen|Russin
+N|The neighbour's Thermomix|Der Thermomix vom Nachbarn|Grannens robotgräsklippare
+N|An emotional support potato|Eine Kartoffel zum Kuscheln|En trygghetspotatis
+A|Ironing in the nude|Nackt bügeln|Stryker naken
+A|Licking the window|Am Fenster lecken|Slickar på fönstret
+A|Falling asleep on the toilet|Auf dem Klo einschlafen|Somnar på toa
+A|Googling themselves|Sich selbst googeln|Googlar sig själv
+A|Practising the moonwalk|Moonwalk üben|Övar på moonwalk
+A|Drinking the leftovers|Die Reste austrinken|Dricker upp slattarna
+A|Hiding the evidence|Beweise verstecken|Gömmer bevisen
+A|Sniffing the milk|An der Milch riechen|Luktar på mjölken
+S|That was the dog|Das war der Hund|Det var hunden
+S|Do I have to?|Muss ich?|Måste jag?
+S|Asking for a friend|Ich frag für einen Freund|Jag frågar åt en kompis
+S|It's not a phase, Mum|Das ist keine Phase, Mama|Det är ingen fas, mamma
+S|I only came for the food|Ich bin nur wegen dem Essen hier|Jag kom bara för maten
+S|Quick, act normal|Schnell, tu normal|Snabbt, spela normal
+S|Who invited you?|Wer hat dich eigentlich eingeladen?|Vem bjöd dig egentligen?
+S|I've had worse|Hatte schon Schlimmeres|Jag har varit med om värre
+S|Is there a refund?|Kann ich das umtauschen?|Kan man få pengarna tillbaka?
+P|The Lonely Sock|Die einsame Socke|Den ensamma strumpan
+P|Sad Disco|Traurige Disko|Sorgsen Disco
+P|Captain Hangover|Kapitän Kater|Kapten Bakfylla
+P|Gurgle|Gurgel|Gurgel
+P|Budget Beyoncé|Beyoncé für Arme|Budget-Beyoncé
+P|Two and a Half Uncles|Zweieinhalb Onkel|Två och en halv farbror

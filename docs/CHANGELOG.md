@@ -4,6 +4,11 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.46
+- **Test players play like real people.** Everybody has a name, a face and a character: some know a lot, some are slow, some type sloppily, some guess too early. Easy questions are known by most, hard ones by few, and wrong answers make sense (a neighbour country, a similar film, a wrong place on the map).
+- They write funny answers that fit the question, invent believable titles for paintings, draw what is asked for, send emojis and vote.
+- When the last real player has answered, all of them are done within 3 seconds.
+
 ## v0.9.45
 - **After every round:** first the table of the round, then the right answer, then what everybody answered. On the TV and on the phones, in all quiz games.
 - **The answer always comes by itself**, also when the host closes the round by hand. After the last round of a game the table comes by itself too. The host's button waits until the TV has shown everything, so nobody skips the answers by accident.

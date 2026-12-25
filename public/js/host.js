@@ -318,7 +318,7 @@ function People({ s, act, toast }) {
   const teamPhoto = async (teamId, f) => { if (!f) return; const fd = new FormData(); fd.append('file', f); fd.append('teamId', teamId); const r = await fetch('/api/host/team-photo', { method: 'POST', headers: { 'x-host': '1' }, body: fd }); if (!r.ok) toast('Upload failed'); };
   const PRow = p => html`<div class="row gap" key=${p.id}><${Avatar} p=${p} size=${36} /><div class="grow">${edit === p.id
       ? html`<input value=${name} onInput=${e => setName(e.target.value)} onKeyDown=${e => e.key === 'Enter' && (act('player.rename', { playerId: p.id, name }), setEdit(null))} />`
-      : html`<b>${p.name}</b> ${!p.connected && !p.bot && html`<span class="muted small">offline</span>`}`}</div>
+      : html`<b>${p.name}</b> ${p.bot ? '🤖' : ''} ${!p.connected && !p.bot && html`<span class="muted small">offline</span>`}`}</div>
     ${s.teams.length > 0 && html`<select style="width:auto;min-height:36px;padding:4px" value=${p.teamId || ''} onChange=${e => act('team.assign', { playerId: p.id, teamId: e.target.value || null })}><option value="">No team</option>${s.teams.map(t => html`<option value=${t.id}>${t.name}</option>`)}</select>`}
     ${edit === p.id ? html`<button class="xs" onClick=${() => { act('player.rename', { playerId: p.id, name }); setEdit(null); }}>Save</button>` : html`<button class="xs sec" onClick=${() => { setEdit(p.id); setName(p.name); }}>✎</button>`}
     <button class="xs ghost" onClick=${() => confirm(`Remove ${p.name}?`) && act('player.remove', { playerId: p.id })}>✕</button></div>`;
