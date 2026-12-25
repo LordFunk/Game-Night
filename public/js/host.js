@@ -2,6 +2,7 @@ import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn,
 import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
 import { byCategory } from './categories.js';
+import { useAbout } from './about.js';
 import { Letters } from './map.js';
 import { makeDirector, narrate } from './sounds.js';
 import { THEMES } from './themes.js';
@@ -143,22 +144,32 @@ function Category({ c, children }) {
   return html`<details class="cat" open=${!!OPEN[c.id]} onToggle=${keep}><summary><span class="ico">${c.icon}</span><div class="grow"><b>${c.name}</b><div class="small muted">${n} <span>of</span> ${c.games.length} <span>switched on</span></div></div></summary><div>${children}</div></details>`;
 }
 
+// One game in tonight's programme: switch, name, explanation, number of rounds
+function GameRow({ g, act }) {
+  const about = useAbout(g);
+  return html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')}>
+        <label class="switch"><input type="checkbox" checked=${g.enabled && g.rounds > 0} disabled=${g.rounds === 0} onChange=${e => act('game.configure', { id: g.id, enabled: e.target.checked })} /><i></i></label>
+        <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b>${g.hearts > 0 && html` <span class="small" title="Votes for best game">❤️ ${g.hearts}</span>`}<div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : 'No questions yet — add media or questions in the Library') : html`${g.rounds} <span>unplayed</span>`}${g.played > 0 && g.rounds > 0 ? ` · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
+        ${about.button}${about.text}
+        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div></div>`;
+}
+function RunningRow({ g, i, ev, s, act }) {
+  const about = useAbout(g);
+  return html`<div class=${'gm ' + (i < ev.gi ? 'off' : '')}><span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b>${i === ev.gi ? html` <span class="pill good">now</span>` : ''}<div class="small muted">${g.rounds} <span>${g.rounds === 1 ? 'round' : 'rounds'}</span></div></div>
+        ${about.button}${about.text}${i !== ev.gi && !['playing', 'paused'].includes(s.phase) && html`<div class="gctl"><button class="xs sec" onClick=${() => act('evening.jump', { index: i })}>Jump here</button></div>`}</div>`;
+}
 function Planner({ s, act }) {
   const [srt, setSrt] = useState(null);
   const pr = s.programme || [], ev = s.evening;
   const on = pr.filter(g => g.enabled && g.rounds > 0), short = pr.filter(g => g.enabled && g.played > 0 && ((g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) || g.rounds === 0)), rounds = on.reduce((a, g) => a + (g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds), 0);
   const active = ev && !ev.done;
   return html`<div class="card planner"><div class="row"><h3 class="grow mb0">🎲 Tonight's programme</h3>${active && html`<span class="pill acc">Game ${ev.gi + 1}/${ev.total}</span>`}</div>
-    ${active ? html`<div class="mt">${ev.games.map((g, i) => srt && i > ev.gi ? null : html`<div class=${'gm ' + (i < ev.gi ? 'off' : '')} key=${i}><span class="ico">${g.icon}</span><div class="grow"><b>${g.name}</b>${i === ev.gi ? html` <span class="pill good">now</span>` : ''}<div class="small muted">${g.rounds} round${g.rounds === 1 ? '' : 's'}</div></div>
-        ${i !== ev.gi && !['playing', 'paused'].includes(s.phase) && html`<button class="xs sec" onClick=${() => act('evening.jump', { index: i })}>Jump here</button>`}</div>`)}</div>
+    ${active ? html`<div class="mt">${ev.games.map((g, i) => srt && i > ev.gi ? null : html`<${RunningRow} key=${g.key || i} g=${g} i=${i} ev=${ev} s=${s} act=${act} />`)}</div>
       ${ev.total - ev.gi > 2 && !['playing', 'paused'].includes(s.phase) && html`<button class="block sec mt" onClick=${() => setSrt(srt ? null : 1)}>${srt ? html`✔ <span>Done</span>` : html`↕️ <span>Change the order of the next games</span>`}</button>`}
       ${srt && !['playing', 'paused'].includes(s.phase) && (() => { const next = ev.games.slice(ev.gi + 1).map(g => ({ ...g, live: pr.find(p => p.id === g.id)?.live })), save = l => act('evening.reorder', { keys: l.map(g => g.key) }); return html`<${SortButtons} list=${next} onChange=${save} /><${SortList} list=${next} onChange=${save} />`; })()}
       <button class="block ghost mt" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => confirm('Leave the programme? Points are kept.') && act('evening.stop')}>Leave programme</button>`
     : html`<p class="small muted">Switch games on or off and set how many rounds each should have. ${ev?.done ? 'The last programme is finished — pick again to start a new one.' : ''}</p>
-      <div class="mt">${byCategory(pr).map(c => html`<${Category} key=${c.id} c=${c}>${c.games.map(g => html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')} key=${g.id}>
-        <label class="switch"><input type="checkbox" checked=${g.enabled && g.rounds > 0} disabled=${g.rounds === 0} onChange=${e => act('game.configure', { id: g.id, enabled: e.target.checked })} /><i></i></label>
-        <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b>${g.hearts > 0 && html` <span class="small" title="Votes for best game">❤️ ${g.hearts}</span>`}<div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : 'No questions yet — add media or questions in the Library') : html`${g.rounds} <span>unplayed</span>`}${g.played > 0 && g.rounds > 0 ? ` · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
-        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div></div>`)}<//>`)}</div>
+      <div class="mt">${byCategory(pr).map(c => html`<${Category} key=${c.id} c=${c}>${c.games.map(g => html`<${GameRow} key=${g.id} g=${g} act=${act} />`)}<//>`)}</div>
       <div class="row gap mt">${s.quickTest ? html`<button class="sm warn grow" onClick=${() => act('game.quickTestOff', {}, 'Normal lengths restored')}>↩ Back to normal lengths</button>` : html`<button class="sm sec grow" title="Every game plays only 2 rounds, for a test run" onClick=${() => act('game.quickTest', { rounds: 2 }, 'Quick test: 2 rounds per game')}>⚡ Quick test: 2 rounds per game</button>`}</div>
       ${short.length > 0 && html`<div class="banner">⚠ Not enough unplayed questions left: ${short.map(g => `${g.icon} ${g.name} (${g.rounds} left${g.roundsToPlay > 0 ? ', ' + g.roundsToPlay + ' needed' : ''})`).join(' · ')}. Add questions in the Library, lower the rounds, or move the played ones back with the ↩ button.</div>`}
       <div class="row gap mt"><span class="grow small muted">${on.length} game${on.length === 1 ? '' : 's'} · ${rounds} rounds · roughly ${Math.round(rounds * 1.5)} min of quiz time</span></div>`}</div>`;

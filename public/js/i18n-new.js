@@ -1,5 +1,8 @@
 // Interface texts added in v0.9.27: [English, German, Swedish]
 export const NEW = [
+["How does this game work?","Wie funktioniert das Spiel?","Hur fungerar spelet?"],
+["You need:","Ihr braucht:","Ni behöver:"],
+["No explanation yet. You can write one in Library → Games → Edit.","Noch keine Erklärung. Du kannst eine schreiben: Bibliothek → Spiele → Bearbeiten.","Ingen förklaring än. Du kan skriva en: Bibliotek → Spel → Redigera."],
 ["Enter, space or comma between the answers.","Enter, Leerzeichen oder Komma zwischen den Antworten.","Enter, mellanslag eller komma mellan svaren."],
 ["Send","Senden","Skicka"],
 ["Change","Ändern","Ändra"],

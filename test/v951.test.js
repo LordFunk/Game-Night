@@ -13,3 +13,8 @@ test('after the ceremony: the result is in the history, a fresh lobby with the s
   assert.equal(e.g.phase, 'ended'); e.newGame({ keepPlayers: true }); assert.equal(e.g.phase, 'lobby'); assert.ok(!e.g.round && !e.g.awards && !e.g.finalReveal); assert.deepEqual(e.g.players.map(p => p.name), ['Anna', 'Ben']); assert.equal(e.store.state.history.length, 1); assert.equal(e.store.state.history[0].players[0].name, 'Anna');
   const s = e.g.settings; assert.deepEqual([s.hostBlind, s.autoContinueSec, s.teamScoring, s.theme, s.showTotals, s.lobbyLocked], [false, 7, 'sum', 'tux', false, false]);
 });
+test('every built-in game has an explanation in three languages: how it works and how points are won', async () => {
+  const src = fs.readFileSync(path.join(__dirname, '../public/js/about.js'), 'utf8'), { ABOUT } = await import('data:text/javascript,' + encodeURIComponent(src.slice(src.indexOf('export const ABOUT'), src.indexOf('// One game with its'))));
+  assert.deepEqual(Object.keys(ABOUT).map(x => 'game-' + x).sort(), GAMES.map(g => g.id).sort());
+  for (const [id, a] of Object.entries(ABOUT)) { for (const k of ['how', 'pts', ...(a.need ? ['need'] : [])]) { assert.equal(a[k].length, 3, id + k); assert.equal(new Set(a[k]).size, 3, id + k); assert.ok(a[k].every(x => x.length > 5 && /[.!?“”"]$/.test(x)), id + k); } assert.ok(a.how.every(x => x.length > 60), id); }
+});

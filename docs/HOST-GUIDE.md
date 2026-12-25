@@ -37,7 +37,7 @@ Good to know:
 
 ## The games
 
-The games are sorted into five groups. In *Tonight's programme*, tap a group to open it.
+The games are sorted into five groups. In *Tonight's programme*, tap a group to open it. The **?** next to a game explains it; tap again to close.
 
 ### 🧠 Trivia
 

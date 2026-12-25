@@ -4,6 +4,9 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.52
+- **A "?" next to every game** in tonight's programme: tap it and the explanation slides open. How the game works, how you get points and what you need. In English, German and Swedish.
+
 ## v0.9.51
 - **New screen for every game in which you type:** question and time on top, the writing field always directly above the keyboard. Nobody has to scroll any more. After sending you see what you sent, and a yellow line tells you if a change has not been sent yet.
 - **Five groups of games:** Trivia, Guessing, Funny & creative, Party games on the phone and Physical games, in tonight's programme and in the Library.

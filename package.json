@@ -1,6 +1,6 @@
 {
   "name": "game-night-platform",
-  "version": "0.9.51",
+  "version": "0.9.52",
   "private": true,
   "description": "Local-network multiplayer game-night platform",
   "scripts": {
