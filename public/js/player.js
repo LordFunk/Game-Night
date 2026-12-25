@@ -1,9 +1,10 @@
 import { DrawingPad } from './draw.js';
 import { BluffPad, BluffVote, BluffResult } from './bluff.js';
 import { HiloPad } from './hilo.js';
+import { TypePad } from './typing.js';
 import { PartyPad, PartyResult } from './party.js';
 import { Outline } from './map.js';
-import { PinPad, PinResult, FillPad, Fill, HiloResult, kmText } from './newgames.js';
+import { PinPad, PinResult, Fill, HiloResult, kmText } from './newgames.js';
 import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows } from './lib.js';
 import { SouvenirCard } from './souvenir.js';
 
@@ -145,18 +146,28 @@ function Round({ s }) {
     try { setErr(''); if (payload.optionIndex !== undefined) setSent(payload.optionIndex); const res = await rpc('answer', payload); if (res?.status === 'falsestart') setErr('Too early! You are out for this round.'); }
     catch (e) { setErr(e.message); if (payload.optionIndex !== undefined) setSent(null); }
   };
-  const submit = e => { e.preventDefault(); if (text.trim() && !lock) send({ text }); };
   const flashLeft = r.flashSec && c.sinceStart < r.flashSec * 1000;
   const lock = before || paused || flashLeft;
   const flashHide = !!(r.flashSec && s.phase === 'playing' && c.sinceStart < r.flashSec * 1000);   // blink quiz: no question until the picture is gone
   const compact = !!r.revealStyle || (r.mediaType === 'doodle' || (r.mediaType === 'outline' && r.videoOnPhones)) || r.kind === 'pin';   // picture-reveal rounds: picture + 4 answers must fit on the screen without scrolling
-  const buzzed = useRef('');
+  const buzzed = useRef(''), was = useRef({});
   useEffect(() => { if (mine.length && buzzed.current !== r.id) { buzzed.current = r.id; vibrate(40); } }, [mine.length, r.id]);
   useEffect(() => { vibrate(25); }, [r.id]);
   const lines = text.split(/\n/).map(x => x.trim()).filter(Boolean), typed = (r.kind === 'text' || r.kind === 'guess' || r.kind === 'list' || (r.kind === 'quip' && !r.draw));
   useDraft(r, typed ? (r.kind === 'list' ? { items: lines } : { text }) : null);
   const el = useKeyboard(typed && !flashHide && !paused && !!r.canAnswer && !mine.length ? r.id : '');
 
+  if (typed && !flashHide && r.canAnswer) {
+    const list = r.kind === 'list', emo = EMOJI_ONLY.test(r.prompt || ''), last = mine[0], flat = x => String(x ?? '').trim().replace(/\s+/g, ' ');
+    if (last && was.current.id !== last.id) was.current = { id: last.id, text: list ? lines.join('\n') : text };   // the words as they were when they were sent
+    const same = !!last && (list ? lines.join('\n') === was.current.text : flat(text) === flat(was.current.text) || flat(text) === flat(last.text));
+    const task = taskText(r), top = r.cards ? html`<div class="fb-prompt"><${Fill} prompt=${r.prompt} card=${text.trim()} /></div>` : html`${r.prompt && html`<h2 class=${'q' + (emo ? ' emo' : r.gameId === 'game-anagram' ? ' plain' : list || r.prompt.length > 80 ? ' long' : '')}>${r.prompt}</h2>`}${!list && r.kind !== 'quip' && task && task !== r.prompt && r.mediaType !== 'outline' && html`<p class="task">${tt(task)}</p>`}`;
+    const media = r.mediaUrl && r.videoOnPhones && html`<${Media} round=${r} phase=${s.phase} />`;
+    return html`<${TypePad} r=${r} s=${s} top=${top} el=${el} value=${text} onInput=${e => { setText(e.target.value); setErr(''); }} onSend=${() => send(list ? { items: lines } : { text })} sent=${last && (last.text || ' ')} same=${same} err=${err} list=${list}
+      disabled=${lock || (list ? !lines.length : text.trim().length < (r.cards ? 2 : 1))} maxlength=${r.cards ? 80 : r.kind === 'quip' ? 120 : undefined} inputmode=${r.kind === 'guess' ? 'decimal' : 'text'} body=${media || (r.mediaType === 'outline' ? html`<div>📺 <span>The country is only on the TV!</span></div>` : r.mediaType && r.mediaType !== 'audio' ? html`<div>📺 <span>Look at the TV!</span></div>` : null)}
+      placeholder=${before ? 'Get ready…' : list ? 'Sweden, Spain, France …' : r.kind === 'guess' ? 'Your guess (a number)' : r.cards ? 'Your funniest words' : r.kind === 'quip' ? 'Your funniest answer' : 'Type your answer'}
+      note=${list && html`<span>Enter, space or comma between the answers.</span>${r.listSize ? html` <b>${r.listSize}</b> <span>are right.</span>` : ''}`} who=${html`<${Thinking} s=${s} />`} />`;
+  }
   return html`<div>
     ${r.mediaUrl && r.videoOnPhones && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} />`}
     ${r.mediaType === 'audio' && r.videoOnPhones && html`<${Media} round=${r} phase=${s.phase} />`}
@@ -167,32 +178,18 @@ function Round({ s }) {
       ${flashHide && !before && html`<h2 class="mt">Look carefully!</h2>`}
       ${(!compact || r.kind === 'pin') && html`<${TimerBar} round=${r} />`}
     </div>
-    ${r.mediaType === 'outline' && !r.videoOnPhones && html`<div class="card center tv-only"><span>📺</span><b>The country is only on the TV!</b></div>`}
     ${!!flashLeft && !before && !r.videoOnPhones && html`<div class="card center"><b>Look at the TV now!</b></div>`}
     ${r.kind === 'quip' && r.draw && html`<${DrawingPad} round=${r} canAnswer=${r.canAnswer} sentCount=${mine.length} lock=${lock} setErr=${setErr} />`}
-    ${!flashHide && (r.kind === 'text' || r.kind === 'guess' || (r.kind === 'quip' && !r.draw && !r.cards)) && html`<form class="card" onSubmit=${submit}>
-      ${r.canAnswer
-        ? html`<input ref=${el} value=${text} onInput=${e => setText(e.target.value)} maxlength=${r.kind === 'quip' ? 120 : undefined} placeholder=${before ? 'Get ready…' : r.kind === 'guess' ? 'Your guess (a number)' : r.kind === 'quip' ? 'Your funniest answer' : 'Type your answer'} inputmode=${r.kind === 'guess' ? 'decimal' : 'text'} readonly=${paused} autocomplete="off" enterkeyhint="send" />
-          <button class="block mt" disabled=${lock || !text.trim()}>${mine.length > 0 ? 'Change my answer' : 'Send answer'}</button>`
-        : mine.length > 0 ? html`<div class="result good">Answer received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}
-      ${r.canAnswer && mine.length > 0 && html`<div class="result good mt">Answer received ✓</div><p class="small muted mt">You can still change it until time is up. Your latest answer counts.</p>`}
-    </form>`}
+    ${typed && !flashHide && !r.canAnswer && html`<div class="card">${mine.length > 0 ? html`<div class="result good">Answer received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}</div>`}
     ${r.kind === 'manual' && html`<div class="card center"><div class="mid">🎲 Playing live!</div><p class="muted">Look up — no phone needed. The host will enter the scores.</p></div>`}
     ${r.kind === 'choice' && html`<div class=${'answers' + optClass(r) + (compact ? ' compact' : '')}>${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span><${Shape} i=${i} /></span><em>${o}</em></button>`)}</div>
       ${(mine.length > 0 || sent !== null) && html`<div class="result neutral mt">Answer received ✓ — you can still change it until time is up</div>`}`}
-    ${r.cards && html`<${FillPad} r=${r} text=${text} setText=${setText} submit=${submit} mine=${mine[0]} lock=${lock} paused=${paused} el=${el} />`}
     ${r.kind === 'pin' && html`<${PinPad} key=${r.id} r=${r} paused=${paused} before=${before} mine=${mine[0]} send=${send} remaining=${c.remaining} />`}
     ${r.kind === 'order' && html`<${OrderPad} key=${r.id} r=${r} paused=${paused} before=${before} mine=${mine[0]} send=${send} remaining=${c.remaining} />`}
     ${r.kind === 'majority' && html`<div class=${'answers' + optClass(r)}>${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span><${Shape} i=${i} /></span><em>${o}</em></button>`)}</div>
       ${(mine.length > 0 || sent !== null) ? html`<div class="result neutral mt">Vote received 🤫 — you can still change it until time is up</div>` : null}`}
     ${r.kind === 'stopclock' && html`<div class="card center"><${StopClock} round=${r} />
       ${r.canAnswer ? html`<button class="buzz go stop" disabled=${before || paused} onPointerDown=${e => { e.preventDefault(); send({}); }}>STOP</button>` : mine.length > 0 ? html`<div class="result good mt">Stopped at ${mine[0].text} s ✓</div>` : html`<div class="result neutral mt">You're out for this round</div>`}</div>`}
-    ${r.kind === 'list' && html`<form class="card" onSubmit=${e => { e.preventDefault(); if (lines.length) send({ items: lines }); }}>
-      ${r.canAnswer ? html`<p class="small muted"><span>Separate your answers with Enter, a space or a comma.</span>${r.listSize ? html` <b>${r.listSize}</b> <span>are right.</span>` : ''}</p>
-        <textarea ref=${el} rows="8" readonly=${paused} value=${text} onInput=${e => setText(e.target.value)} autocapitalize="words" autocomplete="off" spellcheck="false" style="width:100%"></textarea>
-        <button class="block mt" disabled=${lock || !lines.length}>${mine.length > 0 ? 'Change my list' : 'Send my list'}</button>${mine.length > 0 && html`<div class="result good mt">List received ✓ — you can still change it until time is up</div>`}`
-        : mine.length > 0 ? html`<div class="result good">List received ✓ (${mine[0].text.split(',').length} answers)</div>` : html`<div class="result neutral">You're out for this round</div>`}
-    </form>`}
     ${r.kind === 'reaction' && html`<button class=${'buzz ' + (r.zeroAt ? 'go' : 'wait')} disabled=${paused} onPointerDown=${e => { e.preventDefault(); if (r.canAnswer) send({}); }}>
       ${falseStart ? 'TOO EARLY ✗' : answered ? 'GOT IT ✓' : before ? 'READY…' : r.zeroAt ? 'TAP!' : 'WAIT…'}</button>`}
     ${err && html`<div class="err center">${err}</div>`}

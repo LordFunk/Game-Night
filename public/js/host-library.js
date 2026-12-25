@@ -1,3 +1,4 @@
+import { byCategory } from './categories.js';
 import { WorldMap } from './map.js';
 import { html, useState, useEffect, useRef, rpc, tt, fmtPts, Toast, mediaDuration } from './lib.js';
 
@@ -200,9 +201,9 @@ function Playlists({ s, act }) {
   }
   return html`<div><button class="block" onClick=${() => setEdit({ name: '', itemIds: [], icon: '🎮', rules: '', roundsToPlay: 0, shuffle: false, enabled: true })}>+ New game</button>
     ${(() => { const n = (s.programme || []).reduce((a, g) => a + (g.played || 0), 0); return n > 0 && html`<div class="card mt"><b>🗄 Played questions: ${n}</b><p class="small muted">Questions that were played are kept out of the next rounds. When a game runs short, move them back.</p><button class="block sec" onClick=${() => confirm('Move all played questions back into their games?') && act('played.restore', {}, 'All played questions moved back')}>↩ Move all played questions back</button></div>`; })()}
-    <div class="card mt"><div class="list">${s.library.playlists.map(p => html`<div key=${p.id}><div class="row"><div class="grow"><b>${p.name}</b><div class="small muted">${p.icon || ''} ${p.itemIds.length} rounds${p.enabled === false ? ' · switched off' : ''}</div></div></div>
-      <div class="row gap mt" style="justify-content:flex-end"><button class="xs" disabled=${['playing', 'paused'].includes(s.phase) || !p.itemIds.length} onClick=${() => act('playlist.play', { playlistId: p.id, index: 0 }, 'First round loaded')}>▶ Start</button><button class="xs sec" onClick=${() => setEdit({ ...p })}>Edit</button><button class="xs ghost" onClick=${() => confirm(`Delete "${p.name}"?`) && act('playlist.delete', { id: p.id })}>Delete</button></div></div>`)}
-      ${s.library.playlists.length === 0 && html`<p class="muted">Games are ordered sets of questions with rules. Switch them on or off on the Live tab.</p>`}</div></div></div>`;
+    <div class="card mt">${byCategory(s.library.playlists).map(c => html`<h3 class="mt" key=${c.id}>${c.icon} <span>${c.name}</span></h3><div class="list">${c.games.map(p => html`<div key=${p.id}><div class="row"><div class="grow"><b>${p.name}</b><div class="small muted">${p.icon || ''} ${p.itemIds.length} rounds${p.enabled === false ? ' · switched off' : ''}</div></div></div>
+      <div class="row gap mt" style="justify-content:flex-end"><button class="xs" disabled=${['playing', 'paused'].includes(s.phase) || !p.itemIds.length} onClick=${() => act('playlist.play', { playlistId: p.id, index: 0 }, 'First round loaded')}>▶ Start</button><button class="xs sec" onClick=${() => setEdit({ ...p })}>Edit</button><button class="xs ghost" onClick=${() => confirm(`Delete "${p.name}"?`) && act('playlist.delete', { id: p.id })}>Delete</button></div></div>`)}</div>`)}
+      ${s.library.playlists.length === 0 && html`<p class="muted">Games are ordered sets of questions with rules. Switch them on or off on the Live tab.</p>`}</div></div>`;
 }
 
 function Presets({ s, act }) {

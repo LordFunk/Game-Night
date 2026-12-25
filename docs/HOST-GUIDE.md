@@ -33,39 +33,63 @@ Good to know:
 - **A phone lost the connection?** Open the page again and type the same name.
 - **A bad question?** Press **🚩 Bad question** after the round. It never comes back. You find these questions again under Library → Questions.
 - **A round went wrong?** Scores tab → *Rounds of tonight* → 🗑 removes the round and all its points.
-- **At the end:** first the awards, then 3rd place, 2nd place and the winner. Everybody can vote for the best game on the phone. Save the picture of the night before you start a new game.
+- **At the end:** first the awards, then 3rd place, 2nd place and the winner. Everybody can vote for the best game on the phone. Save the picture of the night, then tap *Close the ceremony*: the result stays in Game → *History*, and the Live tab is ready for the next evening with the same players.
 
 ## The games
+
+The games are sorted into five groups. In *Tonight's programme*, tap a group to open it.
+
+### 🧠 Trivia
 
 | Game | What you do |
 |---|---|
 | 🧠 General knowledge | Tap the right answer. Faster is better. |
-| 🎬 Emoji movies | Guess the movie from the emojis. |
-| 🔤 Buchstabensalat | Unscramble the letters. |
 | 🗺️ Countries & lists | Write down as many as you can. |
-| ⏱️ Stop the clock | Stop at the target time. The clock disappears after 3 seconds. |
 | 🤥 Who is lying? | Find the lie. |
 | 🧩 Word intruder | Find the word that doesn't belong. |
 | 📜 What came first? | Choose the older one. |
-| 🤫 Secret majority | You only score if you are with the majority. |
-| 😂 Funniest answer | Write something funny, then everybody votes. |
-| 🎨 Draw it! | Draw on the phone, then everybody votes. |
+| ⏳ Timeline | Drag 5 events into the right order. 2 points for every event in the right place. |
+| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, 1 point for every right answer. |
+| 🔤 Buchstabensalat | Unscramble the letters. |
+
+### 🔍 Guessing
+
+| Game | What you do |
+|---|---|
 | 🖼️ Blurry reveal | The picture slowly becomes clear. *Needs internet once, to load the pictures.* |
+| 👀 Blink quiz | See a picture for 1, 2 or 3 seconds, then answer a question about it. You set the time before every round. |
 | 👂 Guess the sound | The TV plays a noise. Pick the right one of 4 answers. Faster = more points. *Needs sound on the TV.* |
 | ✏️ Guess the doodle | A doodle draws itself, line by line. Pick what it is. Faster = more points. |
-| ⏳ Timeline | Drag 5 events into the right order. 2 points for every event in the right place. |
-| 📍 Pin it on the map | Put your pin on the map on the phone. The closest gets the most points, the farthest the fewest. Speed does not matter. |
 | 🏳️ Guess the country | The country is only on the TV: first the outline, then the neighbours one by one. Type the name. Faster = more points. You can change your answer until everybody has answered. At the end the name appears letter by letter. |
-| 🪑 Musical chairs | On the phones or for real, the host chooses. The music stops: grab a chair. Placement points. |
-| 🚦 Red light, green light | Hold the button to run, let go when the butler turns around. First at the finish wins. |
-| 🐊 Bad tooth | One after the other presses a tooth. The bad one and you are out. The last one left wins. |
-| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, 1 point for every right answer. |
-| ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3 (3, 2 and 1 points). The dark and dirty sentences can be switched off in the Game tab. |
-| 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. 3 points if you find it, 2 for everybody who falls for yours. |
-| 👀 Blink quiz | See a picture for 1, 2 or 3 seconds, then answer a question about it. You set the time before every round. |
+| 📍 Pin it on the map | Put your pin on the map on the phone. The closest gets the most points, the farthest the fewest. Speed does not matter. |
+| 🎬 Emoji movies | Guess the movie from the emojis. |
 | 🎵 Music quiz | Name the song. *Needs songs.* |
 | ⏪ Reverse music quiz | The song plays backwards. *Needs songs.* |
 | 🟢 Music quiz (Spotify) | The music comes from Spotify. *Needs Premium.* |
+
+### 😂 Funny & creative
+
+| Game | What you do |
+|---|---|
+| 😂 Funniest answer | Write something funny, then everybody votes. |
+| ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3 (3, 2 and 1 points). The dark and dirty sentences can be switched off in the Game tab. |
+| 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. 3 points if you find it, 2 for everybody who falls for yours. |
+| 🎨 Draw it! | Draw on the phone, then everybody votes. |
+| 🤫 Secret majority | You only score if you are with the majority. |
+
+### ⚡ Party games on the phone
+
+| Game | What you do |
+|---|---|
+| 🪑 Musical chairs | On the phones or for real, the host chooses. The music stops: grab a chair. Placement points. |
+| 🚦 Red light, green light | Hold the button to run, let go when the butler turns around. First at the finish wins. |
+| 🐊 Bad tooth | One after the other presses a tooth. The bad one and you are out. The last one left wins. |
+| ⏱️ Stop the clock | Stop at the target time. The clock disappears after 3 seconds. |
+
+### 🏃 Physical games
+
+| Game | What you do |
+|---|---|
 | 🎯 Darts, 🏃 relay, 🎾 padel, 🥤 cup pyramid, 🥢 chopsticks | Real games in the room. You enter the points or use the stopwatch. |
 
 **Order of the games:** after you have chosen the games, the next screen lets you drag them into the right order, shuffle them, or put the real-life games first. During the evening: *Programme* → *Change the order of the next games*.

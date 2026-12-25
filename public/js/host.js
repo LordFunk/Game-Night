@@ -1,6 +1,7 @@
 import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate, now, showMs } from './lib.js';
 import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
+import { byCategory } from './categories.js';
 import { Letters } from './map.js';
 import { makeDirector, narrate } from './sounds.js';
 import { THEMES } from './themes.js';
@@ -136,6 +137,12 @@ function SortGames({ s, act, ask, setAsk, close }) {
 }
 const SORTED = { ids: [] };
 
+const OPEN = (() => { try { return JSON.parse(sessionStorage.getItem('gn-cats') || '{}'); } catch { return {}; } })();
+function Category({ c, children }) {
+  const n = c.games.filter(g => g.enabled !== false && (g.rounds === undefined || g.rounds > 0)).length, keep = e => { OPEN[c.id] = e.currentTarget.open; try { sessionStorage.setItem('gn-cats', JSON.stringify(OPEN)); } catch { /* private window */ } };
+  return html`<details class="cat" open=${!!OPEN[c.id]} onToggle=${keep}><summary><span class="ico">${c.icon}</span><div class="grow"><b>${c.name}</b><div class="small muted">${n} <span>of</span> ${c.games.length} <span>switched on</span></div></div></summary><div>${children}</div></details>`;
+}
+
 function Planner({ s, act }) {
   const [srt, setSrt] = useState(null);
   const pr = s.programme || [], ev = s.evening;
@@ -148,10 +155,10 @@ function Planner({ s, act }) {
       ${srt && !['playing', 'paused'].includes(s.phase) && (() => { const next = ev.games.slice(ev.gi + 1).map(g => ({ ...g, live: pr.find(p => p.id === g.id)?.live })), save = l => act('evening.reorder', { keys: l.map(g => g.key) }); return html`<${SortButtons} list=${next} onChange=${save} /><${SortList} list=${next} onChange=${save} />`; })()}
       <button class="block ghost mt" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => confirm('Leave the programme? Points are kept.') && act('evening.stop')}>Leave programme</button>`
     : html`<p class="small muted">Switch games on or off and set how many rounds each should have. ${ev?.done ? 'The last programme is finished — pick again to start a new one.' : ''}</p>
-      <div class="mt">${pr.map((g, i) => html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')} key=${g.id}>
+      <div class="mt">${byCategory(pr).map(c => html`<${Category} key=${c.id} c=${c}>${c.games.map(g => html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')} key=${g.id}>
         <label class="switch"><input type="checkbox" checked=${g.enabled && g.rounds > 0} disabled=${g.rounds === 0} onChange=${e => act('game.configure', { id: g.id, enabled: e.target.checked })} /><i></i></label>
         <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b>${g.hearts > 0 && html` <span class="small" title="Votes for best game">❤️ ${g.hearts}</span>`}<div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : 'No questions yet — add media or questions in the Library') : html`${g.rounds} <span>unplayed</span>`}${g.played > 0 && g.rounds > 0 ? ` · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
-        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div></div>`)}</div>
+        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div></div>`)}<//>`)}</div>
       <div class="row gap mt">${s.quickTest ? html`<button class="sm warn grow" onClick=${() => act('game.quickTestOff', {}, 'Normal lengths restored')}>↩ Back to normal lengths</button>` : html`<button class="sm sec grow" title="Every game plays only 2 rounds, for a test run" onClick=${() => act('game.quickTest', { rounds: 2 }, 'Quick test: 2 rounds per game')}>⚡ Quick test: 2 rounds per game</button>`}</div>
       ${short.length > 0 && html`<div class="banner">⚠ Not enough unplayed questions left: ${short.map(g => `${g.icon} ${g.name} (${g.rounds} left${g.roundsToPlay > 0 ? ', ' + g.roundsToPlay + ' needed' : ''})`).join(' · ')}. Add questions in the Library, lower the rounds, or move the played ones back with the ↩ button.</div>`}
       <div class="row gap mt"><span class="grow small muted">${on.length} game${on.length === 1 ? '' : 's'} · ${rounds} rounds · roughly ${Math.round(rounds * 1.5)} min of quiz time</span></div>`}</div>`;
@@ -164,6 +171,8 @@ function GameResult({ s, act }) {
     <p class="small muted mt">Ties share the better place; the next one skips ahead. Fix a result and these update by themselves (the ledger shows the difference).</p></div>`;
 }
 
+// The evening is over: the result stays in Game → History, and Live is ready for the next one with the same people.
+const closeCeremony = act => confirm(tt('Close the ceremony?') + '\n\n' + tt('The result stays in Game → History. Players and teams stay too. The picture of the night disappears from the TV and the phones, so save it first if you want to keep it.')) && act('game.new', { keepPlayers: true }, 'Ready for the next evening');
 function Ceremony({ s, act }) {
   const f = s.final, done = f && f.step >= f.total;
   const inAwards = f?.next === 'award';
@@ -172,7 +181,8 @@ function Ceremony({ s, act }) {
     ${inAwards && html`<button class="block ghost" onClick=${() => act('awards.skip')}>Skip the awards</button>`}
     <div class="grid2 mt"><button class=${f?.auto ? 'warn' : 'sec'} disabled=${done && !f?.auto} onClick=${() => act('game.autoReveal')}>🎬 Play automatically</button><button class="sec" onClick=${() => act('game.revealReset')}>Hide all / restart</button></div>
     <p class="small muted">Put the TV on the display page first and click it once so the fanfare can play.</p>
-    ${f && html`<p class="small muted mt">${f.step}/${f.total} steps</p><div class="list">${f.revealed.map(r => html`<div class="row" key=${r.id}><b>${r.rank}.</b><span class="grow">${r.name}</span><b>${fmtPts(r.score)}</b></div>`)}</div>`}</div>`;
+    ${f && html`<p class="small muted mt">${f.step}/${f.total} steps</p><div class="list">${f.revealed.map(r => html`<div class="row" key=${r.id}><b>${r.rank}.</b><span class="grow">${r.name}</span><b>${fmtPts(r.score)}</b></div>`)}</div>`}
+    ${!done && html`<button class="block ghost mt" onClick=${() => closeCeremony(act)}>✕ <span>Close the ceremony</span></button>`}</div>`;
 }
 
 function Intro({ s, act }) {
@@ -234,7 +244,7 @@ function nextAction(s, act, openAsk, sort) {
     if (!ev && nextItem) return go(tt('Next round') + ' →', 'playlist.next');
     return start();
   }
-  if (ph === 'ended') { const f = s.final; if (!f || !f.next) return null; return go(f.next === 'award' ? `🏅 ${tt('Next award')} (${f.awardStep + 1}/${f.awardsTotal})` : f.next === 'winner' ? '🥁 ' + tt('Reveal the winner!') : f.next === 'table' ? '📋 ' + tt('Show the rest of the table') : `▶ ${tt('Reveal')} ${tt(f.next)}`, 'game.revealNext'); }
+  if (ph === 'ended') { const f = s.final; if (!f || !f.next) return { label: '✔ ' + tt('Close the ceremony'), cls: 'good', run: () => closeCeremony(act) }; return go(f.next === 'award' ? `🏅 ${tt('Next award')} (${f.awardStep + 1}/${f.awardsTotal})` : f.next === 'winner' ? '🥁 ' + tt('Reveal the winner!') : f.next === 'table' ? '📋 ' + tt('Show the rest of the table') : `▶ ${tt('Reveal')} ${tt(f.next)}`, 'game.revealNext'); }
   return start();
 }
 function ActionBar({ s, act, openAsk, sort }) {
@@ -503,7 +513,7 @@ function Game({ s, act, toast }) {
     <div class="card"><h3>Finish the evening</h3>
       ${s.phase !== 'ended' ? html`<button class="block bad" onClick=${() => confirm('End the game and archive the results?') && act('game.end')}>End game</button>`
         : html`<p class="muted">The ceremony is on the Live tab.</p>`}
-      <p class="small muted mt">Save the picture of the night before you start a new game.</p><button class="block sec mt" onClick=${() => confirm('Start a new game? Players and teams are kept, scores reset.') && act('game.new', { keepPlayers: true })}>New game (keep players & teams)</button>
+      <button class="block sec mt" onClick=${() => confirm('Start a new game? Players and teams are kept, scores reset.') && act('game.new', { keepPlayers: true })}>New game (keep players & teams)</button>
       <button class="block ghost mt" onClick=${() => confirm('Start a new game and remove everyone?') && act('game.new', { keepPlayers: false })}>New game (empty lobby)</button></div>
     <${History} s=${s} act=${act} />
     <${TimeCard} s=${s} act=${act} />

@@ -4,6 +4,11 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.51
+- **New screen for every game in which you type:** question and time on top, the writing field always directly above the keyboard. Nobody has to scroll any more. After sending you see what you sent, and a yellow line tells you if a change has not been sent yet.
+- **Five groups of games:** Trivia, Guessing, Funny & creative, Party games on the phone and Physical games, in tonight's programme and in the Library.
+- **Close the ceremony:** the last button of the evening. The result stays in *Game → History*, and the Live tab is ready for the next evening. What the host has chosen in the settings stays too.
+
 ## v0.9.50
 - **Rounds end right after the last answer** (about one second, not four). If somebody deletes or rewrites an answer at that moment, the round waits until the new one is sent. Only the clock can end a round earlier.
 - **Guess the country:** the phone no longer says if an answer is right or wrong. It can be changed until everybody has answered; the last one counts.

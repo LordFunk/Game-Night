@@ -50,14 +50,6 @@ export function PinResult({ s }) {
 export function Fill({ prompt, card }) { const [a, b] = String(prompt || '').split('____'); return html`<span>${a}<span class=${'cloze' + (card ? ' full' : '')}>${card || '\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0'}</span>${b || ''}</span>`; }
 export function CardsTV({ r }) { return html`<div class="fb-tv"><${Fill} prompt=${r.prompt} /></div>`; }
 // Write your own words into the gap; the sentence shows them while you type.
-export function FillPad({ r, text, setText, submit, mine, lock, paused, el }) {
-  const sent = !!mine && mine.text === text.trim();
-  return html`<form class="fb" onSubmit=${submit}><div class="card fb-prompt"><${Fill} prompt=${r.prompt} card=${text.trim()} /></div>
-    <div class="card"><input ref=${el} value=${text} onInput=${e => setText(e.target.value)} maxlength="80" placeholder=${tt('Your funniest words')} readonly=${paused} disabled=${!r.canAnswer} autocomplete="off" enterkeyhint="send" />
-    <button class=${'block mt' + (sent ? ' sec' : ' good')} disabled=${!r.canAnswer || lock || text.trim().length < 2 || sent}>${sent ? 'Answer received ✓' : mine ? 'Change my answer' : 'Send answer'}</button>
-    ${mine && html`<p class="small muted center mt">You can still change it until time is up. Your latest answer counts.</p>`}</div></form>`;
-}
-
 // ---------- Higher or lower: the result ----------
 export function HiloResultTV({ s }) {
   const r = s.round, h = r.hilo, byId = Object.fromEntries(s.players.map(p => [p.id, p])), rows = [...r.results].sort((a, b) => (b.alive ? 1 : 0) - (a.alive ? 1 : 0) || (b.points || 0) - (a.points || 0)), last = rows.filter(a => a.alive), many = rows.length > 8;
