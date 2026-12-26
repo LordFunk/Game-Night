@@ -28,7 +28,7 @@ Node.js is a free helper program. The game needs it to run.
 
 ## Step 2: Download the game
 
-1. Click here: **[Download Game Night](https://github.com/LordFunk/Game-Night/archive/refs/heads/main.zip)**. It is a big file (about 320 MB), so wait until it is finished.
+1. Click here: **[Download Game Night](https://github.com/LordFunk/Game-Night/archive/refs/heads/main.zip)**. The file is about 320 MB. Wait until the download is finished.
 2. If your Mac asks *Do you want to allow downloads on "github.com"?*, click **Allow**.
 3. Open your **Downloads** folder. Is there a **folder** called **Game-Night-main**?
    - **Yes:** good, go on to step 3.

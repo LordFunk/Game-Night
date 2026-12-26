@@ -2,6 +2,10 @@
 
 <a href="https://github.com/LordFunk/Game-Night/archive/refs/heads/main.zip"><img src="docs/images/download.svg" alt="Download Game Night for Windows" width="520"></a>
 
+> [!IMPORTANT]
+> **The download is a ZIP file. You must extract (unpack) it first, or the game will not start.**
+> Don't just double-click it: **right-click** the file, then click **Extract All...** Never done this before? No problem, the [installation steps](#-installation-step-by-step) show every click.
+
 **You have a Mac?** Use the [guide for the Mac](README-MAC.md) instead.
 
 **New here?** Click the green button, then follow the [installation steps](#-installation-step-by-step) below. It takes about 10 minutes.
