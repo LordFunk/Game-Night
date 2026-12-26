@@ -4,6 +4,13 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v1.0.0
+- **One download, one installer.** No more putting three parts together: unpack, double-click **Install Game Night**, done. The game starts by itself.
+- The installer asks if you want an icon on the desktop.
+- **The installer allows the game in the Windows firewall,** only for devices in your own network, so the phones can connect.
+- Your songs are now in your **Music** folder under *Game Night*. Songs from an older version are copied there at the first start.
+- Every new version is now tried out on a real Windows before it is published.
+
 ## v0.9.55
 - **No TV? The laptop is enough.** When no TV is connected, the laptop shows the picture of the game next to the controls, so all games can be played. *Only the game* makes it big. The answers stay hidden on that screen, and the phones say "laptop" instead of "TV". As soon as a TV connects, the picture moves there.
 - **91 questions only people from the USA or the UK know** are not played any more. They are in a box of their own (Library → Questions): search them, let single ones back in, or play them all. New downloads from Open Trivia DB are sorted by the same idea.

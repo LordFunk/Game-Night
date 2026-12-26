@@ -37,13 +37,16 @@ On Windows without the command line: double-click `start.bat`.
 | `tools/` | Makes the pictures and the timeline rounds; word lists in `tools/data/` |
 | `electron/main.js` | The Windows program around it |
 | `test/` | Automatic tests |
-| `windows/` | The latest Windows build |
+| `build/installer.nsh`, `electron/folders.js` | What the Windows installer does extra (firewall, question about the icon), where the songs are |
 | `mac/` | Installs and starts the game on a Mac ([guide](../README-MAC.md)) |
 
 The game's data is in `data/` (with the Windows program: in the Windows user profile). `state.json` is the whole game and `backups/` holds automatic backups.
 
-## The Windows build in `windows/`
+## A new version for Windows
 
-GitHub doesn't allow files over 100 MB, so the build is split in three. `Join parts.bat` puts them together. Replace all parts with every new version.
+1. Change the version in `package.json` and `package-lock.json`, and write `docs/CHANGELOG.md` and `docs/RELEASE-NOTES.md`.
+2. Push to `main`, then push a tag: `git tag v1.0.1 && git push origin v1.0.1`.
+
+GitHub then builds the installer, tries it out on a real Windows (`tools/try-installer.ps1`: install, start, connect, update, remove) and only then puts it into the releases. The download button always gives the newest release. The branch `installer-test` does the same without a release.
 
 The game is made for the home network. Don't open its port to the internet.

@@ -1,6 +1,10 @@
 // Game Night as a desktop program: starts the game server inside the app and opens the host screen in a window.
 const { app, BrowserWindow, Menu, shell, dialog, clipboard } = require('electron');
 const path = require('path'), fs = require('fs'), net = require('net');
+const { songsHome, oldHome, copySongs, SONGS, CHAIRS } = require('./folders');
+
+// players, points and settings: always the same place, however the game was installed
+app.setPath('userData', path.join(app.getPath('appData'), 'game-night-platform'));
 
 if (!app.requestSingleInstanceLock()) { app.quit(); return; }
 
@@ -34,13 +38,22 @@ async function showJoinInfo() {
   const b = await dialog.showMessageBox(main, { type: 'info', title: 'How players join', message: 'Players open this address (same Wi-Fi):', detail: `${join}\n\nHost on a tablet or phone (same Wi-Fi): ${join.replace('view=join', 'view=host').replace(/&code=\d+/, '')}\n\nOn the first start Windows asks to allow the program on the network – choose "Allow" (private networks), otherwise phones cannot connect.`, buttons: ['Close', 'Copy address'] });
   if (b.response === 1) clipboard.writeText(join);
 }
+// The game was here before, as an unzipped folder: take its songs along and remove its icons, so that nobody starts the old one.
+async function takeOver(home) {
+  const links = [app.getPath('desktop'), path.join(app.getPath('appData'), 'Microsoft', 'Windows', 'Start Menu', 'Programs')].map(d => path.join(d, 'Game Night.lnk'));
+  for (const l of links) try {
+    const old = fs.existsSync(l) && oldHome(shell.readShortcutLink(l).target);
+    if (!old || path.resolve(old) === path.resolve(home)) continue;
+    await copySongs(old, home); fs.unlinkSync(l);
+  } catch (e) { console.error('Old songs:', e.message); }
+}
 app.whenReady().then(async () => {
   port = await freePort(cfg.port);
   process.env.DATA_DIR = path.join(userData, 'data');
   process.env.PORT = String(port);
-  // Songs folder: "Game Night\Songs" next to the "app" folder (zip the whole Game Night folder to share the game with its songs)
-  process.env.SONGS_DIR = app.isPackaged ? path.join(path.dirname(process.execPath), '..', 'Songs') : path.join(__dirname, '..', 'Songs');
-  process.env.CHAIRS_DIR = path.join(path.dirname(process.env.SONGS_DIR), 'Musical chairs music');
+  const home = songsHome({ packaged: app.isPackaged, execPath: process.execPath, music: app.getPath('music'), root: path.join(__dirname, '..') });
+  process.env.SONGS_DIR = path.join(home, SONGS);
+  process.env.CHAIRS_DIR = path.join(home, CHAIRS);
   fs.mkdirSync(process.env.DATA_DIR, { recursive: true });
   saveNow = require(path.join(__dirname, '..', 'server.js')).saveNow;
   await new Promise(r => setTimeout(r, 600));
@@ -59,6 +72,7 @@ app.whenReady().then(async () => {
   // big enough for the picture of the game next to the controls (when there is no TV)
   const area = require('electron').screen.getPrimaryDisplay().workAreaSize; main = openWindow('host', { width: Math.min(1440, area.width), height: Math.min(900, area.height) });
   main.on('closed', () => { main = null; app.quit(); });
+  if (app.isPackaged && process.platform === 'win32') takeOver(home);
 });
 app.on('second-instance', () => { if (main) { if (main.isMinimized()) main.restore(); main.focus(); } });
 app.on('window-all-closed', () => app.quit());

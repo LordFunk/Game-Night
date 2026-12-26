@@ -111,15 +111,15 @@ Games that need songs stay off until you add some. Blurry reveal switches itself
 - **Musical chairs:** first tap *On the phones* or *For real, with chairs*, then start the round.
   - *On the phones:* when the music stops, chairs appear on the phones, always in a different place. Whoever taps too early may only start later. With ten or more players, two are out at a time.
   - *For real:* put the chairs in a circle, one fewer than players. The TV stops the music by chance after 10 to 30 seconds. Take a chair away and tap *Next song*. At the end tap the names, the winner first, the first one out last, and *Save the places and finish*.
-- **Music for musical chairs:** put your songs into the folder **Musical chairs music** in the *Game Night* folder (menu *Game Night* → *Open musical chairs music folder*). The names of the files do not matter. An empty folder = built-in piano music.
+- **Music for musical chairs:** put your songs into the folder **Musical chairs music** (menu *Game Night* → *Open musical chairs music folder*). The names of the files do not matter. An empty folder = built-in piano music.
 - **Red light, green light:** everybody has to see the TV. Whoever is still running when the butler looks is out.
 - **Bad tooth:** 8 seconds per turn, then a tooth is chosen by itself. With 12 players one round takes about 4 minutes.
 
 ## Songs
 
-**The easy way:** copy your songs into the `Songs` folder next to the game, into *Music quiz* or *Reverse music quiz*. They become questions by themselves. Name the files like `Queen - Bohemian Rhapsody.mp3`, because the file name is the answer. New songs appear after a few seconds, without a restart.
+**The easy way:** open the menu *Game Night* → *Open Songs folder* and copy your songs into *Music quiz* or *Reverse music quiz*. They become questions by themselves. Name the files like `Queen - Bohemian Rhapsody.mp3`, because the file name is the answer. New songs appear after a few seconds, without a restart.
 
-**New version of the game?** The songs belong to the game folder. Copy your `Songs` folder into the new one.
+**New version of the game?** Just install it. Your songs stay where they are.
 
 **Spelling is forgiven:** "skater boy" counts for *Sk8er Boi*. Years and everything in (brackets) can be left out. If an answer is only close, you decide on the host screen. Want it stricter? Change *Typo tolerance* before the round.
 
@@ -168,9 +168,9 @@ A question that was played doesn't come back until you move it back with the **�
 | A round ended too early, a phone was stuck, or anything else went wrong | Game tab → *Something went wrong?* → **Download the log** and send the file. |
 | No buzzer sound on an iPhone | Turn off silent mode. |
 | A video doesn't play | Use MP4 (H.264). iPhone videos (.mov) often don't work. |
-| An update changed nothing | Close the game completely first, then unzip over the old folder and choose **Replace the files**. The version is at the very bottom of the Game tab. |
+| An update changed nothing | Close the game completely, then double-click **Install Game Night** again. The version is at the very bottom of the Game tab. |
 | The laptop crashed in the middle of a round | Start the game again. The round is paused and the points are still there. |
 
-Your players, points and questions are stored in your Windows user profile, so an update doesn't delete them. Your songs stay in the `Songs` folder when you unzip a new version over the old one and replace the files.
+Your players, points and questions are stored in your Windows user profile, and your songs in your **Music** folder under *Game Night*. An update deletes neither.
 
 If the host screen says **The game cannot be saved right now**, the laptop's disk is probably full. Make some space and don't close the program until the message is gone.
