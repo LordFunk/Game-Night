@@ -4,6 +4,14 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.53
+- **Funniest answer and Draw it!:** everybody picks their three favourites (3, 2 and 1 points), as in *Fill in the blank*. Before, you had to put all answers in order, which took long with many players.
+- **Better explanations before every game:** the TV and the phones show the new texts, too: how it works, how you get points, what you need.
+- **"?" while sorting the games** as well.
+- The texts to read aloud for General knowledge and the music quizzes no longer say that a wrong answer locks you out.
+- **Fixed:** since v0.9.52 the question on the TV was squeezed into a tiny box in all quiz games.
+- Music quizzes: no black bar and no doubled question on the TV.
+
 ## v0.9.52
 - **A "?" next to every game** in tonight's programme: tap it and the explanation slides open. How the game works, how you get points and what you need. In English, German and Swedish.
 

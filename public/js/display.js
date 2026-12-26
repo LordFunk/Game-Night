@@ -1,3 +1,4 @@
+import { Explain } from './about.js';
 import { ruleText } from './draw.js';
 import { html, render, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
 import { Outline, Letters } from './map.js';
@@ -68,7 +69,7 @@ function Playing({ s }) {
     ${r.kind === 'list' && r.listSize && html`<div class="tv-sub">${r.listSize} correct answers exist — write them down on your phone!</div>`}
     ${(r.kind === 'choice' || r.kind === 'majority') && html`<div class=${'tv-opts' + optClass(r)}>${r.options.map((o, i) => html`<div style=${optStyle(r, i)}><${Shape} i=${i} /> <span class="ot">${o}</span></div>`)}</div>`}
     ${r.kind === 'order' && html`<div class="tl-mix">${r.options.map((o, i) => html`<div key=${i} style=${'--c:' + OPT_COLORS[i % 6]}>${o}</div>`)}</div>`}
-    ${r.kind !== 'quip' && !(r.kind === 'list' && r.listSize) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
+    ${r.kind !== 'quip' && !(r.kind === 'list' && r.listSize) && taskText(r) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
     <div class="tv-time"><${TimerBar} round=${r} /></div>
     
     <div class=${'tv-players desks' + (s.players.length > 8 ? ' many' : '')}>${s.players.map(p => html`<div class=${'tv-pl ' + (r.answeredIds.includes(p.id) ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} /><span class="nm">${p.name}</span></div>`)}</div>
@@ -221,7 +222,7 @@ function Flying() {
 }
 const director = makeDirector();
 function TickSound({ s }) { useTick(100); const r = s.round; if (r && s.phase === 'playing') director.clock(s, clock(r).remaining); return null; }
-const IntroTV = ({ s }) => { const c = s.evening.current; return html`<div class="tv-main intro-in" key=${c.id + s.evening.gi}><div class="tv-sub"><span>Game</span> ${s.evening.gi + 1} <span>of</span> ${s.evening.total}</div><div class="intro-icon">${c.icon}</div><div class="tv-title">${c.name}</div><div class="tv-prompt" style="font-size:clamp(18px,2.6vw,46px);max-width:70vw">${c.rules}</div>${c.pace === 'calm' && html`<div class="tv-sub" style="color:var(--gold)">⏱ <span>No timer tonight: speed does not count.</span></div>`}<div class="tv-sub">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span></div></div>`; };
+const IntroTV = ({ s }) => { const c = s.evening.current; return html`<div class="tv-main intro-in" key=${c.id + s.evening.gi}><div class="tv-sub"><span>Game</span> ${s.evening.gi + 1} <span>of</span> ${s.evening.total}</div><div class="intro-icon">${c.icon}</div><div class="tv-title">${c.name}</div><div class="tv-prompt intro-about"><${Explain} players g=${c} /></div>${c.pace === 'calm' && html`<div class="tv-sub" style="color:var(--gold)">⏱ <span>No timer tonight: speed does not count.</span></div>`}<div class="tv-sub">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span></div></div>`; };
 
 function AllTimeTV({ t }) {
   const rows = t.rows.slice(0, 12), two = rows.length > 6;

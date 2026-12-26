@@ -2,6 +2,7 @@ import { DrawingPad } from './draw.js';
 import { BluffPad, BluffVote, BluffResult } from './bluff.js';
 import { HiloPad } from './hilo.js';
 import { TypePad } from './typing.js';
+import { Explain } from './about.js';
 import { PartyPad, PartyResult } from './party.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, Fill, HiloResult, kmText } from './newgames.js';
@@ -236,7 +237,7 @@ function QuipVote({ s }) {
   const send = async () => { setBusy(true); setErr(''); try { await rpc('quipVote', { picks }); } catch (e) { setErr(e.message); } finally { setBusy(false); } };
   return html`<div class="card"><h3 class="mb0">🗳 Vote!</h3><p class="small muted">${r.prompt}</p>
     ${r.draw && html`<p class="small"><b>Vote for the best IDEA and the funniest picture — not just the prettiest one!</b></p>`}
-    ${r.cards ? html`<p class="small"><b>Tap your favourites: 🥇 the funniest first, then 🥈 and 🥉.</b> <span>Tap again to undo.</span></p>` : html`<p class="small">Rank <b><span>all</span> ${q.need}</b> entries: tap the ${r.draw ? 'best' : 'funniest'} first, then the next best … the weakest last. Tap again to undo.</p>`}
+    <p class="small"><b>${r.draw ? 'Tap your favourites: 🥇 the best first, then 🥈 and 🥉.' : 'Tap your favourites: 🥇 the funniest first, then 🥈 and 🥉.'}</b> <span>Tap again to undo.</span></p>
     <div class="stack">${q.items.map(i => { const k = picks.indexOf(i.id); return html`<button key=${i.id} type="button" disabled=${i.own} class=${'quip-opt ' + (k >= 0 ? 'picked' : '') + (i.own ? ' own' : '')} onClick=${() => toggle(i.id)}><span class="medal">${k >= 0 ? (['🥇', '🥈', '🥉'][k] || (k + 1) + '.') : i.own ? '✍️' : '○'}</span>${i.image ? html`<span style="flex:1"><img src=${i.image} class="draw-thumb" />${i.own ? html`<span class="small muted">(yours or your team's)</span>` : ''}</span>` : html`<span>${i.text}${i.own ? html` <span class="small muted">(yours or your team's)</span>` : ''}</span>`}</button>`; })}</div>
     <button class="block good mt" disabled=${busy || picks.length !== q.need} onClick=${send}>Lock in my ranking (${picks.length}/${q.need})</button>
     ${err && html`<div class="err center">${err}</div>`}</div>`;
@@ -346,7 +347,7 @@ function PlayerApp({ onLeave }) {
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting… your answers are safe.</div>`}
     <${ScoreStrip} s=${s} />
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
-    ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><p>${s.evening.current.rules}</p><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
+    ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><div class="intro-about"><${Explain} players g=${s.evening.current} /></div><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.phase === 'paused' && html`<div class="ph-paused">⏸ <span>Short break. The clock has stopped.</span></div>`}
     ${s.practice && html`<div class="banner">🧪 <span>Test round: no points yet!</span></div>`}
     ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>Look at the TV! You see the country only there.</b></div>`}${TYPED(s.round) && html`<button type="button" class="block sec mt" onClick=${() => document.getElementById('kb')?.focus()}>⌨️ <span>Open my keyboard already</span></button>`}</div>`}

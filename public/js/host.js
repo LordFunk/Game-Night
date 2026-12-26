@@ -2,7 +2,7 @@ import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn,
 import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
 import { byCategory } from './categories.js';
-import { useAbout } from './about.js';
+import { useAbout, AskCard, Explain } from './about.js';
 import { Letters } from './map.js';
 import { makeDirector, narrate } from './sounds.js';
 import { THEMES } from './themes.js';
@@ -115,7 +115,7 @@ function SortList({ list, onChange }) {
   useEffect(() => end, []);
   return html`<div class="sort" ref=${box}>${list.map((g, i) => html`<div key=${g.key} class=${'sort-it' + (drag?.id === g.key ? ' drag' : '')} style=${drag?.id === g.key ? `transform:translateY(${drag.dy}px) scale(1.02)` : ''}>
     <span class="grip" aria-label="Drag" onPointerDown=${e => down(e, g)}>⠿</span><b class="no">${i + 1}</b><span class="ico">${g.icon}</span>
-    <div class="grow"><b>${g.name}</b><div class="small muted">${g.rounds} <span>${g.rounds === 1 ? 'round' : 'rounds'}</span>${g.live ? html` · <span>☀️ real-life game</span>` : ''}</div></div>
+    <div class="grow"><b>${g.name}</b><div class="small muted">${g.rounds} <span>${g.rounds === 1 ? 'round' : 'rounds'}</span>${g.live ? html` · <span>☀️ real-life game</span>` : ''} <${AskCard} g=${g} /></div></div>
     <span class="arrows"><button type="button" aria-label="Up" disabled=${i === 0} onClick=${() => move(i, i - 1)}>▲</button><button type="button" aria-label="Down" disabled=${i === list.length - 1} onClick=${() => move(i, i + 1)}>▼</button></span></div>`)}</div>`;
 }
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -198,7 +198,7 @@ function Ceremony({ s, act }) {
 
 function Intro({ s, act }) {
   const c = s.evening?.current; if (!c) return null;
-  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><p>${c.rules}</p><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · everyone sees the text above on the TV and their phone</p>
+  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><div class="intro-about"><${Explain} g=${c} /></div><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · everyone sees the text above on the TV and their phone</p>
     ${s.settings.timeMode !== 'normal' && html`<p class="small">⏱ <b>${tt(s.settings.timeMode === 'off' ? 'No timer' : 'More time than usual')}</b></p>`}
     ${s.settings.narrator !== 'off' && html`<button class="block sec mt" onClick=${() => act('narrator.again')}>🎙 <span>Read the rules aloud again</span></button>`}
     ${c.canTest && html`<button class="block sec mt" onClick=${() => act('practice.start')}>🧪 Play a test round first (no points)</button>`}

@@ -177,7 +177,8 @@ export const rankTeams = state => withRank(state.teams.filter(t => t.score !== u
 // What to do in this round, in one line (some games show nothing but emojis or letters).
 const TASK = { 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 Which word do these letters make?', 'game-music': '🎵 What is the name of this song?', 'game-spotify': '🎵 What is the name of this song?', 'game-reverse': '⏪ Which song is playing backwards?', 'game-lying': '🤥 Tap the lie!', 'game-intruder': '🧩 Tap the word that does not belong!', 'game-first': '📜 Tap what came first!', 'game-blur': '🖼️ What is in the picture? Faster = more points!', 'game-majority': '🤫 Pick what you think most people will pick!', 'game-sound': '👂 Listen closely! Faster = more points!', 'game-doodle': '✏️ Faster = more points!', 'game-timeline': '⏳ Oldest at the top, newest at the bottom!', 'game-outline': '🏳️ Type the name of the country!', 'game-map': '📍 Put your pin on the map on your phone!', 'game-cards': '🃏 Play your funniest card!', 'game-stop': '⏱️ Press STOP at the target time!', 'game-countries': '📝 Write down as many as you can!' };
 const TASK_KIND = { text: '⌨️ Type your answer on your phone!', choice: '👆 Tap the right answer on your phone!', guess: '🎯 Type a number — the closest wins!', majority: TASK['game-majority'], list: TASK['game-countries'], stopclock: TASK['game-stop'], reaction: '⚡ Tap as soon as the screen turns green!', order: '⏳ Oldest at the top, newest at the bottom!', pin: '📍 Put your pin on the map on your phone!' };
-export const taskText = r => (r ? TASK[r.gameId] || TASK_KIND[r.kind] || '' : '');
+const SAID = ['game-music', 'game-spotify', 'game-reverse'];   // here the question says it all
+export const taskText = r => (r && !(r.prompt && SAID.includes(r.gameId)) ? TASK[r.gameId] || TASK_KIND[r.kind] || '' : '');
 // Every game has its own colours.
 const HUES = { 'game-chairs': 28, 'game-light': 150, 'game-croc': 120, 'game-music': 285, 'game-spotify': 145, 'game-darts': 355, 'game-countries': 195, 'game-anagram': 38, 'game-relay': 20, 'game-padel': 75, 'game-blur': 215, 'game-reverse': 310, 'game-emoji': 48, 'game-stop': 175, 'game-lying': 340, 'game-cups': 12, 'game-intruder': 128, 'game-first': 30, 'game-flash': 205, 'game-sound': 165, 'game-doodle': 45, 'game-timeline': 265, 'game-art': 18, 'game-map': 185, 'game-outline': 105, 'game-hilo': 155, 'game-cards': 300, 'game-majority': 255, 'game-gk': 225, 'game-chop': 5, 'game-quip': 52, 'game-draw': 325 };
 export const gameHue = id => (id ? HUES[id] ?? hue(id) : 250);
@@ -264,7 +265,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
     }
     return html`<img class=${'media ' + className} style=${st} src=${round.mediaUrl} alt="" />`;
   }
-  if (rev) return html`<div class="media revbadge ${className}">⏪ Playing backwards…</div>`;
+  if (rev) return null;   // the big ⏪ and the question already say that the song plays backwards
   if (round.mediaType === 'audio') return html`<audio ref=${ref} src=${round.mediaUrl} preload="auto" playsinline></audio>`;
   return html`<video ref=${ref} class=${'media ' + className} src=${round.mediaUrl} preload="auto" playsinline muted disablepictureinpicture></video>`;
 }

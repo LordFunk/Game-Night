@@ -1,5 +1,9 @@
 // Interface texts added in v0.9.27: [English, German, Swedish]
 export const NEW = [
+["Every right answer counts the same.","Jede richtige Antwort zählt gleich viel.","Alla rätta svar ger lika mycket."],
+["Tap your favourites: 🥇 the best first, then 🥈 and 🥉.","Tippe deine Favoriten an: 🥇 zuerst das beste, dann 🥈 und 🥉.","Tryck på dina favoriter: 🥇 den bästa först, sedan 🥈 och 🥉."],
+["Pick your two favourites, the best one first.","Wähle deine zwei Favoriten, den besten zuerst.","Välj dina två favoriter, den bästa först."],
+["Pick your favourite.","Wähle deinen Favoriten.","Välj din favorit."],
 ["How does this game work?","Wie funktioniert das Spiel?","Hur fungerar spelet?"],
 ["You need:","Ihr braucht:","Ni behöver:"],
 ["No explanation yet. You can write one in Library → Games → Edit.","Noch keine Erklärung. Du kannst eine schreiben: Bibliothek → Spiele → Bearbeiten.","Ingen förklaring än. Du kan skriva en: Bibliotek → Spel → Redigera."],
