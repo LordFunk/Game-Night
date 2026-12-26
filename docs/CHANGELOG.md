@@ -4,6 +4,12 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.55
+- **No TV? The laptop is enough.** When no TV is connected, the laptop shows the picture of the game next to the controls, so all games can be played. *Only the game* makes it big. The answers stay hidden on that screen, and the phones say "laptop" instead of "TV". As soon as a TV connects, the picture moves there.
+- **91 questions only people from the USA or the UK know** are not played any more. They are in a box of their own (Library → Questions): search them, let single ones back in, or play them all. New downloads from Open Trivia DB are sorted by the same idea.
+- The Windows program opens in a big window.
+- Fixed: the ornament covered the answers at the reveal in the Gatsby look.
+
 ## v0.9.54
 - **Wi-Fi code on the TV:** type the name and password of your Wi-Fi once, and the TV shows two codes: 1 for the Wi-Fi, 2 for the game.
 - **366 more general knowledge questions in English,** each one checked by hand. English only.

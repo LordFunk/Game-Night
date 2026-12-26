@@ -67,14 +67,14 @@ const VERSION = require('./package.json').version;
 function info() {
   const base = process.env.PUBLIC_URL || `http://${lanAddress()}:${PORT}`;
   const code = engine.g.settings.joinCode;
-  return { version: VERSION, lang: engine.g.settings.lang || 'en', base, joinUrl: `${base}/?view=join${code ? `&code=${code}` : ''}`, code: code || null, songsDir: SONGS_DIR, chairsDir: CHAIRS_DIR, songs: songInfo.last, pictures: picInfo, spotify: { connected: spotify.status().connected, device: spotify.status().device }, displays: [...sockets].filter(s => s.role === 'display').length };
+  return { version: VERSION, lang: engine.g.settings.lang || 'en', base, joinUrl: `${base}/?view=join${code ? `&code=${code}` : ''}`, code: code || null, songsDir: SONGS_DIR, chairsDir: CHAIRS_DIR, songs: songInfo.last, pictures: picInfo, spotify: { connected: spotify.status().connected, device: spotify.status().device }, displays: [...sockets].filter(s => s.role === 'display').length, tvs: [...sockets].filter(s => s.role === 'display' && !s.stage).length };   // displays: every big picture; tvs: without the one inside the host page of the laptop
 }
 
 // ---------- websocket protocol ----------
 const wss = new WebSocketServer({ server: null, noServer: true, maxPayload: 256 * 1024, perMessageDeflate: { threshold: 200 * 1024, serverNoContextTakeover: true, clientNoContextTakeover: true, zlibDeflateOptions: { level: 3 } } });   // only the big question list is packed (6 MB -> about 1 MB over Wi-Fi)
 function send(ws, msg, compress = false) { if (ws.readyState === 1) ws.send(JSON.stringify(msg), { compress }); }
 // Big parts of the host's screen (library, points history …) only travel when they really changed; the page keeps its last copy.
-const HEAVY = ['items', 'library', 'programme', 'ledger', 'rounds', 'reviewRounds', 'history', 'allTime'];
+const HEAVY = ['usukBox', 'items', 'library', 'programme', 'ledger', 'rounds', 'reviewRounds', 'history', 'allTime'];
 function sendState(ws, nfo = info()) {
   if (!ws.role || ws.readyState !== 1) return;
   const state = viewFor(engine, ws.role, ws, { ...nfo, drawUrls: true });
@@ -106,7 +106,7 @@ const hostOps = {
   'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.order': a => engine.setGameOrder(a), 'evening.reorder': a => engine.reorderEvening(a), 'answer.reviewItem': a => engine.reviewItem(a),
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
-  'item.flag': a => engine.flagItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
+  'item.flag': a => engine.flagItem(a), 'item.usuk': a => engine.usukItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
   'history.delete': a => engine.historyDelete(a), 'history.count': a => engine.historyCount(a), 'history.removeGame': a => engine.historyRemoveGame(a),
   'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),
@@ -128,13 +128,13 @@ wss.on('connection', (ws, req) => {
   ws.role = null; sockets.add(ws);
   ws.on('error', e => console.warn('Connection dropped:', e.message));   // e.g. a message that is too big; without this handler the whole server would stop
   ws.on('pong', () => { ws.missed = 0; });
-  const who = () => (ws.role === 'player' ? engine.g.players.find(p => p.id === ws.playerId)?.name || 'a player' : ws.role === 'display' ? 'TV' : ws.role || '?');
+  const who = () => (ws.role === 'player' ? engine.g.players.find(p => p.id === ws.playerId)?.name || 'a player' : ws.role === 'display' ? (ws.stage ? 'the picture on the laptop' : 'TV') : ws.role || '?');
   ws.on('close', code => { if (ws.role) log.add(`${who()} disconnected (${ws.why || code})`); sockets.delete(ws); if (ws.role === 'display') broadcast(); if (ws.role === 'player') engine.setConnected(ws.playerId, [...sockets].some(s => s.playerId === ws.playerId)); });
   ws.on('message', raw => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     if (m.type === 'hello') {
-      ws.delta = !!m.delta; ws.sent = {}; ws.sentItems = null;
+      ws.delta = !!m.delta; ws.sent = {}; ws.sentItems = null; ws.stage = !!m.stage;
       if (m.role === 'host' && ws.own) ws.role = 'host';
       else if (m.role === 'player' && engine.authPlayer(m.playerId, m.secret)) { ws.role = 'player'; ws.playerId = m.playerId; engine.setConnected(m.playerId, true); }
       else if (m.role === 'display') { ws.role = 'display'; setTimeout(broadcast, 50); }
@@ -143,6 +143,7 @@ wss.on('connection', (ws, req) => {
       return sendState(ws);
     }
     if (m.type === 'oops') { if ((ws.oops = (ws.oops || 0) + 1) < 15) log.add(`ERROR on the screen of ${who()}: ${String(m.text).slice(0, 500)}`); return; }   // a page that broke tells us why
+    if (m.type === 'stage') { ws.stage = !!m.on; return sendState(ws); }   // the host page shows the TV picture now: everybody looks at it, so no answers
     if (m.type === 'time') return send(ws, { type: 'time', id: m.id, t: Date.now() });
     if (m.type !== 'rpc' || !ws.role) return;
     const arrived = Date.now();

@@ -275,4 +275,4 @@ function Display() {
     ${!soundUnlocked() && html`<div class="tv-sound">Click once anywhere to enable sound</div>`}
   </div>`;
 }
-export function start() { connect({ role: 'display' }); render(html`<${Display} />`, document.getElementById('app')); }
+export function start() { connect({ role: 'display', stage: new URLSearchParams(location.search).has('stage') }); render(html`<${Display} />`, document.getElementById('app')); }

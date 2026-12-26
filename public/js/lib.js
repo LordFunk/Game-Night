@@ -41,6 +41,9 @@ export function html(strings, ...vals) {
 }
 export const getLang = () => LANG;
 export const tt = s => DICT[LANG]?.[s] || s;   // for texts that are not inside an html template
+// "Look at the TV!" is wrong when the picture is on the laptop.
+const LAPTOP = { en: [[/\bTV\b/g, 'laptop']], de: [[/\b[Aa]uf dem (TV|Fernseher)\b/g, 'auf dem Laptop'], [/\bauf den (TV|Fernseher)\b/g, 'auf den Laptop'], [/\b[Ii]m TV\b/g, 'auf dem Laptop'], [/\b[Aa]m TV\b/g, 'am Laptop'], [/\bVom TV\b/g, 'Vom Laptop'], [/\b(TV|Fernseher)\b/g, 'Laptop']], sv: [[/\bTV:n/gi, 'datorn'], [/\bTV\b/gi, 'dator']] };
+export const screenText = s => { const t = tt(s), st = conn.state; return !st || !st.displays || st.tvs !== 0 ? t : LAPTOP[LANG].reduce((x, [a, b]) => x.replace(a, b), t); };
 export function setLang(l) {
   if (!['en', 'de', 'sv'].includes(l) || l === LANG) return false;
   LANG = l; try { localStorage.setItem('gn.lang', l); } catch {}

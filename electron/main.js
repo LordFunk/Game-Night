@@ -18,7 +18,7 @@ let main = null, tv = null, port = 3000, saveNow = () => {};
 const url = view => `http://localhost:${port}/?view=${view}`;
 
 function openWindow(view, opts = {}) {
-  const w = new BrowserWindow({ width: 460, height: 900, backgroundColor: '#0e1424', autoHideMenuBar: false, title: 'Game Night', ...opts });
+  const w = new BrowserWindow({ width: 460, height: 900, backgroundColor: '#0e1424', autoHideMenuBar: false, title: 'Game Night', webPreferences: { autoplayPolicy: 'no-user-gesture-required' }, ...opts });
   w.loadURL(url(view));
   w.webContents.setWindowOpenHandler(({ url: u }) => { shell.openExternal(u); return { action: 'deny' }; });
   return w;
@@ -56,7 +56,8 @@ app.whenReady().then(async () => {
       { type: 'separator' }, { role: 'quit', label: 'Quit' } ] },
     { label: 'View', submenu: [{ role: 'reload' }, { role: 'zoomIn' }, { role: 'zoomOut' }, { role: 'resetZoom' }] }
   ]));
-  main = openWindow('host');
+  // big enough for the picture of the game next to the controls (when there is no TV)
+  const area = require('electron').screen.getPrimaryDisplay().workAreaSize; main = openWindow('host', { width: Math.min(1440, area.width), height: Math.min(900, area.height) });
   main.on('closed', () => { main = null; app.quit(); });
 });
 app.on('second-instance', () => { if (main) { if (main.isMinimized()) main.restore(); main.focus(); } });

@@ -1,5 +1,5 @@
 // Musical chairs, Red light green light, Bad tooth: TV, phones and the host's card. The rules are in lib/party.js.
-import { html, conn, rpc, useState, useEffect, useRef, useTick, now, Avatar, tt, vibrate, sounds, fmtPts, Bar, RoundTable, Confetti, soundUnlocked } from './lib.js';
+import { html, conn, rpc, useState, useEffect, useRef, useTick, now, Avatar, tt, vibrate, sounds, fmtPts, Bar, RoundTable, Confetti, soundUnlocked, screenText } from './lib.js';
 
 const at = s => s.round.pausedAt || now(), byId = s => Object.fromEntries(s.players.map(p => [p.id, p])), rand = seed => { let x = 0; for (const c of String(seed)) x = Math.imul(x ^ c.charCodeAt(0), 16777619); return () => { x = Math.imul(x ^ (x >>> 15), 2246822507) + 0x9e3779b9 | 0; return ((x ^ (x >>> 13)) >>> 0) / 4294967296; }; };
 const wait = (s, r = s.round) => Math.max(0, r.startAt - at(s));
@@ -124,7 +124,7 @@ function LightPad({ s }) {
   useEffect(() => { if (!inn) vibrate(350); }, [inn]);
   if (there) return html`<div class="result pop good">${tt('You made it!')} 🏁</div>`;
   if (!inn) return html`<${OutCard} s=${s} p=${p} title=${tt('He saw you! You are out.')} />`;
-  return html`<div class="card tv-only"><span>📺</span><b>${tt('Watch the butler on the TV!')}</b></div>
+  return html`<div class="card tv-only"><span>📺</span><b>${screenText('Watch the butler on the TV!')}</b></div>
     <button type="button" class=${'run-pad' + (on ? ' on' : '')} disabled=${!can} onContextMenu=${e => e.preventDefault()} onPointerDown=${e => { e.preventDefault(); if (can) set(true); }}><b>${w ? Math.ceil(w / 1000) : on ? tt('Running!') : tt('Hold to run')}</b><small>${on ? tt('Let go when he turns around') : tt('The longer you hold, the faster you get')}</small></button>`;
 }
 
@@ -159,7 +159,7 @@ export function PartyAsk({ s, act }) {
 }
 export function PartyHost({ s, act }) {
   useTick(500); const p = s.round.party, P = byId(s), [order, setOrder] = useState([]), open = ['playing', 'paused'].includes(s.phase); useEffect(() => setOrder([]), [s.round.id]);
-  if (p.mode !== 'live') return html`<p class="small"><b>${p.alive.length}</b> <span>${tt('still in')}</span>${p.game === 'croc' && open && p.turn ? html` · <b>${P[p.turn]?.name}</b>` : ''}</p>${s.displays === 0 && html`<div class="banner">📺 ${tt('This game needs the TV screen.')}</div>`}`;
+  if (p.mode !== 'live') return html`<p class="small"><b>${p.alive.length}</b> <span>${tt('still in')}</span>${p.game === 'croc' && open && p.turn ? html` · <b>${P[p.turn]?.name}</b>` : ''}</p>${s.displays === 0 && html`<div class="banner">📺 ${tt('This game needs a big screen: a TV, or this page on a laptop.')}</div>`}`;
   if (!open) return null; const tap = id => setOrder(o => (o.includes(id) ? o.filter(x => x !== id) : [...o, id]));
   return html`<div class="pt-rank"><b>${p.stage === 'music' ? '🎵 ' + tt('The music is playing …') : '✋ ' + tt('Stopped! Take a chair away.')}</b><h3 class="mt">${tt('Who came first, second, third …?')}</h3><p class="small muted">${tt('Tap the names: the winner first, the first one out last. Tap again to undo.')}</p>
     <div class="rank-grid">${s.players.map(x => { const i = order.indexOf(x.id); return html`<button type="button" key=${x.id} class=${i >= 0 ? '' : 'sec'} onClick=${() => tap(x.id)}><i>${i >= 0 ? i + 1 : ''}</i><${Avatar} p=${x} size=${30} /><span>${x.name}</span></button>`; })}</div>

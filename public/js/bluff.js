@@ -1,6 +1,6 @@
 // What is it called? Everybody invents a title for a strange painting, then all look for the real one.
 import { TypePad } from './typing.js';
-import { html, useState, useEffect, useRef, useTick, now, clock, Avatar, TimerBar, fmtPts, sounds, vibrate, Confetti, rpc, tt, bluffPlan, bluffMs, useDraft, useKeyboard } from './lib.js';
+import { html, useState, useEffect, useRef, useTick, now, clock, Avatar, TimerBar, fmtPts, sounds, vibrate, Confetti, rpc, tt, bluffPlan, bluffMs, useDraft, useKeyboard, screenText } from './lib.js';
 
 const Art = ({ r, className = '' }) => html`<div class=${'art ' + className}><img src=${r.mediaUrl} alt="" /></div>`;
 const LET = i => String.fromCharCode(65 + i);
@@ -35,7 +35,7 @@ export function BluffPad({ s, Thinking }) {
   useDraft(r, t.trim() ? { text: t } : null); const el = useKeyboard(!mine && r.canAnswer && s.phase !== 'paused' ? r.id : '');
   if (mine && was.current.id !== mine.id) was.current = { id: mine.id, text: t.trim() };
   return html`<${TypePad} r=${r} s=${s} top=${html`<h2 class="q">${r.prompt}</h2>`} el=${el} value=${t} onInput=${e => { setT(e.target.value); setErr(''); }} onSend=${send} sent=${mine?.text} same=${!!mine && [was.current.text, mine.text].includes(t.trim())} disabled=${lock || busy || !t.trim()} err=${err} maxlength="60"
-    placeholder="Your invented title" body=${html`<div>📺 <span>The picture is only on the TV!</span><small>Make it sound real. You get 2 points for everybody who falls for it.</small></div>`} who=${html`<${Thinking} s=${s} />`} />`;
+    placeholder="Your invented title" body=${html`<div>📺 <span>${screenText('The picture is only on the TV!')}</span><small>Make it sound real. You get 2 points for everybody who falls for it.</small></div>`} who=${html`<${Thinking} s=${s} />`} />`;
 }
 export function BluffVote({ s }) {
   const r = s.round, b = r.bluff, [err, setErr] = useState(''), [pick, setPick] = useState(null), cur = pick || b?.myVote; if (!b) return null;

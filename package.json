@@ -1,11 +1,11 @@
 {
   "name": "game-night-platform",
-  "version": "0.9.54",
+  "version": "0.9.55",
   "private": true,
   "description": "Local-network multiplayer game-night platform",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/core.test.js test/games.test.js test/e2e.test.js test/show.test.js test/v931.test.js test/v932.test.js test/robust.test.js test/v934.test.js test/v935.test.js test/v936.test.js test/v937.test.js test/v938.test.js test/v943.test.js test/v944.test.js test/v945.test.js test/bots.test.js test/themes.test.js test/party.test.js test/v950.test.js test/v951.test.js test/v953.test.js test/allgames.test.js",
+    "test": "node --test test/core.test.js test/games.test.js test/e2e.test.js test/show.test.js test/v931.test.js test/v932.test.js test/robust.test.js test/v934.test.js test/v935.test.js test/v936.test.js test/v937.test.js test/v938.test.js test/v943.test.js test/v944.test.js test/v945.test.js test/bots.test.js test/themes.test.js test/party.test.js test/v950.test.js test/v951.test.js test/v953.test.js test/allgames.test.js test/v955.test.js",
     "check:screens": "node tools/check-screens.js",
     "app": "electron .",
     "dist:win": "electron-builder --win --x64"

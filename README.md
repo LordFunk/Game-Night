@@ -91,7 +91,7 @@ More help is in the [host guide](docs/HOST-GUIDE.md).
 
 ## ▶️ How to play
 
-1. Start **Game Night** on the laptop. Press **F2** to open the TV screen.
+1. Start **Game Night** on the laptop. Press **F2** to open the TV screen. No TV? Skip this: the laptop then shows the game itself.
 2. Players scan the **QR code** and choose a name, a photo and a buzzer noise.
 3. Pick tonight's games under **Tonight's programme**.
 4. Press the **big button at the bottom**. It is always the next step.

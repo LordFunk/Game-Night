@@ -3,7 +3,7 @@ on: { push: { branches: [main] }, workflow_dispatch: {} }
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -12,3 +12,5 @@ jobs:
       - run: npm test
       - run: npm i --no-save --ignore-scripts playwright && npx playwright install --with-deps chromium
       - run: npm run check:screens
+      - run: npm run check:screens
+        env: { LAPTOP: '1' }

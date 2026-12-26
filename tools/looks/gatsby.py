@@ -66,7 +66,7 @@ css=f'''/* The 1920s look. Fonts: Limelight, Josefin Sans, Noto Emoji (one colou
 {g} :is(.tv-opts div,.answers button)::after{{content:"";position:absolute;inset:0;z-index:-1;background:var(--ln);clip-path:{ring(0,'var(--bw,.4vh)')}}}
 {g} .tv-opts.short{{grid-template-columns:repeat(4,1fr);width:min(72vw,var(--cw))}}{g} .tv-opts.short div{{flex-direction:column;min-height:23.5vh;justify-content:flex-end;padding:0 .8vw 3.4vh;font-size:clamp(18px,2.75vw,50px)}}
 {g} .tv-opts.short:not(.tinted) div::before{{background:var(--fan) 50% 4.8vh/6.6vw no-repeat,var(--pl)}}
-{g} .tv-opts.short.tall:not(.tinted) div::before{{background:var(--fan) 50% 3.1vh/4.2vw no-repeat,var(--pl)}}
+{g} .tv-opts.short:is(.tall,.reveal):not(.tinted) div::before{{background:var(--fan) 50% 3.1vh/4.2vw no-repeat,var(--pl)}}
 {g} .tv-opts.six{{grid-template-columns:repeat(3,1fr)}}
 {g} .tinted>*{{clip-path:{step};background-clip:border-box}}{g} .tinted>*::before{{display:none}}
 {g} .tv-opts.reveal div{{--pl:#16463c;--tx:#fbeec4;--fan:{fan('d3aa57')};transform:none}}{g} .tv-opts.reveal .grow{{flex:0 1 auto}}{g} .tv-opts.reveal .cnt{{display:none}}{g} .tv-opts.reveal .faces{{justify-content:center;flex:0 0 100%;min-height:44px}}{g} .tv-opts.short.reveal div{{justify-content:flex-end;padding-bottom:2vh;flex-wrap:nowrap}}{g} .tv-opts.short.reveal .faces{{flex:none}}

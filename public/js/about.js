@@ -1,5 +1,5 @@
 // The "?" next to every game: how it works, how you get points, what you need. [English, German, Swedish]
-import { html, useState, getLang, tt } from './lib.js';
+import { html, useState, getLang, tt, screenText } from './lib.js';
 
 export const ABOUT = {
   gk: { how: ['A question appears on the TV and on the phones, with 4 answers. Tap the one you think is right.', 'Auf dem TV und den Handys erscheint eine Frage mit 4 Antworten. Tippt auf die, die ihr für richtig haltet.', 'En fråga med 4 svar visas på TV:n och mobilerna. Tryck på det ni tror är rätt.'], pts: ['The faster your right answer, the more points. A wrong answer gives nothing.', 'Je schneller die richtige Antwort, desto mehr Punkte. Falsch gibt nichts.', 'Ju snabbare rätt svar, desto fler poäng. Fel ger inget.'] },
@@ -41,7 +41,7 @@ const find = g => (g.own ? null : ABOUT[String(g.id || '').replace(/^game-/, '')
 // Players do not need to know about the folder with the songs: `players` shows only real things (chairs, cups …).
 export function Explain({ g, players }) {
   const a = find(g), l = lang(); if (!a) return html`<p>${g.rules || tt('No explanation yet. You can write one in Library → Games → Edit.')}</p>`;
-  return html`<p>${a.how[l]}</p><p>🏆 ${g.pace === 'calm' && /faster|earlier/i.test(a.pts[0]) ? tt('Every right answer counts the same.') : a.pts[l]}</p>${a.need && !(players && /Songs|Spotify|Internet|^Sound on the TV\.$/.test(a.need[0])) && html`<p>🧺 <b><span>You need:</span></b> ${a.need[l]}</p>`}`;
+  return html`<p>${screenText(a.how[l])}</p><p>🏆 ${g.pace === 'calm' && /faster|earlier/i.test(a.pts[0]) ? tt('Every right answer counts the same.') : a.pts[l]}</p>${a.need && !(players && /Songs|Spotify|Internet|^Sound on the TV\.$/.test(a.need[0])) && html`<p>🧺 <b><span>You need:</span></b> ${screenText(a.need[l])}</p>`}`;
 }
 const Ask = ({ open, id, onClick, mini }) => html`<button type="button" class=${'askb' + (mini ? ' mini' : '') + (open ? ' on' : '')} aria-expanded=${open} aria-controls=${id} aria-label=${tt('How does this game work?')} onClick=${onClick}>?</button>`;
 export function useAbout(g) {

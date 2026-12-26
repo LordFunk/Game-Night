@@ -1,8 +1,9 @@
-import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate, now, showMs } from './lib.js';
+import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate, now, showMs, screenText } from './lib.js';
 import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
 import { byCategory } from './categories.js';
 import { useAbout, AskCard, Explain } from './about.js';
+import { useStage, Stage, StageHint } from './stage.js';
 import { Letters } from './map.js';
 import { makeDirector, narrate } from './sounds.js';
 import { THEMES } from './themes.js';
@@ -198,7 +199,7 @@ function Ceremony({ s, act }) {
 
 function Intro({ s, act }) {
   const c = s.evening?.current; if (!c) return null;
-  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><div class="intro-about"><${Explain} g=${c} /></div><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · everyone sees the text above on the TV and their phone</p>
+  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><div class="intro-about"><${Explain} g=${c} /></div><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · <span>${screenText('everyone sees the text above on the TV and their phone')}</span></p>
     ${s.settings.timeMode !== 'normal' && html`<p class="small">⏱ <b>${tt(s.settings.timeMode === 'off' ? 'No timer' : 'More time than usual')}</b></p>`}
     ${s.settings.narrator !== 'off' && html`<button class="block sec mt" onClick=${() => act('narrator.again')}>🎙 <span>Read the rules aloud again</span></button>`}
     ${c.canTest && html`<button class="block sec mt" onClick=${() => act('practice.start')}>🧪 Play a test round first (no points)</button>`}
@@ -247,7 +248,7 @@ function nextAction(s, act, openAsk, sort) {
     return go('📺 ' + tt(r.kind === 'manual' ? 'Show results' : r.kind === 'quip' ? 'Reveal votes & results' : r.kind === 'bluff' ? 'Reveal the real title' : 'Reveal answer & results') + (s.pendingReviews ? ` (${s.pendingReviews} ?)` : ''), 'round.reveal');
   }
   if (ph === 'revealed') {
-    if (s.displays > 0 && r?.revealedAt && now() - r.revealedAt < showMs(r)) return { label: '👀 ' + tt('Look at the TV!'), cls: 'sec', wait: true, run: () => {} };   // nobody skips the answers by accident
+    if (s.displays > 0 && r?.revealedAt && now() - r.revealedAt < showMs(r)) return { label: '👀 ' + screenText('Look at the TV!'), cls: 'sec', wait: true, run: () => {} };   // nobody skips the answers by accident
     const gr = s.gameResult;
     if (s.practice) return go('✔ ' + tt(ev && !ev.done ? 'Test done, now for real' : 'Finish practice'), 'practice.end');
     if (gr && r && gr.roundNo === r.no && !gr.shown) return go('🏁 ' + tt('Show the game table'), 'game.showResult');
@@ -277,7 +278,7 @@ function BlinkSlider({ r, act }) {
     <div class="blink-marks">${[[1, 'hard'], [2, 'medium'], [3, 'easy']].map(([n, t]) => html`<button type="button" key=${n} class=${v === n ? 'on' : ''} onClick=${() => set(n)}><b>${n} s</b> <span>${t}</span></button>`)}</div></div>`;
 }
 
-function Live({ s, act }) {
+function Live({ s, act, st }) {
   useTick(200); const [ask, setAsk] = useState(false), [sorting, setSorting] = useState(false);
   const r = s.round, ph = s.phase, c = r ? clock(r) : null;
   const pl = s.playlist.id ? s.library.playlists.find(p => p.id === s.playlist.id) : null;
@@ -289,6 +290,7 @@ function Live({ s, act }) {
   return html`<div>
     ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>${s.evening && !s.evening.done ? '🧪 Test round — no points are awarded.' : '🧪 Practice round — no points are awarded.'}</b><p class="small muted">Use the big button at the bottom (start, close, reveal). When everybody knows how it works:</p>
       <div class="grid2"><button class="sec" onClick=${() => act('practice.start')}>${s.evening && !s.evening.done ? '🔁 Another test round' : '🔁 Another practice round'}</button><button class="good" onClick=${() => act('practice.end', {}, 'Practice finished — points count again')}>✔ <span>${s.evening && !s.evening.done ? 'Test done, now for real' : 'Finish practice'}</span></button></div></div>`}
+    <${StageHint} st=${st} />
     ${ph === 'lobby' && html`<${Codes} s=${s} act=${act} />`}
     ${!s.practice && !s.evening && ['lobby', 'revealed'].includes(ph) && html`<div class="card"><b>🧪 Practice round</b><p class="small muted">Let everybody test their phone before the real game starts. Nothing is scored.</p><button class="block sec" onClick=${() => act('practice.start')}>▶ Play a practice round (no points)</button></div>`}
     ${ph === 'intro' && html`<${Intro} s=${s} act=${act} />`}
@@ -394,6 +396,7 @@ function People({ s, act, toast }) {
 // Does the game master play too? Asked before the evening starts.
 function HostPlays({ s, act }) {
   const on = s.settings.hostBlind !== false;
+  if (s.settings.stage) return html`<div class="hostplays"><b>🙈 <span>The answers stay hidden here</span></b><p class="small muted">Everybody looks at this laptop. If you only host and want to see the answers, open the host page on your phone (QR codes → For the game master).</p></div>`;
   return html`<div class="hostplays"><b>🎮 <span>Does the game master play too?</span></b>
     <div class="grid2 mt"><button class=${on ? '' : 'sec'} aria-pressed=${on} onClick=${() => act('settings.set', { hostBlind: true })}>${on ? '✓ ' : ''}<span>Yes, I play too</span></button><button class=${on ? 'sec' : ''} aria-pressed=${!on} onClick=${() => act('settings.set', { hostBlind: false })}>${on ? '' : '✓ '}<span>No, I only host</span></button></div>
     <p class="small muted">${on ? 'Every round starts 2 seconds after you tap, so you can grab your own phone. The answers stay hidden on this screen.' : 'Every round starts at once. You see the answers on this screen.'}</p></div>`;
@@ -573,10 +576,12 @@ function HostApp() {
   const go = t => { setTab(t); try { sessionStorage.setItem('gn-tab', t); } catch {} window.scrollTo(0, 0); };
   const act = async (op, args = {}, ok) => { try { const r = await rpc(op, args); if (ok) toast(ok); return r; } catch (e) { toast(e.message); } };
   useEffect(() => { if (s?.gameResult?.key) toast('🏁 ' + tt('Game finished') + ': ' + s.gameResult.name); }, [s?.gameResult?.key]);
+  const st = useStage(s);
+  useEffect(() => { if (st.big && tab !== 'live') go('live'); }, [st.big]);
   if (!s || s.role !== 'host') return html`<p class="boot">${conn.status === 'denied' ? 'Session expired' : 'Connecting…'}</p>`;
   const tabs = [['live', '🎮', 'Live'], ['people', '👥', 'People'], ['library', '📚', 'Library'], ['scores', '🏆', 'Scores'], ['game', '⚙️', 'Game']];
-  const props = { s, act, toast }, snd = !s.settings.sfxMuted, voice = s.settings.narrator !== 'off';
-  return html`<div class="host-wide"><div class=${"wrap" + (tab === "live" ? " has-action" : "")}>
+  const props = { s, act, toast, st }, snd = !s.settings.sfxMuted, voice = s.settings.narrator !== 'off';
+  return html`<div class=${'host-wide' + (st.show ? ' staged' : '') + (st.big ? ' big' : '')}>${st.show && html`<${Stage} st=${st} />`}<div class=${"wrap" + (tab === "live" ? " has-action" : "")}>
     <div class="sticky headbar"><div class="top"><${ConnBadge} /><div class="grow"><b>${s.evening?.current && !s.evening.done && s.phase !== 'ended' ? `${s.evening.current.icon} ${s.evening.current.name}` : s.gameName}</b><span class="muted small">${s.roundNo > 0 ? html`<span>Round</span> ${s.roundNo} · ` : ''}${tt(PHASE[s.phase])}</span></div></div>
     <div class="tools">
       <button class=${sheet === 'look' ? 'on' : ''} onClick=${() => setSheet(sheet === 'look' ? '' : 'look')}>🎨<small>Look</small></button>

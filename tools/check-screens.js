@@ -1,6 +1,6 @@
 'use strict';
 // Looks at every game on a TV and on a phone, like a very patient person: is the question squeezed, does anything stick out, did a page break?
-//   node tools/check-screens.js [look] [language] [folder for the pictures]      only some games: ONLY=gk,draw
+//   node tools/check-screens.js [look] [language] [folder for the pictures]      only some games: ONLY=gk,draw      without a TV: LAPTOP=1
 // Needs Playwright (npm i --no-save playwright && npx playwright install chromium). Without it the check says so and stops.
 const { spawn } = require('child_process'), fs = require('fs'), os = require('os'), path = require('path'), WebSocket = require('ws');
 let chromium; for (const m of ['playwright', '/opt/npm-tools/node_modules/playwright']) { try { ({ chromium } = require(m)); break; } catch { /* next */ } }
@@ -38,7 +38,9 @@ function measure(role) {
   ws.send(JSON.stringify({ type: 'hello', role: 'host' })); await wait(3500); await rpc('settings.set', { narrator: 'off', theme: LOOK, lang: LANG, changeGraceSec: 0, reactions: false, wifi: { name: 'My home network', pass: 'only-a-test' } });
   const b = await chromium.launch({ args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] }); let where = 'start';
   const page = async (w, h, v) => { const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage(); p.on('pageerror', e => problems.push(`${where} · ${v}: ${e.message} ${(String(e.stack).match(/\/js\/[\w-]+\.js:\d+:\d+/) || [''])[0]}`)); await p.goto(`http://127.0.0.1:${PORT}/?view=${v}`); return p; };
-  const tv = await page(1280, 720, 'display'), ph = await page(360, 640, 'join'); await ph.locator('input:not(#kb):visible').first().fill('Nina'); await ph.keyboard.press('Enter'); await rpc('bots.add', { count: 7 }); await wait(9000);
+  // LAPTOP=1: no TV, the picture is on the host page of the laptop
+  let tv; if (!process.env.LAPTOP) tv = await page(1280, 720, 'display'); else { const h = await page(1366, 768, 'host'); await wait(3000); const f = () => h.frames().find(x => /view=display/.test(x.url())); if (!f()) { console.log('The laptop does not show the picture.'); end(1); } tv = { evaluate: (...a) => f().evaluate(...a), screenshot: o => h.screenshot(o) }; }
+  const ph = await page(360, 640, 'join'); await ph.locator('input:not(#kb):visible').first().fill('Nina'); await ph.keyboard.press('Enter'); await rpc('bots.add', { count: 7 }); await wait(9000);
   if (OUT) fs.mkdirSync(OUT, { recursive: true });
   const check = async what => { for (const [p, r] of [[tv, 'tv'], [ph, 'phone']]) { let bad = await p.evaluate(measure, r); if (bad.length) { await wait(900); bad = await p.evaluate(measure, r); } for (const x of new Set(bad)) problems.push(`${where} · ${what} · ${r}: ${x}`); if (OUT) await p.screenshot({ path: path.join(OUT, `${where.replace(/\W/g, '')}-${what}-${r}.jpg`), quality: 60, type: 'jpeg' }); } };
   await check('lobby');

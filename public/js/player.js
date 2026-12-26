@@ -6,7 +6,7 @@ import { Explain } from './about.js';
 import { PartyPad, PartyResult } from './party.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, Fill, HiloResult, kmText } from './newgames.js';
-import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows } from './lib.js';
+import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText } from './lib.js';
 import { SouvenirCard } from './souvenir.js';
 
 const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
@@ -165,7 +165,7 @@ function Round({ s }) {
     const task = taskText(r), top = r.cards ? html`<div class="fb-prompt"><${Fill} prompt=${r.prompt} card=${text.trim()} /></div>` : html`${r.prompt && html`<h2 class=${'q' + (emo ? ' emo' : r.gameId === 'game-anagram' ? ' plain' : list || r.prompt.length > 80 ? ' long' : '')}>${r.prompt}</h2>`}${!list && r.kind !== 'quip' && task && task !== r.prompt && r.mediaType !== 'outline' && html`<p class="task">${tt(task)}</p>`}`;
     const media = r.mediaUrl && r.videoOnPhones && html`<${Media} round=${r} phase=${s.phase} />`;
     return html`<${TypePad} r=${r} s=${s} top=${top} el=${el} value=${text} onInput=${e => { setText(e.target.value); setErr(''); }} onSend=${() => send(list ? { items: lines } : { text })} sent=${last && (last.text || ' ')} same=${same} err=${err} list=${list}
-      disabled=${lock || (list ? !lines.length : text.trim().length < (r.cards ? 2 : 1))} maxlength=${r.cards ? 80 : r.kind === 'quip' ? 120 : undefined} inputmode=${r.kind === 'guess' ? 'decimal' : 'text'} body=${media || (r.mediaType === 'outline' ? html`<div>📺 <span>The country is only on the TV!</span></div>` : r.mediaType && r.mediaType !== 'audio' ? html`<div>📺 <span>Look at the TV!</span></div>` : null)}
+      disabled=${lock || (list ? !lines.length : text.trim().length < (r.cards ? 2 : 1))} maxlength=${r.cards ? 80 : r.kind === 'quip' ? 120 : undefined} inputmode=${r.kind === 'guess' ? 'decimal' : 'text'} body=${media || (r.mediaType === 'outline' ? html`<div>📺 <span>${screenText('The country is only on the TV!')}</span></div>` : r.mediaType && r.mediaType !== 'audio' ? html`<div>📺 <span>Look at the TV!</span></div>` : null)}
       placeholder=${before ? 'Get ready…' : list ? 'Sweden, Spain, France …' : r.kind === 'guess' ? 'Your guess (a number)' : r.cards ? 'Your funniest words' : r.kind === 'quip' ? 'Your funniest answer' : 'Type your answer'}
       note=${list && html`<span>Enter, space or comma between the answers.</span>${r.listSize ? html` <b>${r.listSize}</b> <span>are right.</span>` : ''}`} who=${html`<${Thinking} s=${s} />`} />`;
   }
@@ -179,7 +179,7 @@ function Round({ s }) {
       ${flashHide && !before && html`<h2 class="mt">Look carefully!</h2>`}
       ${(!compact || r.kind === 'pin') && html`<${TimerBar} round=${r} />`}
     </div>
-    ${!!flashLeft && !before && !r.videoOnPhones && html`<div class="card center"><b>Look at the TV now!</b></div>`}
+    ${!!flashLeft && !before && !r.videoOnPhones && html`<div class="card center"><b>${screenText('Look at the TV now!')}</b></div>`}
     ${r.kind === 'quip' && r.draw && html`<${DrawingPad} round=${r} canAnswer=${r.canAnswer} sentCount=${mine.length} lock=${lock} setErr=${setErr} />`}
     ${typed && !flashHide && !r.canAnswer && html`<div class="card">${mine.length > 0 ? html`<div class="result good">Answer received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}</div>`}
     ${r.kind === 'manual' && html`<div class="card center"><div class="mid">🎲 Playing live!</div><p class="muted">Look up — no phone needed. The host will enter the scores.</p></div>`}
@@ -259,7 +259,7 @@ function RoundTableCard({ s }) {
 function Results({ s }) {
   useTick(200);
   // the TV shows the answer first, the phones follow
-  if (s.displays > 0 && s.round.revealedAt && now() - s.round.revealedAt < answerAfterMs(s.round)) return html`<div class="card center"><div class="look-tv">📺</div><h2>Look at the TV!</h2><p class="muted">The answer is coming…</p></div>`;
+  if (s.displays > 0 && s.round.revealedAt && now() - s.round.revealedAt < answerAfterMs(s.round)) return html`<div class="card center"><div class="look-tv">📺</div><h2>${screenText('Look at the TV!')}</h2><p class="muted">The answer is coming…</p></div>`;
   return html`<div><${GameResultCard} s=${s} /><${RoundTableCard} s=${s} /><${RoundResults} s=${s} /><${Others} s=${s} /></div>`;
 }
 
@@ -350,7 +350,7 @@ function PlayerApp({ onLeave }) {
     ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><div class="intro-about"><${Explain} players g=${s.evening.current} /></div><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.phase === 'paused' && html`<div class="ph-paused">⏸ <span>Short break. The clock has stopped.</span></div>`}
     ${s.practice && html`<div class="banner">🧪 <span>Test round: no points yet!</span></div>`}
-    ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>Look at the TV! You see the country only there.</b></div>`}${TYPED(s.round) && html`<button type="button" class="block sec mt" onClick=${() => document.getElementById('kb')?.focus()}>⌨️ <span>Open my keyboard already</span></button>`}</div>`}
+    ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>${screenText('Look at the TV! You see the country only there.')}</b></div>`}${TYPED(s.round) && html`<button type="button" class="block sec mt" onClick=${() => document.getElementById('kb')?.focus()}>⌨️ <span>Open my keyboard already</span></button>`}</div>`}
     <input id="kb" class="kb" aria-hidden="true" tabindex="-1" autocomplete="off" inputmode=${s.round?.kind === 'guess' ? 'decimal' : 'text'} />
     ${live && ['playing', 'paused'].includes(s.phase) && (s.round.party ? html`<${PartyPad} s=${s} />` : s.round.hilo ? html`<${HiloPad} s=${s} />` : s.round.kind === 'bluff' ? html`<${BluffPad} key=${s.round.id} s=${s} Thinking=${Thinking} />` : html`<${Round} s=${s} />`)}
     ${live && s.phase === 'closed' && (s.round.kind === 'quip' ? html`<${QuipVote} s=${s} />` : s.round.bluff ? html`<${BluffVote} key=${s.round.id} s=${s} />` : html`<div class="card center"><h2>${s.round.hilo || s.round.party ? 'The round is over' : 'Time\'s up'}</h2><p class="muted">Waiting for the host to reveal the answer…</p></div>`)}
