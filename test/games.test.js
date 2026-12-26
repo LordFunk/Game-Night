@@ -552,7 +552,7 @@ test('blurred pictures: importer builds 4-choice items, 3 s countdown, points co
   got.rows.forEach((r, i) => { r.mediaId = e.addMedia({ id: 'm' + i, url: '/uploads/x.jpg', type: 'image', name: r.names.en }).id; });
   assert.equal(e.importPictureItems(got.rows).added, got.rows.length);
   assert.equal(e.importPictureItems(got.rows).added, 0, 'no duplicates');
-  const game = e.lib.playlists.find(p => p.id === 'game-blur'); assert.ok(game.enabled && game.itemIds.length === got.rows.length);
+  const game = e.lib.playlists.find(p => p.id === 'game-blur'); assert.ok(!game.enabled && game.itemIds.length === got.rows.length);
   const id = game.itemIds[0], it = e.lib.items.find(i => i.id === id);
   assert.equal(it.options.length, 4); assert.equal(it.revealStyle, 'mix'); assert.equal(it.countdownSec, 3);
   e.loadItem(id); const r = e.g.round;
@@ -572,7 +572,7 @@ test('songs: titles from file names, auto music questions start at 30 s, reverse
   assert.equal(e.lib.playlists.find(p => p.id === 'game-music').enabled, false);
   assert.equal(e.makeSongQuestions({ game: 'music' }).added, 2); assert.equal(e.makeSongQuestions({ game: 'music' }).added, 0);
   const it = e.lib.items.find(i => i.id === 'song-a1'); assert.equal(it.answer, 'Waterloo'); assert.equal(it.startMode, 'random'); assert.equal(it.startSec, 10);
-  assert.ok(e.lib.playlists.find(p => p.id === 'game-music').enabled);
+  assert.ok(!e.lib.playlists.find(p => p.id === 'game-music').enabled);
   assert.equal(e.makeSongQuestions({ game: 'reverse', mediaIds: ['a2'] }).moved, 1);
   assert.deepEqual(e.lib.playlists.find(p => p.id === 'game-music').itemIds, ['song-a1']); assert.deepEqual(e.lib.playlists.find(p => p.id === 'game-reverse').itemIds, ['rsong-a2']);
   e.loadItem('song-a1'); const r = e.g.round; assert.equal(r.startMode, 'random'); assert.equal(r.reverse, false);
@@ -680,7 +680,7 @@ test('songs folder: files become questions, move between quizzes, disappear with
   const { e } = mk(2); let rows = await scan(dir); assert.equal(rows.length, 2);
   assert.deepEqual(e.syncSongRows(rows), { added: 2, removed: 0, total: 2 });
   const music = e.lib.playlists.find(p => p.id === 'game-music'), rev = e.lib.playlists.find(p => p.id === 'game-reverse');
-  assert.equal(music.itemIds.length, 1); assert.equal(rev.itemIds.length, 1); assert.ok(music.enabled && rev.enabled);
+  assert.equal(music.itemIds.length, 1); assert.equal(rev.itemIds.length, 1); assert.ok(!music.enabled && !rev.enabled); e.switchAllGames({ ids: ['game-music', 'game-reverse'], enabled: true });
   const it = e.lib.items.find(i => i.id === music.itemIds[0]); assert.equal(it.answer, 'Bohemian Rhapsody'); assert.equal(it.startMode, 'random');
   assert.ok(e.lib.media.find(m => m.id === it.mediaId).url.startsWith('/songs/'));
   assert.equal(e.syncSongRows(rows).added, 0);
