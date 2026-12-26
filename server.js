@@ -6,6 +6,7 @@ const fs = require('fs');
 const crypto = require('crypto');
 const multer = require('multer');
 const QRCode = require('qrcode');
+const { wifiText } = require('./lib/wifi');
 const { WebSocketServer } = require('ws');
 const { themeOf } = require('./lib/themes');
 const { Store, uid } = require('./lib/store');
@@ -153,7 +154,7 @@ wss.on('connection', (ws, req) => {
       if (ws.role === 'host' && hostOps[m.op]) result = hostOps[m.op](m.args || {});
       else if (ws.role === 'player' && playerOps[m.op]) result = playerOps[m.op](ws, m.args || {});
       else throw new GameError('Not allowed');
-      if (ws.role === 'host' && !QUIET.has(m.op)) log.add(`host: ${m.op} ${JSON.stringify(m.args || {}).slice(0, 160)}`);
+      if (ws.role === 'host' && !QUIET.has(m.op)) log.add(`host: ${m.op} ${JSON.stringify(m.args || {}, (k, v) => (k === 'pass' ? '***' : v)).slice(0, 160)}`);
       reply({ type: 'res', ok: true, data: result ?? null, arrived });
     } catch (e) {
       if (!(e instanceof GameError)) oops(m.op, e); else log.add(`${who()}: ${m.op} was refused: ${e.message}`);
@@ -204,6 +205,10 @@ app.get('/api/qr.png', async (req, res) => {
   const u = String(req.query.u || '');
   if (!/^https?:\/\/[\w.:\-/?=&%]+$/.test(u) || u.length > 300) return res.status(400).end();
   res.type('png').send(await QRCode.toBuffer(u, { width: 420, margin: 2 }));
+});
+app.get('/api/wifi.png', async (req, res) => {   // the Wi-Fi code on the TV
+  const w = engine.g.settings.wifi; if (!w) return res.status(404).end();
+  res.set('Cache-Control', 'no-store').type('png').send(await QRCode.toBuffer(wifiText(w), { width: 420, margin: 2 }));
 });
 app.post('/api/photo', photoUpload.single('file'), (req, res) => (req.file ? res.json({ url: `/uploads/${req.file.filename}` }) : res.status(400).json({ error: 'Send an image' })));
 app.post('/api/join', (req, res) => { try { res.json(engine.join(req.body || {})); } catch (e) { res.status(e instanceof GameError ? 400 : 500).json({ error: e.message }); } });

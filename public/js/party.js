@@ -18,7 +18,7 @@ export function PartySound({ s }) {
   const vol = s.settings.sfxMuted ? 0 : Math.min(1, (s.settings.sfxVolume ?? 70) / 100 + 0.1); useEffect(() => { tip.current.volume = vol; }, [vol]);
   const seats = p?.seats?.filter(Boolean).length || 0, k = p ? [r.id, p.stop, p.stage, p.jaw, p.tooth, (p.lastOut || []).length, (p.done || []).length, seats].join('|') : '';
   useEffect(() => {
-    const o = last.current; last.current = { k, p, seats }; if (!on || !o || !o.p || o.k === k) return; const q = o.p;
+    const o = last.current; last.current = { k, p, seats, id: r?.id }; if (!on || !o || !o.p || o.k === k || o.id !== r?.id || o.p.game !== p?.game) return; const q = { ...o.p, lastOut: o.p.lastOut || [], done: o.p.done || [] };   // before the start there is nobody out or done yet
     if (p.game === 'chairs') { if (p.stage === 'grab' && seats > o.seats && q.stage === 'grab') sounds.pop(); if (p.stage === 'show' && q.stage !== 'show') { if (p.lastOut.length) sounds.party.play('caught'); else sounds.nobody(); } }
     if (p.game === 'light') { if (p.stage === 'turn' && q.stage !== 'turn') sounds.party.play('turn'); if (p.lastOut.length > q.lastOut.length || (p.lastOut.length && q.stage !== 'red')) sounds.party.play('caught'); if (p.done.length > q.done.length) sounds.ding(); }
     if (p.game === 'croc') { if (p.stage === 'press' && q.stage !== 'press') sounds.party.play('tooth-' + (1 + p.tooth % 3)); if (p.stage === 'snap' && q.stage !== 'snap') sounds.party.play('snap'); }

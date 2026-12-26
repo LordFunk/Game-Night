@@ -1,5 +1,17 @@
 // Interface texts added in v0.9.27: [English, German, Swedish]
 export const NEW = [
+["Get on the Wi-Fi","Ins WLAN","Anslut till wifi"],
+["Wi-Fi code on the TV","WLAN-Code auf dem TV","Wifi-kod på TV:n"],
+["Guests scan it and are on your Wi-Fi.","Gäste scannen ihn und sind in deinem WLAN.","Gästerna skannar den och är på ditt wifi."],
+["The Wi-Fi code is on the TV.","Der WLAN-Code ist auf dem TV.","Wifi-koden visas på TV:n."],
+["Set up","Einrichten","Ställ in"],
+["Name of your Wi-Fi","Name deines WLANs","Namnet på ditt wifi"],
+["Password","Passwort","Lösenord"],
+["Show","Zeigen","Visa"],
+["Hide","Verbergen","Dölj"],
+["Use the Wi-Fi this computer is in. The password stays on this computer, but everybody who scans the code gets on your Wi-Fi.","Nimm das WLAN, in dem dieser Computer ist. Das Passwort bleibt auf diesem Computer, aber jeder, der den Code scannt, kommt in dein WLAN.","Använd det wifi som datorn är på. Lösenordet stannar på datorn, men alla som skannar koden kommer in på ditt wifi."],
+["Type the name of your Wi-Fi (at most 32 characters).","Gib den Namen deines WLANs ein (höchstens 32 Zeichen).","Skriv namnet på ditt wifi (högst 32 tecken)."],
+["A Wi-Fi password has 8 to 63 characters. Leave it empty if there is none.","Ein WLAN-Passwort hat 8 bis 63 Zeichen. Lass es leer, wenn es keins gibt.","Ett wifi-lösenord har 8 till 63 tecken. Lämna tomt om det inte finns något."],
 ["Every right answer counts the same.","Jede richtige Antwort zählt gleich viel.","Alla rätta svar ger lika mycket."],
 ["Tap your favourites: 🥇 the best first, then 🥈 and 🥉.","Tippe deine Favoriten an: 🥇 zuerst das beste, dann 🥈 und 🥉.","Tryck på dina favoriter: 🥇 den bästa först, sedan 🥈 och 🥉."],
 ["Pick your two favourites, the best one first.","Wähle deine zwei Favoriten, den besten zuerst.","Välj dina två favoriter, den bästa först."],

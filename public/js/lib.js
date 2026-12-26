@@ -389,7 +389,7 @@ export const optStyle = (r, i) => { const t = r.tints?.[i]; if (!t) return `back
 export const OPT_SHAPES = ['▲', '◆', '●', '■', '★', '⬟'];
 export const Shape = ({ i }) => html`<i class="shape">${OPT_SHAPES[i]}</i>`;
 // Four short answers fit next to each other in some looks
-export const optClass = r => (r.options.length === 4 && r.options.every(o => String(o).length <= 15 && !/\S{12}/.test(o)) ? ' short' : '') + (r.options.length > 4 ? ' six' : '') + (r.options.some(o => String(o).length > 24 || /\S{11}/.test(o)) ? ' wordy' : '') + (r.tints?.length ? ' tinted' : '');
+export const optClass = r => (r.options.length === 4 && r.options.every(o => String(o).length <= 15 && !/\S{12}/.test(o)) ? ' short' + (r.options.some(o => String(o).length > 9 && /\s/.test(String(o).trim())) ? ' tall' : '') : '') + (r.options.length > 4 ? ' six' : '') + (r.options.some(o => String(o).length > 24 || /\S{11}/.test(o)) ? ' wordy' : '') + (r.tints?.length ? ' tinted' : '');
 export async function resizeImage(file, max = 480) {
   const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }).catch(() => null);
   if (!bmp) return file;

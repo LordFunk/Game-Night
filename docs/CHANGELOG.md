@@ -4,6 +4,12 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v0.9.54
+- **Wi-Fi code on the TV:** type the name and password of your Wi-Fi once, and the TV shows two codes: 1 for the Wi-Fi, 2 for the game.
+- **366 more general knowledge questions in English,** each one checked by hand. English only.
+- **Every game is now tested automatically:** it is played to the end with 2, 5 and 14 players, and a second test looks at every game on a TV and a phone.
+- **Fixed, found by these tests:** an error on the TV when *Red light, green light* started; the rule in *Draw it!* was in English on the TV; long answers under the ornament in the Gatsby look.
+
 ## v0.9.53
 - **Funniest answer and Draw it!:** everybody picks their three favourites (3, 2 and 1 points), as in *Fill in the blank*. Before, you had to put all answers in order, which took long with many players.
 - **Better explanations before every game:** the TV and the phones show the new texts, too: how it works, how you get points, what you need.

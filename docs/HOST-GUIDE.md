@@ -7,6 +7,7 @@
 ## Before the evening
 
 - **TV:** press **F2** on the laptop to open the TV screen, move it to the TV and press **F11** for full screen. In a browser instead, open the TV address from the **People** tab and click the page once so it can play sound.
+- **Wi-Fi code on the TV:** in the Live tab, tap **Set up** next to *Wi-Fi code on the TV* and type the name and password of your Wi-Fi. The TV then shows two codes: 1 for the Wi-Fi, 2 for the game. Use the Wi-Fi the laptop is in, not a guest Wi-Fi. The password stays on the laptop, but everybody who scans the code gets on your Wi-Fi.
 - **Host from your phone:** tap **For the game master** in the Live tab and scan the QR code with your phone. There is no password: anybody in your Wi-Fi who knows this address can open it and see the answers, so keep it to yourself.
 - **Language:** People tab → Language. It changes the screens and the questions. Choose it before you start the programme.
 - **Try it alone:** People tab → *Add 4 test players*. They play like real people and are done at most 3 seconds after you. Remove them before the real evening.
@@ -125,7 +126,7 @@ Games that need songs stay off until you add some. Blurry reveal switches itself
 
 ## Pictures and own questions
 
-- **Trivia:** about 1,800 questions in English, 1,060 in German and 1,130 in Swedish are built in and work without internet. Easy, medium and hard ones are mixed. Most come from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank) (public domain), the rest was written for this game. More English questions: Library → Questions → *More questions*.
+- **Trivia:** about 2,150 questions in English, 1,060 in German and 1,130 in Swedish are built in and work without internet. Easy, medium and hard ones are mixed. Most come from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank) (public domain), 366 of the English ones are based on [Quizify](https://github.com/mholzi/quizify) (MIT licence), and the rest was written for this game. More English questions: Library → Questions → *More questions*.
 - **Pictures for Blurry reveal:** about 350 pictures come from Wikipedia by themselves when the laptop has internet. It takes a few minutes, once. You see the progress in Library → *Pictures for the Blurry reveal game*.
 - **More quiz questions:** Library → Questions → *More questions*. This downloads free questions in English.
 - **Your own timeline:** Library → Questions → New question → ⏳. Write one event per line, for example `1969 | The first people on the Moon`.

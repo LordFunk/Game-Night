@@ -1,11 +1,11 @@
 // Drawing pad for the "Draw it!" game (phones). Strokes are kept in memory per round so a re-render never loses them.
-import { html, useState, useEffect, useRef, rpc, clock, useTick } from './lib.js';
+import { html, useState, useEffect, useRef, rpc, clock, useTick, tt } from './lib.js';
 
 const COLORS = ['#111111', '#e5484d', '#f5b324', '#30a46c', '#3e63dd', '#8e4ec6', '#8b5a2b', '#ffffff'];
 const SIZES = [4, 9, 18];
 const KEEP = { id: null, strokes: [], sent: 0 };
 const RULE_TEXT = { mono: 'Rule: only black!', twocolors: 'Rule: only black and red!', oneline: 'Rule: ONE line — you cannot lift your finger!', thick: 'Rule: only the fat marker!' };
-export const ruleText = r => RULE_TEXT[r] || '';
+export const ruleText = r => (RULE_TEXT[r] ? tt(RULE_TEXT[r]) : '');
 
 function paint(ctx, strokes, size) {
   ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, size, size); ctx.lineCap = 'round'; ctx.lineJoin = 'round';

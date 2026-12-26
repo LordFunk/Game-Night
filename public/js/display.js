@@ -14,7 +14,10 @@ function Lobby({ s }) {
   const byTeam = s.settings.teamsEnabled && s.teams.length > 0;
   return html`<div class="tv-main">
     <div class="tv-title">${s.gameName}</div>
-    ${!s.settings.lobbyLocked && info && html`<div class="row" style="gap:3vw;justify-content:center">
+    ${!s.settings.lobbyLocked && info && s.settings.wifi && html`<div class="tv-codes">
+      <div><div class="tv-sub"><b class="hi">1</b> <span>Get on the Wi-Fi</span></div><img class="tv-qr" src=${'/api/wifi.png?v=' + s.settings.wifi.v} alt="" /><div class="tv-code">${s.settings.wifi.name}</div></div>
+      <div><div class="tv-sub"><b class="hi">2</b> <span>Join the game</span></div><img class="tv-qr" src=${'/api/qr.png?u=' + encodeURIComponent(info.joinUrl)} alt="" /><div class="tv-code">${info.base.replace('http://', '')}${info.code ? ' · ' + info.code : ''}</div></div></div>`}
+    ${!s.settings.lobbyLocked && info && !s.settings.wifi && html`<div class="row" style="gap:3vw;justify-content:center">
       <img class="tv-qr" src=${'/api/qr.png?u=' + encodeURIComponent(info.joinUrl)} alt="" />
       <div style="text-align:left"><div class="tv-sub">Scan to join</div><div class="tv-prompt" style="font-size:clamp(20px,3vw,52px)">${info.base.replace('http://', '')}</div>${info.code && html`<div class="tv-sub">Code <b class="hi">${info.code}</b></div>`}</div></div>`}
     ${s.settings.lobbyLocked && html`<div class="tv-sub">Lobby locked — game starting soon</div>`}

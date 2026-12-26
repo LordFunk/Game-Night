@@ -6,7 +6,8 @@ Node.js 20 or newer.
 
 ```
 npm install
-npm test          # all automatic tests
+npm test          # all automatic tests; plays every game to the end with 2, 5 and 14 players
+npm run check:screens   # looks at every game on a TV and a phone (needs Playwright)
 npm start         # http://localhost:3000
 npx electron-builder --win --x64 --dir -c.win.signAndEditExecutable=false   # Windows build in dist/win-unpacked
 ```

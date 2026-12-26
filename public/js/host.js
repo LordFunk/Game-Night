@@ -289,7 +289,7 @@ function Live({ s, act }) {
   return html`<div>
     ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>${s.evening && !s.evening.done ? '🧪 Test round — no points are awarded.' : '🧪 Practice round — no points are awarded.'}</b><p class="small muted">Use the big button at the bottom (start, close, reveal). When everybody knows how it works:</p>
       <div class="grid2"><button class="sec" onClick=${() => act('practice.start')}>${s.evening && !s.evening.done ? '🔁 Another test round' : '🔁 Another practice round'}</button><button class="good" onClick=${() => act('practice.end', {}, 'Practice finished — points count again')}>✔ <span>${s.evening && !s.evening.done ? 'Test done, now for real' : 'Finish practice'}</span></button></div></div>`}
-    ${ph === 'lobby' && html`<${Codes} s=${s} />`}
+    ${ph === 'lobby' && html`<${Codes} s=${s} act=${act} />`}
     ${!s.practice && !s.evening && ['lobby', 'revealed'].includes(ph) && html`<div class="card"><b>🧪 Practice round</b><p class="small muted">Let everybody test their phone before the real game starts. Nothing is scored.</p><button class="block sec" onClick=${() => act('practice.start')}>▶ Play a practice round (no points)</button></div>`}
     ${ph === 'intro' && html`<${Intro} s=${s} act=${act} />`}
     ${!['intro', 'lobby'].includes(ph) && html`<div class="card">
@@ -339,11 +339,22 @@ function Live({ s, act }) {
   </div>`;
 }
 
+// The Wi-Fi code on the TV: guests scan it first, then the code of the game.
+function WifiCard({ s, act }) {
+  const w = s.settings.wifi, [open, setOpen] = useState(false), [name, setName] = useState(''), [pass, setPass] = useState(''), [show, setShow] = useState(false), [err, setErr] = useState('');
+  const edit = () => { setErr(''); setName(w?.name || ''); setPass(w?.pass || ''); setShow(false); setOpen(true); };
+  const save = async e => { e.preventDefault(); setErr(''); try { await rpc('settings.set', { wifi: { name, pass } }); setOpen(false); } catch (x) { setErr(x.message); } };
+  return html`<div class="wifi mt">${!open ? html`<div class="row gap"><div class="grow">📶 ${w ? html`<b>${w.name}</b> <span class="small muted">The Wi-Fi code is on the TV.</span>` : html`<b>Wi-Fi code on the TV</b><div class="small muted">Guests scan it and are on your Wi-Fi.</div>`}</div><button class="sm sec" onClick=${edit}>${tt(w ? 'Change' : 'Set up')}</button></div>`
+    : html`<form onSubmit=${save}><label>Name of your Wi-Fi<input value=${name} maxlength="32" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck=${false} onInput=${e => setName(e.target.value)} /></label>
+      <label class="mt">Password<div class="row gap"><input class="grow" type=${show ? 'text' : 'password'} value=${pass} maxlength="63" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck=${false} onInput=${e => setPass(e.target.value)} /><button type="button" class="sm sec" onClick=${() => setShow(!show)}>${tt(show ? 'Hide' : 'Show')}</button></div></label>
+      <p class="small muted">Use the Wi-Fi this computer is in. The password stays on this computer, but everybody who scans the code gets on your Wi-Fi.</p>${err && html`<div class="err">${tt(err)}</div>`}
+      <div class="row gap"><button class="grow good" disabled=${!name.trim()}>Show it on the TV</button>${w && html`<button type="button" class="sec" onClick=${async () => { await act('settings.set', { wifi: null }); setOpen(false); }}>Remove</button>`}<button type="button" class="sec" onClick=${() => setOpen(false)}>Cancel</button></div></form>`}</div>`;
+}
 // Two QR codes, one for the players and one for the game master. One tap shows one of them.
-function Codes({ s }) {
+function Codes({ s, act }) {
   const [k, setK] = useState(''), url = k === 'host' ? s.info.base + '/?view=host' : s.info.joinUrl;
   return html`<div class="card center codes"><h3>📱 <span>QR codes</span></h3><div class="grid2"><button class=${k === 'player' ? '' : 'sec'} aria-pressed=${k === 'player'} onClick=${() => setK(k === 'player' ? '' : 'player')}>👥 <span>For the players</span></button><button class=${k === 'host' ? '' : 'sec'} aria-pressed=${k === 'host'} onClick=${() => setK(k === 'host' ? '' : 'host')}>🎛 <span>For the game master</span></button></div>
-    ${k && html`<div key=${k}><img class="qr" src=${'/api/qr.png?u=' + encodeURIComponent(url)} alt="QR" /><p class="mt mb0"><b>${url}</b></p><p class="small muted">${k === 'host' ? 'Scan it with your phone or tablet and you control the game from there. The laptop can stay in the background.' : 'Scan it to join the game. The same code is on the TV.'}</p></div>`}</div>`;
+    ${k && html`<div key=${k}><img class="qr" src=${'/api/qr.png?u=' + encodeURIComponent(url)} alt="QR" /><p class="mt mb0"><b>${url}</b></p><p class="small muted">${k === 'host' ? 'Scan it with your phone or tablet and you control the game from there. The laptop can stay in the background.' : 'Scan it to join the game. The same code is on the TV.'}</p></div>`}<${WifiCard} s=${s} act=${act} /></div>`;
 }
 function People({ s, act, toast }) {
   const [n, setN] = useState(2), [edit, setEdit] = useState(null), [name, setName] = useState('');
@@ -356,7 +367,7 @@ function People({ s, act, toast }) {
     ${edit === p.id ? html`<button class="xs" onClick=${() => { act('player.rename', { playerId: p.id, name }); setEdit(null); }}>Save</button>` : html`<button class="xs sec" onClick=${() => { setEdit(p.id); setName(p.name); }}>✎</button>`}
     <button class="xs ghost" onClick=${() => confirm(`Remove ${p.name}?`) && act('player.remove', { playerId: p.id })}>✕</button></div>`;
   return html`<div>
-    <${Codes} s=${s} />
+    <${Codes} s=${s} act=${act} />
     <div class="card center"><p class="small muted mb0">TV: <b>${s.info.base}/?view=display</b></p>
       <div class="grid2 mt"><button class=${s.settings.lobbyLocked ? 'warn' : 'sec'} onClick=${() => act('settings.set', { lobbyLocked: !s.settings.lobbyLocked })}>${s.settings.lobbyLocked ? '🔒 Lobby locked' : '🔓 Lobby open'}</button>
         <button class="sec" onClick=${() => act('settings.set', { joinCode: s.joinCode ? '' : String(Math.floor(1000 + Math.random() * 9000)) })}>${s.joinCode ? `Code ${s.joinCode} ✕` : 'Require join code'}</button></div></div>

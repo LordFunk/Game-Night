@@ -6,6 +6,10 @@
 
 **Guess the doodle** uses a selection from [The Quick, Draw! Dataset](https://github.com/googlecreativelab/quickdraw-dataset), made available by Google, Inc. under the [Creative Commons Attribution 4.0 International license](https://creativecommons.org/licenses/by/4.0/). Changes: drawings were selected, centred and get rounded lines.
 
+## English questions
+
+366 of the English general knowledge questions are based on the packs of [Quizify](https://github.com/mholzi/quizify) by Markus Holzhäuser ([MIT licence](licenses/quizify.txt)). Changes: picked by hand, some reworded, and each one got a fourth answer.
+
 ## Narrator
 
 The rules are read by a computer voice, with the model files from [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx). No real person's voice was copied by us.
