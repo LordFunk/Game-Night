@@ -1,11 +1,14 @@
 # 🎲 Game Night
 
-<a href="https://github.com/LordFunk/Game-Night/releases/latest/download/GameNight-Windows.zip"><img src="docs/images/download.svg" alt="Download Game Night for Windows" width="520"></a>
+<a href="https://github.com/LordFunk/Game-Night/archive/refs/heads/main.zip"><img src="docs/images/download.svg" alt="Download Game Night for Windows" width="520"></a>
 
 > [!IMPORTANT]
-> The download is a **ZIP file**. Unpack it first: **right-click** it, then click **Extract All...** Every click is in the [installation steps](#-installation-step-by-step).
+> **The download is a ZIP file. You must extract (unpack) it first, or the game will not start.**
+> Don't just double-click it: **right-click** the file, then click **Extract All...** Never done this before? No problem, the [installation steps](#-installation-step-by-step) show every click.
 
 **You have a Mac?** Use the [guide for the Mac](README-MAC.md) instead.
+
+**New here?** Click the green button, then follow the [installation steps](#-installation-step-by-step) below. It takes about 10 minutes.
 
 A party game for your living room. The laptop runs the game, the TV is the big screen, and everybody plays on their own phone. Quizzes, guess the sound, guess the doodle, a map game, funny cards, drawing, funniest answers, darts with the weak hand and more, in **English, German and Swedish**.
 
@@ -17,55 +20,75 @@ Pick the look of the evening: 1920s, quiz show in a tux, seventies, steampunk, c
 
 ## 💾 Installation, step by step
 
-**You need:** a laptop with Windows 10 or 11 and Wi-Fi. Only the laptop needs the game. The other players install nothing.
+**You need:** a laptop with Windows 10 or 11, about 1.5 GB of free space, and Wi-Fi. Only the laptop needs the game. The other players install nothing.
 
 ### Step 1: Download
 
-Click the **[green download button](#-game-night)** at the top. The file is about 220 MB. Wait until the download is finished.
+Click the **[green download button](#-game-night)** at the top. Wait until the download is finished. The file is about 320 MB.
 
-### Step 2: Unpack
+### Step 2: Unpack the download
 
 1. Open your **Downloads** folder.
-2. **Right-click** the file **GameNight-Windows**.
+2. **Right-click** the file **Game-Night-main**.
 3. Click **Extract All...**, then **Extract**.
 
-A folder opens. In it is one file: **Install Game Night**.
+A new folder opens.
 
-### Step 3: Install
+> ⚠️ Don't skip this step. If you only double-click the file, you can look inside, but the next step will not work.
 
-1. **Double-click** the file **Install Game Night**.
-2. Windows asks you a few things:
+### Step 3: Put the three parts together
+
+GitHub doesn't allow very big files, so the game comes in three parts.
+
+1. In the new folder, open **Game-Night-main**, then open **windows**.
+2. Double-click **Join parts**.
+3. If Windows shows a warning, click **Run**, or **More info** and then **Run anyway**.
+4. A black window opens. Wait until it says **DONE!**, then press any key.
+
+There is now a new file in the folder, called **GameNight-Windows**. That is the game. You can ignore the files that end in 000, 001 and 002.
+
+### Step 4: Unpack the game
+
+1. **Right-click** the new file **GameNight-Windows**.
+2. Click **Extract All...**
+3. Delete the text in the box and type: `C:\Games`
+4. Click **Extract**.
+
+The game is now in **C:\Games\Game Night**.
+
+### Step 5: Start the game
+
+1. Open the folder **Game Night**.
+2. Double-click **Install shortcuts**. This puts a **Game Night** icon on your desktop. Press any key to close the black window. If Windows shows a warning, click **Run**, or **More info** and then **Run anyway**.
+3. Double-click the **Game Night** icon on your desktop.
+
+The first time, Windows asks two things:
 
 | Windows says | You click |
 |---|---|
 | *Windows protected your PC* | **More info**, then **Run anyway** |
-| *Do you want to allow this app to make changes to your device?* | **Yes** |
-| *Do you want a Game Night icon on your desktop?* | **Yes** or **No**, as you like |
+| Something about the **firewall** or **networks** | Tick **Private networks**, then **Allow** |
 
-🎉 **Finished!** The game starts by itself. Next time, double-click the icon on your desktop, or type **Game Night** in the Start menu.
+The first message appears because the game is a hobby project and isn't registered with Microsoft. The second one is important: without it, the phones can't connect.
 
-The first message appears because this is a hobby project that isn't registered with Microsoft. The installer also allows the game in the Windows firewall, only for devices in your own network. Without that, the phones can't connect.
-
-## 📱 How the players join
-
-1. Every phone must be in the **same Wi-Fi as the laptop**. Not a guest Wi-Fi, not mobile data.
-2. Open the normal **camera** on the phone and point it at the **QR code** on the TV or the laptop.
-3. Tap the link that appears. Type your name. Done!
+🎉 **Finished!** You can now delete the files in your Downloads folder.
 
 ## 🔄 Update to a new version
 
-Close the game and do steps 1 to 3 again. Your songs, players and points stay.
+1. **Close the game.**
+2. Do steps 1 to 4 again. In step 4, choose the same place as last time.
+3. When Windows asks, click **Replace the files in the destination**.
 
-**You had a version before 1.0?** Your songs are copied to the new place when you start the game for the first time, and the old icon goes away. When everything works, you can delete the old folder (usually `C:\Games\Game Night`).
+Your songs, players and points stay.
 
 ## 🆘 It doesn't work
 
 | Problem | What to do |
 |---|---|
+| *Join parts* says the three files are not here | You opened it inside the zip. Do step 2 first. |
+| *Install shortcuts* or *Game Night* does nothing | You opened it inside the zip. Do step 4 first. |
 | The phones can't open the game | The phones and the laptop must be in the **same Wi-Fi**. Turn off mobile data on the phone, and don't use a guest Wi-Fi. |
-| It still doesn't work on the phones | Some virus scanners have their own firewall. Allow **Game Night** there. A VPN on the laptop or the phone must be off. |
-| Where do my songs go? | In the game, open the menu **Game Night**, then **Open Songs folder**. |
-| I want to remove the game | Start menu, **Settings**, **Apps**, **Game Night**, **Uninstall**. |
+| It still doesn't work on the phones | Windows is probably blocking the game. Search for **Allow an app through Windows Firewall** in the Start menu, find **Game Night** and tick **Private**. |
 | You have a Mac | Follow the [guide for the Mac](README-MAC.md). |
 
 More help is in the [host guide](docs/HOST-GUIDE.md).
