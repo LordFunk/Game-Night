@@ -162,8 +162,10 @@ test('reaction round: false start and fastest-wins', async () => {
   const early = await players[0].rpc('answer', {});
   assert.equal(early.status, 'falsestart');
   assert.equal(host.state.round.zeroAt, null);
-  for (let i = 0; i < 100 && !players[1].state.round.zeroAt; i++) await sleep(100);
-  assert.ok(players[1].state.round.zeroAt, 'signal broadcast');
+  // on a slow computer the player may still see the round before this one
+  const signal = () => players[1].state.round?.kind === 'reaction' && players[1].state.round.zeroAt;
+  for (let i = 0; i < 100 && !signal(); i++) await sleep(100);
+  assert.ok(signal(), 'signal broadcast');
   await players[1].rpc('answer', {}); await sleep(250); await players[2].rpc('answer', {});
   await host.settle();
   const a = host.state.round.answers;
