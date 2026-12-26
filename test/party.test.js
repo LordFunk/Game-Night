@@ -55,5 +55,5 @@ test('own music folder: every file counts, empty = built-in music; the games nev
   e.g.test = false; e.markPlayed('pc-1'); assert.ok(!e.isPlayed('pc-1'));
 });
 test('libraries from before get the three games, with texts in three languages and the narrator', () => {
-  const e = mk(0); for (const id of ['game-chairs', 'game-light', 'game-croc']) { const pl = e.lib.playlists.find(p => p.id === id); assert.ok(pl?.itemIds.length >= 5 && pl.enabled, id); assert.ok(pl.i18n.de.rules && pl.i18n.sv.rules); assert.ok(fs.existsSync(path.join(__dirname, '../public/voice', id + '.mp3')), 'voice ' + id); }
+  const e = mk(0); for (const id of ['game-chairs', 'game-light', 'game-croc']) { const pl = e.lib.playlists.find(p => p.id === id); assert.ok(pl?.itemIds.length >= 5, id); assert.ok(pl.i18n.de.rules && pl.i18n.sv.rules); assert.ok(fs.existsSync(path.join(__dirname, '../public/voice', id + '.mp3')), 'voice ' + id); }
 });

@@ -106,7 +106,7 @@ const hostOps = {
   'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.order': a => engine.setGameOrder(a), 'evening.reorder': a => engine.reorderEvening(a), 'answer.reviewItem': a => engine.reviewItem(a),
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
-  'item.flag': a => engine.flagItem(a), 'item.usuk': a => engine.usukItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
+  'game.all': a => engine.switchAllGames(a), 'item.flag': a => engine.flagItem(a), 'item.usuk': a => engine.usukItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
   'history.delete': a => engine.historyDelete(a), 'history.count': a => engine.historyCount(a), 'history.removeGame': a => engine.historyRemoveGame(a),
   'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),

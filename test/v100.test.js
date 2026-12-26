@@ -9,6 +9,15 @@ test('songs: installed game uses the Music folder, the old unzipped folder keeps
   fs.writeFileSync(path.join(d, 'Game Night', 'Install shortcuts.bat'), ''); assert.equal(path.resolve(songsHome({ packaged: true, execPath: exe, music: '/m', root: '/r' })), path.join(d, 'Game Night'));
   assert.equal(songsHome({ packaged: false, execPath: exe, music: '/m', root: '/r' }), '/r');
 });
+test('at first only the trivia games are on; a whole group is one tap; the welcome window can be switched off for good', () => {
+  const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), e = new Engine(new Store(tmp()), () => {}); e.syncSeed(); if (!e.lib.playlists.length) e.loadStarterPack();
+  const list = () => viewFor(e, 'host', {}, {}).programme.filter(g => g.enabled && g.rounds > 0).map(g => g.id), on = () => list().length, n = on();
+  const CATS = require('node:fs').readFileSync(require('node:path').join(__dirname, '../public/js/categories.js'), 'utf8').match(/'Trivia', (\[.*?\])/)[1].replace(/'/g, '"'), trivia = JSON.parse(CATS).map(x => 'game-' + x);
+  assert.deepEqual(list().sort(), [...trivia].sort()); assert.equal(e.gameOrder()[0], 'game-gk'); e.switchAllGames({ ids: ['game-darts', 'game-cups'], enabled: true }); assert.equal(on(), n + 2); e.syncSeed(); assert.equal(on(), n + 2);
+  e.switchAllGames({ enabled: false }); assert.equal(on(), 0);
+  e.configureGame({ id: 'game-gk', enabled: true }); assert.equal(on(), 1); e.switchAllGames({ enabled: true }); assert.ok(on() > 20);
+  assert.equal(viewFor(e, 'host', {}, {}).settings.welcomeOff, false); e.setSettings({ welcomeOff: true }); e.newGame({}); assert.equal(viewFor(e, 'host', {}, {}).settings.welcomeOff, true); assert.equal(viewFor(e, 'player', {}, {}).settings.welcomeOff, undefined);
+});
 test('the old desktop icon tells where the old game is', () => {
   assert.equal(oldHome('C:\\Games\\Game Night\\app\\Game Night.exe'), 'C:\\Games\\Game Night'); assert.equal(oldHome('C:\\Program Files\\Game Night\\Game Night.exe'), null); assert.equal(oldHome(''), null);
 });

@@ -1,8 +1,8 @@
 // The looks of the game. The host picks one before the evening; the TV and all phones wear it, the host page always stays plain.
 // A look = one entry here + public/themes/<id>.css (+ the id in lib/themes.js).
 export const THEMES = [
-  { id: 'gatsby', name: '1920s', about: 'Black, gold and pearls' },
   { id: 'tux', name: 'Quiz show in a tux', about: 'Midnight blue, cream and spotlights' },
+  { id: 'gatsby', name: '1920s', about: 'Black, gold and pearls' },
   { id: 'seventies', name: 'Seventies', about: 'TV show with a rainbow arch' },
   { id: 'steampunk', name: 'Steampunk', about: 'Brass, gears and a pressure gauge' },
   { id: 'cyberpunk', name: 'Cyberpunk', about: 'Neon signs in the rain' },

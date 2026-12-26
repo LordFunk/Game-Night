@@ -12,7 +12,7 @@
 - **Host from your phone:** tap **For the game master** in the Live tab and scan the QR code with your phone. There is no password: anybody in your Wi-Fi who knows this address can open it and see the answers, so keep it to yourself.
 - **Language:** People tab → Language. It changes the screens and the questions. Choose it before you start the programme.
 - **Try it alone:** People tab → *Add 4 test players*. They play like real people and are done at most 3 seconds after you. Remove them before the real evening.
-- **Short test:** *Quick test: 2 rounds per game* in the programme.
+- **Short test:** Live → *More options* → *2 rounds per game*.
 - **Test evenings leave nothing behind.** With the quick test or with test players, nothing is saved: no history, no all-time table, no played questions. A yellow line on the host screen says so.
 - **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. 🎙 *Voice on/off* at the top switches it, without touching the other sounds.
 - **More time or no timer:** Game tab → *Time for all games*.
@@ -20,9 +20,9 @@
 
 ## During the evening
 
-1. **Live tab → Tonight's programme:** switch games on or off, set the number of rounds and change the order.
+1. **Live tab → Choose the games:** at first only the trivia games are on. Switch on what you want to play. Tap a row to see its games and to set the number of rounds.
 2. Press the **big button** at the bottom of the Live tab: start, close, reveal, next.
-3. Before the programme starts you can play a **practice round** without points.
+3. Before the programme starts you can play a **practice round** without points (*More options*).
 
 Good to know:
 
@@ -39,7 +39,7 @@ Good to know:
 
 ## The games
 
-The games are sorted into five groups. In *Tonight's programme*, tap a group to open it. The **?** next to a game explains it; tap again to close.
+The games are sorted into five groups. The switch next to a group turns all its games on or off. Tap the group to open it. The **?** next to a game explains it; tap again to close.
 
 ### 🧠 Trivia
 
@@ -94,7 +94,7 @@ The games are sorted into five groups. In *Tonight's programme*, tap a group to 
 |---|---|
 | 🎯 Darts, 🏃 relay, 🎾 padel, 🥤 cup pyramid, 🥢 chopsticks | Real games in the room. You enter the points or use the stopwatch. |
 
-**Order of the games:** after you have chosen the games, the next screen lets you drag them into the right order, shuffle them, or put the real-life games first. During the evening: *Programme* → *Change the order of the next games*.
+**Order of the games:** the button *Order of the games* under the list lets you drag them into the right order, shuffle them, or put the real-life games first. During the evening: *Programme* → *Change the order of the next games*.
 
 **Pause:** something is unclear? Tap ⏸ *Pause* next to the big button. The clock and the music stop until you tap *Resume*.
 

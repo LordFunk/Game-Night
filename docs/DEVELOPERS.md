@@ -45,7 +45,7 @@ The game's data is in `data/` (with the Windows program: in the Windows user pro
 ## A new version for Windows
 
 1. Change the version in `package.json` and `package-lock.json`, and write `docs/CHANGELOG.md` and `docs/RELEASE-NOTES.md`.
-2. Push to `main`, then push a tag: `git tag v1.0.1 && git push origin v1.0.1`.
+2. Push to `main`, then push a tag (`git tag v1.0.1 && git push origin v1.0.1`) or make the release with that tag on the Releases page.
 
 GitHub then builds the installer, tries it out on a real Windows (`tools/try-installer.ps1`: install, start, connect, update, remove) and only then puts it into the releases. The download button always gives the newest release. The branch `installer-test` does the same without a release.
 

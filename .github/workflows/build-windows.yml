@@ -31,4 +31,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         shell: bash
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: gh release create "$GITHUB_REF_NAME" dist/GameNight-Windows.zip --title "Game Night ${GITHUB_REF_NAME#v}" --notes-file docs/RELEASE-NOTES.md --latest
+        run: |   # the release may be there already, when the tag was made on the Releases page
+          T="Game Night ${GITHUB_REF_NAME#v}"
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/GameNight-Windows.zip --clobber
+            gh release edit "$GITHUB_REF_NAME" --title "$T" --notes-file docs/RELEASE-NOTES.md --draft=false --latest
+          else gh release create "$GITHUB_REF_NAME" dist/GameNight-Windows.zip --title "$T" --notes-file docs/RELEASE-NOTES.md --latest; fi

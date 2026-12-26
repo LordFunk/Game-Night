@@ -9,6 +9,11 @@ Newest first. Older entries describe the game as it was then.
 - The installer asks if you want an icon on the desktop.
 - **The installer allows the game in the Windows firewall,** only for devices in your own network, so the phones can connect.
 - Your songs are now in your **Music** folder under *Game Night*. Songs from an older version are copied there at the first start.
+- **A short "How it works" window** after the start: Wi-Fi, joining, choosing games, starting, more rounds. A tick box turns it off, the **?** at the top opens it again.
+- **A much simpler start page**: who has joined, which games, start. Everything else is behind "More options".
+- Only the trivia games are on at first. One switch turns a whole group of games on or off.
+- One tap starts the evening. The order of the games is a button of its own now.
+- The quiz show in a tux is now the standard look. A look you have picked stays.
 - Every new version is now tried out on a real Windows before it is published.
 
 ## v0.9.55

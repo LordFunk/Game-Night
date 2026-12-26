@@ -35,7 +35,7 @@ function measure(role) {
   if (!ws) { console.log('The server did not start.'); end(1); }
   let id = 0, S = null; const open = new Map(); ws.on('message', m => { m = JSON.parse(m); if (m.type === 'res') { open.get(m.id)?.(m); open.delete(m.id); } if (m.type === 'state') S = m.state; });
   const rpc = (op, args = {}) => new Promise(r => { open.set(++id, r); ws.send(JSON.stringify({ type: 'rpc', id, op, args })); });
-  ws.send(JSON.stringify({ type: 'hello', role: 'host' })); await wait(3500); await rpc('settings.set', { narrator: 'off', theme: LOOK, lang: LANG, changeGraceSec: 0, reactions: false, wifi: { name: 'My home network', pass: 'only-a-test' } });
+  ws.send(JSON.stringify({ type: 'hello', role: 'host' })); await wait(3500); await rpc('settings.set', { welcomeOff: true, narrator: 'off', theme: LOOK, lang: LANG, changeGraceSec: 0, reactions: false, wifi: { name: 'My home network', pass: 'only-a-test' } });
   const b = await chromium.launch({ args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required'] }); let where = 'start';
   const page = async (w, h, v) => { const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage(); p.on('pageerror', e => problems.push(`${where} · ${v}: ${e.message} ${(String(e.stack).match(/\/js\/[\w-]+\.js:\d+:\d+/) || [''])[0]}`)); await p.goto(`http://127.0.0.1:${PORT}/?view=${v}`); return p; };
   // LAPTOP=1: no TV, the picture is on the host page of the laptop
