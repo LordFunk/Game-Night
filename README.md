@@ -20,7 +20,7 @@ Pick the look of the evening: 1920s, quiz show in a tux, seventies, steampunk, c
 
 ### Step 1: Download
 
-Click the **[green download button](#-game-night)** at the top. Wait until the download is finished. It is a big file (about 320 MB).
+Click the **[green download button](#-game-night)** at the top. Wait until the download is finished. The file is about 320 MB.
 
 ### Step 2: Unpack the download
 
