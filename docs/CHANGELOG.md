@@ -6,6 +6,7 @@ Newest first. Older entries describe the game as it was then.
 
 ## v1.0.3
 - **George only reads where every question is a new sentence:** General knowledge, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. In all other games he says nothing during the rounds, and the answers come right after the countdown.
+- **Lists in any language:** *Jorden*, *Erde* and *Earth* all count in every list, whatever language the game is in, and together they count once. In questions about spelling ("countries that start with S") the language of the game decides.
 - 168 more trivia questions from the download have his voice.
 
 ## v1.0.2
