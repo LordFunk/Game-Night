@@ -1,5 +1,5 @@
 // Higher or lower: the two cards (TV and phones) and the buttons.
-import { html, conn, useState, useEffect, useRef, useTick, now, countryName, getLang, Avatar, tt, rpc, vibrate, sounds, Bar } from './lib.js';
+import { html, Hold, conn, useState, useEffect, useRef, useTick, now, countryName, getLang, Avatar, tt, rpc, vibrate, sounds, Bar } from './lib.js';
 
 const fmt = (v, d) => { const D = Math.abs(v) >= 100 ? 0 : v % 1 === 0 && d < 1 ? 0 : d; return new Intl.NumberFormat(getLang() === 'en' ? 'en-GB' : getLang(), { maximumFractionDigits: D === 0 && v % 1 !== 0 ? 1 : D, minimumFractionDigits: 0 }).format(v); };
 export const hiloName = x => (x?.cc ? countryName(x.cc) : x?.name || '');
@@ -44,7 +44,7 @@ export function HiloPad({ s }) {
   useEffect(() => { if (h.stage === 'show') vibrate(ok ? 40 : 250); }, [h.i, h.stage]);
   const pick = async up => { setMine(up); vibrate(20); try { setErr(''); await rpc('answer', { up }); } catch (e) { setErr(e.message); setMine(h.mine); } };
   const wait = now() < r.startAt, b = asking(h) && !wait, lock = s.phase === 'paused' || h.stage !== 'ask' || !b, right = h.right?.[me] || 0;
-  return html`<div class="card hl-ph"><div class="row"><span class="pill acc">${h.i + 1}/${h.n}</span><span class="grow"></span><span class="small muted">${right} ✓</span></div><h2 class="mt" style="font-size:1.1rem">${h.icon} ${h.q}</h2><${HiloNote} h=${h} />
+  return html`<div class="card hl-ph"><${Hold} round=${r} /><div class="row"><span class="pill acc">${h.i + 1}/${h.n}</span><span class="grow"></span><span class="small muted">${right} ✓</span></div><h2 class="mt" style="font-size:1.1rem">${h.icon} ${h.q}</h2><${HiloNote} h=${h} />
     <${HiloCards} h=${h} b=${b} /><${HiloAsk} h=${h} b=${b} /><${HiloBar} h=${h} startAt=${r.startAt} /></div>
     ${h.open ? html`<div class=${'result pop ' + (ok ? 'good' : 'bad')}>${ok ? 'Correct! +1 point' : h.mine === undefined ? 'No answer' : 'Not this time'}</div>`
       : html`<div class="hl-btns"><button class=${'up' + (mine === 1 || mine === true ? ' picked' : '')} disabled=${lock} onClick=${() => pick(true)}><span>▲</span>${tt('Higher')}<small>${b ? hiloName(h.b) : ''}</small></button><button class=${'down' + (mine === 0 || mine === false ? ' picked' : '')} disabled=${lock} onClick=${() => pick(false)}><span>▼</span>${tt('Lower')}<small>${b ? hiloName(h.b) : ''}</small></button></div>`}

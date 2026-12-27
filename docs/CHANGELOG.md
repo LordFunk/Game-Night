@@ -4,6 +4,9 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## Next version
+- **Nobody can read ahead any more:** before a question every screen shows only the seconds. At zero the question and the answers appear on the TV and all phones at the same moment.
+
 ## v1.0.1
 - **One folder for all your music:** *GameNightSongs*, with the folders *Music quiz*, *Reverse music quiz* and *Musical chairs*. It is in your Music folder and gets an icon on the desktop. Your songs are taken along at the first start.
 - **Add songs:** a button next to the music games opens the right folder on the laptop.

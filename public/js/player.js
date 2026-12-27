@@ -6,7 +6,7 @@ import { Explain } from './about.js';
 import { PartyPad, PartyResult } from './party.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, Fill, HiloResult, kmText } from './newgames.js';
-import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText } from './lib.js';
+import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Hold, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText } from './lib.js';
 import { SouvenirCard } from './souvenir.js';
 
 const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
@@ -169,7 +169,7 @@ function Round({ s }) {
       placeholder=${before ? 'Get ready…' : list ? 'Sweden, Spain, France …' : r.kind === 'guess' ? 'Your guess (a number)' : r.cards ? 'Your funniest words' : r.kind === 'quip' ? 'Your funniest answer' : 'Type your answer'}
       note=${list && html`<span>Enter, space or comma between the answers.</span>${r.listSize ? html` <b>${r.listSize}</b> <span>are right.</span>` : ''}`} who=${html`<${Thinking} s=${s} />`} />`;
   }
-  return html`<div>
+  return html`<div><${Hold} round=${r} />
     ${r.mediaUrl && r.videoOnPhones && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} />`}
     ${r.mediaType === 'audio' && r.videoOnPhones && html`<${Media} round=${r} phase=${s.phase} />`}
     <div class=${'card' + (compact ? ' tight' : '')}>

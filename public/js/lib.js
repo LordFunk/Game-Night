@@ -359,8 +359,16 @@ export function Doodle({ round, live, className = '', caption = false }) {
 export const yearText = y => (y < 0 ? `${-y} ${tt('BC')}` : String(y));
 
 // Blink quiz: the question only appears once the picture is gone.
+// Before the start only the seconds are shown, on every screen. At zero the question appears everywhere at the same moment, so nobody can read ahead.
+// (Stop the clock, reaction and the party games have no question to read.) <Hold/> goes in front: styles.css hides everything that follows it,
+// but it is there already, so pictures are loaded and nothing has to be drawn when it starts.
+export const holding = r => !!r?.startAt && clock(r).countdown > 0 && !['reaction', 'stopclock', 'manual', 'party'].includes(r.kind);
+export function Hold({ round, tv, quiet }) {   // quiet: hides, but shows no number of its own
+  useTick(50); if (!holding(round)) return null; if (quiet) return html`<i class="hold"></i>`;
+  const n = Math.ceil(clock(round).countdown / 1000); return html`<div class=${'hold' + (tv ? ' tv' : ' card')}><div class="countdown" key=${n}>${n}</div></div>`;
+}
 export function AfterFlash({ round, phase, children }) {
-  useTick(150); const c = clock(round);
+  useTick(80); const c = clock(round); if (['playing', 'paused'].includes(phase) && holding(round)) return null;
   return round.flashSec && ['playing', 'paused'].includes(phase) && c.sinceStart < round.flashSec * 1000 ? null : children;
 }
 

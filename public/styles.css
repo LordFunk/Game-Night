@@ -358,3 +358,9 @@ html.typing .wrap>:is(.top,.card,.banner,.ph-paused){visibility:hidden}html.typi
 .welcome{align-items:center}.welcome>.card{width:min(640px,100%);margin:auto}.welcome h2{margin:0 0 10px}.w-step{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--line);align-items:flex-start}.w-step .ico{font-size:1.5rem;line-height:1.2;width:32px;flex:none;text-align:center}.w-step p{margin:4px 0 0}.w-must{color:var(--warn,#f5b942);font-weight:700}.w-off{display:flex;gap:10px;align-items:center;margin:14px 0}
 .more{margin:0 0 14px}.more>summary{cursor:pointer;list-style:none;text-align:center;padding:14px;color:var(--muted);font-weight:600;border-radius:calc(14px*var(--rk))}.more>summary::-webkit-details-marker{display:none}.more>summary::after{content:' ▾'}.more[open]>summary::after{content:' ▴'}
 .joincard .names{font-weight:600;overflow-wrap:anywhere}.cat summary .switch{flex:none}
+
+/* the seconds before the question: only the number, everything after it is hidden but already there */
+.hold~*{visibility:hidden!important}.hold~* *{visibility:inherit!important}
+.hold{text-align:center}.hold.card{padding:34px 0}.hold.card .countdown{font-size:6rem;line-height:1;margin:0}
+.hold.tv{position:absolute;inset:0;display:grid;place-items:center;z-index:5}.hold.tv .countdown{font-size:42vh;line-height:1;margin:0}
+.hold .countdown{animation:holdin .25s ease-out}@keyframes holdin{from{transform:scale(1.25);opacity:.3}to{transform:none;opacity:1}}
