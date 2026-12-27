@@ -333,5 +333,10 @@ export const NEW = [
 ["Nothing in this box is ever played again, also when you move the played songs back. Put a song in with the 🤷 button during the music quiz.", "Nichts in dieser Kiste wird je wieder gespielt, auch wenn du die gespielten Songs zurücklegst. Hinein kommt ein Song mit dem 🤷-Knopf während des Musikquiz.", "Inget i den här lådan spelas någonsin igen, inte heller när du lägger tillbaka de spelade låtarna. Lägg i en låt med 🤷-knappen under musikquizet."],
 ["Your songs belong in this folder on the laptop. It has a sub-folder for the music quiz, the reverse music quiz and musical chairs. New songs appear in the game by themselves.", "Deine Songs gehören in diesen Ordner auf dem Laptop. Er hat je einen Unterordner für das Musikquiz, das Rückwärts-Musikquiz und die Reise nach Jerusalem. Neue Songs erscheinen von selbst im Spiel.", "Dina låtar ska ligga i den här mappen på datorn. Den har en undermapp för musikquizet, en för det baklänges musikquizet och en för hela havet stormar. Nya låtar dyker upp i spelet av sig själva."],
 ["Look for new songs", "Nach neuen Songs suchen", "Leta efter nya låtar"],
-["Looking for new songs…", "Suche nach neuen Songs …", "Letar efter nya låtar …"]
+["Looking for new songs…", "Suche nach neuen Songs …", "Letar efter nya låtar …"],
+["George is reading…", "George liest vor …", "George läser …"],
+["🎙 George reads the questions", "🎙 George liest die Fragen vor", "🎙 George läser frågorna"],
+["George reads the questions, from the next one on", "George liest die Fragen vor, ab der nächsten", "George läser frågorna, från och med nästa"],
+["George does not read the questions", "George liest die Fragen nicht vor", "George läser inte frågorna"],
+["With a tick he also reads every question. The answers and the clock wait until he is done. Your own questions are not read.", "Mit Häkchen liest er auch jede Frage vor. Die Antworten und die Uhr warten, bis er fertig ist. Eigene Fragen liest er nicht.", "Med bocken läser han också varje fråga. Svaren och klockan väntar tills han är klar. Dina egna frågor läses inte."]
 ];

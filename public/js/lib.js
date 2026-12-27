@@ -147,12 +147,14 @@ export function useTick(ms = 100) {
 
 // Round clock, derived from server timestamps (never ticks on the server side per client).
 export function clock(r, n = now()) {
-  if (!r || !r.startAt) return { sinceStart: 0, countdown: 0, sinceZero: null, remaining: null };
+  if (!r || !r.startAt) return { sinceStart: 0, countdown: 0, sinceZero: null, remaining: null, wait: false, reading: false };
   const end = r.pausedAt ?? n;
   const sinceStart = end - r.startAt - r.pausedTotalMs;
   const sinceZero = r.zeroAt == null ? null : end - r.zeroAt - r.pausedTotalMs;
-  const remaining = sinceZero == null || !r.timeLimitSec ? null : Math.max(0, r.timeLimitSec * 1000 - sinceZero);
-  return { sinceStart, countdown: Math.max(0, -sinceStart), sinceZero, remaining };
+  // open: from when on answers count. Until then the clock stands still at the full time.
+  const R = r.read, open = r.flashSec ? R?.to ?? r.flashSec * 1000 : 0, first = R && !r.flashSec ? R.from : 0, total = r.timeLimitSec ? r.timeLimitSec * 1000 - open : null;
+  const remaining = sinceZero == null || !r.timeLimitSec ? null : Math.max(0, Math.min(total, r.timeLimitSec * 1000 - sinceZero));
+  return { sinceStart, countdown: Math.max(0, first - sinceStart), sinceZero, remaining, total, wait: sinceStart < open, reading: !!R && sinceStart >= R.from && sinceStart < R.to };
 }
 
 // ---------- tiny helpers ----------
@@ -323,7 +325,7 @@ function RevealImage({ round, className }) {
     frame(); return () => { alive = false; cancelAnimationFrame(raf); };
   }, [ready, round.id, round.revealStyle, round.startAt, round.pausedAt, round.pausedTotalMs, round.timeLimitSec]);
   const tick = useTick(200); void tick; const pts = pointsNow(round);
-  return html`<div class=${'media reveal-wrap ' + className} style=${im.current ? `aspect-ratio:${im.current.naturalWidth}/${im.current.naturalHeight};--ar:${(im.current.naturalWidth / im.current.naturalHeight).toFixed(3)}` : '--ar:1.5'}><canvas ref=${cv} class="reveal-cv"></canvas>${clock(round).sinceStart < 0 && html`<div class="reveal-get">Get ready… ${Math.ceil(-clock(round).sinceStart / 1000)}</div>`}${pts !== null && clock(round).sinceStart >= 0 && html`<div class="reveal-pts"><b>${pts}</b><small>points</small></div>`}</div>`;
+  return html`<div class=${'media reveal-wrap ' + className} style=${im.current ? `aspect-ratio:${im.current.naturalWidth}/${im.current.naturalHeight};--ar:${(im.current.naturalWidth / im.current.naturalHeight).toFixed(3)}` : '--ar:1.5'}><canvas ref=${cv} class="reveal-cv"></canvas>${clock(round).sinceStart < 0 && html`<div class="reveal-get">Get ready… ${Math.ceil(clock(round).countdown / 1000) || ''}</div>`}${pts !== null && clock(round).sinceStart >= 0 && html`<div class="reveal-pts"><b>${pts}</b><small>points</small></div>`}</div>`;
 }
 
 // ---- Guess the doodle: a real Quick, Draw! drawing (public/doodles.json) that draws itself in DOODLE_SEC seconds ----
@@ -364,7 +366,7 @@ export const yearText = y => (y < 0 ? `${-y} ${tt('BC')}` : String(y));
 // but it is there already, so pictures are loaded and nothing has to be drawn when it starts.
 export const holding = r => !!r?.startAt && clock(r).countdown > 0 && !['reaction', 'stopclock', 'manual', 'party'].includes(r.kind);
 export function Hold({ round, tv, quiet }) {   // quiet: hides, but shows no number of its own
-  useTick(50); if (!holding(round)) return null; if (quiet) return html`<i class="hold"></i>`;
+  useTick(50); if (!holding(round)) return !quiet && clock(round).reading ? html`<i class="reading"></i>` : null; if (quiet) return html`<i class="hold"></i>`;
   const n = Math.ceil(clock(round).countdown / 1000); return html`<div class=${'hold' + (tv ? ' tv' : ' card')}><div class="countdown" key=${n}>${n}</div></div>`;
 }
 export function AfterFlash({ round, phase, children }) {
@@ -378,7 +380,8 @@ export function TimerBar({ round }) {
   if (round.kind === 'stopclock') return null; // a running timer on the phones would let people time their stop
   if (c.countdown > 0 && !round.pausedAt) return html`<div class="countdown">${Math.ceil(c.countdown / 1000)}</div>`;
   if (c.remaining == null) return null;
-  const pct = round.timeLimitSec ? (c.remaining / (round.timeLimitSec * 1000)) * 100 : 0;
+  if (c.reading && !document.body.classList.contains('tv')) return html`<div class="reads">🎙 <span>George is reading…</span></div>`;
+  const pct = c.total ? (c.remaining / c.total) * 100 : 0;
   return html`<${Bar} pct=${pct} label=${fmtSec(c.remaining) + 's'} sec=${c.remaining / 1000} />`;
 }
 // The time that is left: a bar, or whatever the look makes of it

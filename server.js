@@ -35,7 +35,7 @@ const engine = new Engine(store, scheduleBroadcast);
 store.onProblem = () => { log.add(store.problem ? 'PROBLEM: the game cannot be saved' : 'saving works again'); scheduleBroadcast(); };
 engine.log = t => log.add(t);
 engine.syncSeed();
-engine.onFx = m => sendFx(m);
+engine.onFx = m => sendFx(m); if (!process.env.NO_READING) engine.recording = require('./lib/reading').recording;
 const spotify = new Spotify(DATA_DIR);
 engine.music = c => { spotify.command(c).then(() => scheduleBroadcast(), e => engine.musicFailed(e.message)); };
 

@@ -364,3 +364,6 @@ html.typing .wrap>:is(.top,.card,.banner,.ph-paused){visibility:hidden}html.typi
 .hold{text-align:center}.hold.card{padding:34px 0}.hold.card .countdown{font-size:6rem;line-height:1;margin:0}
 .hold.tv{position:absolute;inset:0;display:grid;place-items:center;z-index:5}.hold.tv .countdown{font-size:42vh;line-height:1;margin:0}
 .hold .countdown{animation:holdin .25s ease-out}@keyframes holdin{from{transform:scale(1.25);opacity:.3}to{transform:none;opacity:1}}
+/* George is reading: the question is there, the answers wait */
+.reading~* :is(.tv-opts,.tl-mix,.tv-map,.hl,.hl-ask,.answers),.reading~:is(.hl,.hl-ask,.answers,.pin-pad,.tl-pad,.dp){visibility:hidden!important}.reading~:is(.pin-pad,.tl-pad,.dp) *{visibility:inherit!important}
+.reads{color:var(--muted);font-weight:700}.big .reads{font-size:1.3rem}

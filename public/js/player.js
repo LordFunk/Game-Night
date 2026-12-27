@@ -138,7 +138,7 @@ function Round({ s }) {
   useTick(100);
   const c = clock(r);
   const paused = s.phase === 'paused';
-  const before = c.countdown > 0;
+  const before = c.sinceStart < 0;
   const mine = r.myAnswers || [];
   const falseStart = mine.some(a => a.status === 'falsestart');
   const answered = mine.some(a => a.status !== 'falsestart');
@@ -147,7 +147,7 @@ function Round({ s }) {
     try { setErr(''); if (payload.optionIndex !== undefined) setSent(payload.optionIndex); const res = await rpc('answer', payload); if (res?.status === 'falsestart') setErr('Too early! You are out for this round.'); }
     catch (e) { setErr(e.message); if (payload.optionIndex !== undefined) setSent(null); }
   };
-  const flashLeft = r.flashSec && c.sinceStart < r.flashSec * 1000;
+  const flashLeft = r.flashSec && c.wait;
   const lock = before || paused || flashLeft;
   const flashHide = !!(r.flashSec && s.phase === 'playing' && c.sinceStart < r.flashSec * 1000);   // blink quiz: no question until the picture is gone
   const compact = !!r.revealStyle || (r.mediaType === 'doodle' || (r.mediaType === 'outline' && r.videoOnPhones)) || r.kind === 'pin';   // picture-reveal rounds: picture + 4 answers must fit on the screen without scrolling
@@ -179,7 +179,7 @@ function Round({ s }) {
       ${flashHide && !before && html`<h2 class="mt">Look carefully!</h2>`}
       ${(!compact || r.kind === 'pin') && html`<${TimerBar} round=${r} />`}
     </div>
-    ${!!flashLeft && !before && !r.videoOnPhones && html`<div class="card center"><b>${screenText('Look at the TV now!')}</b></div>`}
+    ${flashHide && !before && !r.videoOnPhones && html`<div class="card center"><b>${screenText('Look at the TV now!')}</b></div>`}
     ${r.kind === 'quip' && r.draw && html`<${DrawingPad} round=${r} canAnswer=${r.canAnswer} sentCount=${mine.length} lock=${lock} setErr=${setErr} />`}
     ${typed && !flashHide && !r.canAnswer && html`<div class="card">${mine.length > 0 ? html`<div class="result good">Answer received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}</div>`}
     ${r.kind === 'manual' && html`<div class="card center"><div class="mid">🎲 Playing live!</div><p class="muted">Look up — no phone needed. The host will enter the scores.</p></div>`}

@@ -25,7 +25,7 @@ export function HiloAsk({ h, b }) {
   return html`<div class="hl-ask"><b>${hiloName(h.b)}</b>: <span>${tt('higher or lower than')}</span> <span class="nb">${hiloName(h.a)}?</span></div>`;
 }
 export function HiloBar({ h, startAt }) {
-  useTick(60); const left = Math.max(0, h.until - at()), all = total(h) - SHOW; if (startAt && at() < startAt) return html`<div class="countdown">${Math.ceil((startAt - at()) / 1000)}</div>`;
+  useTick(60); const left = Math.max(0, h.until - at()), all = total(h) - SHOW; if (startAt && at() < startAt) return html`<${Bar} pct=${100} label="" sec=${0} />`;
   return html`<${Bar} pct=${h.stage === 'ask' ? Math.min(100, left / all * 100) : 0} label=${h.stage === 'ask' && left < all ? Math.ceil(left / 1000) + 's' : ''} sec=${left / 1000} />`;
 }
 export function HiloTV({ s }) {

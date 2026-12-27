@@ -44,7 +44,7 @@ export function DrawingPad({ round: r, canAnswer, sentCount, lock, setErr }) {
   const undo = () => { drawing.current = null; KEEP.strokes.pop(); redraw(); bump(x => x + 1); };
   const clear = () => { KEEP.strokes = []; redraw(); bump(x => x + 1); };
   if (!canAnswer) return html`<div class="card center">${sentCount > 0 ? html`<div class="result good">Drawing received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}</div>`;
-  return html`<div class="card" style="padding:10px">
+  return html`<div class="card dp" style="padding:10px">
     ${rule && html`<div class="result neutral" style="margin-bottom:8px"><b>${ruleText(rule)}</b></div>`}
     <canvas ref=${cv} width="560" height="560" class="drawpad" style="width:100%;max-width:420px;aspect-ratio:1/1;background:#fff;border-radius:12px;touch-action:none;display:block;margin:0 auto;opacity:${lock ? 0.6 : 1}" onPointerDown=${down} onPointerMove=${move} onPointerUp=${up} onPointerCancel=${up}></canvas>
     ${rule !== 'oneline' && html`<div class="row gap" style="justify-content:center;margin-top:10px;flex-wrap:wrap">${palette.map(col => html`<button type="button" key=${col} onClick=${() => setColor(col)} aria-label=${col === '#ffffff' ? 'eraser' : 'colour'} style=${`width:38px;height:38px;border-radius:50%;padding:0;background:${col};border:${color === col ? '4px solid var(--accent)' : '2px solid #888'}`}>${col === '#ffffff' ? '🧽' : ''}</button>`)}</div>`}

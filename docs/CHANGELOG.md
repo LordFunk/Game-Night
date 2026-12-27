@@ -4,7 +4,9 @@
 
 Newest first. Older entries describe the game as it was then.
 
-## Next version
+## v1.0.2
+- **George reads the questions** when the game is in English: more than 4,000 recordings. The question appears, he reads it, and only then the answers appear and the clock starts.
+- **Your choice:** the tick *George reads the questions* is on the host screen in every round. Switch it off, also while he is reading, and the question, the answers and the clock start together. *Voice off* at the top switches the whole narrator off.
 - **Nobody can read ahead any more:** before a question every screen shows only the seconds. At zero the question and the answers appear on the TV and all phones at the same moment.
 
 ## v1.0.1

@@ -1,4 +1,5 @@
 // All sound effects. They come from the TV (or from the host's device when no TV is connected). Volume and mute are set by the host.
+import { now as at } from './lib.js';
 // The buzzers are real recordings in /sounds/buzzers (sources: docs/SOUND-CREDITS.md).
 let ctx = null, master = null, voice = null, volume = 0.7, muted = false, tapped = false;
 function ac() {
@@ -57,6 +58,16 @@ export async function narrate(id, { off = false, pace = '', wait = 0, force = fa
   await new Promise(r => setTimeout(r, Math.max(0, wait - (performance.now() - t0))));
   for (const b of parts.filter(Boolean)) { if (my !== turn) return; await new Promise(done => { const s = ac().createBufferSource(), g = ac().createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g); g.connect(voice); s.onended = done; speech = s; s.start(); }); await new Promise(r => setTimeout(r, 350)); }
 }
+// The question of a round (English, one file each). Every new state of the game comes here: starts, stops, and after a break goes on where it stopped.
+let q = { id: '', src: null, run: 0 };
+function readQuestion(s) {
+  const r = s.round, R = r?.read, now = at(), el = r?.startAt ? now - r.startAt - (r.pausedTotalMs || 0) : 0, on = s.phase === 'playing' && R && el < R.to - 150, id = on ? r.id + ':' + r.startAt + ':' + R.to : '';
+  if (id === q.id) return; q.run++; q.id = id; try { q.src?.stop(); } catch { /* had ended */ } q.src = null; if (!on || !soundUnlocked()) return;
+  const run = q.run; clip(R.url).then(b => {
+    if (!b || run !== q.run) return; const wait = (R.from - (at() - r.startAt - (r.pausedTotalMs || 0))) / 1000, x = ac().createBufferSource(), g = ac().createGain(); x.buffer = b; g.gain.value = 1.25; x.connect(g); g.connect(voice);
+    if (-wait < b.duration) x.start(ac().currentTime + Math.max(0, wait), Math.max(0, -wait)); q.src = x; clips.delete(R.url);   // thousands of them: they are not kept
+  });
+}
 // Real recordings for the party games (/sounds/party)
 const PF = new Map(), pfLoad = n => { if (!PF.has(n)) PF.set(n, fetch(`/sounds/party/${n}.mp3`).then(r => r.arrayBuffer()).then(a => ac().decodeAudioData(a)).catch(() => { PF.delete(n); return null; })); return PF.get(n); };
 const party = { load: n => { try { pfLoad(n); } catch { /* later */ } }, play: n => { if (soundUnlocked()) pfLoad(n)?.then(b => { if (b) try { ring(b, { vol: 1, queue: false }); } catch { /* ignore */ } }); } };
@@ -92,7 +103,7 @@ export function makeDirector() {
   let prev = null, tickKey = '', rang = { id: '', who: new Set() }; const settle = new Map();
   return {
     state(s) {
-      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); preload(['trombone', ...s.players.map(x => x.buzzer)]); if (!p) return;
+      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); readQuestion(s); preload(['trombone', ...s.players.map(x => x.buzzer)]); if (!p) return;
       const old = new Map(p.players.map(x => [x.id, x])), byId = new Map(s.players.map(x => [x.id, x]));
       if (['lobby', 'intro', 'ready'].includes(s.phase)) for (const q of s.players) {
         const o = old.get(q.id);

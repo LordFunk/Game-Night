@@ -224,7 +224,7 @@ function Flying() {
   return html`<div class="flying">${list.map(x => html`<div key=${x.id} style=${`left:${x.x}vw;--w:${x.w}vw;animation-duration:${x.d}s`}><span>${x.e}</span><small>${x.name}</small></div>`)}</div>`;
 }
 const director = makeDirector();
-function TickSound({ s }) { useTick(100); const r = s.round; if (r && s.phase === 'playing') director.clock(s, clock(r).remaining); return null; }
+function TickSound({ s }) { useTick(100); const r = s.round; if (r && s.phase === 'playing') { const c = clock(r); if (!c.wait) director.clock(s, c.remaining); }; return null; }
 const IntroTV = ({ s }) => { const c = s.evening.current; return html`<div class="tv-main intro-in" key=${c.id + s.evening.gi}><div class="tv-sub"><span>Game</span> ${s.evening.gi + 1} <span>of</span> ${s.evening.total}</div><div class="intro-icon">${c.icon}</div><div class="tv-title">${c.name}</div><div class="tv-prompt intro-about"><${Explain} players g=${c} /></div>${c.pace === 'calm' && html`<div class="tv-sub" style="color:var(--gold)">⏱ <span>No timer tonight: speed does not count.</span></div>`}<div class="tv-sub">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span></div></div>`; };
 
 function AllTimeTV({ t }) {

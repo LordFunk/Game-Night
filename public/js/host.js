@@ -300,7 +300,7 @@ function Live({ s, act, st }) {
       <div class="row"><span class=${'pill ' + (ph === 'playing' ? 'good' : ph === 'paused' ? 'warn' : 'acc')}>${PHASE[ph]}</span><span class="grow"></span><span class="muted small">${s.players.length} players${s.settings.lobbyLocked ? ' · 🔒 locked' : ''}</span></div>
       ${r && ph !== 'lobby' && ph !== 'ended' && html`<div class="mt"><div class="muted small">Round ${r.no} · ${tt(KIND[r.kind])}</div><h2>${/^Round \d+$/.test(r.title) ? html`Round ${r.no}` : r.title}</h2>
         ${r.prompt && html`<${AfterFlash} round=${r} phase=${ph}><p>${r.prompt}</p><//>`}
-        ${r.hilo && html`<${AfterFlash} round=${r} phase=${ph}><${HiloHost} h=${r.hilo} /><//>`}
+        ${r.hilo && !c.reading && html`<${AfterFlash} round=${r} phase=${ph}><${HiloHost} h=${r.hilo} /><//>`}
         ${r.party && ph === 'ready' && html`<${PartyAsk} s=${s} act=${act} />`}${r.party && ph !== 'ready' && html`<${PartyHost} s=${s} act=${act} />`}
         ${r.flashSec > 0 && ph === 'ready' && html`<${BlinkSlider} r=${r} act=${act} />`}
         ${r.flashSec > 0 && ['playing', 'paused'].includes(ph) && html`<div class="small muted">🖼️ The picture is shown to the players only (not on this screen). The question appears after ${r.flashSec} seconds.</div>`}
@@ -309,8 +309,9 @@ function Live({ s, act, st }) {
         ${s.musicError && html`<div class="banner">⚠ Spotify: ${s.musicError}</div>`}
         ${s.displays === 0 && r.mediaUrl && ['audio', 'video', 'image', 'doodle', 'outline'].includes(r.mediaType) && html`<div class="small muted">📺 No TV screen is connected — the ${r.mediaType === 'audio' ? 'sound' : r.mediaType === 'video' ? 'video' : 'picture'} shows on this device.</div><div><${Hold} round=${r} quiet=${true} /><${Media} round=${r} phase=${s.phase} className="tv-media" reversible=${true} /><${Letters} round=${r} /></div>`}
         ${!['manual', 'quip', 'hilo', 'party'].includes(r.kind) && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
-        ${['playing', 'paused'].includes(ph) && !['manual', 'hilo', 'party'].includes(r.kind) && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
+        ${['playing', 'paused'].includes(ph) && !['manual', 'hilo', 'party'].includes(r.kind) && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.reading ? html`<span class="reads">🎙 <span>George is reading…</span></span>` : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
         ${r.note && html`<p class="small muted">${r.note}</p>`}</div>`}
+      ${!['manual', 'party', 'reaction'].includes(r?.kind) && html`<${ReadSwitch} s=${s} act=${act} />`}
       <div class="stack mt">
         ${['playing', 'paused'].includes(ph) && r.kind !== 'reaction' && r.kind !== 'manual' && html`<div class="grid2">${ph === 'paused' && html`<button class="sec" onClick=${() => act('round.close')}>■ Close round</button>`}
           ${r.timeLimitSec > 0 && html`<button class="sec" onClick=${() => act('round.extend', { sec: 30 })}>⏱ +30 s</button>`}</div>`}
@@ -506,10 +507,15 @@ function LookCard({ s, act, onClose }) {
   return html`<div class="card"><div class="row"><h3 class="grow mb0">🎨 <span>Look of the evening</span></h3><button class="xs" aria-label="Close" onClick=${onClose}>✕</button></div><p class="small muted">The TV and all phones change at once. This screen stays as it is.</p>
     <div class="themes">${THEMES.map(t => html`<button type="button" key=${t.id} class=${s.settings.theme === t.id ? 'on' : ''} aria-pressed=${s.settings.theme === t.id} onClick=${() => act('settings.set', { theme: t.id })}><img src=${`/themes/${t.id}.jpg`} alt="" /><b>${s.settings.theme === t.id ? '✓ ' : ''}<span>${t.name}</span></b><small>${t.about}</small></button>`)}</div></div>`;
 }
+// George reads the English questions: on or off at any time, also in the middle of a round
+function ReadSwitch({ s, act }) {
+  if (s.settings.narrator === 'off' || s.settings.lang !== 'en') return null; const on = s.settings.readQuestions;
+  return html`<label class="inl small mt readsw"><input type="checkbox" checked=${on} onChange=${e => act('settings.set', { readQuestions: e.target.checked }, e.target.checked ? 'George reads the questions, from the next one on' : 'George does not read the questions')} /> <span>🎙 George reads the questions</span></label>`;
+}
 function NarratorCard({ s, act }) {
   const on = s.settings.narrator !== 'off';
   return html`<div class="card"><h3>🎙 <span>Narrator</span></h3><p class="small muted">Before every game the TV reads the rules aloud, always in English.</p>
-    <div class="grid2"><button class=${on ? '' : 'sec'} onClick=${() => { act('settings.set', { narrator: on ? 'off' : 'on' }); if (on) narrate(null); }}>${on ? html`🔊 <span>Narrator is on</span>` : html`🔇 <span>Narrator is off</span>`}</button><button class="sec" onClick=${() => narrate('game-gk', { force: true })}>▶ <span>Listen</span></button></div></div>`;
+    <div class="grid2"><button class=${on ? '' : 'sec'} onClick=${() => { act('settings.set', { narrator: on ? 'off' : 'on' }); if (on) narrate(null); }}>${on ? html`🔊 <span>Narrator is on</span>` : html`🔇 <span>Narrator is off</span>`}</button><button class="sec" onClick=${() => narrate('game-gk', { force: true })}>▶ <span>Listen</span></button></div><${ReadSwitch} s=${s} act=${act} />${s.settings.lang === 'en' && html`<p class="small muted">With a tick he also reads every question. The answers and the clock wait until he is done. Your own questions are not read.</p>`}</div>`;
 }
 function AllTime({ s, act }) {
   const t = s.allTime; if (!t) return null;
