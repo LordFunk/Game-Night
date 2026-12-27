@@ -83,9 +83,9 @@ Double-click **Game Night** on your desktop. That's all.
 
 ## 🎵 Your own songs
 
-1. Open the **Finder**. In the menu at the top, click **Go**, then **Home**.
-2. Open the folder **Game Night**, then the folder **Songs**.
-3. Put your songs in there. Name them like this: `Queen - Bohemian Rhapsody.mp3`
+1. Double-click **GameNightSongs** on your desktop. (It is in your home folder: **Finder**, **Go**, **Home**.)
+2. Put your songs into **Music quiz**, **Reverse music quiz** or **Musical chairs**.
+3. Name the songs for the two quizzes like this: `Queen - Bohemian Rhapsody.mp3`
 
 ## 🔄 Update to a new version
 

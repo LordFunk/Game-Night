@@ -52,7 +52,7 @@ The games are sorted into five groups. The switch next to a group turns all its 
 | 📜 What came first? | Choose the older one. |
 | ⏳ Timeline | Drag 5 events into the right order. 2 points for every event in the right place. |
 | 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, 1 point for every right answer. |
-| 🔤 Buchstabensalat | Unscramble the letters. |
+| 🔤 Word scramble | Unscramble the letters. |
 
 ### 🔍 Guessing
 
@@ -111,15 +111,17 @@ Games that need songs stay off until you add some. Blurry reveal switches itself
 - **Musical chairs:** first tap *On the phones* or *For real, with chairs*, then start the round.
   - *On the phones:* when the music stops, chairs appear on the phones, always in a different place. Whoever taps too early may only start later. With ten or more players, two are out at a time.
   - *For real:* put the chairs in a circle, one fewer than players. The TV stops the music by chance after 10 to 30 seconds. Take a chair away and tap *Next song*. At the end tap the names, the winner first, the first one out last, and *Save the places and finish*.
-- **Music for musical chairs:** put your songs into the folder **Musical chairs music** (menu *Game Night* → *Open musical chairs music folder*). The names of the files do not matter. An empty folder = built-in piano music.
+- **Music for musical chairs:** put your songs into the folder *GameNightSongs* → **Musical chairs**, or tap *Add songs* next to the game. The names of the files do not matter. An empty folder = built-in piano music.
 - **Red light, green light:** everybody has to see the TV. Whoever is still running when the butler looks is out.
 - **Bad tooth:** 8 seconds per turn, then a tooth is chosen by itself. With 12 players one round takes about 4 minutes.
 
 ## Songs
 
-**The easy way:** open the menu *Game Night* → *Open Songs folder* and copy your songs into *Music quiz* or *Reverse music quiz*. They become questions by themselves. Name the files like `Queen - Bohemian Rhapsody.mp3`, because the file name is the answer. New songs appear after a few seconds, without a restart.
+**The easy way:** tap **Add songs** next to a music game, or double-click **GameNightSongs** on the desktop of the laptop. Copy your songs into *Music quiz* or *Reverse music quiz*. They become questions by themselves. Name the files like `Queen - Bohemian Rhapsody.mp3`, because the file name is the answer. New songs appear after a few seconds, without a restart.
 
 **New version of the game?** Just install it. Your songs stay where they are.
+
+**A song nobody knew?** Tap 🤷 *Nobody knew this song? Never play it again* under the round. It goes into the box *Songs nobody knew* (Library → Questions) and stays there, also when you move the played songs back with ↩. From the box you can let it back in.
 
 **Spelling is forgiven:** "skater boy" counts for *Sk8er Boi*. Years and everything in (brackets) can be left out. If an answer is only close, you decide on the host screen. Want it stricter? Change *Typo tolerance* before the round.
 
@@ -171,6 +173,6 @@ A question that was played doesn't come back until you move it back with the **�
 | An update changed nothing | Close the game completely, then double-click **Install Game Night** again. The version is at the very bottom of the Game tab. |
 | The laptop crashed in the middle of a round | Start the game again. The round is paused and the points are still there. |
 
-Your players, points and questions are stored in your Windows user profile, and your songs in your **Music** folder under *Game Night*. An update deletes neither.
+Your players, points and questions are stored in your Windows user profile, and your songs in the folder *GameNightSongs* in your **Music** folder. An update deletes neither.
 
 If the host screen says **The game cannot be saved right now**, the laptop's disk is probably full. Make some space and don't close the program until the message is gone.

@@ -6,4 +6,6 @@
 
 The game starts by itself. Every step in detail, and how the players join: [installation](https://github.com/LordFunk/Game-Night#-installation-step-by-step). For a Mac: [guide for the Mac](https://github.com/LordFunk/Game-Night/blob/main/README-MAC.md).
 
-**You have an older version?** Just install this one. Players and points stay, and your songs are copied to the new place.
+**New in 1.0.1:** one folder for all your music (**GameNightSongs**, with an icon on the desktop), an **Add songs** button, a button for songs nobody knew, and a new icon.
+
+**You have an older version?** Close the game and install this one. Players, points and songs stay.

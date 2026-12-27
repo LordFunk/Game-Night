@@ -19,5 +19,5 @@ echo "------------------------------------------------------------"
     sleep 1; if curl -s -m 2 "$URL/api/info" >/dev/null 2>&1; then pages; break; fi
   done ) &
 
-export SONGS_DIR="$PWD/Songs"
+export SONGS_DIR="$HOME/GameNightSongs" OLD_SONGS_HOME="$PWD"   # songs from the old folder come along at the first start
 if command -v caffeinate >/dev/null 2>&1; then exec caffeinate -dims node server.js; else exec node server.js; fi   # caffeinate: the Mac does not fall asleep during the game

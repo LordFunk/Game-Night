@@ -146,14 +146,15 @@ function Category({ c, act, children }) {
   return html`<details class="cat" open=${!!OPEN[c.id]} onToggle=${keep}><summary><span class="ico">${c.icon}</span><div class="grow"><b>${c.name}</b><div class="small muted">${n} <span>of</span> ${c.games.length} <span>switched on</span></div></div><label class="switch" onClick=${e => e.stopPropagation()}><input type="checkbox" aria-label=${tt(c.name)} checked=${n > 0} onChange=${e => act('game.all', { ids: c.games.map(g => g.id), enabled: e.target.checked })} /><i></i></label></summary><div>${children}</div></details>`;
 }
 
+const SONG_GAMES = ['game-music', 'game-reverse', 'game-chairs'];   // they play songs from the folder GameNightSongs
 // One game in tonight's programme: switch, name, explanation, number of rounds
 function GameRow({ g, act }) {
   const about = useAbout(g);
   return html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')}>
         <label class="switch"><input type="checkbox" checked=${g.enabled && g.rounds > 0} disabled=${g.rounds === 0} onChange=${e => act('game.configure', { id: g.id, enabled: e.target.checked })} /><i></i></label>
-        <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b>${g.hearts > 0 && html` <span class="small" title="Votes for best game">❤️ ${g.hearts}</span>`}<div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : 'No questions yet — add media or questions in the Library') : g.played > 0 ? html`${g.rounds} <span>unplayed</span> · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
+        <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b>${g.hearts > 0 && html` <span class="small" title="Votes for best game">❤️ ${g.hearts}</span>`}<div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : SONG_GAMES.includes(g.id) ? 'No songs yet' : 'No questions yet — add media or questions in the Library') : g.played > 0 ? html`${g.rounds} <span>unplayed</span> · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
         ${about.button}${about.text}
-        <div class="gctl">${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div></div>`;
+        <div class="gctl">${SONG_GAMES.includes(g.id) && html`<button class=${'xs ' + (g.rounds === 0 && !g.played ? '' : 'ghost')} onClick=${() => act('songs.open', { game: g.id }, 'The folder is open on the laptop. Put your songs in it.')}>🎵 <span>Add songs</span></button>`}${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div></div>`;
 }
 function RunningRow({ g, i, ev, s, act }) {
   const about = useAbout(g);
@@ -529,9 +530,9 @@ function History({ s, act }) {
 // "Never play this again": always there, before, during and after a round. The question goes into the box for bad questions (Library).
 function BadQuestion({ s, act }) {
   const r = s.round, ev = s.evening && !s.evening.done; if (!r || ['manual', 'party'].includes(r.kind) || (r.practice && !ev)) return null;
-  const bad = !!r.bad, open = s.phase !== 'revealed', there = s.rounds.some(x => x.no === r.no);
-  if (!bad) return html`<button class="block ghost badq" onClick=${() => act('item.flag', s.phase === 'ready' ? { swap: true } : {}, 'It is in the box for bad questions now')}>🚩 <span>Bad one? Never play it again</span></button>`;
-  return html`<div class="card" style="border:1px solid var(--warn)"><p class="mb0">🚩 <b>This one never comes back.</b></p><p class="small muted">It is in the box for bad questions (Library).</p>
+  const song = r.song, bad = !!r.bad, open = s.phase !== 'revealed', there = s.rounds.some(x => x.no === r.no);
+  if (!bad) return html`<button class="block ghost badq" onClick=${() => act('item.flag', s.phase === 'ready' ? { swap: true } : {}, song ? 'It is in the box for songs nobody knew' : 'It is in the box for bad questions now')}>${song ? html`🤷 <span>Nobody knew this song? Never play it again</span>` : html`🚩 <span>Bad one? Never play it again</span>`}</button>`;
+  return html`<div class="card" style="border:1px solid var(--warn)"><p class="mb0">${song ? '🤷' : '🚩'} <b>This one never comes back.</b></p><p class="small muted">${song ? 'It is in the box for songs nobody knew (Library).' : 'It is in the box for bad questions (Library).'}</p>
     ${open && html`<button class="block mt" onClick=${() => act('round.swap', {}, 'Round cancelled, no points')}>⏭ <span>Stop this round and play a different one</span></button>`}
     ${!open && there && html`<button class="block sm sec mt" onClick=${() => confirm(tt('Remove this round and all its points?')) && act('round.remove', { no: r.no }, 'Round removed')}>🗑 <span>Take this round's points away too</span></button>`}
     <button class="block sm ghost mt" onClick=${() => act('item.flag', { off: true }, 'It can come again')}>↩ <span>Undo</span></button></div>`;

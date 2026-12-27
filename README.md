@@ -40,11 +40,29 @@ A folder opens. In it is one file: **Install Game Night**.
 |---|---|
 | *Windows protected your PC* | **More info**, then **Run anyway** |
 | *Do you want to allow this app to make changes to your device?* | **Yes** |
-| *Do you want a Game Night icon on your desktop?* | **Yes** or **No**, as you like |
+| *Do you want icons on your desktop, for the game and for your songs?* | **Yes** |
 
 🎉 **Finished!** The game starts by itself and shows you in five short steps how it works. Next time, double-click the icon on your desktop, or type **Game Night** in the Start menu.
 
 The first message appears because this is a hobby project that isn't registered with Microsoft. The installer also allows the game in the Windows firewall, only for devices in your own network. Without that, the phones can't connect.
+
+## 🎵 Your own songs
+
+The music quizzes play **your** songs. Put them in the folder **GameNightSongs**:
+
+1. Double-click **GameNightSongs** on your desktop. Or click **Add songs** next to a music game in the game.
+2. Copy your songs into the right folder:
+
+| Folder | What it is for |
+|---|---|
+| **Music quiz** | Name the song |
+| **Reverse music quiz** | The song plays backwards. Use only very famous songs |
+| **Musical chairs** | Music for musical chairs. Without your own songs you hear a piano |
+
+3. Name the songs for the two quizzes like this: `Queen - Bohemian Rhapsody.mp3`. The game takes the right answer from the name.
+4. In the game, switch the music quiz on under **Choose the games**.
+
+New songs appear after a few seconds. The folder is in your Windows **Music** folder.
 
 ## 📱 How the players join
 
@@ -57,7 +75,7 @@ The first message appears because this is a hobby project that isn't registered 
 
 Close the game and do steps 1 to 3 again. Your songs, players and points stay.
 
-**You had a version before 1.0?** Your songs are copied to the new place when you start the game for the first time, and the old icon goes away. When everything works, you can delete the old folder (usually `C:\Games\Game Night`).
+**You had version 1.0 or an older one?** Your songs are taken along into the folder **GameNightSongs** when you start the game for the first time. When everything works, you can delete the old folder (`Music\Game Night`, or the folder you had unpacked).
 
 ## 🆘 It doesn't work
 
@@ -65,7 +83,7 @@ Close the game and do steps 1 to 3 again. Your songs, players and points stay.
 |---|---|
 | The phones can't open the game | The phones and the laptop must be in the **same Wi-Fi**. Turn off mobile data on the phone, and don't use a guest Wi-Fi. |
 | It still doesn't work on the phones | Some virus scanners have their own firewall. Allow **Game Night** there. A VPN on the laptop or the phone must be off. |
-| Where do my songs go? | In the game, open the menu **Game Night**, then **Open Songs folder**. |
+| Where do my songs go? | Into the folder **GameNightSongs**, see [your own songs](#-your-own-songs). |
 | I want to remove the game | Start menu, **Settings**, **Apps**, **Game Night**, **Uninstall**. |
 | You have a Mac | Follow the [guide for the Mac](README-MAC.md). |
 

@@ -40,7 +40,10 @@ echo "[3/4] Getting a few small parts from the internet. Please wait ..."
 cd "$DEST" || stop "The folder '$DEST' could not be opened."
 npm install --omit=dev --no-audit --no-fund --loglevel=error || stop "The parts could not be downloaded." "Is the Mac connected to the internet? Then run this again."
 
-# 5. An icon to double-click
+# 5. The folder for the songs, with an icon on the desktop
+mkdir -p "$HOME/GameNightSongs" && { [ -e "$HOME/Desktop/GameNightSongs" ] || ln -s "$HOME/GameNightSongs" "$HOME/Desktop/GameNightSongs" 2>/dev/null; }
+
+# 6. An icon to double-click
 ICON="Game Night.command"
 printf '#!/bin/bash\nexec bash "%s/mac/start.sh"\n' "\$HOME/Game Night" > "$DEST/$ICON" && chmod +x "$DEST/$ICON"
 if cp "$DEST/$ICON" "$HOME/Desktop/$ICON" 2>/dev/null && chmod +x "$HOME/Desktop/$ICON" 2>/dev/null; then

@@ -4,6 +4,13 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v1.0.1
+- **One folder for all your music:** *GameNightSongs*, with the folders *Music quiz*, *Reverse music quiz* and *Musical chairs*. It is in your Music folder and gets an icon on the desktop. Your songs are taken along at the first start.
+- **Add songs:** a button next to the music games opens the right folder on the laptop.
+- **Nobody knew this song?** A 🤷 button in the music quizzes puts the song into a box of its own. It is never played again, also when you move the played songs back.
+- A new icon: a TV in a bow tie.
+- *Buchstabensalat* is now called *Word scramble* in English and *Omkastade bokstäver* in Swedish.
+
 ## v1.0.0
 - **One download, one installer.** No more putting three parts together: unpack, double-click **Install Game Night**, done. The game starts by itself.
 - The installer asks if you want an icon on the desktop.

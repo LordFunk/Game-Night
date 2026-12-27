@@ -39,21 +39,24 @@ engine.onFx = m => sendFx(m);
 const spotify = new Spotify(DATA_DIR);
 engine.music = c => { spotify.command(c).then(() => scheduleBroadcast(), e => engine.musicFailed(e.message)); };
 
-// ---------- Songs folder (next to the program; see lib/songfolder.js) ----------
-const SONGS_DIR = process.env.SONGS_DIR || path.join(ROOT, 'Songs');
+// ---------- the folder GameNightSongs (see lib/songfolder.js) ----------
+const SONGS_DIR = path.resolve(process.env.SONGS_DIR || path.join(ROOT, 'GameNightSongs'));
 const songFolder = require('./lib/songfolder');
 const songsOk = songFolder.ensureFolder(SONGS_DIR);
-// Musical chairs has its own folder, next to "Songs". Empty = the built-in piano music.
-const CHAIRS_DIR = process.env.CHAIRS_DIR || path.join(path.dirname(path.resolve(SONGS_DIR)), 'Musical chairs music');
+// Musical chairs has its own sub-folder. Empty = the built-in piano music.
+const CHAIRS_DIR = path.join(SONGS_DIR, songFolder.CHAIRS);
 songFolder.ensureChairs(CHAIRS_DIR);
-async function rescanChairs() { try { engine.chairSongs = await songFolder.scanChairs(CHAIRS_DIR); scheduleBroadcast(); } catch { /* the built-in music plays */ } }
+// Once, at the first start after 1.0: the songs from the old folders. Only once, otherwise deleted songs would come back.
+const MOVED = path.join(DATA_DIR, 'songs-moved.txt');
+const songsMoved = fs.existsSync(MOVED) ? Promise.resolve() : songFolder.bringSongs(process.env.OLD_SONGS_HOME || ROOT, SONGS_DIR).then(r => { log.add(`old songs: ${r.copied} taken along, ${r.failed} failed`); if (!r.failed) fs.writeFileSync(MOVED, new Date().toISOString()); }).catch(e => log.add('old songs: ' + e.message));
+async function rescanChairs() { await songsMoved; try { engine.chairSongs = await songFolder.scanChairs(CHAIRS_DIR); scheduleBroadcast(); } catch { /* the built-in music plays */ } }
 setTimeout(rescanChairs, 300);
 try { let t; fs.watch(CHAIRS_DIR, { recursive: true }, () => { clearTimeout(t); t = setTimeout(rescanChairs, 2500); }); } catch { /* looked at again with Rescan */ }
 let songBusy = false, songAgain = false, songInfo = { dir: SONGS_DIR, last: null };
 async function rescanSongs() {
   if (!songsOk) return songInfo.last;
   if (songBusy) { songAgain = true; return songInfo.last; }
-  songBusy = true;
+  songBusy = true; await songsMoved;
   try { const r = engine.syncSongRows(await songFolder.scan(SONGS_DIR)); songInfo.last = { ...r, at: Date.now() }; scheduleBroadcast(); } catch (e) { songInfo.last = { error: e.message, at: Date.now() }; }
   songBusy = false; if (songAgain) { songAgain = false; setTimeout(rescanSongs, 500); }
   return songInfo.last;
@@ -111,7 +114,7 @@ const hostOps = {
   'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),
   'item.save': a => locked() && engine.saveItem(a.item), 'item.delete': a => locked() && engine.deleteItem(a.id), 'item.duplicate': a => locked() && engine.duplicateItem(a.id),
-  'practice.start': () => engine.startPractice(), 'practice.end': () => engine.endPractice(), 'round.extend': a => engine.extendRound(a || {}), 'notes.save': a => engine.saveNotes(a.text), 'played.restore': a => engine.restorePlayed(a), 'songs.rescan': () => { rescanSongs(); rescanChairs(); return null; }, 'media.songs': a => engine.makeSongQuestions(a), 'media.rename': a => engine.renameMedia(a), 'media.delete': a => engine.deleteMedia(a.id),
+  'practice.start': () => engine.startPractice(), 'practice.end': () => engine.endPractice(), 'round.extend': a => engine.extendRound(a || {}), 'notes.save': a => engine.saveNotes(a.text), 'played.restore': a => engine.restorePlayed(a), 'songs.open': a => openSongs(a.game), 'songs.rescan': () => { rescanSongs(); rescanChairs(); return null; }, 'media.songs': a => engine.makeSongQuestions(a), 'media.rename': a => engine.renameMedia(a), 'media.delete': a => engine.deleteMedia(a.id),
   'playlist.save': a => engine.savePlaylist(a), 'playlist.delete': a => engine.deletePlaylist(a.id),
   'preset.save': a => engine.savePreset(a), 'preset.delete': a => engine.deletePreset(a.id)
 };
@@ -293,4 +296,10 @@ server.listen(PORT, '0.0.0.0', () => {
   const i = info(); log.add(`Game Night v${VERSION} started, ${engine.g.players.length} players, phase ${engine.g.phase}`);
   console.log(`\nGame Night v${VERSION} is running\n  Host (your phone): ${i.base}/?view=host\n  TV display:        ${i.base}/?view=display\n  Players join:      ${i.joinUrl}\n`);
 });
-module.exports = { saveNow: () => { log.add('the program was closed'); log.flushNow(); store.flushNow(); } };   // the Windows program saves before it closes
+// "Add songs" on the host screen (also on a phone) opens the right folder on the laptop. Only these folders, nothing else.
+const showFolder = dir => { const [cmd, args] = process.platform === 'win32' ? ['explorer.exe', [dir]] : process.platform === 'darwin' ? ['open', [dir]] : ['xdg-open', [dir]]; require('child_process').spawn(cmd, args, { detached: true, stdio: 'ignore' }).on('error', e => log.add('folder not opened: ' + e.message)).unref(); };
+function openSongs(game) {
+  const dir = game === 'game-music' ? path.join(SONGS_DIR, songFolder.MUSIC) : game === 'game-reverse' ? path.join(SONGS_DIR, songFolder.REVERSE) : game === 'game-chairs' ? CHAIRS_DIR : SONGS_DIR;
+  songFolder.ensureFolder(SONGS_DIR); songFolder.ensureChairs(CHAIRS_DIR); (module.exports.showFolder || showFolder)(dir); return { dir };
+}
+module.exports = { showFolder: null, saveNow: () => { log.add('the program was closed'); log.flushNow(); store.flushNow(); } };   // the Windows program saves before it closes

@@ -353,7 +353,7 @@ test('languages: translations are aligned, games load localized, language locked
   const pl = e.lib.playlists.find(p => p.id === 'game-anagram');
   assert.ok(e.availableIds(pl, 'de').every(id => id.startsWith('an-de-')));
   assert.ok(e.availableIds(pl, 'en').every(id => /^an-\d+$/.test(id)));
-  assert.equal(e.plText(pl, 'sv').name, 'Bokstavssallad');
+  assert.equal(e.plText(pl, 'sv').name, 'Omkastade bokstäver');
   // own media items (no i18n) stay available in every language
   assert.ok(e.itemAvailable({ id: 'x', kind: 'text' }, 'sv'));
   // typed answers accept every language
