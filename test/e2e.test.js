@@ -13,7 +13,7 @@ const base = `http://127.0.0.1:${PORT}`;
 const post = async (url, body, headers = {}) => { const r = await fetch(base + url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) }); return { status: r.status, body: await r.json() }; };
 
 async function startServer() {
-  proc = spawn(process.execPath, ['server.js'], { env: { ...process.env, NO_PICTURES: "1", PORT, DATA_DIR: DATA }, cwd: path.join(__dirname, '..') });
+  proc = spawn(process.execPath, ['server.js'], { env: { ...process.env, NO_PICTURES: "1", NO_READING: "1", PORT, DATA_DIR: DATA }, cwd: path.join(__dirname, '..') });
   for (let i = 0; i < 50; i++) { try { await fetch(base + '/api/info'); return; } catch { await sleep(100); } }
   throw new Error('server did not start');
 }

@@ -29,7 +29,7 @@ function measure(role) {
 }
 (async () => {
   for (const f of ['Music quiz/Band - Some Song.wav', 'Reverse music quiz/Band - Other Song.wav']) wav(path.join(DIR, 'Songs', f), 90);
-  const srv = spawn(process.execPath, ['server.js'], { cwd: ROOT, env: { ...process.env, PORT, DATA_DIR: path.join(DIR, 'data'), SONGS_DIR: path.join(DIR, 'Songs'), NO_PICTURES: '1' }, stdio: ['ignore', 'ignore', 'inherit'] });
+  const srv = spawn(process.execPath, ['server.js'], { cwd: ROOT, env: { ...process.env, PORT, DATA_DIR: path.join(DIR, 'data'), SONGS_DIR: path.join(DIR, 'Songs'), NO_PICTURES: '1', NO_READING: '1' }, stdio: ['ignore', 'ignore', 'inherit'] });
   const end = code => { srv.kill(); fs.rmSync(DIR, { recursive: true, force: true }); process.exit(code); }; setTimeout(() => { console.log('The check took too long.'); end(1); }, 14 * 60000).unref();
   let ws; for (let i = 0; i < 40 && !ws; i++) { await wait(500); ws = await new Promise(r => { const w = new WebSocket('ws://127.0.0.1:' + PORT); w.on('open', () => r(w)); w.on('error', () => r(null)); }); }
   if (!ws) { console.log('The server did not start.'); end(1); }
