@@ -311,7 +311,7 @@ function Live({ s, act, st }) {
         ${!['manual', 'quip', 'hilo', 'party'].includes(r.kind) && !(s.settings.hostBlind && ['ready', 'playing', 'paused', 'closed'].includes(ph) && !r.practice) && html`<p class="small"><span class="muted">Answer:</span> <b>${r.kind === 'choice' ? r.options[r.correctIndex] : r.kind === 'reaction' || r.kind === 'majority' ? '—' : r.kind === 'stopclock' ? r.answer + ' s' : r.answer}</b></p>`}
         ${['playing', 'paused'].includes(ph) && !['manual', 'hilo', 'party'].includes(r.kind) && html`<div class="big center">${c.countdown > 0 ? 'Starts in ' + Math.ceil(c.countdown / 1000) : c.reading ? html`<span class="reads">🎙 <span>George is reading…</span></span>` : c.remaining != null ? fmtSec(c.remaining) + 's' : r.kind === 'reaction' ? 'Waiting for signal…' : fmtSec(Math.max(0, c.sinceStart)) + 's'}</div>`}
         ${r.note && html`<p class="small muted">${r.note}</p>`}</div>`}
-      ${!['manual', 'party', 'reaction'].includes(r?.kind) && html`<${ReadSwitch} s=${s} act=${act} />`}
+      ${r?.hasVoice && html`<${ReadSwitch} s=${s} act=${act} />`}
       <div class="stack mt">
         ${['playing', 'paused'].includes(ph) && r.kind !== 'reaction' && r.kind !== 'manual' && html`<div class="grid2">${ph === 'paused' && html`<button class="sec" onClick=${() => act('round.close')}>■ Close round</button>`}
           ${r.timeLimitSec > 0 && html`<button class="sec" onClick=${() => act('round.extend', { sec: 30 })}>⏱ +30 s</button>`}</div>`}
@@ -515,7 +515,7 @@ function ReadSwitch({ s, act }) {
 function NarratorCard({ s, act }) {
   const on = s.settings.narrator !== 'off';
   return html`<div class="card"><h3>🎙 <span>Narrator</span></h3><p class="small muted">Before every game the TV reads the rules aloud, always in English.</p>
-    <div class="grid2"><button class=${on ? '' : 'sec'} onClick=${() => { act('settings.set', { narrator: on ? 'off' : 'on' }); if (on) narrate(null); }}>${on ? html`🔊 <span>Narrator is on</span>` : html`🔇 <span>Narrator is off</span>`}</button><button class="sec" onClick=${() => narrate('game-gk', { force: true })}>▶ <span>Listen</span></button></div><${ReadSwitch} s=${s} act=${act} />${s.settings.lang === 'en' && html`<p class="small muted">With a tick he also reads every question. The answers and the clock wait until he is done. Your own questions are not read.</p>`}</div>`;
+    <div class="grid2"><button class=${on ? '' : 'sec'} onClick=${() => { act('settings.set', { narrator: on ? 'off' : 'on' }); if (on) narrate(null); }}>${on ? html`🔊 <span>Narrator is on</span>` : html`🔇 <span>Narrator is off</span>`}</button><button class="sec" onClick=${() => narrate('game-gk', { force: true })}>▶ <span>Listen</span></button></div><${ReadSwitch} s=${s} act=${act} />${s.settings.lang === 'en' && html`<p class="small muted">With a tick he also reads the questions in General knowledge, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. The answers and the clock wait until he is done. Your own questions are not read.</p>`}</div>`;
 }
 function AllTime({ s, act }) {
   const t = s.allTime; if (!t) return null;

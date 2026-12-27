@@ -31,3 +31,8 @@ test('every English question has a recording', () => {
   assert.equal(missing.length, 0, missing.slice(0, 5).map(k => want[k]).join(' | ')); assert.ok(recording('Which is the longest river in Europe?').ms > 1000); assert.equal(recording('My own question?'), null);
   for (const k of Object.keys(index)) assert.ok(fs.existsSync(path.join(__dirname, '../public/voice/q', k + '.mp3')), k);
 });
+test('George only reads the games where every question is a new sentence', () => {
+  const { recording } = require('../lib/reading'), e = mk(); e.recording = recording;
+  for (const p of e.lib.playlists) { const id = first(e, p.id); if (!id || ['manual', 'party', 'reaction'].includes(e.item(id).kind)) continue; e.g.phase = 'lobby'; e.g.round = null; e.loadItem(id); assert.equal(!!e.readingFor(e.g.round), ['gk', 'map', 'quip', 'draw', 'cards'].includes(p.id.slice(5)), p.id); }
+  assert.equal(recording('Which song is this?'), null); assert.ok(recording('Which country won the 2018 FIFA World Cup hosted in Russia?'));
+});

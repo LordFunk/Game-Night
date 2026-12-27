@@ -158,7 +158,7 @@ A question that was played doesn't come back until you move it back with the **�
 ## Sound
 
 - The sound effects come from the TV. Without a TV they come from the host's device.
-- **George reads the questions** (only in English): the tick is on the Live tab in every round, and in the Game tab. While he reads, the answers and the clock wait. Without the tick everything starts together. Questions you added or changed yourself are not read.
+- **George reads the questions** (only in English): the tick is on the Live tab in every round, and in the Game tab. While he reads, the answers and the clock wait. Without the tick everything starts together. He reads General knowledge, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. The other games ask nearly the same thing in every round, so he is silent there. Questions you added or changed yourself are not read.
 - 🔊 at the top switches the buzzers and sound effects off and on, 🎙 the narrator. The volume is in the Game tab. Songs keep their own volume.
 - Every player picks one of 20 buzzer noises. You can switch them off in the Game tab.
 

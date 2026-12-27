@@ -338,5 +338,5 @@ export const NEW = [
 ["🎙 George reads the questions", "🎙 George liest die Fragen vor", "🎙 George läser frågorna"],
 ["George reads the questions, from the next one on", "George liest die Fragen vor, ab der nächsten", "George läser frågorna, från och med nästa"],
 ["George does not read the questions", "George liest die Fragen nicht vor", "George läser inte frågorna"],
-["With a tick he also reads every question. The answers and the clock wait until he is done. Your own questions are not read.", "Mit Häkchen liest er auch jede Frage vor. Die Antworten und die Uhr warten, bis er fertig ist. Eigene Fragen liest er nicht.", "Med bocken läser han också varje fråga. Svaren och klockan väntar tills han är klar. Dina egna frågor läses inte."]
+["With a tick he also reads the questions in General knowledge, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. The answers and the clock wait until he is done. Your own questions are not read.", "Mit Häkchen liest er auch die Fragen vor, bei Allgemeinwissen, Pin auf die Karte, Lustigste Antwort, Zeichne es! und Lückenfüller. Die Antworten und die Uhr warten, bis er fertig ist. Eigene Fragen liest er nicht.", "Med bocken läser han också frågorna i Allmänbildning, Pricka kartan, Roligaste svaret, Rita det! och Fyll luckan. Svaren och klockan väntar tills han är klar. Dina egna frågor läses inte."]
 ];

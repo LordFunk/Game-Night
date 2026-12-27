@@ -6,6 +6,8 @@
 
 The game starts by itself. Every step in detail, and how the players join: [installation](https://github.com/LordFunk/Game-Night#-installation-step-by-step). For a Mac: [guide for the Mac](https://github.com/LordFunk/Game-Night/blob/main/README-MAC.md).
 
+**New in 1.0.3:** George only reads the questions in games where they are really different every time, and he has 168 more.
+
 **New in 1.0.2:** George reads the English questions aloud, and the answers and the clock wait until he is done (one tick switches it off). Before a question everybody sees only the seconds, so nobody can read ahead.
 
 **New in 1.0.1:** one folder for all your music (**GameNightSongs**, with an icon on the desktop), an **Add songs** button, a button for songs nobody knew, and a new icon.

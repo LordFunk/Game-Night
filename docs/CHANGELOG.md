@@ -4,6 +4,10 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v1.0.3
+- **George only reads where every question is a new sentence:** General knowledge, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. In all other games he says nothing during the rounds, and the answers come right after the countdown.
+- 168 more trivia questions from the download have his voice.
+
 ## v1.0.2
 - **George reads the questions** when the game is in English: more than 4,000 recordings. The question appears, he reads it, and only then the answers appear and the clock starts.
 - **Your choice:** the tick *George reads the questions* is on the host screen in every round. Switch it off, also while he is reading, and the question, the answers and the clock start together. *Voice off* at the top switches the whole narrator off.
