@@ -4,7 +4,7 @@
 
 Newest first. Older entries describe the game as it was then.
 
-## v1.0.4
+## v1.0.5
 - **More general knowledge in German and Swedish:** 1,270 of the English questions are now also in German and 781 in Swedish, written the way people ask there. Questions that only work in English were left out, and so were doubles. German now has about 2,330 questions, Swedish about 1,910.
 - **German: which questions do you want?** *German collection*, *Translated from English* or *Both*. The game asks once when it is in German; you can change it at any time next to General knowledge.
 - **Look through the questions:** Library → Questions → *General knowledge: look through the questions*. One folder for every language, two for German, with the right answers and a 🚩 for bad ones.

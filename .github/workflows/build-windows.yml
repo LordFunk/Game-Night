@@ -1,6 +1,7 @@
 name: Windows installer
-# A tag v1.2.3 builds the installer, tries it out on a real Windows and puts it into the releases. The branch installer-test does the same without a release.
-on: { push: { tags: ['v*'], branches: [installer-test] } }
+# A tag v1.2.3 (or V1.2.3: phones like to write a capital letter) builds the installer, tries it out on a real Windows and puts it into the releases. The branch installer-test does the same without a release.
+# By hand: "Run workflow" with the tag of a release that has no installer yet.
+on: { push: { tags: ['[vV]*'], branches: [installer-test] }, workflow_dispatch: { inputs: { tag: { description: 'Tag of the release, for example v1.0.5', required: true } } } }
 permissions: { contents: write }
 jobs:
   win:
@@ -28,12 +29,12 @@ jobs:
         run: |
           git config user.name test && git config user.email test@example.com && git checkout --orphan installer-pictures && git rm -rfq --cached . && git add -f dist/*.png && git commit -qm pictures && git push -qf origin installer-pictures
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: startsWith(github.ref, 'refs/tags/v') || startsWith(github.ref, 'refs/tags/V') || inputs.tag
         shell: bash
-        env: { GH_TOKEN: '${{ github.token }}' }
+        env: { GH_TOKEN: '${{ github.token }}', TAG: '${{ inputs.tag || github.ref_name }}' }
         run: |   # the release may be there already, when the tag was made on the Releases page
-          T="Game Night ${GITHUB_REF_NAME#v}"
-          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
-            gh release upload "$GITHUB_REF_NAME" dist/GameNight-Windows.zip --clobber
-            gh release edit "$GITHUB_REF_NAME" --title "$T" --notes-file docs/RELEASE-NOTES.md --draft=false --latest
-          else gh release create "$GITHUB_REF_NAME" dist/GameNight-Windows.zip --title "$T" --notes-file docs/RELEASE-NOTES.md --latest; fi
+          T="Game Night ${TAG#[vV]}"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/GameNight-Windows.zip --clobber
+            gh release edit "$TAG" --title "$T" --notes-file docs/RELEASE-NOTES.md --draft=false --latest
+          else gh release create "$TAG" dist/GameNight-Windows.zip --title "$T" --notes-file docs/RELEASE-NOTES.md --latest; fi
