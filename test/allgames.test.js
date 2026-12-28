@@ -63,11 +63,11 @@ test('multiple choice: exactly one right answer, no answer twice, nothing too lo
     assert.ok(i.correctIndex >= 0 && i.correctIndex < o.length, `${i.id} ${l}: no right answer`); assert.equal(new Set(o.map(x => x.trim().toLowerCase())).size, o.length, `${i.id} ${l}: the same answer twice: ${o}`); assert.ok(o.every(x => x.trim() && x.length <= 140), `${i.id} ${l}`);
   }
 });
-test('the new English questions are only in English games and reach old libraries', () => {
-  const mine = ITEMS.filter(i => /^tx-/.test(i.id)); assert.ok(mine.length > 300); assert.ok(mine.every(i => i.langs.length === 1 && i.langs[0] === 'en' && i.options.length === 4));
+test('the new English questions reach old libraries', () => {
+  const mine = ITEMS.filter(i => /^tx-/.test(i.id)); assert.ok(mine.length > 300); assert.ok(mine.every(i => i.langs[0] === 'en' && i.options.length === 4));
   const seen = new Set(ITEMS.filter(i => /^(gq|to|tq-en)-/.test(i.id)).map(i => i.prompt.toLowerCase())); for (const i of mine) { assert.ok(!seen.has(i.prompt.toLowerCase()), i.prompt); seen.add(i.prompt.toLowerCase()); }
   const { e } = make(2, 'en'), pl = e.lib.playlists.find(p => p.id === 'game-gk'); e.lib.items = e.lib.items.filter(i => !/^tx-/.test(i.id)); pl.itemIds = pl.itemIds.filter(i => !/^tx-/.test(i)); e.lib.contentV15 = false;
-  e.syncSeed(); assert.equal(pl.itemIds.filter(i => /^tx-/.test(i)).length, mine.length); const it = e.item('tx-1'); assert.equal(e.itemAvailable(it, 'en'), true); assert.equal(e.itemAvailable(it, 'de'), false);
+  e.syncSeed(); assert.equal(pl.itemIds.filter(i => /^tx-/.test(i)).length, mine.length); const it = e.item(mine.find(i => i.langs.length === 1).id); assert.equal(e.itemAvailable(it, 'en'), true); assert.equal(e.itemAvailable(it, 'de'), false);
 });
 test('Wi-Fi code: right text for phones, the password only goes to the host', () => {
   const { wifiText } = require('../lib/wifi'), { e, ids } = make(2, 'en');

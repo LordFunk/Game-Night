@@ -367,3 +367,7 @@ html.typing .wrap>:is(.top,.card,.banner,.ph-paused){visibility:hidden}html.typi
 /* George is reading: the question is there, the answers wait */
 .reading~* :is(.tv-opts,.tl-mix,.tv-map,.hl,.hl-ask,.answers),.reading~:is(.hl,.hl-ask,.answers,.pin-pad,.tl-pad,.dp){visibility:hidden!important}.reading~:is(.pin-pad,.tl-pad,.dp) *{visibility:inherit!important}
 .reads{color:var(--muted);font-weight:700}.big .reads{font-size:1.3rem}
+
+.anylang{display:inline-flex;align-items:center;gap:.7em;text-align:left;margin:10px auto;padding:.6em 1em;border-radius:14px;border:1px solid var(--accent,#7c6cff);background:#7c6cff1f;line-height:1.35;font-weight:600}.anylang>b{font-size:1.6em}.tv-main .anylang{font-size:clamp(14px,1.55vw,28px);margin:1vh auto}
+.de-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}.de-pick button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:1.05rem;min-height:92px;justify-content:center}.de-pick button small{font-weight:400;opacity:.85}.de-pick.small{margin:0;gap:6px;flex:1}.de-pick.small button{min-height:0;font-size:.8rem;padding:7px 6px}.de-row{grid-column:1/-1;flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}@media(max-width:560px){.de-pick:not(.small){grid-template-columns:1fr}.de-pick:not(.small) button{min-height:64px}}
+.folder{border-top:1px solid var(--line,#ffffff22);padding:10px 0}.folder summary{cursor:pointer}

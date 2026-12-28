@@ -43,6 +43,9 @@ export function Explain({ g, players }) {
   const a = find(g), l = lang(); if (!a) return html`<p>${g.rules || tt('No explanation yet. You can write one in Library → Games → Edit.')}</p>`;
   return html`<p>${screenText(a.how[l])}</p><p>🏆 ${g.pace === 'calm' && /faster|earlier/i.test(a.pts[0]) ? tt('Every right answer counts the same.') : a.pts[l]}</p>${a.need && !(players && /Songs|Spotify|Internet|^Sound on the TV\.$/.test(a.need[0])) && html`<p>🧺 <b><span>You need:</span></b> ${screenText(a.need[l])}</p>`}`;
 }
+// Games with typed answers in which every language counts. Shown before the game in all three languages, whatever language the game is in.
+const ANY_LANG = ['game-emoji', 'game-outline', 'game-flyover', 'game-countries', 'game-quip', 'game-cards'];
+export const AnyLang = ({ g }) => ANY_LANG.includes(g?.id) ? html`<div class="anylang"><b>🌍</b><div>${['You can answer in English, German or Swedish.', 'Ihr könnt auf Deutsch, Englisch oder Schwedisch antworten.', 'Ni kan svara på svenska, engelska eller tyska.'].map((t, i) => html`<div key=${i} lang=${['en', 'de', 'sv'][i]}>${t}</div>`)}</div></div>` : null;
 const Ask = ({ open, id, onClick, mini }) => html`<button type="button" class=${'askb' + (mini ? ' mini' : '') + (open ? ' on' : '')} aria-expanded=${open} aria-controls=${id} aria-label=${tt('How does this game work?')} onClick=${onClick}>?</button>`;
 export function useAbout(g) {
   const [open, setOpen] = useState(false), id = 'about-' + (g.key || g.id);

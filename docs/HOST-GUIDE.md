@@ -129,7 +129,9 @@ Games that need songs stay off until you add some. Blurry reveal switches itself
 
 ## Pictures and own questions
 
-- **Trivia:** about 2,150 questions in English, 1,060 in German and 1,130 in Swedish are built in and work without internet. Easy, medium and hard ones are mixed. Most come from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank) (public domain), 366 of the English ones are based on [Quizify](https://github.com/mholzi/quizify) (MIT licence), and the rest was written for this game. More English questions: Library → Questions → *More questions*.
+- **Trivia:** about 2,150 questions in English, 2,330 in German and 1,910 in Swedish are built in and work without internet. Easy, medium and hard ones are mixed. Most come from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank) (public domain), 366 of the English ones are based on [Quizify](https://github.com/mholzi/quizify) (MIT licence), and the rest was written for this game. More English questions: Library → Questions → *More questions*.
+- **Two folders in German:** the *German collection* and the questions *translated from English* (translated by an AI). The game asks once which ones you want, one of them or both. Change it next to General knowledge in the list of games.
+- **Look through the questions:** Library → Questions → *General knowledge: look through the questions*. Every folder shows its questions with the right answers. Tap 🚩 and a question never comes again.
 - **Questions only for people from the USA or the UK:** 91 questions that hardly anybody else knows are in a box of their own (Library → Questions) and are not played. You can search the box, let single questions back in, or switch them all on. Put more in with the 🗽 button in the list.
 - **Pictures for Blurry reveal:** about 350 pictures come from Wikipedia by themselves when the laptop has internet. It takes a few minutes, once. You see the progress in Library → *Pictures for the Blurry reveal game*.
 - **More quiz questions:** Library → Questions → *More questions*. This downloads free questions in English.

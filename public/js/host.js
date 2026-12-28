@@ -2,7 +2,7 @@ import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn,
 import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
 import { byCategory } from './categories.js';
-import { useAbout, AskCard, Explain } from './about.js';
+import { useAbout, AskCard, Explain, AnyLang } from './about.js';
 import { useStage, Stage, StageHint } from './stage.js';
 import { Welcome, welcomeFirst } from './welcome.js';
 import { Letters } from './map.js';
@@ -146,15 +146,22 @@ function Category({ c, act, children }) {
   return html`<details class="cat" open=${!!OPEN[c.id]} onToggle=${keep}><summary><span class="ico">${c.icon}</span><div class="grow"><b>${c.name}</b><div class="small muted">${n} <span>of</span> ${c.games.length} <span>switched on</span></div></div><label class="switch" onClick=${e => e.stopPropagation()}><input type="checkbox" aria-label=${tt(c.name)} checked=${n > 0} onChange=${e => act('game.all', { ids: c.games.map(g => g.id), enabled: e.target.checked })} /><i></i></label></summary><div>${children}</div></details>`;
 }
 
+// German general knowledge: the German collection, the questions translated from English, or both. Asked once, changed in the row of the game.
+const DE_Q = [['own', '📗', 'German collection'], ['translated', '🌐', 'Translated from English'], ['both', '📚', 'Both']];
+const DePick = ({ s, act, small }) => html`<div class=${'de-pick' + (small ? ' small' : '')}>${DE_Q.map(([k, i, n]) => html`<button type="button" key=${k} aria-pressed=${(s.settings.deQuestions || 'both') === k} class=${small ? 'xs ' + ((s.settings.deQuestions || 'both') === k ? '' : 'sec') : k === 'both' ? '' : 'sec'} onClick=${() => act('settings.set', { deQuestions: k })}>${i} <span>${n}</span><small>${s.deCounts[k].toLocaleString('de-DE')} <span>questions</span></small></button>`)}</div>`;
+const askDe = s => !!s.deCounts && !s.settings.deQuestions && s.phase === 'lobby' && !(s.evening && !s.evening.done) && s.programme?.some(p => p.id === 'game-gk' && p.enabled);
+const DeAsk = ({ s, act }) => html`<div class="sheet" role="dialog" aria-label=${tt('Which questions do you want?')}><div class="card de-ask"><h2>🧠 <span>Which questions do you want?</span></h2><p>There are two folders for General knowledge in German.</p><${DePick} s=${s} act=${act} />
+  <p class="small muted"><b>German collection:</b> <span>written in German, also about Germany.</span><br/><b>Translated from English:</b> <span>translated by an AI, more about the whole world.</span></p><p class="small muted">You can change this at any time next to General knowledge. In the Library you can look through both folders.</p></div></div>`;
+
 const SONG_GAMES = ['game-music', 'game-reverse', 'game-chairs'];   // they play songs from the folder GameNightSongs
 // One game in tonight's programme: switch, name, explanation, number of rounds
-function GameRow({ g, act }) {
+function GameRow({ g, act, s }) {
   const about = useAbout(g);
   return html`<div class=${'gm ' + (g.enabled && g.rounds ? '' : 'off')}>
         <label class="switch"><input type="checkbox" checked=${g.enabled && g.rounds > 0} disabled=${g.rounds === 0} onChange=${e => act('game.configure', { id: g.id, enabled: e.target.checked })} /><i></i></label>
         <span class="ico">${g.icon}</span><div class="grow gname"><b>${g.name}</b>${g.hearts > 0 && html` <span class="small" title="Votes for best game">❤️ ${g.hearts}</span>`}<div class="small muted">${g.rounds === 0 ? (g.played > 0 ? `All ${g.played} questions have been played` : SONG_GAMES.includes(g.id) ? 'No songs yet' : 'No questions yet — add media or questions in the Library') : g.played > 0 ? html`${g.rounds} <span>unplayed</span> · ${g.played} played` : ''}${g.missingMedia ? html` · <b style="color:var(--warn)">⚠ ${g.missingMedia} still need a video/picture</b>` : ''}</div></div>
         ${about.button}${about.text}
-        <div class="gctl">${SONG_GAMES.includes(g.id) && html`<button class=${'xs ' + (g.rounds === 0 && !g.played ? '' : 'ghost')} onClick=${() => act('songs.open', { game: g.id }, 'The folder is open on the laptop. Put your songs in it.')}>🎵 <span>Add songs</span></button>`}${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div></div>`;
+        <div class="gctl">${SONG_GAMES.includes(g.id) && html`<button class=${'xs ' + (g.rounds === 0 && !g.played ? '' : 'ghost')} onClick=${() => act('songs.open', { game: g.id }, 'The folder is open on the laptop. Put your songs in it.')}>🎵 <span>Add songs</span></button>`}${g.enabled && g.rounds > 0 && html`<span class="small muted">Rounds</span><${Rounds} g=${g} act=${act} />`}<span class="grow"></span>${g.played > 0 && html`<button class=${'xs ' + (g.rounds === 0 || (g.roundsToPlay > 0 && g.rounds < g.roundsToPlay) ? 'warn' : 'ghost')} title="Put the played questions of this game back into the game" onClick=${() => act('played.restore', { gameId: g.id }, 'Played questions moved back')}>↩ ${g.played} played</button>`}</div>${g.id === 'game-gk' && g.enabled && s.deCounts && html`<div class="de-row"><span class="small muted">Which questions?</span><${DePick} s=${s} act=${act} small /></div>`}</div>`;
 }
 function RunningRow({ g, i, ev, s, act }) {
   const about = useAbout(g);
@@ -172,7 +179,7 @@ function Planner({ s, act, openSort }) {
       ${srt && !['playing', 'paused'].includes(s.phase) && (() => { const next = ev.games.slice(ev.gi + 1).map(g => ({ ...g, live: pr.find(p => p.id === g.id)?.live })), save = l => act('evening.reorder', { keys: l.map(g => g.key) }); return html`<${SortButtons} list=${next} onChange=${save} /><${SortList} list=${next} onChange=${save} />`; })()}
       <button class="block ghost mt" disabled=${['playing', 'paused'].includes(s.phase)} onClick=${() => confirm('Leave the programme? Points are kept.') && act('evening.stop')}>Leave programme</button>`
     : html`<p class="small muted">Switch on what you want to play. Tap a row to see its games. ${ev?.done ? 'The last programme is finished — pick again to start a new one.' : ''}</p>
-      <div class="mt">${byCategory(pr).map(c => html`<${Category} key=${c.id} c=${c} act=${act}>${c.games.map(g => html`<${GameRow} key=${g.id} g=${g} act=${act} />`)}<//>`)}</div>
+      <div class="mt">${byCategory(pr).map(c => html`<${Category} key=${c.id} c=${c} act=${act}>${c.games.map(g => html`<${GameRow} key=${g.id} g=${g} act=${act} s=${s} />`)}<//>`)}</div>
       ${s.quickTest && html`<button class="block sm warn mt" onClick=${() => act('game.quickTestOff', {}, 'Normal lengths restored')}>↩ Back to normal lengths</button>`}
       ${openSort && on.length > 1 && html`<button class="block sm sec mt" onClick=${openSort}>↕️ <span>Order of the games</span></button>`}
       ${short.length > 0 && html`<div class="banner">⚠ Not enough unplayed questions left: ${short.map(g => `${g.icon} ${g.name} (${g.rounds} left${g.roundsToPlay > 0 ? ', ' + g.roundsToPlay + ' needed' : ''})`).join(' · ')}. Add questions in the Library, lower the rounds, or move the played ones back with the ↩ button.</div>`}
@@ -202,7 +209,7 @@ function Ceremony({ s, act }) {
 
 function Intro({ s, act }) {
   const c = s.evening?.current; if (!c) return null;
-  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><div class="intro-about"><${Explain} g=${c} /></div><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · <span>${screenText('everyone sees the text above on the TV and their phone')}</span></p>
+  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><div class="intro-about"><${Explain} g=${c} /></div><${AnyLang} g=${c} /><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · <span>${screenText('everyone sees the text above on the TV and their phone')}</span></p>
     ${s.settings.timeMode !== 'normal' && html`<p class="small">⏱ <b>${tt(s.settings.timeMode === 'off' ? 'No timer' : 'More time than usual')}</b></p>`}
     ${s.settings.narrator !== 'off' && html`<button class="block sec mt" onClick=${() => act('narrator.again')}>🎙 <span>Read the rules aloud again</span></button>`}
     ${c.canTest && html`<button class="block sec mt" onClick=${() => act('practice.start')}>🧪 Play a test round first (no points)</button>`}
@@ -617,6 +624,7 @@ function HostApp() {
       <button class=${s.settings.showTotals ? 'on' : ''} title="Totals are hidden from players and the TV until you show them" onClick=${() => act('settings.set', { showTotals: !s.settings.showTotals }, s.settings.showTotals ? 'Totals hidden' : 'Totals visible to everyone')}>${s.settings.showTotals ? '👁' : '🙈'}<small>${s.settings.showTotals ? 'Totals on' : 'Totals off'}</small></button>
       <button class=${sheet === 'notes' ? 'on' : ''} onClick=${() => setSheet(sheet === 'notes' ? '' : 'notes')}>📝<small>Notes</small></button></div></div>
     ${help && html`<${Welcome} s=${s} act=${act} onClose=${() => setHelp(false)} />`}
+    ${help === false && !sheet && askDe(s) && html`<${DeAsk} s=${s} act=${act} />`}
     ${sheet === 'notes' && html`<${Notes} s=${s} onClose=${() => setSheet('')} />`}
     ${sheet === 'look' && html`<div class="sheet" onClick=${e => e.target === e.currentTarget && setSheet('')}><div><${LookCard} s=${s} act=${act} onClose=${() => setSheet('')} /></div></div>`}
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting to the laptop…</div>`}

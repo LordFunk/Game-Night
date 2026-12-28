@@ -150,6 +150,17 @@ const BadBox = ({ s, act, setEdit }) => { const L = (s.badBox || []).filter(x =>
 const UsUkBox = ({ s, act, setEdit }) => { const L = s.usukBox || [], on = !!s.settings.usuk; return html`<${Box} s=${s} act=${act} setEdit=${setEdit} L=${L} op="item.usuk" search=${true}><summary>🗽 <b>Only for people from the USA or the UK</b> <span class="muted small">(${L.length})</span></summary>
   <p class="small muted">Nobody else knows these, so they are not played. You can search them and let single ones back in. More go in with the 🗽 button in the list of questions.</p>
   <label class="inl"><input type="checkbox" checked=${on} onChange=${e => act('settings.set', { usuk: e.target.checked })} /> Play them anyway, for example with guests from there</label><//>`; };
+// General knowledge by folder: look through the questions of one language, with the right answer.
+const FOLDERS = [['🇬🇧', 'English questions', 'en', i => /^t[qx]-/.test(i.id) && i.langs?.includes('en')], ['📗', 'German questions: German collection', 'de', i => i.id.startsWith('tq-de-')], ['🌐', 'German questions: translated from English', 'de', i => /^t[qx]-/.test(i.id) && i.langs?.includes('en') && i.langs.includes('de')], ['🇸🇪', 'Swedish questions', 'sv', i => /^t[qx]-/.test(i.id) && i.langs?.includes('sv')], ['🌍', 'Questions in all three languages', '', i => /^(gq|to)-/.test(i.id)]];
+function Folder({ s, act, setEdit, icon, name, lang, L }) {
+  const [open, setOpen] = useState(false), [q, setQ] = useState(''), [n, setN] = useState(30), l = lang || s.settings.lang, T = i => (l !== 'en' && i.i18n?.[l]) || i, f = q.trim().toLowerCase();
+  const found = open ? L.filter(i => { const t = T(i); return !f || (t.prompt + ' ' + t.options.join(' ')).toLowerCase().includes(f); }) : [];
+  return html`<details class="folder" onToggle=${e => e.target === e.currentTarget && setOpen(e.currentTarget.open)}><summary>${icon} <b>${name}</b> <span class="muted small">(${L.length})</span></summary>${open && html`<input class="mt" placeholder=${tt("Search in this folder…")} value=${q} onInput=${e => { setQ(e.target.value); setN(30); }} />
+    ${!found.length && html`<p class="muted">Nothing found.</p>`}<div class="list">${found.slice(0, n).map(i => { const t = T(i), bad = !!s.library.flagged?.[i.id]; return html`<div key=${i.id}><b translate="no">${t.prompt}</b><div class="small">✅ ${t.options[i.correctIndex]}</div><div class="small muted">${t.options.filter((_, k) => k !== i.correctIndex).join(' · ')}</div>
+      <div class="row gap mt" style="justify-content:flex-end">${s.library.usuk?.[i.id] && html`<span class="small muted grow">🗽 <span>Only for people from the USA or the UK</span></span>`}<button class=${'xs ' + (bad ? 'warn' : 'sec')} aria-label="Never play it again" onClick=${() => act('item.flag', { itemId: i.id, off: bad }, bad ? 'It can come again' : 'It is in the box for bad questions now')}>🚩</button></div></div>`; })}</div>
+    ${found.length > n && html`<button class="block sm sec mt" onClick=${() => setN(n + 100)}>Show more</button>`}`}</details>`;
+}
+const Folders = ({ s, act }) => html`<details class="card mt"><summary>🧠 <b>General knowledge: look through the questions</b></summary><p class="small muted">Every folder with its questions and the right answers. 🚩 takes a bad one out for good, in every language.</p>${FOLDERS.map(([icon, name, lang, is]) => html`<${Folder} key=${name} s=${s} act=${act} icon=${icon} name=${name} lang=${lang} L=${s.library.items.filter(is)} />`)}</details>`;
 function Items({ s, act }) {
   const [edit, setEdit] = useState(null); const [q, setQ] = useState('');
   if (s.libraryLocked) return html`<div><div class="card"><h3>🙈 Questions are hidden</h3><p>The game master plays along: while the programme runs, the host screen does not show questions or answers. Leave the programme (Live tab) or finish the evening to see and edit them again. Media, scoring and the other Library tabs still work.</p></div><${BadBox} s=${s} act=${act} /><${SongBox} s=${s} act=${act} /><${UsUkBox} s=${s} act=${act} /></div>`;
@@ -157,6 +168,7 @@ function Items({ s, act }) {
   const items = s.library.items.filter(i => !q || (i.title + i.category + i.tags.join(' ')).toLowerCase().includes(q.toLowerCase()));
   return html`<div><button class="block" onClick=${() => setEdit('new')}>+ New question</button>
     <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} /><${Pictures} s=${s} /><${Spotify} s=${s} />
+    <${Folders} s=${s} act=${act} />
     <${BadBox} s=${s} act=${act} setEdit=${setEdit} /><${UsUkBox} s=${s} act=${act} setEdit=${setEdit} />
     <input class="mt" placeholder="Search…" value=${q} onInput=${e => setQ(e.target.value)} />
     <div class="card mt">${items.length > 80 && html`<p class="small muted">Showing 80 of ${items.length} questions. Search to find the others.</p>`}<div class="list">${items.slice(0, 80).map(i => html`<div key=${i.id}><div class="row"><div class="grow"><b>${i.title}</b><div class="small muted">${KIND[i.kind]}${i.category ? ' · ' + i.category : ''}${i.mediaId || i.art || i.sound || i.doodle ? ' · has media' : ''}</div></div></div>

@@ -4,6 +4,12 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v1.0.4
+- **More general knowledge in German and Swedish:** 1,270 of the English questions are now also in German and 781 in Swedish, written the way people ask there. Questions that only work in English were left out, and so were doubles. German now has about 2,330 questions, Swedish about 1,910.
+- **German: which questions do you want?** *German collection*, *Translated from English* or *Both*. The game asks once when it is in German; you can change it at any time next to General knowledge.
+- **Look through the questions:** Library → Questions → *General knowledge: look through the questions*. One folder for every language, two for German, with the right answers and a 🚩 for bad ones.
+- **Answer in your own language:** before a game in which you can type in English, German or Swedish, the TV and all phones say so, in all three languages.
+
 ## v1.0.3
 - **George only reads where every question is a new sentence:** General knowledge, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. In all other games he says nothing during the rounds, and the answers come right after the countdown.
 - **Lists in any language:** *Jorden*, *Erde* and *Earth* all count in every list, whatever language the game is in, and together they count once. In questions about spelling ("countries that start with S") the language of the game decides.
