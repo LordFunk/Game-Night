@@ -503,6 +503,7 @@ function SoundCard({ s, act }) {
   return html`<div class="card"><h3>🔊 Sound effects</h3><p class="small muted">They play on the TV. Your songs and clips keep their own volume.</p>
     <div class="row gap mt"><button class=${'sm ' + (s.settings.sfxMuted ? 'warn' : 'sec')} onClick=${() => act('settings.set', { sfxMuted: !s.settings.sfxMuted })}>${s.settings.sfxMuted ? '🔇 Muted' : '🔊 On'}</button>
       <input type="range" min="0" max="100" step="5" value=${v} aria-label="Volume" style="padding:0" onInput=${e => setV(Number(e.target.value))} onChange=${e => act('settings.set', { sfxVolume: Number(e.target.value), sfxMuted: false })} /><b style="min-width:3em;text-align:right">${v}%</b></div>
+    <label class="inl"><input type="checkbox" checked=${s.settings.gameMusic} onChange=${e => act('settings.set', { gameMusic: e.target.checked })} /> Relaxed music while people think (different in every game)</label>
     <label class="inl"><input type="checkbox" checked=${s.settings.buzzers} onChange=${e => act('settings.set', { buzzers: e.target.checked })} /> Play everybody's buzzer when they answer (soft pling during songs)</label>
     <label class="inl"><input type="checkbox" checked=${s.settings.reactions} onChange=${e => act('settings.set', { reactions: e.target.checked })} /> Emoji reactions from the phones fly across the TV</label></div>`;
 }

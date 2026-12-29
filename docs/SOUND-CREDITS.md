@@ -330,7 +330,8 @@ Recordings from freesound.org, public domain (CC0) unless another licence is nam
 - **Tiptoe music:** "In the Hall of the Mountain King" by Edvard Grieg (1875), own arrangement.
 - **Instruments and noises:** the soundfont FluidR3Mono (MIT licence). Copyright (c) 2000-2002, 2008 Frank Wen, mono conversion by Michael Cowgill, further samples by S. Christian Collins, Ethan Winer and Michael Schorsch.
 
-## The finale
+## Music of the finale and of the games
 
 - **Music** (`public/sounds/music/finale.mp3` and `boss.mp3`): composed for this game with `tools/make-finale-music.py`.
+- **Relaxed music of the games** (`public/sounds/music/game-*.mp3`): composed for this game with `tools/music/games.py`.
 - **Instruments:** the soundfont Fluid R3 GM (MIT licence). Copyright (c) 2000-2002, 2008 Frank Wen, 2008 Toby Smithe.

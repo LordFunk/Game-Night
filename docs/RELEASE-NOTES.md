@@ -6,6 +6,8 @@
 
 The game starts by itself. Every step in detail, and how the players join: [installation](https://github.com/LordFunk/Game-Night#-installation-step-by-step). For a Mac: [guide for the Mac](https://github.com/LordFunk/Game-Night/blob/main/README-MAC.md).
 
+**New in 1.1:** a real finale. After the last game the points become time, everybody stands on a sinking pedestal, and the last one standing wins the evening. Also a new game, *Write the answer*, relaxed music that fits every game, and Blurry reveal without internet.
+
 **New in 1.0.5:** more than twice as many general-knowledge questions in German and many more in Swedish. In German you choose: German collection, translated from English, or both. Before a game in which every language counts, the TV and the phones say so.
 
 **New in 1.0.3:** George only reads the questions in games where they are really different every time, and he has 168 more. In the lists everybody can write in English, German or Swedish.

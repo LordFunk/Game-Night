@@ -48,17 +48,18 @@ function ring(b, { vol = 0.9, queue = true } = {}) {
   return s;
 }
 
-// ---- music under the finale: it runs in a loop until another piece (or nothing) is asked for. The files are our own, made with tools/make-finale-music.py ----
-const LOOPS = { finale: [184 * 4 * 60 / 144, 0.5], boss: [136 * 4 * 60 / 178, 0.55] }, tunes = new Map(); let playing = null, wanted = '', later = 0;
+// ---- music: under the finale, and a relaxed piece for every game while people think. It runs in a loop until another piece (or nothing) is asked for. All of it is our own: tools/make-finale-music.py, tools/music/games.py ----
+const LOOPS = { finale: [184 * 4 * 60 / 144, 0.5], boss: [136 * 4 * 60 / 178, 0.55] }, GAMES = {'game-anagram': 113.898305, 'game-art': 120.0, 'game-blur': 114.285714, 'game-cards': 115.862069, 'game-chop': 130.909091, 'game-countries': 115.862069, 'game-croc': 129.230769, 'game-cups': 112.941176, 'game-darts': 120.0, 'game-doodle': 120.0, 'game-draw': 124.444444, 'game-emoji': 124.137931, 'game-first': 120.0, 'game-flash': 123.870968, 'game-gk': 120.0, 'game-hilo': 116.363636, 'game-intruder': 120.0, 'game-lying': 129.230769, 'game-majority': 125.217391, 'game-map': 121.904762, 'game-outline': 129.230769, 'game-padel': 128.0, 'game-quip': 121.904762, 'game-relay': 116.756757, 'game-stop': 133.333333, 'game-timeline': 115.2, 'game-write': 117.55102}, spot = new Map(), tunes = new Map(); let playing = null, wanted = '', later = 0;
 const tune = n => { if (!tunes.has(n)) tunes.set(n, fetch(`/sounds/music/${n}.mp3`).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(a => ac().decodeAudioData(a)).catch(() => { tunes.delete(n); return null; })); return tunes.get(n); };
 // name '' = silence; speed rises a little from question to question; at = when it starts (the clock of the server)
 export async function music(name, { speed = 1, from = 0 } = {}) {
   clearTimeout(later); if (name && from > at()) { wanted = ''; hush(); try { tune(name); } catch { /* tried again */ } later = setTimeout(() => music(name, { speed }), from - at()); return; }
   wanted = name || ''; if (playing && playing.name === wanted) { playing.src.playbackRate.setTargetAtTime(speed, ctx.currentTime, 0.6); return; }
-  hush(); if (!name || !soundUnlocked()) return;
-  try { const b = await tune(name); if (!b || wanted !== name || playing) return; const c = ac(), [len, vol] = LOOPS[name], src = c.createBufferSource(), g = c.createGain(); src.buffer = b; src.loop = true; src.loopStart = 0.5; src.loopEnd = 0.5 + len; src.playbackRate.value = speed; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(vol, c.currentTime + 0.25); src.connect(g); g.connect(master); src.start(c.currentTime, 0.5); playing = { name, src, g }; } catch { /* no music is no problem */ }
+  hush(); if (!name || !soundUnlocked()) return; const game = GAMES[name]; if (game) for (const k of tunes.keys()) if (k !== name && GAMES[k]) tunes.delete(k);   // only the piece of this game stays in the memory
+  try { const b = await tune(name); if (!b || wanted !== name || playing) return; const c = ac(), [len, vol] = LOOPS[name] || [game, 0.25], off = spot.get(name) || 0, src = c.createBufferSource(), g = c.createGain(); src.buffer = b; src.loop = true; src.loopStart = 0.5; src.loopEnd = 0.5 + len; src.playbackRate.value = speed; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(vol, c.currentTime + 0.25); src.connect(g); g.connect(master); src.start(c.currentTime, 0.5 + off); playing = { name, src, g, len, off, t: c.currentTime }; } catch { /* no music is no problem */ }
 }
-function hush() { const p = playing; playing = null; if (!p) return; try { p.g.gain.cancelScheduledValues(ctx.currentTime); p.g.gain.setTargetAtTime(0, ctx.currentTime, 0.25); p.src.stop(ctx.currentTime + 1.6); } catch { /* had ended */ } }
+function hush() { const p = playing; playing = null; if (!p) return; if (GAMES[p.name]) spot.set(p.name, (p.off + ctx.currentTime - p.t) % p.len);   // the next question goes on where the music stopped
+  try { p.g.gain.cancelScheduledValues(ctx.currentTime); p.g.gain.setTargetAtTime(0, ctx.currentTime, 0.25); p.src.stop(ctx.currentTime + 1.6); } catch { /* had ended */ } }
 export const musicNow = () => playing?.name || '';
 
 // ---- the narrator: a recorded voice reads the rules before every game (always in English, files in /voice/<game>.mp3) ----
@@ -113,6 +114,14 @@ export const sounds = {
 
 // ---- the director: compares the last screen with the new one and plays what happened ----
 const musicRound = r => r && (r.spotify || ['audio', 'video'].includes(r.mediaType) || r.party?.game === 'chairs');
+// Relaxed music while people think: never while George reads, never in rounds with their own sound
+let bed = '';
+function gameMusic(s) {
+  const r = s.round, id = s.phase === 'intro' ? s.evening?.current?.id : r?.gameId, on = s.settings.gameMusic && !!GAMES[id] && !(r && s.phase !== 'intro' && musicRound(r));
+  if (on && s.phase === 'playing') { bed = id; const due = (r.startAt || 0) + (r.pausedTotalMs || 0) + (r.read?.to || 0); return music(id, { from: due }); }
+  if (on && ['intro', 'ready'].includes(s.phase) && soundUnlocked()) tune(id);
+  if (bed) { bed = ''; music(''); }
+}
 function finaleMusic(f, was) {
   if (!f) { if (was) music(''); return; }
   if (f.pausedAt || ['offer', 'intro', 'over'].includes(f.stage)) { music(''); if (soundUnlocked()) tune(f.stage === 'over' ? 'boss' : 'finale'); }
@@ -123,7 +132,7 @@ export function makeDirector() {
   let prev = null, tickKey = '', rang = { id: '', who: new Set() }; const settle = new Map();
   return {
     state(s) {
-      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); readQuestion(s); preload(['trombone', ...s.players.map(x => x.buzzer)]); finaleMusic(s.finale, p?.finale); if (!p) return;
+      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); readQuestion(s); preload(['trombone', ...s.players.map(x => x.buzzer)]); finaleMusic(s.finale, p?.finale); if (!s.finale) gameMusic(s); if (!p) return;
       const old = new Map(p.players.map(x => [x.id, x])), byId = new Map(s.players.map(x => [x.id, x]));
       if (['lobby', 'intro', 'ready'].includes(s.phase)) for (const q of s.players) {
         const o = old.get(q.id);
