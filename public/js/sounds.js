@@ -85,6 +85,7 @@ export const sounds = {
   points: safe(() => [N.G5, N.C6].forEach((f, i) => tone(f, i * 0.09, 0.22, { type: 'triangle', vol: 0.13 }))),
   nobody: safe(() => buzz('trombone', { vol: 0.5, queue: false })),
   climb: safe(() => tone(420, 0, 0.7, { type: 'triangle', vol: 0.12, to: 1250 })),
+  fall: safe(() => { tone(620, 0, 0.75, { type: 'triangle', vol: 0.2, to: 70 }); noise(0.72, 0.35, 0.35, 120); tone(62, 0.72, 0.4, { type: 'sine', vol: 0.4 }); }),
   ding: safe(() => { tone(N.E5, 0, 0.25, { type: 'triangle', vol: 0.18 }); tone(N.C6, 0.12, 0.45, { type: 'triangle', vol: 0.16 }); }),
   pop: safe(() => { const t = performance.now(); if (t - lastPop < 90) return; lastPop = t; tone(500 + Math.random() * 500, 0, 0.09, { type: 'sine', vol: 0.1, to: 1500, attack: 0.004 }); }),
   // level 1 = 3rd place, 2 = 2nd place, 3 = the winner
@@ -110,6 +111,11 @@ export function makeDirector() {
         if (!o) { if (q.buzzer) sounds.buzz(q.buzzer); }
         else if (s.phase === 'lobby' && o.buzzer !== q.buzzer && !q.bot) { clearTimeout(settle.get(q.id)); settle.set(q.id, setTimeout(() => sounds.buzz(q.buzzer), 900)); }   // somebody is trying buzzers: only the last pick is heard
       }
+      const F = s.finale, G = p.finale;
+      if (F && G) {
+        if (F.stage === 'ask' && (G.stage !== 'ask' || G.id !== F.id)) sounds.start(); if (F.stage === 'show' && G.stage !== 'show') sounds.points(); if (F.stage === 'over' && G.stage !== 'over') sounds.fanfare(3);
+        if (F.stage === 'ask' && G.id === F.id) for (const e of F.ents) if (e.at && !G.ents.find(x => x.id === e.id)?.at) sounds.pling(true);
+      } else if (F) sounds.fanfare(2);
       const r = s.round, pr = p.round, same = r && pr && r.id === pr.id;
       if (s.phase === 'intro' && (p.phase !== 'intro' || p.evening?.gi !== s.evening?.gi)) this.tell(400);   // only the voice, no tune before it
       else if (p.phase === 'intro' && s.phase !== 'intro') narrate(null);

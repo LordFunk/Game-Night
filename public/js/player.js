@@ -1,3 +1,4 @@
+import { FinalePad } from './finale.js';
 import { DrawingPad } from './draw.js';
 import { BluffPad, BluffVote, BluffResult } from './bluff.js';
 import { HiloPad } from './hilo.js';
@@ -104,7 +105,7 @@ function Others({ s }) {
 // Emojis that fly across the TV (never while a question is running).
 function ReactBar({ s }) {
   const [hit, setHit] = useState(null);
-  if (!s.settings.reactions || ['playing', 'paused'].includes(s.phase)) return null;
+  if (!s.settings.reactions || ['playing', 'paused'].includes(s.phase) || ['count', 'ask'].includes(s.finale?.stage)) return null;
   const go = e => { vibrate(15); setHit({ e, k: Math.random() }); rpc('react', { e }).catch(() => {}); };
   return html`<div class="react-bar">${REACT.map(e => html`<button type="button" key=${e} onClick=${() => go(e)}>${e}${hit?.e === e && html`<i key=${hit.k}>${e}</i>`}</button>`)}</div>`;
 }
@@ -323,7 +324,7 @@ function Final({ s }) {
   return html`<div><${SouvenirCard} s=${s} /><div class="card center">${won && html`<${Confetti} power=${2} />`}<h2>${won ? '🏆 ' : ''}Final results</h2>${f.drumroll && html`<div class="banner">🥁 And the winner is…</div>`}
     ${s.tiebreak && html`<div class="banner">🍌 Tie-break: banana in the box! <b>${s.tiebreak.starter}</b> starts.</div>`}
     ${f.revealed.length === 0 && html`<p class="muted">The host is about to reveal the results…</p>`}
-    ${[...f.revealed].sort((a, b) => a.rank - b.rank).map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${36} /><span class="grow" style="text-align:left">${r.name}</span><span class="sc">${fmtPts(r.score)}</span></div>`)}</div></div>`;
+    ${[...f.revealed].sort((a, b) => a.rank - b.rank).map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${36} /><span class="grow" style="text-align:left">${r.name}</span><span class="sc">${f.finale ? (r.rank === 1 ? '👑' : html`<small>${tt('Question')} ${r.lasted}</small>`) : fmtPts(r.score)}</span></div>`)}</div></div>`;
 }
 
 // At the end every phone has one vote for the best game; it can be changed.
@@ -334,19 +335,20 @@ function FavVote({ s }) {
     ${f.mine && html`<p class="small muted center mt">Thank you! You can still change your vote.</p>`}</div>`;
 }
 function PlayerApp({ onLeave }) {
-  const s = useGame(), [look, setLook] = useState(false), busy = ['playing', 'paused'].includes(s?.phase);
+  const s = useGame(), [look, setLook] = useState(false), busy = ['playing', 'paused'].includes(s?.phase) || ['count', 'ask', 'show'].includes(s?.finale?.stage);
   useEffect(() => { if (busy || s?.phase === 'lobby') setLook(false); }, [busy, s?.phase]);
   if (!s) return html`<p class="boot">${conn.status === 'denied' ? 'Session not found' : 'Connecting…'}</p>`;
   if (!s.me) return html`<p class="boot">Connecting…</p>`;
   const live = ['playing', 'paused', 'closed', 'revealed'].includes(s.phase) && s.round;
   return html`<div class=${"wrap nonav" + (busy || !s.settings.reactions ? "" : " has-react")}>
     <div class="top"><${Avatar} p=${s.players.find(p => p.id === s.me.id) || s.me} size=${38} /><div class="grow"><b>${s.me.name} <${ConnBadge} /></b></div>
-      ${s.evening?.current && !s.evening.done && s.phase !== 'ended' && html`<span class="pill">${s.evening.current.icon} ${s.evening.gi + 1}/${s.evening.total}</span>`}
+      ${s.evening?.current && !s.evening.done && !['ended', 'finale'].includes(s.phase) && html`<span class="pill">${s.evening.current.icon} ${s.evening.gi + 1}/${s.evening.total}</span>`}
       ${!busy && s.phase !== 'lobby' && html`<button class=${'xs ' + (look ? '' : 'sec')} onClick=${() => setLook(!look)}>${look ? '✕' : '🔊 Buzzer'}</button>`}</div>
     ${look && html`<${Look} s=${s} />`}
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting… your answers are safe.</div>`}
     <${ScoreStrip} s=${s} />
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
+    ${s.phase === 'finale' && s.finale && html`<${FinalePad} s=${s} />`}
     ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><div class="intro-about"><${Explain} players g=${s.evening.current} /></div><${AnyLang} g=${s.evening.current} /><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.phase === 'paused' && html`<div class="ph-paused">⏸ <span>Short break. The clock has stopped.</span></div>`}
     ${s.practice && html`<div class="banner">🧪 <span>Test round: no points yet!</span></div>`}

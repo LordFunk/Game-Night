@@ -41,6 +41,15 @@ Good to know:
 
 The games are sorted into five groups. The switch next to a group turns all its games on or off. Tap the group to open it. The **?** next to a game explains it; tap again to close.
 
+### 👑 The finale: Last one standing
+
+After the last game you are asked: *Ready for the real final?*
+
+- **No:** the points decide, and the awards start.
+- **Yes:** the points become time. The leader starts with 120 seconds, nobody with less than 80. While a question runs, everybody sinks until they have answered (15 seconds at most). The fastest right answer gets 6 seconds back, a wrong one costs 6. Every three questions the pedestals sink a little faster. The last one standing wins the evening, the others are ranked by how long they lasted. It takes about four minutes.
+- **Teams:** before the start you choose. *Teams stay together*: one pedestal per team, the first answer of a team counts. *Split the teams*: everybody for themselves, with the time of the team.
+- George does not read these questions. The questions come from General knowledge and count as played there.
+
 ### 🧠 Trivia
 
 | Game | What you do |

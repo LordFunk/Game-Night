@@ -116,7 +116,7 @@ test('evening: jump, last step marks it done, leaving keeps points', () => {
   e.nextStep(); e.startRound(); close(e); e.revealRound();
   e.manualScores({ scores: [{ playerId: ps[0].playerId, points: 4 }] });
   e.nextStep(); e.nextStep(); e.startRound(); close(e); e.revealRound();
-  e.nextStep(); assert.equal(e.g.evening.done, true);
+  e.nextStep(); e.finaleSkip(); assert.equal(e.g.evening.done, true);
   e.jumpToGame({ index: 0 }); assert.equal(e.g.phase, 'intro'); assert.equal(e.g.evening.done, false);
   e.stopEvening(); assert.equal(e.g.evening, null); assert.equal(sc(e, 0, ps), 20); assert.equal(sc(e, 1, ps), 15);   // 2 players: darts 4 vs 0 -> 10/5; cups: nobody scored -> tie, both 10
 });
@@ -321,7 +321,7 @@ test('closing ceremony: 3rd, 2nd, winner (hidden during the drumroll), then the 
 test('after the last round of the programme the ceremony starts by itself', () => {
   const { e } = mk(2);
   e.startEvening({ gameIds: ['game-emoji'] }); e.quickTest({ rounds: 1 }); 
-  for (let k = 0; k < 40 && e.g.phase !== 'ended'; k++) { try { if (['playing', 'paused'].includes(e.g.phase)) e.closeRound(); else if (e.g.phase === 'closed') e.revealRound(); else e.nextStep(); } catch { e.nextStep(); } }
+  for (let k = 0; k < 40 && e.g.phase !== 'ended'; k++) { try { if (['playing', 'paused'].includes(e.g.phase)) e.closeRound(); else if (e.g.phase === 'closed') e.revealRound(); else if (e.g.phase === 'finale') e.finaleSkip(); else e.nextStep(); } catch { e.nextStep(); } }
   assert.equal(e.g.phase, 'ended');
 });
 
@@ -499,7 +499,7 @@ test('v0.9.13: host can go back a step, and the game table waits for the host', 
   assert.ok(e.g.lastSettle && !e.g.lastSettle.shown);
   assert.equal(viewFor(e, 'display', {}, {}).gameResult, null);
   e.showGameResult(); assert.ok(viewFor(e, 'display', {}, {}).gameResult.shown);
-  e.nextStep(); assert.ok(e.g.evening.done, 'game over, programme ends');
+  e.nextStep(); e.finaleSkip(); assert.ok(e.g.evening.done, 'game over, programme ends');
 });
 
 test('v0.9.13: round points are visible on the phones after each round', () => {

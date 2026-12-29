@@ -111,6 +111,7 @@ const hostOps = {
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
   'game.all': a => engine.switchAllGames(a), 'item.flag': a => engine.flagItem(a), 'item.usuk': a => engine.usukItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
   'history.delete': a => engine.historyDelete(a), 'history.count': a => engine.historyCount(a), 'history.removeGame': a => engine.historyRemoveGame(a),
+  'finale.yes': () => engine.finaleYes(), 'finale.start': () => engine.finaleStart(), 'finale.split': a => engine.finaleSplit(a), 'finale.skip': () => engine.finaleSkip(), 'finale.pause': () => engine.finalePause(), 'finale.resume': () => engine.finaleResume(), 'finale.test': a => engine.finaleTest(a),
   'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),
   'item.save': a => locked() && engine.saveItem(a.item), 'item.delete': a => locked() && engine.deleteItem(a.id), 'item.duplicate': a => locked() && engine.duplicateItem(a.id),

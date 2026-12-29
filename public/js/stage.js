@@ -9,7 +9,7 @@ export function useStage(s) {
   const free = !!s && s.role === 'host' && s.tvs === 0, show = free && on && wide;
   // the server leaves out the answers for this page; also after the connection was lost for a moment
   useEffect(() => { if (!s) return; conn.hello.stage = show; if (conn.ws?.readyState === 1) conn.ws.send(JSON.stringify({ type: 'stage', on: show })); }, [show, !!s]);
-  const r = s?.round, needs = !!s && ((r?.party && !r.party.mode && s.phase === 'ready') || (r?.kind === 'manual' && ['playing', 'closed'].includes(s.phase)) || s.pendingReviews > 0 || !!s.closeCall);   // something to type or to choose
+  const r = s?.round, needs = !!s && ((r?.party && !r.party.mode && s.phase === 'ready') || (r?.kind === 'manual' && ['playing', 'closed'].includes(s.phase)) || s.pendingReviews > 0 || ['offer', 'intro'].includes(s.finale?.stage) || !!s.closeCall);   // something to type or to choose
   return { show, free, wide, big: show && big && !needs, setBig, set: v => { try { localStorage.setItem(KEY, v ? 'on' : 'off'); } catch { /* only for now */ } setOn(v); setBig(false); } };
 }
 export function Stage({ st }) {

@@ -41,7 +41,7 @@ test('more rounds: during a round, no question twice, back one step keeps them',
 test('more rounds after the last one: the game table waits, places are given once, at the real end', () => {
   const e = mk(['game-hilo', 'game-gk'], 1); e.jumpToGame({ index: 1 }); play(e, 'Anna'); assert.equal(placed(e).length, 2); assert.ok(host(e).gameResult);
   e.addRounds({ n: 3 }); assert.equal(placed(e).length, 0); assert.equal(host(e).gameResult, null); for (let i = 0; i < 3; i++) play(e, 'Ben'); assert.equal(placed(e).length, 2);
-  const sc = e.scores().players; assert.equal(sc[P(e, "Ben")], 10); assert.ok(sc[P(e, "Anna")] < 10); e.nextStep(); assert.equal(e.g.phase, 'ended'); assert.throws(() => e.addRounds({ n: 1 }));
+  const sc = e.scores().players; assert.equal(sc[P(e, "Ben")], 10); assert.ok(sc[P(e, "Anna")] < 10); e.nextStep(); assert.throws(() => e.addRounds({ n: 1 }), /finale/); e.finaleSkip(); assert.equal(e.g.phase, 'ended'); assert.throws(() => e.addRounds({ n: 1 }));
 });
 test('more rounds: not for the real-life games, and no topic twice', () => {
   const e = mk(['game-darts', 'game-sound'], 3); assert.throws(() => e.addRounds({}), /only one round/); assert.equal(host(e).evening.current.spare, undefined); e.jumpToGame({ index: 1 }); e.addRounds({ n: 5 }); const g = e.g.evening.queue[1].itemIds.map(id => e.item(id).group); assert.equal(new Set(g).size, 8);
