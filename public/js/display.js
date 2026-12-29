@@ -1,6 +1,6 @@
 import { Explain, AnyLang } from './about.js';
 import { ruleText } from './draw.js';
-import { html, render, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
+import { html, render, nightName, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
 import { Outline, Letters } from './map.js';
 import { BluffTV, BluffVoteTV, BluffReveal } from './bluff.js';
 import { HiloTV } from './hilo.js';
@@ -14,7 +14,7 @@ function Lobby({ s }) {
   const info = s.info;
   const byTeam = s.settings.teamsEnabled && s.teams.length > 0;
   return html`<div class="tv-main">
-    <div class="tv-title">${s.gameName}</div>
+    <div class="tv-title">${nightName(s.gameName)}</div>
     ${!s.settings.lobbyLocked && info && s.settings.wifi && html`<div class="tv-codes">
       <div><div class="tv-sub"><b class="hi">1</b> <span>Get on the Wi-Fi</span></div><img class="tv-qr" src=${'/api/wifi.png?v=' + s.settings.wifi.v} alt="" /><div class="tv-code">${s.settings.wifi.name}</div></div>
       <div><div class="tv-sub"><b class="hi">2</b> <span>Join the game</span></div><img class="tv-qr" src=${'/api/qr.png?u=' + encodeURIComponent(info.joinUrl)} alt="" /><div class="tv-code">${info.base.replace('http://', '')}${info.code ? ' · ' + info.code : ''}</div></div></div>`}
@@ -260,7 +260,7 @@ function Display() {
   return html`<div class=${'tv-stage' + (isWide(s, table, showBoard) ? ' wide-stage' : '') + (isShow(s) ? ' show-stage' : '')} data-phase=${s.phase} style=${`--hue:${gameHue(gid)}`}>
     <${Decor} />
     <div class="backdrop" key=${gid + icon}>${Array.from({ length: 14 }, (_, i) => html`<span key=${i} style=${`left:${(i * 37 + 5) % 96}%;font-size:${4 + (i * 7) % 7}vh;animation-duration:${26 + (i * 11) % 22}s;animation-delay:-${(i * 17) % 40}s`}>${icon || '🎲'}</span>`)}</div>
-    <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${s.gameName}</span><span class="grow"></span>${s.finale ? s.finale.q > 0 && s.finale.stage !== 'over' && html`<span>${s.finale.duel ? DUEL() : FINALE()} · ${s.finale.q}</span>` : s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
+    <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${nightName(s.gameName)}</span><span class="grow"></span>${s.finale ? s.finale.q > 0 && s.finale.stage !== 'over' && html`<span>${s.finale.duel ? DUEL() : FINALE()} · ${s.finale.q}</span>` : s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
     ${(s.phase === 'paused' || s.finale?.pausedAt) && html`<div class="tv-paused">${tt('⏸ Paused')}</div>`}
     <${Fit}>${table ? html`<${AllTimeTV} t=${s.allTime} />` : showBoard ? html`<${Board} s=${s} />`
       : s.phase === 'finale' ? html`<${FinaleTV} s=${s} />`

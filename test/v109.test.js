@@ -9,3 +9,12 @@ test('every game has its own piece, only the games with their own sound have non
   assert.deepEqual(names.map(x => x[1]).sort(), ids.sort()); const sizes = names.map(([, n, sec]) => { const s = fs.statSync(P(`sounds/music/${n}.mp3`)).size; assert.ok(Math.abs(s / 10000 - Number(sec) - 1) < 2, n); return require('crypto').createHash('md5').update(fs.readFileSync(P(`sounds/music/${n}.mp3`))).digest('hex'); }); assert.equal(new Set(sizes).size, names.length);
 });
 test('the music can be switched off', () => { const e = mk(); assert.equal(viewFor(e, 'display', {}, {}).settings.gameMusic, true); e.setSettings({ gameMusic: false }); assert.equal(viewFor(e, 'display', {}, {}).settings.gameMusic, false); });
+test('after a restart an old evening stays over: no winners\' round out of nowhere', () => {
+  const mkOld = ago => { const e = mk(); for (const n of ['A', 'B', 'C', 'D']) e.join({ name: n }); const g = e.g; e.setSettings({ teamsEnabled: true }); e.randomTeams({ teamCount: 2 }); g.ledger.push({ id: 'x', teamId: g.teams[0].id, teamAtTime: g.teams[0].id, points: 10, gameKey: 'g:1', placement: true }); g.phase = 'ended'; g.awards = []; g.finalReveal = e.podiumRanks().length; g.finalWinnerAt = Date.now() - ago; return e; };
+  const now = mkOld(1000); now.recover(); assert.ok(now.duelPending(), 'a restart during the ceremony changes nothing'); now.duelTick(Date.now() + 10e3); assert.equal(now.g.phase, 'finale');
+  const old = mkOld(86400e3); old.recover(); old.duelTick(Date.now()); assert.equal(old.g.phase, 'ended'); assert.ok(!old.duelPending());
+});
+test('messages for the players are translated', () => {
+  const read = d => fs.readdirSync(path.join(__dirname, '..', d)).filter(f => f.endsWith('.js')).map(f => fs.readFileSync(path.join(__dirname, '..', d, f), 'utf8')).join('\n'), dict = read('public/js'), src = read('lib');
+  const miss = [...src.matchAll(/(?:\bfail|\.stop)\('((?:[^'\\]|\\.)+)'\)/g)].map(m => m[1].replace(/\\'/g, "'")).filter(m => !dict.includes(JSON.stringify(m))); assert.deepEqual([...new Set(miss)], []);
+});

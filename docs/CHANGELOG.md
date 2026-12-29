@@ -4,6 +4,12 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## Next version
+- Messages like *The lobby is locked* or *You already answered* are now in German and Swedish too, and so is the name of the evening.
+- Finale: phones say when it is paused. After a restart an evening that was already over stays over.
+- The music needs much less memory.
+- Small fixes for the answers on small phones (Steampunk) and in the finale (Gatsby).
+
 ## v1.1.0
 - **Relaxed music in every game** while people think, a different piece for each: lounge jazz for General knowledge, a pub band for Darts, an accordion for *What is it called?* and so on. It waits until George is done, and the music quizzes keep only their songs. Game tab → Sound effects switches it off.
 - **The finale: Last one standing.** After the last game everybody is asked: ready for the real final? With yes, the points of the evening become the height of a pedestal. It sinks while a question runs, a right answer lifts it, a wrong one drops it (in a team that stays together twice as much, if all agree), and the last one standing wins the evening. With no, the points decide as before. The finale has its own music.

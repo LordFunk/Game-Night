@@ -41,6 +41,7 @@ export function html(strings, ...vals) {
 }
 export const getLang = () => LANG;
 export const tt = s => DICT[LANG]?.[s] || s;   // for texts that are not inside an html template
+export const nightName = n => String(n || '').replace(/^Game night(?= \d{4}-)/, () => tt('Game night'));   // the name an evening gets by itself
 // "Look at the TV!" is wrong when the picture is on the laptop.
 const LAPTOP = { en: [[/\bTV\b/g, 'laptop']], de: [[/\b[Aa]uf dem (TV|Fernseher)\b/g, 'auf dem Laptop'], [/\bauf den (TV|Fernseher)\b/g, 'auf den Laptop'], [/\b[Ii]m TV\b/g, 'auf dem Laptop'], [/\b[Aa]m TV\b/g, 'am Laptop'], [/\bVom TV\b/g, 'Vom Laptop'], [/\b(TV|Fernseher)\b/g, 'Laptop']], sv: [[/\bTV:n/gi, 'datorn'], [/\bTV\b/gi, 'dator']] };
 export const screenText = s => { const t = tt(s), st = conn.state; return !st || !st.displays || st.tvs !== 0 ? t : LAPTOP[LANG].reduce((x, [a, b]) => x.replace(a, b), t); };
@@ -100,7 +101,10 @@ function ask() { if (conn.ws?.readyState !== 1) return; const id = 't' + Math.ra
 function syncClock() { conn.best = null; for (let i = 0; i < 6; i++) setTimeout(ask, i * 120); }
 // Answers and votes must arrive: without a reply within three seconds the phone connects again and sends the same thing once more (the laptop recognises it).
 const SURE = new Set(['answer', 'draft', 'quipVote', 'bluffVote', 'voteGame', 'profile']);
-export async function rpc(op, args = {}) {
+const LIVE = [[/^(.+) already has that buzzer\.$/, { de: '$1 hat diesen Buzzer schon.', sv: '$1 har redan den buzzern.' }], [/^Not enough unplayed questions — (.+)\. Add new questions in the Library.*$/, { de: 'Nicht genug ungespielte Fragen: $1. Füge in der Bibliothek neue hinzu, nimm weniger Runden oder hol gespielte Fragen zurück (Knopf „↩ gespielt“ im Programm).', sv: 'Inte tillräckligt med ospelade frågor: $1. Lägg till nya i biblioteket, välj färre rundor eller hämta tillbaka spelade frågor (knappen ”↩ spelade” i programmet).' }]];
+const sayIn = m => { const t = tt(m); if (t === m) for (const [re, to] of LIVE) if (to[LANG] && re.test(m)) return m.replace(re, to[LANG]); return t; };
+export async function rpc(op, args = {}) { try { return await send(op, args); } catch (e) { e.message = sayIn(e.message); throw e; } }   // messages come in English and are shown in the language of the game
+async function send(op, args) {
   if (conn.hello?.role !== 'player' || !SURE.has(op) || args.party) return once(op, args);
   const cid = Math.random().toString(36).slice(2) + Date.now().toString(36);
   for (let k = 0; ; k++) try { return await once(op, args, cid); } catch (e) { if (k >= 4 || !/^(Connection lost|Not connected)$/.test(e.message)) throw e; }
