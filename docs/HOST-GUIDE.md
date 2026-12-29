@@ -49,7 +49,7 @@ After the last game you are asked: *Ready for the real final?*
 - **Yes:** the points become time. The leader starts with 60 seconds, nobody with less than 30. While a question runs, everybody sinks until they have answered (15 seconds at most). Every right answer gives 3 seconds, a wrong one costs 3. Every three questions the pedestals sink a little faster. The last one standing wins the evening, the others are ranked by how long they lasted. It takes about two minutes.
 - **Teams** stay together: one pedestal per team, and everybody answers. The team sinks until its last member has answered. All right: twice the plus. All wrong: twice the minus. One right, one wrong: nothing happens. A phone without connection is not waited for.
 - **A surprise for later:** when a whole team wins the evening, it is not over after the winner was shown. About nine seconds later its members play against each other, with half the time. A countdown of 15 seconds starts, and only the winning team answers. Whoever did most for the win starts with 30 seconds, the others lower, but nobody below 20. The winner of the winners is the only one who gets the win in the all-time table. Do not tell anybody before! You can stop this round on the host's screen, then the whole team wins.
-- There is music on the TV. The switch *Sounds on/off* turns it off.
+- There is music on the TV, an even faster one in the last round. The switch *Sounds on/off* turns it off.
 - George does not read these questions. The questions come from General knowledge and count as played there.
 
 ### 🧠 Trivia

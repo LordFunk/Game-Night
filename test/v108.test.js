@@ -95,7 +95,7 @@ test('a team does not wait for a phone that has lost the connection', () => {
   const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, [40, 10, 5, 1]); for (const p of e.g.players) e.setConnected(p.id, true); e.finaleStart(); go(e, T.count + 100); const t = f.ents[0], [x, y] = t.members; e.finaleAnswer(x, { optionIndex: f.right }); go(e, 1000); assert.equal(t.at, null); e.setConnected(y, false); go(e, 200); assert.ok(t.at);
   for (const m of f.ents[1].members) e.finaleAnswer(m, { optionIndex: f.right }); assert.equal(t.change, T.lift); assert.equal(f.ents[1].change, 2 * T.lift);
 });
-test('the music of the finale is there', () => { for (const n of ['finale']) assert.ok(fs.statSync(path.join(__dirname, `../public/sounds/music/${n}.mp3`)).size > 3e5); });
+test('the music of the finale is there', () => { for (const n of ['finale', 'boss']) assert.ok(fs.statSync(path.join(__dirname, `../public/sounds/music/${n}.mp3`)).size > 3e5); });
 test('the slider of the test sets the time of the leader, only there', () => {
   const e = mk(['A', 'B', 'C', 'D']); e.openFinale({ test: true, bots: [], max: T.max }); const f = e.g.finale; e.finaleLength({ sec: 120 }); assert.equal(f.ents[0].ms, 120e3); assert.ok(f.ents.every(x => x.ms >= 60e3)); assert.equal(viewFor(e, 'host', {}, {}).finale.top, 120e3); assert.throws(() => e.finaleLength({ sec: 5 })); e.finaleTestDuel(); assert.equal(e.g.finale.ents[0].ms, 60e3); e.finaleSkip();
   const g = evening(e); assert.equal(g.ents[0].ms, T.max); assert.throws(() => e.finaleLength({ sec: 100 }));
