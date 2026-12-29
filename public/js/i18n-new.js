@@ -359,4 +359,7 @@ export const NEW = [
 ["Search in this folder…", "In diesem Ordner suchen…", "Sök i den här mappen…"],
 ["General knowledge: look through the questions", "Allgemeinwissen: Fragen durchsehen", "Allmänbildning: bläddra bland frågorna"],
 ["Every folder with its questions and the right answers. 🚩 takes a bad one out for good, in every language.", "Jeder Ordner mit seinen Fragen und den richtigen Antworten. 🚩 nimmt eine schlechte für immer heraus, in allen Sprachen.", "Varje mapp med sina frågor och rätta svar. 🚩 tar bort en dålig fråga för gott, på alla språk."],
+["Photo credits", "Bildnachweise", "Fotografer"],
+["Thank you to everybody who took the photos of Blurry reveal and shares them for free. They were made smaller for this game.", "Danke an alle, die die Fotos von Unscharfes Bild gemacht haben und kostenlos teilen. Für dieses Spiel wurden sie verkleinert.", "Tack till alla som har tagit fotona i Suddig bild och delar dem gratis. De har gjorts mindre för det här spelet."],
+["Search…", "Suchen…", "Sök…"],
 ];

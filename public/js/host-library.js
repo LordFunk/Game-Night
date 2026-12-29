@@ -92,19 +92,13 @@ function Trivia({ s, act }) {
     <button class="block mt" disabled=${busy} onClick=${go}>${busy ? 'Downloading…' : '⬇ Download trivia questions (500 takes about a minute)'}</button>${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
-function Pictures({ s }) {
-  const [cats, setCats] = useState({ places: true, landmarks: true, animals: true, things: true, food: true }), [busy, setBusy] = useState(false), [msg, setMsg] = useState('');
-  const go = async () => {
-    setBusy(true); setMsg('');
-    try { const r = await fetch('/api/host/pictures', { method: 'POST', headers: { 'content-type': 'application/json', 'x-host': '1' }, body: JSON.stringify({ categories: Object.keys(cats).filter(k => cats[k]) }) }); const d = await r.json(); setMsg(r.ok ? `✅ ${d.added} pictures added to the game "Blurry reveal"${d.skipped ? ' (' + d.skipped + ' could not be loaded)' : ''}` : '⚠ ' + d.error); }
-    catch (e) { setMsg('Could not download: ' + e.message); }
-    setBusy(false);
-  };
-  return html`<details class="card mt"><summary>Pictures for the Blurry reveal game: download</summary>
-    <p class="mt"><b>${s.items.filter(i => i.id.startsWith('pic-')).length}</b> pictures are ready.${s.info?.pictures?.busy ? html` <span>Downloading more: ${s.info.pictures.done} / ${s.info.pictures.total || '…'}</span>` : ''}</p>
-    <p class="small muted">You do not have to do anything: as soon as the laptop has internet, the game fetches about 350 photos from Wikipedia by itself (cities, landmarks, animals, things and food). That takes a few minutes, once. Photos are free-licence Wikimedia pictures; the credit is stored in each question. If you delete one in the list below it stays deleted, unless you press this button.</p>
-    ${[['places', 'Cities and places from above (zoom out)'], ['landmarks', 'Famous landmarks'], ['animals', 'Animals'], ['things', 'Houses, vehicles & things'], ['food', 'Food']].map(([k, l]) => html`<label class="inl"><input type="checkbox" checked=${cats[k]} onChange=${e => setCats({ ...cats, [k]: e.target.checked })} /> ${l}</label>`)}
-    <button class="block mt" disabled=${busy} onClick=${go}>${busy ? 'Downloading… (about a minute)' : '⬇ Download pictures'}</button>${msg && html`<p class="small mt">${msg}</p>`}</details>`;
+// Who took the photos of "Blurry reveal". The list comes from the server when the card is opened.
+function PhotoCredits({ s }) {
+  const [L, setL] = useState(null), [q, setQ] = useState(''), k = { en: 1, de: 2, sv: 3 }[s.settings.lang] || 1, f = q.trim().toLowerCase();
+  const load = e => { if (e.target === e.currentTarget && e.target.open && !L) fetch('/api/photo-credits').then(r => r.json()).then(setL).catch(() => setL([])); };
+  const found = (L || []).filter(p => !f || (p.names[k - 1] + ' ' + p.by).toLowerCase().includes(f));
+  return html`<details class="card mt" onToggle=${load}><summary>📷 <b>Photo credits</b></summary><p class="small muted">Thank you to everybody who took the photos of Blurry reveal and shares them for free. They were made smaller for this game.</p>
+    <input placeholder=${tt('Search…')} value=${q} onInput=${e => setQ(e.target.value)} /><div class="list" style="max-height:60vh;overflow:auto" translate="no">${found.map(p => html`<div key=${p.page}><b>${p.names[k - 1]}</b><div class="small">📷 ${p.by}</div><div class="small muted">${p.licUrl ? html`<a href=${p.licUrl} target="_blank" rel="noreferrer">${p.lic}</a>` : p.lic} · <a href=${p.page} target="_blank" rel="noreferrer">Wikimedia Commons</a></div></div>`)}</div></details>`;
 }
 
 function Spotify({ s }) {
@@ -167,7 +161,7 @@ function Items({ s, act }) {
   if (edit) return html`<${ItemEditor} s=${s} act=${act} item=${edit === 'new' ? null : edit} onDone=${() => setEdit(null)} />`;
   const items = s.library.items.filter(i => !q || (i.title + i.category + i.tags.join(' ')).toLowerCase().includes(q.toLowerCase()));
   return html`<div><button class="block" onClick=${() => setEdit('new')}>+ New question</button>
-    <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} /><${Pictures} s=${s} /><${Spotify} s=${s} />
+    <${Import} s=${s} act=${act} /><${Trivia} s=${s} act=${act} /><${PhotoCredits} s=${s} /><${Spotify} s=${s} />
     <${Folders} s=${s} act=${act} />
     <${BadBox} s=${s} act=${act} setEdit=${setEdit} /><${UsUkBox} s=${s} act=${act} setEdit=${setEdit} />
     <input class="mt" placeholder="Search…" value=${q} onInput=${e => setQ(e.target.value)} />

@@ -142,7 +142,7 @@ function Suspense({ s }) {
   useEffect(() => { if (last.current === st) return; const first = last.current < 0; last.current = st;
     if (st === 0) sounds.suspense(2.4); else if (st === 1 || (first && r.kind !== 'reaction')) { if (nobody && r.results.length > 1) sounds.nobody(); else sounds.reveal(); } else if (!nobody) sounds.points(); }, [st]);
   const faces = list => html`<span class="faces">${list.map(a => html`<${Avatar} key=${a.playerId} p=${byId[a.playerId]} size=${44} />`)}</span>`;
-  const right = r.kind === 'choice' ? r.options[r.correctIndex] : r.answer, pic = (r.flashSec > 0 && r.mediaType === 'image') || ['doodle', 'outline'].includes(r.mediaType) ? r.mediaUrl : '';   // blink quiz: the picture comes back with the answer
+  const right = r.kind === 'choice' ? r.options[r.correctIndex] : r.answer, photo = r.mediaType === 'image' && /^📷/.test(r.explanation || ''), pic = ((r.flashSec > 0 || photo) && r.mediaType === 'image') || ['doodle', 'outline'].includes(r.mediaType) ? r.mediaUrl : '';   // blink quiz and blurry reveal: the picture comes back with the answer
   if (st < 2) {
     const groups = r.kind === 'choice' ? null : Object.values(r.results.reduce((o, a) => { const k = String(a.text || '').toLowerCase(); (o[k] ||= { text: a.text, list: [], ok: false }).list.push(a); if (a.status === 'correct') o[k].ok = true; return o; }, {})).sort((a, b) => (guess ? parseFloat(a.text) - parseFloat(b.text) : b.list.length - a.list.length));
     return html`<div class="tv-main">${r.prompt && html`<div class=${askClass(r)}>${r.prompt}</div>`}
@@ -157,10 +157,10 @@ function Suspense({ s }) {
   const rows = [...all].sort((a, b) => guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
   const fast = !guess && rows.filter(a => a.status === 'correct').length > 1 ? rows[0].playerId : null;
   return html`<div class=${'tv-main' + (pic ? ' with-pic' : '')}><${RoundTable} s=${s} />
-    ${pic && html`<div class="pic-side"><${Pic} r=${r} caption=${true} /><div class="tv-sub">${r.prompt}</div></div>`}
+    ${pic && html`<div class=${'pic-side' + (photo ? ' photo' : '')}><${Pic} r=${r} caption=${true} />${photo ? html`<div class="by" translate="no">${r.explanation}</div>` : html`<div class="tv-sub">${r.prompt}</div>`}</div>`}
     ${r.icon && html`<div class="snd-icon emo">${r.icon}</div>`}
     ${r.kind !== 'reaction' && html`<div class="tv-sub">${r.kind === 'stopclock' ? 'The target' : 'The answer'}</div><div class="tv-title" style="color:var(--good)">${right}${unit}</div>`}
-    ${r.explanation && html`<div class="tv-sub" style="max-width:80vw;font-size:clamp(14px,1.7vw,30px)">${r.explanation}</div>`}
+    ${r.explanation && !photo && html`<div class="tv-sub" style="max-width:80vw;font-size:clamp(14px,1.7vw,30px)">${r.explanation}</div>`}
     <div class=${'tv-rows c' + (rows.length > 14 ? 3 : rows.length > 5 ? 2 : 1)}>${rows.map((a, i) => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'trow' + (ok ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}>
       <${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.playerId === fast ? ' ⚡' : ''}${ok && n >= 3 ? html` <i class="streak">🔥${n}</i>` : ''}</span>
       <span class="tx">${a.text || ''}${guess && a.text && a.status !== 'none' ? unit : ''}</span><b>${guess ? (a.rank ? '#' + a.rank : '') : a.status === 'correct' ? '✓' : a.status === 'review' ? '…' : a.status === 'none' ? '–' : '✗'}</b></div>`; })}</div>

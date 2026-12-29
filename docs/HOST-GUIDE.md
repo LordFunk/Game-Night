@@ -58,7 +58,7 @@ The games are sorted into five groups. The switch next to a group turns all its 
 
 | Game | What you do |
 |---|---|
-| 🖼️ Blurry reveal | The picture slowly becomes clear. *Needs internet once, to load the pictures.* |
+| 🖼️ Blurry reveal | The picture slowly becomes clear. |
 | 👀 Blink quiz | See a picture for 1, 2 or 3 seconds, then answer a question about it. You set the time before every round. |
 | 👂 Guess the sound | The TV plays a noise. Pick the right one of 4 answers. Faster = more points. *Needs sound on the TV.* |
 | ✏️ Guess the doodle | A doodle draws itself, line by line. Pick what it is. Faster = more points. |
@@ -133,7 +133,7 @@ Games that need songs stay off until you add some. Blurry reveal switches itself
 - **Two folders in German:** the *German collection* and the questions *translated from English* (translated by an AI). The game asks once which ones you want, one of them or both. Change it next to General knowledge in the list of games.
 - **Look through the questions:** Library → Questions → *General knowledge: look through the questions*. Every folder shows its questions with the right answers. Tap 🚩 and a question never comes again.
 - **Questions only for people from the USA or the UK:** 91 questions that hardly anybody else knows are in a box of their own (Library → Questions) and are not played. You can search the box, let single questions back in, or switch them all on. Put more in with the 🗽 button in the list.
-- **Pictures for Blurry reveal:** about 350 pictures come from Wikipedia by themselves when the laptop has internet. It takes a few minutes, once. You see the progress in Library → *Pictures for the Blurry reveal game*.
+- **Pictures for Blurry reveal:** 330 photos are part of the game and work without internet. The photographer is named on the TV with every answer. The whole list: Library → Questions → *Photo credits*.
 - **More quiz questions:** Library → Questions → *More questions*. This downloads free questions in English.
 - **Your own timeline:** Library → Questions → New question → ⏳. Write one event per line, for example `1969 | The first people on the Moon`.
 - **Your own questions:** Library → Questions. You can also paste many at once, one per line:

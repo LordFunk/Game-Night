@@ -145,7 +145,7 @@ test('paste import: every new prefix', () => {
 });
 
 test('loadStarterPack is idempotent; importTrivia builds a switched-off game', () => {
-  const { e } = mk(2); const n = e.lib.items.length, g = e.lib.playlists.length;
+  const { e } = mk(2); e.builtInPhotos(); const n = e.lib.items.length, g = e.lib.playlists.length;
   assert.equal(e.loadStarterPack().added, 0); assert.equal(e.lib.items.length, n); assert.equal(e.lib.playlists.length, g);
   const list = parseOpenTdb({ response_code: 0, results: [{ category: 'Science%20%26%20Nature', difficulty: 'easy', question: 'What%20is%20xyzzy%3F', correct_answer: 'Water', incorrect_answers: ['Salt', 'Air', 'Gold'] }] });
   assert.equal(list[0].question, 'What is xyzzy?'); assert.equal(list[0].category, 'Science & Nature');
@@ -533,27 +533,10 @@ test('v0.9.14: draw game — drawings are validated, can be changed, shown one b
   assert.ok(viewFor(e, 'display', {}, {}).round.results.every(x => x.image), 'the TV can show every drawing');
 });
 
-test('blurred pictures: importer builds 4-choice items, 3 s countdown, points count down 10 to 1', async () => {
-  const { fetchPictures } = require('../lib/pictures');
-  const jpg = Buffer.alloc(20000, 1);
-  const mock = async (u) => {
-    const s = String(u);
-    if (s.includes('wikipedia.org/w/api.php')) {
-      const titles = new URL(s).searchParams.get('titles').split('|'), pages = {};
-      titles.forEach((t, i) => { pages[i + 1] = { title: t, pageimage: t.replace(/ /g, '_') + '.jpg', thumbnail: { source: 'https://upload.test/' + i + '.jpg', width: 1000, height: 700 } }; });
-      return { ok: true, json: async () => ({ query: { pages } }) };
-    }
-    return { ok: true, arrayBuffer: async () => jpg };
-  };
-  const got = await fetchPictures(['landmarks', 'animals', 'places'], mock);
-  assert.ok(got.rows.length >= 90 && got.rows[0].names.de);
-  const { e } = mk(2);
-  e.syncSeed();
-  got.rows.forEach((r, i) => { r.mediaId = e.addMedia({ id: 'm' + i, url: '/uploads/x.jpg', type: 'image', name: r.names.en }).id; });
-  assert.equal(e.importPictureItems(got.rows).added, got.rows.length);
-  assert.equal(e.importPictureItems(got.rows).added, 0, 'no duplicates');
-  const game = e.lib.playlists.find(p => p.id === 'game-blur'); assert.ok(!game.enabled && game.itemIds.length === got.rows.length);
-  const id = game.itemIds[0], it = e.lib.items.find(i => i.id === id);
+test('blurred pictures: 4-choice items, 3 s countdown, points count down 10 to 1', async () => {
+  const { e } = mk(2); e.syncSeed();
+  const game = e.lib.playlists.find(p => p.id === 'game-blur'); assert.ok(!game.enabled && game.itemIds.length === 330);
+  const id = 'pic-lion', it = e.lib.items.find(i => i.id === id);
   assert.equal(it.options.length, 4); assert.equal(it.revealStyle, 'mix'); assert.equal(it.countdownSec, 3);
   e.loadItem(id); const r = e.g.round;
   assert.ok(['blur', 'pixel', 'mosaic', 'zoom'].includes(r.revealStyle)); assert.equal(r.countdownSec, 3); assert.equal(r.scoring.timeLimitSec, 10);
@@ -627,7 +610,7 @@ test('blink quiz: 250 pictures, sound questions in 3 languages, the host sets 1-
 
 test('trivia: 1,000 questions per language are built in, and old libraries get them once', () => {
   for (const l of ['en', 'de', 'sv']) { const T = require(`../lib/trivia-${l}.json`).filter(Boolean); assert.ok(T.length >= 700); assert.equal(new Set(T.map(t => t[0])).size, T.length); assert.ok(T.every(t => [1, 2, 3].includes(t[6]))); for (const t of T) assert.equal(new Set(t.slice(1, 5)).size, 4, t[0]); }
-  const { e } = mk(2), pl = e.lib.playlists.find(p => p.id === 'game-gk'), n = l => e.availableIds(pl, l).length;
+  const { e } = mk(2); e.builtInPhotos(); const pl = e.lib.playlists.find(p => p.id === 'game-gk'), n = l => e.availableIds(pl, l).length;
   assert.ok(n('en') >= 1700 && n('de') >= 1000 && n('sv') >= 1000);
   const K = require('../lib/trivia-en.json').findIndex((t, i) => i > 6 && t), T = require('../lib/trivia-en.json')[K], it = e.item('tq-en-' + (K + 1)); assert.equal(it.options[it.correctIndex], T[1]);
   // an older library: rough scenes go, own questions stay, nothing is added twice
@@ -653,7 +636,7 @@ test('guess the sound and guess the doodle: every file exists, four different an
 });
 
 test('timeline: order on the phone, 2 points per event in the right place, nothing leaks', () => {
-  const { e, id } = mk(4), { viewFor } = require('../lib/views'), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); assert.equal(pl.itemIds.length, 250);
+  const { e, id } = mk(4), { viewFor } = require('../lib/views'), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); e.builtInPhotos(); assert.equal(pl.itemIds.length, 250);
   for (const i of pl.itemIds) { const it = e.item(i), ys = s => s.split('\n').map(l => Number(l.split('|')[0])); const y = ys(it.answer); assert.equal(y.length, 5); assert.deepEqual(y, [...new Set(y)].sort((a, b) => a - b)); for (const l of ['de', 'sv']) assert.deepEqual(ys(it.i18n[l].answer), y); }
   e.g.settings.hostBlind = true; e.loadItem(pl.itemIds[0]); const r = e.g.round; assert.equal(r.options.length, 5); assert.notDeepEqual(r.order, [0, 1, 2, 3, 4]);
   const years = r.order.map(o => r.years[o]); assert.deepEqual(years, [...years].sort((a, b) => a - b));
@@ -728,12 +711,8 @@ test('every browser script is valid JavaScript (a stray character would blank a 
   for (const f of fs.readdirSync(dir).filter(x => x.endsWith('.js'))) { const t = path.join(tmp, f.replace(/\.js$/, '.mjs')); fs.copyFileSync(path.join(dir, f), t); execFileSync(process.execPath, ['--check', t]); }
 });
 
-test('places category: zoom-out reveal and "Which place is this?" in three languages', async () => {
-  const { fetchPictures } = require('../lib/pictures');
-  const mock = async (u) => { const s = String(u); if (s.includes('api.php')) { const pages = {}; new URL(s).searchParams.get('titles').split('|').forEach((t, i) => { pages[i + 1] = { title: t, pageimage: 'x.jpg', thumbnail: { source: 'https://u.test/' + i + '.jpg', width: 1000, height: 600 } }; }); return { ok: true, json: async () => ({ query: { pages } }) }; } return { ok: true, arrayBuffer: async () => Buffer.alloc(20000, 1) }; };
-  const got = await fetchPictures(['places'], mock); assert.ok(got.rows.length >= 55);
-  const { e } = mk(2); got.rows.forEach((r, i) => { r.mediaId = e.addMedia({ id: 'p' + i, url: '/uploads/p.jpg', type: 'image', name: r.names.en }).id; });
-  e.importPictureItems(got.rows); const it = e.lib.items.find(i => i.id === 'pic-paris');
+test('places category: zoom-out reveal and "Which place is this?" in three languages', () => {
+  const { e } = mk(2); e.syncSeed(); const it = e.lib.items.find(i => i.id === 'pic-paris');
   assert.equal(it.revealStyle, 'zoom'); assert.equal(it.prompt, 'Which place is this?'); assert.equal(it.i18n.de.prompt, 'Welcher Ort ist das?'); assert.equal(it.options.length, 4);
 });
 

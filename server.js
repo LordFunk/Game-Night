@@ -70,7 +70,7 @@ const VERSION = require('./package.json').version;
 function info() {
   const base = process.env.PUBLIC_URL || `http://${lanAddress()}:${PORT}`;
   const code = engine.g.settings.joinCode;
-  return { version: VERSION, lang: engine.g.settings.lang || 'en', base, joinUrl: `${base}/?view=join${code ? `&code=${code}` : ''}`, code: code || null, songsDir: SONGS_DIR, chairsDir: CHAIRS_DIR, songs: songInfo.last, pictures: picInfo, spotify: { connected: spotify.status().connected, device: spotify.status().device }, displays: [...sockets].filter(s => s.role === 'display').length, tvs: [...sockets].filter(s => s.role === 'display' && !s.stage).length };   // displays: every big picture; tvs: without the one inside the host page of the laptop
+  return { version: VERSION, lang: engine.g.settings.lang || 'en', base, joinUrl: `${base}/?view=join${code ? `&code=${code}` : ''}`, code: code || null, songsDir: SONGS_DIR, chairsDir: CHAIRS_DIR, songs: songInfo.last, spotify: { connected: spotify.status().connected, device: spotify.status().device }, displays: [...sockets].filter(s => s.role === 'display').length, tvs: [...sockets].filter(s => s.role === 'display' && !s.stage).length };   // displays: every big picture; tvs: without the one inside the host page of the laptop
 }
 
 // ---------- websocket protocol ----------
@@ -242,41 +242,7 @@ app.post('/api/host/spotify/logout', hostAuth, spWrap(() => { spotify.logout(); 
 app.post('/api/host/spotify/import', hostAuth, spWrap(async b => { const t = await spotify.playlistTracks(b.playlist); if (!t.length) throw new SpotifyError('That playlist has no playable songs.'); return { found: t.length, ...engine.addSpotifyTracks(t) }; }));
 app.post('/api/host/spotify/clear', hostAuth, spWrap(() => engine.clearSpotifySongs()));
 app.post('/api/host/spotify/test', hostAuth, spWrap(async b => { if (b.action === 'stop') { await spotify.pause(); return { ok: true }; } const it = engine.lib.items.find(i => i.spotifyUri); if (!it) throw new SpotifyError('Import a playlist first.'); await spotify.play(it.spotifyUri, (it.startSec || 0) * 1000); scheduleBroadcast(); return { ok: true, device: spotify.deviceName }; }));
-// ---------- pictures for "Blurry reveal": fetched from Wikipedia by itself in the background, as soon as there is internet ----------
-let picBusy = null, picInfo = { busy: false, done: 0, total: 0 };
-function getPictures(cats, all) {
-  if (picBusy) return picBusy;
-  const { fetchPictures } = require('./lib/pictures'), load = app.locals.fetchPictures || fetchPictures;
-  const seen = new Set(engine.lib.picturesDone || []), fresh = []; let added = 0;
-  const flush = useless => { const rows = fresh.splice(0); added += engine.importPictureItems(rows, useless).added; };
-  const onRow = (r, done, total) => {
-    picInfo = { busy: true, done, total }; if (engine.hasPicture(r.article)) { delete r.buf; fresh.push(r); return; }
-    const name = `${Date.now()}-${crypto.randomBytes(4).toString('hex')}.jpg`; fs.writeFileSync(path.join(UPLOAD_DIR, name), r.buf);
-    r.mediaId = engine.addMedia({ id: uid(), url: `/uploads/${name}`, type: 'image', name: r.names.en, size: r.buf.length, mime: 'image/jpeg', durationSec: 0 }).id; delete r.buf; fresh.push(r);
-    if (fresh.length >= 20) flush();   // the first pictures can be played while the others are still coming
-  };
-  picInfo = { busy: true, done: 0, total: 0 }; scheduleBroadcast();
-  picBusy = (async () => {
-    const got = await load(cats, undefined, { skip: a => engine.hasPicture(a) || (!all && seen.has(a)), onRow });
-    for (const r of got.rows) if (r.buf) onRow(r, got.rows.length, got.rows.length);
-    flush(got.useless || []); return { added, skipped: got.skipped.length };
-  })().finally(() => { if (fresh.length) flush(); picBusy = null; picInfo = { busy: false, done: 0, total: 0 }; scheduleBroadcast(); });
-  return picBusy;
-}
-async function picturesByThemselves(tries = 0) {
-  try { await getPictures(Object.keys(require('./lib/pictures').CATEGORIES), false); }
-  catch (e) { if (tries < 40) setTimeout(() => picturesByThemselves(tries + 1), Math.min(10, 1 + tries) * 60 * 1000).unref(); }   // no internet yet: try again later
-}
-if (!process.env.NO_PICTURES) setTimeout(picturesByThemselves, 4000).unref();
-app.post('/api/host/pictures', hostAuth, async (req, res) => {
-  try {
-    const { CATEGORIES } = require('./lib/pictures');
-    const cats = (Array.isArray(req.body?.categories) ? req.body.categories : Object.keys(CATEGORIES)).filter(c => CATEGORIES[c]);
-    if (!cats.length) throw new GameError('Pick at least one category.');
-    let got; try { got = await getPictures(cats, true); } catch (e) { throw new GameError('Could not reach Wikipedia — is the laptop online? (' + e.message + ')'); }
-    res.json(got);
-  } catch (e) { res.status(e instanceof GameError ? 400 : 500).json({ error: e.message }); }
-});
+app.get('/api/photo-credits', (req, res) => { const { PHOTOS, CATEGORIES } = require('./lib/pictures'); res.json(PHOTOS.map(p => ({ by: p.by, lic: p.lic, licUrl: p.licUrl, page: p.page, names: CATEGORIES[p.cat].list.find(e => e[0] === p.key).slice(1) })).sort((a, b) => a.names[0].localeCompare(b.names[0]))); });
 app.post('/api/host/team-photo', hostAuth, photoUpload.single('file'), (req, res) => {
   try { if (!req.file) throw new GameError('Send an image'); engine.updateTeam({ teamId: req.body.teamId, photo: `/uploads/${req.file.filename}` }); res.json({ ok: true }); }
   catch (e) { res.status(400).json({ error: e.message }); }

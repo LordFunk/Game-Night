@@ -6,7 +6,7 @@ const { spawn } = require('child_process'), fs = require('fs'), os = require('os
 let chromium; for (const m of ['playwright', '/opt/npm-tools/node_modules/playwright']) { try { ({ chromium } = require(m)); break; } catch { /* next */ } }
 if (!chromium) { console.log('Playwright is not installed, so the screens were not checked.'); process.exit(process.env.CI ? 1 : 0); }
 const [, , LOOK = 'gatsby', LANG = 'en', OUT = ''] = process.argv, ROOT = path.join(__dirname, '..'), DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'gn-screens-')), PORT = 4300 + Math.floor(Math.random() * 500);
-const { GAMES } = require('../lib/seed'), SKIP = new Set(['game-flyover', 'game-spotify', 'game-blur']);   // old, needs an account, needs the internet
+const { GAMES } = require('../lib/seed'), SKIP = new Set(['game-flyover', 'game-spotify']);   // old, needs an account
 const wait = ms => new Promise(r => setTimeout(r, ms)), problems = [];
 // A silent little song, so that the music quizzes can be looked at, too.
 function wav(file, sec) { const n = 8000 * sec, b = Buffer.alloc(44 + n, 128); b.write('RIFF', 0); b.writeUInt32LE(36 + n, 4); b.write('WAVEfmt ', 8); b.writeUInt32LE(16, 16); b.writeUInt16LE(1, 20); b.writeUInt16LE(1, 22); b.writeUInt32LE(8000, 24); b.writeUInt32LE(8000, 28); b.writeUInt16LE(1, 32); b.writeUInt16LE(8, 34); b.write('data', 36); b.writeUInt32LE(n, 40); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, b); }

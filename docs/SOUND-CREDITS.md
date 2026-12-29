@@ -30,7 +30,7 @@ The texts are in [`tools/narration.js`](../tools/narration.js); `tools/make-voic
 - **Lists of countries** (Countries & lists): facts from [mledoze/countries](https://github.com/mledoze/countries), [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
 - **Cards** (Fill in the blank): written for this game.
 - **Emojis on Windows:** [Noto Color Emoji](https://github.com/googlefonts/noto-emoji) by Google, SIL Open Font License 1.1 ([text](../public/fonts/LICENSE.txt)).
-- **Pictures of Blurry reveal** are not part of the game. The laptop loads them from Wikipedia; the source is stored in every question.
+- **Photos of Blurry reveal:** 330 photos from Wikimedia Commons. Who took them and their licences: [PHOTO-CREDITS.md](PHOTO-CREDITS.md).
 
 ## Buzzers
 

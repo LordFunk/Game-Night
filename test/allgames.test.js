@@ -10,10 +10,9 @@ function clock(run) { const real = Date.now; let t = real(); Date.now = () => t;
 function make(n, lang) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gn-all-')), e = new Engine(new Store(dir), () => {}); e.syncSeed(); if (!e.lib.playlists.length) e.loadStarterPack();
   e.setSettings({ lang, autoRevealSec: 0, changeGraceSec: 0, narrator: 'off' });
-  // songs, pictures and Spotify are not part of the program: stand-ins
+  // songs and Spotify are not part of the program: stand-ins
   e.syncSongRows(['music', 'music', 'music', 'reverse', 'reverse', 'reverse'].map((game, i) => ({ id: 'sf-' + i, name: `Band ${i} - Song number ${i}.mp3`, game, mime: 'audio/mpeg', durationSec: 200, url: '/songs/' + i })));
   e.addSpotifyTracks([1, 2, 3].map(i => ({ id: 'sp' + i, uri: 'spotify:track:sp' + i, title: 'Hit ' + i, artists: ['Star'], durationMs: 200000 })));
-  e.importPictureItems(['Eiffel Tower', 'Big Ben', 'Colosseum', 'Taj Mahal', 'Machu Picchu', 'Stonehenge'].map((x, i) => ({ key: 'k' + i, article: x, source: '', category: 'landmarks', names: { en: x, de: x, sv: x }, mediaId: e.addMedia({ id: 'pic' + i, url: '/uploads/x.jpg', type: 'image', name: x }).id })));
   const ids = Array.from({ length: n }, (_, i) => e.join({ name: 'P' + (i + 1) }).playerId); for (const p of e.g.players) p.connected = true;
   return { e, ids };
 }
