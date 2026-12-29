@@ -329,3 +329,8 @@ Recordings from freesound.org, public domain (CC0) unless another licence is nam
 - **Piano music** (`public/sounds/party/rag-1` to `rag-6`): The Entertainer, Original Rags, The Easy Winners, Peacherine Rag, Elite Syncopations and Pine Apple Rag by Scott Joplin (1868-1917). Notes typeset for the [Mutopia Project](https://www.mutopiaproject.org) (CC0), played by `tools/make-party-music.py`.
 - **Tiptoe music:** "In the Hall of the Mountain King" by Edvard Grieg (1875), own arrangement.
 - **Instruments and noises:** the soundfont FluidR3Mono (MIT licence). Copyright (c) 2000-2002, 2008 Frank Wen, mono conversion by Michael Cowgill, further samples by S. Christian Collins, Ethan Winer and Michael Schorsch.
+
+## The finale
+
+- **Music** (`public/sounds/music/finale.mp3` and `boss.mp3`): composed for this game with `tools/make-finale-music.py`.
+- **Instruments:** the soundfont Fluid R3 GM (MIT licence). Copyright (c) 2000-2002, 2008 Frank Wen, 2008 Toby Smithe.

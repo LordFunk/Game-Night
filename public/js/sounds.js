@@ -48,6 +48,19 @@ function ring(b, { vol = 0.9, queue = true } = {}) {
   return s;
 }
 
+// ---- music under the finale: it runs in a loop until another piece (or nothing) is asked for. The files are our own, made with tools/make-finale-music.py ----
+const LOOPS = { finale: [128 * 60 / 144, 0.5], boss: [120 * 60 / 168, 0.62] }, tunes = new Map(); let playing = null, wanted = '', later = 0;
+const tune = n => { if (!tunes.has(n)) tunes.set(n, fetch(`/sounds/music/${n}.mp3`).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(a => ac().decodeAudioData(a)).catch(() => { tunes.delete(n); return null; })); return tunes.get(n); };
+// name '' = silence; speed rises a little from question to question; at = when it starts (the clock of the server)
+export async function music(name, { speed = 1, from = 0 } = {}) {
+  clearTimeout(later); if (name && from > at()) { wanted = ''; hush(); try { tune(name); } catch { /* tried again */ } later = setTimeout(() => music(name, { speed }), from - at()); return; }
+  wanted = name || ''; if (playing && playing.name === wanted) { playing.src.playbackRate.setTargetAtTime(speed, ctx.currentTime, 0.6); return; }
+  hush(); if (!name || !soundUnlocked()) return;
+  try { const b = await tune(name); if (!b || wanted !== name || playing) return; const c = ac(), [len, vol] = LOOPS[name], src = c.createBufferSource(), g = c.createGain(); src.buffer = b; src.loop = true; src.loopStart = 0.5; src.loopEnd = 0.5 + len; src.playbackRate.value = speed; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(vol, c.currentTime + 0.25); src.connect(g); g.connect(master); src.start(c.currentTime, 0.5); playing = { name, src, g }; } catch { /* no music is no problem */ }
+}
+function hush() { const p = playing; playing = null; if (!p) return; try { p.g.gain.cancelScheduledValues(ctx.currentTime); p.g.gain.setTargetAtTime(0, ctx.currentTime, 0.25); p.src.stop(ctx.currentTime + 1.6); } catch { /* had ended */ } }
+export const musicNow = () => playing?.name || '';
+
 // ---- the narrator: a recorded voice reads the rules before every game (always in English, files in /voice/<game>.mp3) ----
 const clips = new Map(); let speech = null, turn = 0;
 const clip = url => { if (!clips.has(url)) clips.set(url, fetch(url).then(r => { if (!r.ok || !/audio/.test(r.headers.get('content-type') || '')) throw new Error('missing'); return r.arrayBuffer(); }).then(a => ac().decodeAudioData(a)).catch(() => { clips.delete(url); return null; })); return clips.get(url); };
@@ -100,11 +113,17 @@ export const sounds = {
 
 // ---- the director: compares the last screen with the new one and plays what happened ----
 const musicRound = r => r && (r.spotify || ['audio', 'video'].includes(r.mediaType) || r.party?.game === 'chairs');
+function finaleMusic(f, was) {
+  if (!f) { if (was) music(''); return; }
+  if (f.pausedAt || ['offer', 'intro', 'over'].includes(f.stage)) { music(''); if (f.stage === 'intro' && soundUnlocked()) tune('finale'); }
+  else if (f.duel) music('boss', { from: f.stage === 'tease' ? f.goAt - 10000 : 0 });
+  else music('finale', { speed: Math.min(1.12, 1 + 0.01 * (f.q - 1)) });
+}
 export function makeDirector() {
   let prev = null, tickKey = '', rang = { id: '', who: new Set() }; const settle = new Map();
   return {
     state(s) {
-      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); readQuestion(s); preload(['trombone', ...s.players.map(x => x.buzzer)]); if (!p) return;
+      const p = prev; prev = s; setSfx(s.settings.sfxVolume, s.settings.sfxMuted); readQuestion(s); preload(['trombone', ...s.players.map(x => x.buzzer)]); finaleMusic(s.finale, p?.finale); if (!p) return;
       const old = new Map(p.players.map(x => [x.id, x])), byId = new Map(s.players.map(x => [x.id, x]));
       if (['lobby', 'intro', 'ready'].includes(s.phase)) for (const q of s.players) {
         const o = old.get(q.id);

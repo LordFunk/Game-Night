@@ -5,7 +5,8 @@
 Newest first. Older entries describe the game as it was then.
 
 ## Next version
-- **The finale: Last one standing.** After the last game everybody is asked: ready for the real final? With yes, the points of the evening become the height of a pedestal. It sinks while a question runs, the fastest right answer lifts it, a wrong one drops it, and the last one standing wins the evening. Teams can stay together or be split, then there is only one winner. With no, the points decide as before.
+- **The finale: Last one standing.** After the last game everybody is asked: ready for the real final? With yes, the points of the evening become the height of a pedestal. It sinks while a question runs, a right answer lifts it, a wrong one drops it (in a team that stays together twice as much, if all agree), and the last one standing wins the evening. Teams can stay together or be split, then there is only one winner. With no, the points decide as before. The finale has its own music.
+- When a whole team wins the evening, there is a surprise after the ceremony.
 - **New game: Write the answer.** General knowledge without the four answers, the players type. Small spelling mistakes are fine, English, German and Swedish answers all count, and so does "Einstein" without "Albert". Numbers have to be right. It uses the questions of General knowledge that work this way. A question that was played in one of the two games does not come in the other until you move it back.
 - **Blurry reveal works without internet:** 330 photos are now part of the game, nothing is downloaded any more. 24 photos were replaced by better ones. Pictures you have played stay played.
 - **Photo credits:** the TV names the photographer with every answer, and Library → Questions → *Photo credits* lists them all.

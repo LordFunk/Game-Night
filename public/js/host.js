@@ -1,4 +1,4 @@
-import { NAME, FinaleHost, VersionLine, finaleAction } from './finale.js';
+import { NAME, DUEL, Crown, FinaleHost, VersionLine, finaleAction } from './finale.js';
 import { html, render, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, Hold, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate, now, showMs, screenText } from './lib.js';
 import { BluffHost } from './bluff.js';
 import { HiloHost } from './newgames.js';
@@ -7,7 +7,7 @@ import { useAbout, AskCard, Explain, AnyLang } from './about.js';
 import { useStage, Stage, StageHint } from './stage.js';
 import { Welcome, welcomeFirst } from './welcome.js';
 import { Letters } from './map.js';
-import { makeDirector, narrate } from './sounds.js';
+import { makeDirector, narrate, music } from './sounds.js';
 import { THEMES } from './themes.js';
 import { PartyAsk, PartyHost, PartySound } from './party.js';
 import { SouvenirCard } from './souvenir.js';
@@ -204,7 +204,7 @@ function Ceremony({ s, act }) {
     ${inAwards && html`<button class="block ghost" onClick=${() => act('awards.skip')}>Skip the awards</button>`}
     <div class="grid2 mt"><button class=${f?.auto ? 'warn' : 'sec'} disabled=${done && !f?.auto} onClick=${() => act('game.autoReveal')}>🎬 Play automatically</button><button class="sec" onClick=${() => act('game.revealReset')}>Hide all / restart</button></div>
     <p class="small muted">Put the TV on the display page first and click it once so the fanfare can play.</p>
-    ${f && html`<p class="small muted mt">${f.step}/${f.total} steps</p><div class="list">${f.revealed.map(r => html`<div class="row" key=${r.id}><b>${r.rank}.</b><span class="grow">${r.name}</span><b>${f.finale ? (r.lasted ? tt('Question') + ' ' + r.lasted : '👑') : fmtPts(r.score)}</b></div>`)}</div>`}
+    ${f && html`<p class="small muted mt">${f.step}/${f.total} steps</p><${Crown} c=${f.crown} /><div class="list">${f.revealed.map(r => html`<div class="row" key=${r.id}><b>${r.rank}.</b><span class="grow">${r.name}</span><b>${f.finale ? (r.lasted ? tt('Question') + ' ' + r.lasted : '👑') : fmtPts(r.score)}</b></div>`)}</div>`}
     ${!done && html`<button class="block ghost mt" onClick=${() => closeCeremony(act)}>✕ <span>Close the ceremony</span></button>`}</div>`;
 }
 
@@ -267,7 +267,7 @@ function nextAction(s, act, openAsk, sort) {
     if (!ev && nextItem) return go(tt('Next round') + ' →', 'playlist.next');
     return start();
   }
-  if (ph === 'ended') { const f = s.final; if (!f || !f.next) return { label: '✔ ' + tt('Close the ceremony'), cls: 'good', run: () => closeCeremony(act) }; return go(f.next === 'award' ? `🏅 ${tt('Next award')} (${f.awardStep + 1}/${f.awardsTotal})` : f.next === 'winner' ? '🥁 ' + tt('Reveal the winner!') : f.next === 'table' ? '📋 ' + tt('Show the rest of the table') : `▶ ${tt('Reveal')} ${tt(f.next)}`, 'game.revealNext'); }
+  if (ph === 'ended') { const f = s.final; if (!f || !f.next) return { label: '✔ ' + tt('Close the ceremony'), cls: 'good', run: () => closeCeremony(act) }; return go(f.next === 'award' ? `🏅 ${tt('Next award')} (${f.awardStep + 1}/${f.awardsTotal})` : f.next === 'winner' ? '🥁 ' + tt('Reveal the winner!') : f.next === 'more' ? '▶ ' + tt('Next') : f.next === 'table' ? '📋 ' + tt('Show the rest of the table') : `▶ ${tt('Reveal')} ${tt(f.next)}`, 'game.revealNext'); }
   return start();
 }
 function ActionBar({ s, act, openAsk, sort }) {
@@ -608,7 +608,7 @@ function HostApp() {
   const s = useGame(); const [tab, setTab] = useState(() => { try { return sessionStorage.getItem('gn-tab') || 'live'; } catch { return 'live'; } });
   const [msg, toast] = useToast(); const [sheet, setSheet] = useState(''), dir = useRef(null);
   // no TV connected: the sound effects come from this device
-  useEffect(() => { if (!s || s.role !== 'host' || s.displays > 0) { dir.current = null; return; } const was = dir.current?.phase; if (!dir.current) dir.current = { d: makeDirector() }; dir.current.d.state(s); if (s.phase === 'revealed' && was && was !== 'revealed') sounds.reveal(); dir.current.phase = s.phase; }, [s]);
+  useEffect(() => { if (!s || s.role !== 'host' || s.displays > 0) { if (dir.current) music(''); dir.current = null; return; } const was = dir.current?.phase; if (!dir.current) dir.current = { d: makeDirector() }; dir.current.d.state(s); if (s.phase === 'revealed' && was && was !== 'revealed') sounds.reveal(); dir.current.phase = s.phase; }, [s]);
   useEffect(() => { const f = m => { if (m.fx === 'narrate') dir.current?.d.tell(); }; conn.fx.add(f); return () => conn.fx.delete(f); }, []);
   const go = t => { setTab(t); try { sessionStorage.setItem('gn-tab', t); } catch {} window.scrollTo(0, 0); };
   const act = async (op, args = {}, ok) => { try { const r = await rpc(op, args); if (ok) toast(ok); return r; } catch (e) { toast(e.message); } };
@@ -620,7 +620,7 @@ function HostApp() {
   const tabs = [['live', '🎮', 'Live'], ['people', '👥', 'People'], ['library', '📚', 'Library'], ['scores', '🏆', 'Scores'], ['game', '⚙️', 'Game']];
   const props = { s, act, toast, st, go }, snd = !s.settings.sfxMuted, voice = s.settings.narrator !== 'off';
   return html`<div class=${'host-wide' + (st.show ? ' staged' : '') + (st.big ? ' big' : '')}>${st.show && html`<${Stage} st=${st} />`}<div class=${"wrap" + (tab === "live" ? " has-action" : "")}>
-    <div class="sticky headbar"><div class="top"><${ConnBadge} /><div class="grow"><b>${s.phase === 'finale' ? `👑 ${NAME()}` : s.evening?.current && !s.evening.done && s.phase !== 'ended' ? `${s.evening.current.icon} ${s.evening.current.name}` : s.gameName}</b><span class="muted small">${s.phase !== 'finale' && s.roundNo > 0 ? html`<span>Round</span> ${s.roundNo} · ` : ''}${s.phase === 'finale' ? '' : tt(PHASE[s.phase])}</span></div><button type="button" class="askb" aria-label=${tt('How it works')} title=${tt('How it works')} onClick=${() => setHelp(true)}>?</button></div>
+    <div class="sticky headbar"><div class="top"><${ConnBadge} /><div class="grow"><b>${s.phase === 'finale' ? `👑 ${s.finale?.duel ? DUEL() : NAME()}` : s.evening?.current && !s.evening.done && s.phase !== 'ended' ? `${s.evening.current.icon} ${s.evening.current.name}` : s.gameName}</b><span class="muted small">${s.phase !== 'finale' && s.roundNo > 0 ? html`<span>Round</span> ${s.roundNo} · ` : ''}${s.phase === 'finale' ? '' : tt(PHASE[s.phase])}</span></div><button type="button" class="askb" aria-label=${tt('How it works')} title=${tt('How it works')} onClick=${() => setHelp(true)}>?</button></div>
     <div class="tools">
       <button class=${sheet === 'look' ? 'on' : ''} onClick=${() => setSheet(sheet === 'look' ? '' : 'look')}>🎨<small>Look</small></button>
       <button class=${snd ? '' : 'off'} aria-pressed=${snd} title="Buzzers and sound effects on or off" onClick=${() => act('settings.set', { sfxMuted: snd }, snd ? 'Sounds off' : 'Sounds on')}>${snd ? '🔊' : '🔇'}<small>${snd ? 'Sounds on' : 'Sounds off'}</small></button>

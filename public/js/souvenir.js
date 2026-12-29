@@ -1,6 +1,7 @@
 // "Picture of the night": podium, awards and the best drawings in one image to share.
 import { html, useState, useEffect, AWARDS, tt, fmtPts, getLang } from './lib.js';
 import { theme, confettiColors } from './themes.js';
+import { DUEL } from './finale.js';
 const W = 1080, FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Color Emoji",sans-serif';
 const load = src => new Promise(res => { if (!src) return res(null); const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
 // The picture wears the look of the evening
@@ -57,7 +58,7 @@ export async function drawSouvenir(cv, v, players) {
     text(/^Game night \d{4}/.test(v.name) ? day : `${v.name} · ${day}`, W / 2, y, 32, { align: 'center', color: K.soft, weight: 600 }); y += 50;
     // podium: winner(s) large, then the others
     const first = top.filter(r => r.rank === 1), next = top.filter(r => r.rank > 1), D = first.length > 2 ? 170 : 250;
-    first.forEach((r, i) => { const x = W / 2 + (i - (first.length - 1) / 2) * Math.min(340, 940 / first.length); if (!dry) { g.beginPath(); g.arc(x, y + D / 2 + 34, D / 2 + 10, 0, 7); g.fillStyle = K.gold; g.fill(); } face(r, x, y + D / 2 + 34, D); text('🏆', x + D * 0.38, y + 46, 76, { align: 'center' }); text(r.name, x, y + D + 84, 54, { align: 'center', big: true, color: K.gold, max: 900 / first.length }); text(next.concat(rest).some(o => o.lasted !== undefined) ? tt('Last one standing!') : `${fmtPts(r.score)} ${tt('points')}`, x, y + D + 132, 32, { align: 'center', weight: 600, color: K.light }); });
+    first.forEach((r, i) => { const x = W / 2 + (i - (first.length - 1) / 2) * Math.min(340, 940 / first.length); if (!dry) { g.beginPath(); g.arc(x, y + D / 2 + 34, D / 2 + 10, 0, 7); g.fillStyle = K.gold; g.fill(); } face(r, x, y + D / 2 + 34, D); text('🏆', x + D * 0.38, y + 46, 76, { align: 'center' }); text(r.name, x, y + D + 84, 54, { align: 'center', big: true, color: K.gold, max: 900 / first.length }); text(v.crown ? `👑 ${DUEL()}: ${v.crown}` : next.concat(rest).some(o => o.lasted !== undefined) ? tt('Last one standing!') : `${fmtPts(r.score)} ${tt('points')}`, x, y + D + 132, 32, { align: 'center', weight: 600, color: K.light }); });
     y += D + 176;
     next.forEach((r, i) => { const w = 940 / next.length, x = 70 + w * (i + 0.5); face(r, x, y + 70, 130); text(r.rank === 2 ? '🥈' : '🥉', x + 56, y + 24, 50, { align: 'center' }); text(r.name, x, y + 164, 38, { align: 'center', max: w - 20 }); text(r.lasted !== undefined ? '' : `${fmtPts(r.score)}`, x, y + 204, 28, { align: 'center', weight: 600, color: K.soft }); });
     if (next.length) y += 240;

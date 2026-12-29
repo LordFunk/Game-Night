@@ -5,7 +5,7 @@ import { Outline, Letters } from './map.js';
 import { BluffTV, BluffVoteTV, BluffReveal } from './bluff.js';
 import { HiloTV } from './hilo.js';
 import { PartyTV, PartyReadyTV, PartyResultTV, PartySound } from './party.js';
-import { FinaleTV, NAME as FINALE } from './finale.js';
+import { FinaleTV, Crown, DUEL, NAME as FINALE } from './finale.js';
 import { Decor } from './looks.js';
 import { PinTV, PinReveal, CardsTV, Fill, HiloResultTV } from './newgames.js';
 import { makeDirector, probeSound } from './sounds.js';
@@ -203,6 +203,7 @@ function Final({ s }) {
       <div class="spot-place">${MEDAL[r] && !big ? MEDAL[r] + ' ' : ''}${big ? (many ? 'WINNERS' : 'WINNER') : r + (r === 2 ? 'nd' : r === 3 ? 'rd' : 'th') + ' place'}</div>
       <div class="tops">${tops.map(t => html`<div class="spot-one" key=${t.id}><${Avatar} p=${t} size=${many ? 120 : big ? 150 : 170} ring=${t.color} /><div class=${'spot-name' + (many ? ' many' : '')}>${t.name}</div></div>`)}</div>
       <div class="spot-pts">${f.finale ? (big ? html`👑 <small>${FINALE()}</small>` : html`<small>${tt('out in question')}</small> ${tops[0].lasted}`) : html`<${CountUp} to=${tops[0].score} /> <small>points</small>`}</div>
+      ${big && html`<${Crown} c=${f.crown} size=${64} />`}
       ${big && f.topTied && html`<div class="tv-sub" style="color:var(--warn)">🍌 Tie for first! ${s.tiebreak ? html`Banana in the box — <b class="hi">${s.tiebreak.starter}</b> starts` : 'Banana in the box decides'}</div>`}
     </div>
     ${big && html`<${FavTV} f=${f} />`}${others.length > 0 && rest(others, false, big)}${f.souvenir && html`<div class="tv-sub" style="font-size:clamp(14px,1.8vw,32px)">📸 Get the picture of the night on your phone!</div>`}</div>`;
@@ -259,7 +260,7 @@ function Display() {
   return html`<div class=${'tv-stage' + (isWide(s, table, showBoard) ? ' wide-stage' : '') + (isShow(s) ? ' show-stage' : '')} data-phase=${s.phase} style=${`--hue:${gameHue(gid)}`}>
     <${Decor} />
     <div class="backdrop" key=${gid + icon}>${Array.from({ length: 14 }, (_, i) => html`<span key=${i} style=${`left:${(i * 37 + 5) % 96}%;font-size:${4 + (i * 7) % 7}vh;animation-duration:${26 + (i * 11) % 22}s;animation-delay:-${(i * 17) % 40}s`}>${icon || '🎲'}</span>`)}</div>
-    <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${s.gameName}</span><span class="grow"></span>${s.finale ? s.finale.q > 0 && s.finale.stage !== 'over' && html`<span>${FINALE()} · ${s.finale.q}</span>` : s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
+    <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${s.gameName}</span><span class="grow"></span>${s.finale ? s.finale.q > 0 && s.finale.stage !== 'over' && html`<span>${s.finale.duel ? DUEL() : FINALE()} · ${s.finale.q}</span>` : s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
     ${(s.phase === 'paused' || s.finale?.pausedAt) && html`<div class="tv-paused">${tt('⏸ Paused')}</div>`}
     <${Fit}>${table ? html`<${AllTimeTV} t=${s.allTime} />` : showBoard ? html`<${Board} s=${s} />`
       : s.phase === 'finale' ? html`<${FinaleTV} s=${s} />`

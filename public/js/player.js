@@ -1,4 +1,4 @@
-import { FinalePad } from './finale.js';
+import { FinalePad, Crown } from './finale.js';
 import { DrawingPad } from './draw.js';
 import { BluffPad, BluffVote, BluffResult } from './bluff.js';
 import { HiloPad } from './hilo.js';
@@ -323,6 +323,7 @@ function Final({ s }) {
   if (aw) return html`<div class=${'card center award-ph' + (mine ? ' mine' : '')} key=${aw.key}>${mine && html`<${Confetti} power=${1} />`}<div class="ph-icon" style="font-size:72px;line-height:1.1">${A.icon}</div><h2>${tt(A.title)}</h2><p class="muted">${tt(A.text)}</p><div class="mid mt">${mine ? 'That is you! 🎉' : aw.ids.map(id => s.players.find(p => p.id === id)?.name).filter(Boolean).join(' & ')}</div><p class="small muted"><b>${aw.value}</b> ${tt(A.unit)}</p></div>`;
   return html`<div><${SouvenirCard} s=${s} /><div class="card center">${won && html`<${Confetti} power=${2} />`}<h2>${won ? '🏆 ' : ''}Final results</h2>${f.drumroll && html`<div class="banner">🥁 And the winner is…</div>`}
     ${s.tiebreak && html`<div class="banner">🍌 Tie-break: banana in the box! <b>${s.tiebreak.starter}</b> starts.</div>`}
+    <${Crown} c=${f.crown} />
     ${f.revealed.length === 0 && html`<p class="muted">The host is about to reveal the results…</p>`}
     ${[...f.revealed].sort((a, b) => a.rank - b.rank).map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${36} /><span class="grow" style="text-align:left">${r.name}</span><span class="sc">${f.finale ? (r.rank === 1 ? '👑' : html`<small>${tt('Question')} ${r.lasted}</small>`) : fmtPts(r.score)}</span></div>`)}</div></div>`;
 }
@@ -335,7 +336,7 @@ function FavVote({ s }) {
     ${f.mine && html`<p class="small muted center mt">Thank you! You can still change your vote.</p>`}</div>`;
 }
 function PlayerApp({ onLeave }) {
-  const s = useGame(), [look, setLook] = useState(false), busy = ['playing', 'paused'].includes(s?.phase) || ['count', 'ask', 'show'].includes(s?.finale?.stage);
+  const s = useGame(), [look, setLook] = useState(false), busy = ['playing', 'paused'].includes(s?.phase) || ['tease', 'count', 'ask', 'show'].includes(s?.finale?.stage);
   useEffect(() => { if (busy || s?.phase === 'lobby') setLook(false); }, [busy, s?.phase]);
   if (!s) return html`<p class="boot">${conn.status === 'denied' ? 'Session not found' : 'Connecting…'}</p>`;
   if (!s.me) return html`<p class="boot">Connecting…</p>`;
