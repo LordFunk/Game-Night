@@ -28,14 +28,13 @@ test('who touches the floor is out and plays on for fun; the last one standing w
   e.nextStep(); assert.equal(e.g.phase, 'ended'); assert.equal(e.finalSteps(), 3); assert.deepEqual(e.tiedTop(), []); const t = e.allTime().rows; assert.equal(t[0].name, 'Cleo'); assert.equal(t[0].wins, 1); assert.equal(t.filter(r => r.wins).length, 1);
   assert.equal(viewFor(e, 'host', {}, {}).final.finale, true);
 });
-test('teams share a pedestal, or they are split: then everybody starts with the time of the team and only one wins', () => {
-  const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, [40, 10, 5, 1]); assert.equal(f.ents.length, 2); assert.ok(viewFor(e, 'host', {}, {}).finale.teams); e.finaleSplit({ on: true }); assert.equal(f.ents.length, 4);
-  for (const t of e.g.teams) assert.equal(new Set(f.ents.filter(x => x.team === t.name).map(x => x.ms)).size, 1); e.finaleSplit({ on: false }); e.finaleStart(); go(e, T.count + 100);
+test('teams share a pedestal and stay together', () => {
+  const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, [40, 10, 5, 1]); assert.equal(f.ents.length, 2); e.finaleStart(); go(e, T.count + 100);
   const t = f.ents[0], [x, y] = t.members; const say2 = (a, b) => { const was = t.ms, from = Date.now(); while (f.stage !== 'ask') go(e, 100); e.finaleAnswer(x, { optionIndex: a() }); assert.equal(t.at, null, 'sinks until the team is complete'); go(e, 1000); e.finaleAnswer(y, { optionIndex: b() }); assert.ok(t.at); for (const m of f.ents[1].members) e.finaleAnswer(m, { optionIndex: f.right }); assert.equal(f.stage, 'show'); return t.change; };
-  assert.equal(say2(() => f.right, () => wrong(f)), 0); assert.equal(say2(() => wrong(f), () => wrong(f)), -2 * T.drop); t.ms = 20e3; assert.equal(say2(() => f.right, () => f.right), 2 * T.lift); assert.throws(() => e.finaleSplit({ on: true }), /already/);
+  assert.equal(say2(() => f.right, () => wrong(f)), 0); assert.equal(say2(() => wrong(f), () => wrong(f)), -2 * T.drop); t.ms = 20e3; assert.equal(say2(() => f.right, () => f.right), 2 * T.lift);
 });
 test('nobody answers at all: it still ends, and equal pedestals get up again', () => {
-  const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, []); e.finaleSplit({ on: true }); e.finaleStart(); go(e, 20 * 60e3); assert.equal(f.stage, 'over'); assert.ok(e.finaleRows().length === 4 && e.finaleRows()[0].rank === 1);
+  const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, []); e.finaleStart(); go(e, 20 * 60e3); assert.equal(f.stage, 'over'); assert.ok(e.finaleRows().length === 2 && e.finaleRows()[0].rank === 1);
 });
 test('exactly one winner in 150 played finales', () => {
   for (let k = 0; k < 150; k++) {
@@ -69,9 +68,9 @@ test("the winners' round: the winning team plays on, half the time, nobody hears
   for (const yes of [true, false]) {
     const e = teamEvening(yes), team = e.finalRows()[0]; assert.equal(e.g.phase, 'ended'); assert.equal(e.allTime().rows.filter(r => r.wins).length, 2); toWinner(e);
     for (const r of ['host', 'display']) assert.doesNotMatch(JSON.stringify(viewFor(e, r, {}, {}).final), /duel|crown/i); assert.equal(viewFor(e, 'host', {}, {}).final.next, 'more'); assert.equal(viewFor(e, 'host', {}, {}).final.souvenir, undefined);
-    e.revealNext(); assert.equal(e.g.phase, 'ended', 'not during the drumroll'); go(e, 5300 + T.cheer); const f = e.g.finale; assert.equal(e.g.phase, 'finale'); assert.equal(f.stage, 'tease'); assert.equal(f.ents.length, 2); assert.equal(f.ents[0].ms, T.max / 2); assert.ok(f.ents[1].ms < T.max / 2 && f.ents[1].ms >= T.low); assert.ok(f.ents.every(x =>  e.player(x.id).teamId === team.id));
-    assert.throws(() => e.finaleAnswer(f.ents[0].id, { optionIndex: 0 }), /countdown/); assert.throws(() => e.addRounds({ n: 1 })); go(e, T.tease + T.ten + 100); assert.equal(f.stage, 'ask');
-    const out = e.g.players.find(p => p.teamId !== team.id); e.finaleAnswer(out.id, { optionIndex: f.right }); assert.ok(f.ents.every(x => !x.at)); const w = f.ents[1].id; while (f.stage !== 'over') { if (f.stage === 'ask' && !f.ents.find(x => x.id === w).at) e.finaleAnswer(w, { optionIndex: f.right }); go(e, 500); }
+    e.revealNext(); assert.equal(e.g.phase, 'ended', 'not during the drumroll'); go(e, 5300 + T.cheer); const f = e.g.finale; assert.equal(e.g.phase, 'finale'); assert.equal(f.stage, 'tease'); assert.equal(f.ents.length, 2); assert.equal(f.ents[0].ms, T.max / 2); assert.ok(f.ents[1].ms < T.max / 2 && f.ents[1].ms >= T.max / 3); assert.ok(f.ents.every(x =>  e.player(x.id).teamId === team.id));
+    assert.throws(() => e.finaleAnswer(f.ents[0].id, { optionIndex: 0 }), /countdown/); assert.throws(() => e.addRounds({ n: 1 })); go(e, T.ten + 100); assert.equal(f.stage, 'ask');
+    const out = e.g.players.find(p => p.teamId !== team.id); assert.throws(() => e.finaleAnswer(out.id, { optionIndex: f.right }), /Only the winning team/); assert.ok(f.ents.every(x => !x.at)); const w = f.ents[1].id; while (f.stage !== 'over') { if (f.stage === 'ask' && !f.ents.find(x => x.id === w).at) e.finaleAnswer(w, { optionIndex: f.right }); go(e, 500); }
     e.nextStep(); assert.equal(e.g.phase, 'ended'); assert.equal(e.g.crown.id, w); assert.equal(e.finalRows()[0].id, team.id); assert.equal(e.finalCount(), 2); const v = viewFor(e, 'display', {}, {}).final; assert.equal(v.crown.id, w); assert.equal(v.next, ''); assert.equal(v.souvenir.crown, e.player(w).name);
     const t = e.allTime().rows; assert.deepEqual(t.filter(r => r.wins).map(r => r.name), [e.player(w).name]); assert.equal(e.store.state.history.length, 1); go(e, 60e3); assert.equal(e.g.phase, 'ended', 'only once');
   }
@@ -80,7 +79,6 @@ test("the winners' round can be stopped, survives a restart, and does not come w
   let e = teamEvening(false); toWinner(e); go(e, 5300 + T.cheer); mock.timers.tick(30e3); e.recover(); assert.ok(e.g.finale.pausedAt); e.finaleResume(); assert.equal(e.g.finale.stage, 'tease'); e.finaleSkip(); assert.equal(e.g.phase, 'ended'); assert.equal(e.g.crown, undefined); assert.equal(e.allTime().rows.filter(r => r.wins).length, 2); go(e, 60e3); assert.equal(e.g.phase, 'ended');
   e = teamEvening(false); toWinner(e); go(e, 5300 + T.cheer); e.removePlayer(e.g.finale.ents[0].id); assert.equal(e.g.phase, 'ended');
   e = mk(); evening(e, [30, 20, 10], false); e.finaleSkip(); toWinner(e); go(e, 60e3); assert.equal(e.g.phase, 'ended');   // no teams
-  e = mk(['A', 'B', 'C', 'D'], { teams: true }); evening(e, [40, 10, 5, 1]); e.finaleSplit({ on: true }); e.finaleStart(); go(e, 20 * 60e3); e.nextStep(); toWinner(e); go(e, 60e3); assert.equal(e.g.phase, 'ended');   // already split
 });
 test("the test of the winners' round makes two teams and takes them away again", () => {
   const e = mk(['A']); e.openFinale({ test: true, bots: [] }); e.addBots(3); e.g.finale.bots = e.g.players.filter(p => p.bot).map(p => p.id); e.finaleTestDuel(); const f = e.g.finale; assert.equal(f.ents.length, 2); assert.ok(f.ents.some(x => x.name === 'A')); go(e, 10 * 60e3); assert.equal(f.stage, 'over'); e.finaleSkip(); assert.equal(e.g.phase, 'lobby'); assert.equal(e.g.teams.length, 0); assert.equal(e.g.settings.teamsEnabled, false); assert.equal(e.g.players.length, 1); assert.equal(e.store.state.history.length, 0);
@@ -91,10 +89,14 @@ test('the winners stand at different heights: the more somebody did for the win,
   L({ playerId: x.id, gameKey: 'g1:a', points: 900 }); L({ playerId: y.id, gameKey: 'g1:a', points: 100 }); L({ teamId: t.id, gameKey: 'g1:a', points: 10, placement: true });
   assert.deepEqual([x, y].map(p => Math.round(e.duelShare(t)[p.id])), [9, 1]);
   e.g.rounds.push({ no: 1, gameKey: 'g2:b', lower: true }); L({ playerId: x.id, gameKey: 'g2:b', points: 30 }); L({ playerId: y.id, gameKey: 'g2:b', points: 10 }); L({ teamId: t.id, gameKey: 'g2:b', points: 8, placement: true });
-  assert.deepEqual([x, y].map(p => Math.round(e.duelShare(t)[p.id])), [11, 7]); e.g.phase = 'ended'; e.duelStart(t); const f = e.g.finale; assert.equal(E(f, x.name).ms, T.max / 2); assert.ok(E(f, y.name).ms < E(f, x.name).ms && E(f, y.name).ms >= T.low);
+  assert.deepEqual([x, y].map(p => Math.round(e.duelShare(t)[p.id])), [11, 7]); e.g.phase = 'ended'; e.duelStart(t); const f = e.g.finale; assert.equal(E(f, x.name).ms, T.max / 2); assert.ok(E(f, y.name).ms < E(f, x.name).ms && E(f, y.name).ms >= T.max / 3);
 });
 test('a team does not wait for a phone that has lost the connection', () => {
   const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, [40, 10, 5, 1]); for (const p of e.g.players) e.setConnected(p.id, true); e.finaleStart(); go(e, T.count + 100); const t = f.ents[0], [x, y] = t.members; e.finaleAnswer(x, { optionIndex: f.right }); go(e, 1000); assert.equal(t.at, null); e.setConnected(y, false); go(e, 200); assert.ok(t.at);
   for (const m of f.ents[1].members) e.finaleAnswer(m, { optionIndex: f.right }); assert.equal(t.change, T.lift); assert.equal(f.ents[1].change, 2 * T.lift);
 });
-test('the music of the finale is there', () => { for (const n of ['finale', 'boss']) assert.ok(fs.statSync(path.join(__dirname, `../public/sounds/music/${n}.mp3`)).size > 3e5); });
+test('the music of the finale is there', () => { for (const n of ['finale']) assert.ok(fs.statSync(path.join(__dirname, `../public/sounds/music/${n}.mp3`)).size > 3e5); });
+test('the slider of the test sets the time of the leader, only there', () => {
+  const e = mk(['A', 'B', 'C', 'D']); e.openFinale({ test: true, bots: [], max: T.max }); const f = e.g.finale; e.finaleLength({ sec: 120 }); assert.equal(f.ents[0].ms, 120e3); assert.ok(f.ents.every(x => x.ms >= 60e3)); assert.equal(viewFor(e, 'host', {}, {}).finale.top, 120e3); assert.throws(() => e.finaleLength({ sec: 5 })); e.finaleTestDuel(); assert.equal(e.g.finale.ents[0].ms, 60e3); e.finaleSkip();
+  const g = evening(e); assert.equal(g.ents[0].ms, T.max); assert.throws(() => e.finaleLength({ sec: 100 }));
+});

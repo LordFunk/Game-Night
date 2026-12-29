@@ -49,7 +49,7 @@ function ring(b, { vol = 0.9, queue = true } = {}) {
 }
 
 // ---- music under the finale: it runs in a loop until another piece (or nothing) is asked for. The files are our own, made with tools/make-finale-music.py ----
-const LOOPS = { finale: [128 * 60 / 144, 0.5], boss: [120 * 60 / 168, 0.62] }, tunes = new Map(); let playing = null, wanted = '', later = 0;
+const LOOPS = { finale: [184 * 4 * 60 / 144, 0.5] }, tunes = new Map(); let playing = null, wanted = '', later = 0;
 const tune = n => { if (!tunes.has(n)) tunes.set(n, fetch(`/sounds/music/${n}.mp3`).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(a => ac().decodeAudioData(a)).catch(() => { tunes.delete(n); return null; })); return tunes.get(n); };
 // name '' = silence; speed rises a little from question to question; at = when it starts (the clock of the server)
 export async function music(name, { speed = 1, from = 0 } = {}) {
@@ -115,8 +115,8 @@ export const sounds = {
 const musicRound = r => r && (r.spotify || ['audio', 'video'].includes(r.mediaType) || r.party?.game === 'chairs');
 function finaleMusic(f, was) {
   if (!f) { if (was) music(''); return; }
-  if (f.pausedAt || ['offer', 'intro', 'over'].includes(f.stage)) { music(''); if (f.stage === 'intro' && soundUnlocked()) tune('finale'); }
-  else if (f.duel) music('boss', { from: f.stage === 'tease' ? f.goAt - 10000 : 0 });
+  if (f.pausedAt || ['offer', 'intro', 'over'].includes(f.stage)) { music(''); if (f.stage !== 'over' && soundUnlocked()) tune('finale'); }
+  else if (f.duel) music('finale', { speed: 1.12 });
   else music('finale', { speed: Math.min(1.12, 1 + 0.01 * (f.q - 1)) });
 }
 export function makeDirector() {
