@@ -33,6 +33,6 @@ test('every English question has a recording', () => {
 });
 test('George only reads the games where every question is a new sentence', () => {
   const { recording } = require('../lib/reading'), e = mk(); e.recording = recording;
-  for (const p of e.lib.playlists) { const id = first(e, p.id); if (!id || ['manual', 'party', 'reaction'].includes(e.item(id).kind)) continue; e.g.phase = 'lobby'; e.g.round = null; e.loadItem(id); assert.equal(!!e.readingFor(e.g.round), ['gk', 'map', 'quip', 'draw', 'cards'].includes(p.id.slice(5)), p.id); }
+  for (const p of e.lib.playlists) { const id = first(e, p.id); if (!id || ['manual', 'party', 'reaction'].includes(e.item(id).kind)) continue; e.g.phase = 'lobby'; e.g.round = null; e.loadItem(id); assert.equal(!!e.readingFor(e.g.round), ['gk', 'write', 'map', 'quip', 'draw', 'cards'].includes(p.id.slice(5)), p.id); }
   assert.equal(recording('Which song is this?'), null); assert.ok(recording('Which country won the 2018 FIFA World Cup hosted in Russia?'));
 });

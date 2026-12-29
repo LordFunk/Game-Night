@@ -46,6 +46,7 @@ The games are sorted into five groups. The switch next to a group turns all its 
 | Game | What you do |
 |---|---|
 | 🧠 General knowledge | Tap the right answer. Faster is better. |
+| 💡 Write the answer | A question without answers to choose from. Type the right one. Small spelling mistakes are fine, English, German and Swedish all count. |
 | 🗺️ Countries & lists | Write down as many as you can. |
 | 🤥 Who is lying? | Find the lie. |
 | 🧩 Word intruder | Find the word that doesn't belong. |
@@ -131,6 +132,7 @@ Games that need songs stay off until you add some. Blurry reveal switches itself
 
 - **Trivia:** about 2,150 questions in English, 2,330 in German and 1,910 in Swedish are built in and work without internet. Easy, medium and hard ones are mixed. Most come from [open-quiz-bank](https://github.com/tamino-martinius/node-open-quiz-bank) (public domain), 366 of the English ones are based on [Quizify](https://github.com/mholzi/quizify) (MIT licence), and the rest was written for this game. More English questions: Library → Questions → *More questions*.
 - **Two folders in German:** the *German collection* and the questions *translated from English* (translated by an AI). The game asks once which ones you want, one of them or both. Change it next to General knowledge in the list of games.
+- **Write the answer uses the same questions:** a question that was played in one of the two games does not come in the other one either, until you move it back with ↩. About 1,600 questions work without the four answers; the others ("Which of these…") stay in General knowledge. Numbers have to be exactly right. Is the game not sure about a spelling, it asks you.
 - **Look through the questions:** Library → Questions → *General knowledge: look through the questions*. Every folder shows its questions with the right answers. Tap 🚩 and a question never comes again.
 - **Questions only for people from the USA or the UK:** 91 questions that hardly anybody else knows are in a box of their own (Library → Questions) and are not played. You can search the box, let single questions back in, or switch them all on. Put more in with the 🗽 button in the list.
 - **Pictures for Blurry reveal:** 330 photos are part of the game and work without internet. The photographer is named on the TV with every answer. The whole list: Library → Questions → *Photo credits*.

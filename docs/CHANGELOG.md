@@ -5,6 +5,7 @@
 Newest first. Older entries describe the game as it was then.
 
 ## Next version
+- **New game: Write the answer.** General knowledge without the four answers, the players type. Small spelling mistakes are fine, English, German and Swedish answers all count, and so does "Einstein" without "Albert". Numbers have to be right. It uses the questions of General knowledge that work this way. A question that was played in one of the two games does not come in the other until you move it back.
 - **Blurry reveal works without internet:** 330 photos are now part of the game, nothing is downloaded any more. 24 photos were replaced by better ones. Pictures you have played stay played.
 - **Photo credits:** the TV names the photographer with every answer, and Library → Questions → *Photo credits* lists them all.
 

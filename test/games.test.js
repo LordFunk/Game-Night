@@ -23,7 +23,7 @@ test('starter pack: 19 games + samples, every referenced question exists and eve
   const { e } = mk(2); const lib = e.lib;
   assert.ok(lib.playlists.length >= 19);
   const ids = new Set(lib.items.map(i => i.id));
-  for (const p of lib.playlists) for (const id of p.itemIds) assert.ok(ids.has(id), `${p.name} -> ${id}`);
+  for (const p of lib.playlists) for (const id of p.itemIds) assert.ok(ids.has(id.replace(/^w:/, "")), `${p.name} -> ${id}`);
   for (const it of lib.items) { e.loadItem(it.id); assert.equal(e.g.phase, 'ready', it.title); }
   assert.ok(lib.items.every(i => i.options.length <= 6));
 });

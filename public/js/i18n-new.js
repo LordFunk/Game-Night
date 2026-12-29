@@ -362,4 +362,8 @@ export const NEW = [
 ["Photo credits", "Bildnachweise", "Fotografer"],
 ["Thank you to everybody who took the photos of Blurry reveal and shares them for free. They were made smaller for this game.", "Danke an alle, die die Fotos von Unscharfes Bild gemacht haben und kostenlos teilen. Für dieses Spiel wurden sie verkleinert.", "Tack till alla som har tagit fotona i Suddig bild och delar dem gratis. De har gjorts mindre för det här spelet."],
 ["Search…", "Suchen…", "Sök…"],
+["💡 Nothing to choose from: type the answer!", "💡 Keine Auswahl: Tippt die Antwort!", "💡 Inget att välja på: skriv svaret!"],
+["Write the answer", "Schreib die Antwort", "Skriv svaret"],
+["Write the answer (30 s, 10 → 1)", "Schreib die Antwort (30 s, 10 → 1)", "Skriv svaret (30 s, 10 → 1)"],
+["This game takes its questions from General knowledge by itself. A question that was played there does not come here, and the other way round.", "Dieses Spiel nimmt seine Fragen von selbst aus dem Allgemeinwissen. Eine Frage, die dort dran war, kommt hier nicht mehr, und umgekehrt.", "Det här spelet tar sina frågor från Allmänbildning av sig självt. En fråga som har spelats där kommer inte här, och tvärtom."],
 ];

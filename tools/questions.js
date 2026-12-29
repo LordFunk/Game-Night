@@ -1,6 +1,6 @@
 // Every English question that George can read: node tools/questions.js prints { key: spoken text }. The key comes from the text on the screen (lib/reading.js).
 const { keyOf } = require('../lib/reading'), { ITEMS, GAMES } = require('../lib/seed');
-// George reads the games where every question is a new sentence. The others ask (nearly) the same in every round, there he is silent.
+// George reads the games where every question is a new sentence. The others ask (nearly) the same in every round, there he is silent. (Write the answer has the questions of General knowledge.)
 const READ = ['game-gk', 'game-map', 'game-quip', 'game-draw', 'game-cards'], IDS = new Set(GAMES.filter(g => READ.includes(g.id)).flatMap(g => g.itemIds));
 const EXTRA = require('./extra-questions.json');   // questions somebody downloaded from Open Trivia DB (https://opentdb.com, CC BY-SA 4.0)
 const spoken = t => t.replace(/\s*\(points only if you are in the majority!\)/, '').replace(/_{2,}/g, 'blank').replace(/one km²|1 km²/g, 'one square kilometre').replace(/km²/g, 'square kilometres').replace(/m²/g, 'square metres').replace(/CO₂/g, 'C O two').replace(/₂/g, ' two')
