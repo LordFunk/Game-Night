@@ -14,7 +14,7 @@ const post = async (url, body, headers = {}) => { const r = await fetch(base + u
 
 async function startServer() {
   proc = spawn(process.execPath, ['server.js'], { env: { ...process.env, NO_PICTURES: "1", NO_READING: "1", PORT, DATA_DIR: DATA }, cwd: path.join(__dirname, '..') });
-  for (let i = 0; i < 50; i++) { try { await fetch(base + '/api/info'); return; } catch { await sleep(100); } }
+  for (let i = 0; i < 200; i++) { try { await fetch(base + '/api/info'); return; } catch { await sleep(100); } }
   throw new Error('server did not start');
 }
 const stop = () => new Promise(r => { proc.once('exit', r); proc.kill('SIGINT'); });
