@@ -70,8 +70,7 @@ test('the table is only sent to the TV when the host shows it', () => {
   const e = mk(); evening(e, 'Anna'); const tv = () => viewFor(e, 'display', {}, { displays: 1 }); assert.equal(tv().allTime, undefined); e.showTable({ on: true }); assert.equal(tv().allTime.rows[0].name, 'Anna'); assert.equal(viewFor(e, 'player', { playerId: P(e, 'Ben').id }, {}).allTime, undefined);
 });
 test('the narrator has a text and a recording for every game', () => {
-  const N = require('../tools/narration'), e = mk(), dir = path.join(__dirname, '../public/voice'); const LATER = ['game-knew'];   // George comes later, until then the game starts without him
-  for (const p of e.lib.playlists) if (!LATER.includes(p.id)) assert.ok(N[p.id], p.id);
+  const N = require('../tools/narration'), e = mk(), dir = path.join(__dirname, '../public/voice'); for (const p of e.lib.playlists) assert.ok(N[p.id], p.id);
   for (const k of Object.keys(N)) assert.ok(fs.statSync(path.join(dir, k + '.mp3')).size > 8000, k);
   e.setSettings({ narrator: 'off' }); assert.equal(host(e).settings.narrator, 'off'); e.g.settings.narrator = 'd'; assert.equal(host(e).settings.narrator, 'on', 'a voice that is gone');
 });

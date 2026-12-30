@@ -30,6 +30,7 @@ module.exports = {
   'game-majority': 'The herd offers safety. Leave it, and you stand alone. Everybody secretly chooses an answer. You only score if most of the others chose the same one. So do not ask what you like. Ask what the others will pick.',
   'game-gk': 'After years at school, the human now has a chance to use what it learned. You will see a question and several answers. Only one is right. Tap it on your phone.',
   'game-write': 'In the wild, nobody offers you four answers. You will see a question, and nothing to choose from. Type the answer on your phone. Small spelling mistakes are forgiven. Wild guesses are not.',
+  'game-knew': 'The answer is in there somewhere. You learned it once, perhaps even twice. And now, when it finally matters, it is gone. You will see questions that you really should be able to answer. There is nothing to choose from. Type the answer on your phone. And please, try not to scream.',
   'game-chop': 'Food is scarce, and the tools are difficult. Carry ten peanuts with chopsticks from one side to the other. If you drop one, go back and fetch a new one. The fastest wins. Please do not eat the prey.',
   'game-quip': 'Laughter holds the group together. Usually. You will see a question. Write the funniest answer you can think of. Then all the answers are read out, and you vote for your three favourites.',
   'game-chairs': 'When food is scarce, animals fight. When chairs are scarce, so do humans. The music plays. As soon as it stops, grab a chair. There is always one too few. Whoever is left standing, is out.',
