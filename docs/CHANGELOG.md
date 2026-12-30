@@ -5,6 +5,7 @@
 Newest first. Older entries describe the game as it was then.
 
 ## v1.3.0
+- **The first right answer gets 2 points more.** In every question game where speed counts, with a ⚡ on the TV and the phone. Nobody ever loses points for being slow.
 - **New game: Crap, I knew that.** Questions everybody should know and everybody forgets. No choices, you type the answer in English, German or Swedish. 691 questions in all three languages: school science, animals, geography, history, food, everyday things, films and music. George introduces the game and reads every question in English. When he is done you have 15 seconds, and the last five tick. Without George you get 5 seconds more to read. The faster you are, the more points you get.
 
 ## v1.2.0

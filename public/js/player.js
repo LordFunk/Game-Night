@@ -302,7 +302,7 @@ function RoundResults({ s }) {
   useEffect(() => { vibrate(good ? [50, 50, 50, 50, 120] : last ? 220 : 0); }, [r.id]);
   return html`<div class="card center">
     <div class=${'result pop ' + (!last ? 'neutral' : good ? 'good' : guess ? 'neutral' : 'bad')}>${!last ? 'No answer' : guess ? (mineRes?.rank ? `You were #${mineRes.rank}` : 'Guess in') : good ? 'Correct! 🎉' : last.status === 'review' ? 'Waiting for the host…' : last.status === 'falsestart' ? 'False start' : 'Not this time'}</div>
-    ${good && place > 0 && right.length > 1 && html`<div class="fast">${place === 1 ? '⚡ You were the fastest!' : place === 2 ? 'You were the 2nd fastest' : place === 3 ? 'You were the 3rd fastest' : html`<span>You were number</span> ${place}`}</div>`}
+    ${good && place > 0 && (mineRes?.fast || right.length > 1 && r.pointsCfg?.deduction > 0) && html`<div class="fast">${mineRes?.fast ? html`<span>⚡ First right answer!</span> +${mineRes.fast}` : place === 1 ? '⚡ You were the fastest!' : place === 2 ? 'You were the 2nd fastest' : place === 3 ? 'You were the 3rd fastest' : html`<span>You were number</span> ${place}`}</div>`}
     ${good && streak >= 2 && html`<div class="streak-card">🔥 <b>${streak}</b> <span>right in a row!</span></div>`}
     ${good && (place === 1 || streak >= 3 || (guess && mineRes?.rank === 1)) && html`<${Confetti} power=${1} />`}
     ${last && last.points !== undefined && !(guess && !last.points && !mineRes?.rank) && html`<p class="mid mt">${last.points > 0 ? '+' : ''}${fmtPts(last.points)} points</p>`}

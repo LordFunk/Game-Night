@@ -87,18 +87,18 @@ test('flyover round: individual timing, shared team score, typo handling, hidden
   assert.equal(host.state.phase, 'closed', 'auto-closes when everyone has answered');
   const a = host.state.round.answers;
   const pts = id => a.find(x => x.playerId === id).points;
-  assert.equal(pts(players[0].hello.playerId), 10);
+  assert.equal(pts(players[0].hello.playerId), 12, 'the first right answer: 2 more');
   assert.equal(pts(players[1].hello.playerId), 9);
   assert.equal(pts(players[2].hello.playerId), 0);
   assert.equal(a.find(x => x.text === 'Otalien').method, 'typo');
   const t = host.state.teams;
-  assert.equal(t[0].score, 19, 'team = sum of its players');
+  assert.equal(t[0].score, 21, 'team = sum of its players');
   assert.equal(t[1].score, 9);
   // hidden: players see no scores, not even their own
   assert.equal(players[0].state.players.find(p => p.id === players[0].hello.playerId).score, undefined);
   assert.equal(players[0].state.round.myAnswers[0].status, 'received', 'correctness hidden until reveal');
   await host.rpc('settings.set', { showTotals: true }); await host.settle();
-  assert.equal(players[2].state.players.find(p => p.id === players[0].hello.playerId).score, 10, 'visible once the host shows totals');
+  assert.equal(players[2].state.players.find(p => p.id === players[0].hello.playerId).score, 12, 'visible once the host shows totals');
   await host.rpc('settings.set', { showTotals: false }); await host.settle();
   assert.equal(players[2].state.players.find(p => p.id === players[0].hello.playerId).score, undefined, 'and hidden again');
   await host.rpc('round.reveal'); await host.settle();
@@ -112,7 +112,7 @@ test('ledger: manual adjustments, corrections, history preserved', async () => {
   await host.rpc('score.adjust', { playerId: pid, points: 3, reason: 'Bonus' });
   await host.rpc('score.adjust', { teamId: host.state.teams[0].id, points: -2, reason: 'Penalty' });
   await host.settle();
-  assert.equal(host.state.teams[0].score, 17);
+  assert.equal(host.state.teams[0].score, 19);
   assert.equal(host.state.teams[1].score, 12);
   const bonus = host.state.ledger.find(e => e.reason === 'Bonus');
   await host.rpc('score.reverse', { entryId: bonus.id }); await host.settle();

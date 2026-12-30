@@ -1,7 +1,7 @@
 'use strict';
 // Crap, I knew that
 const { test } = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
-const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { ITEMS } = require('../lib/seed'), { judgeTyped } = require('../lib/typed'), K = require('../lib/knew.json');
+const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { ITEMS } = require('../lib/seed'), { judgeTyped } = require('../lib/typed'), { viewFor } = require('../lib/views'), K = require('../lib/knew.json');
 const mk = () => { const e = new Engine(new Store(fs.mkdtempSync(path.join(os.tmpdir(), 'gn110-'))), () => {}); e.syncSeed(); return e; }, by = id => ITEMS.find(i => i.id === 'kn-' + id), ok = (id, t) => judgeTyped(t, by(id)).status === 'correct';
 test('every question is complete in three languages, its own answer counts in all of them, the wrong ones never do', () => {
   assert.equal(new Set(K.map(k => k.id)).size, K.length);
@@ -27,4 +27,18 @@ test('15 seconds after George, 5 more to read when he is silent; fast answers ge
     try { [1, 7, 14.9].forEach((x, i) => { const at = s + (x + lim - 15) * 1000; Date.now = () => at; e.submitAnswer(P[i].id, { text: '21', roundId: r.id }, at); }); } finally { Date.now = real; }
     assert.deepEqual(r.answers.map(a => a.points), [10, 7, 2]);
   }
+});
+test('the first right answer gets 2 points more; it moves on when the answer is changed, rejected or approved', () => {
+  const e = mk(), P = ['A', 'B', 'C'].map(name => { const p = e.join({ name }); return p.player || e.g.players.find(x => x.name === name); }), sum = p => e.g.ledger.filter(x => x.playerId === p.id && !x.placement).reduce((n, x) => n + x.points, 0), real = Date.now;
+  e.setSettings({ autoRevealSec: 0 }); e.recording = () => ({ url: '/x.mp3', ms: 3000 }); e.loadItem('kn-2'); e.updateRound({ autoClose: false }); e.startRound(); const r = e.g.round, s = r.startAt, say = (p, x, text) => { const at = s + x * 1000; Date.now = () => at; e.submitAnswer(p.id, { text, roundId: r.id }, at); };
+  try { say(P[0], 1, '21'); say(P[1], 2, '21'); say(P[2], 1.5, '99'); say(P[0], 7, '99'); say(P[0], 8, '21'); e.closeRound(); } finally { Date.now = real; }
+  const of = p => r.answers.filter(a => a.playerId === p.id && a.status !== 'voided').pop();
+  assert.deepEqual(P.map(sum), [6, 12, 0]); assert.equal(of(P[1]).points, 12); e.revealRound();
+  assert.equal(viewFor(e, 'player', { playerId: P[1].id }, {}).round.results.find(a => a.playerId === P[1].id).fast, 2);
+  e.reviewAnswer({ answerId: of(P[2]).id, correct: true }); assert.deepEqual(P.map(sum), [6, 10, 12]);      // approved: that one was first
+  e.reviewAnswer({ answerId: of(P[2]).id, correct: false }); assert.deepEqual(P.map(sum), [6, 12, 0]); assert.equal(of(P[2]).points, 0);
+  e.awardCustom({ answerId: of(P[1]).id, points: 0 }); assert.deepEqual(P.map(sum), [8, 0, 0]); assert.equal(of(P[0]).points, 8);
+});
+test('no bonus where speed does not count', () => {
+  const e = mk(), p = e.join({ name: 'A' }).player || e.g.players[0]; e.setSettings({ timeMode: 'off' }); e.loadItem('kn-2'); e.startRound(); const r = e.g.round; r.startAt = Date.now() - 500; e.submitAnswer(p.id, { text: '21', roundId: r.id }); if (e.g.phase === 'playing') e.closeRound(); assert.equal(r.answers[0].points, 10); assert.ok(!r.answers[0].fast);
 });

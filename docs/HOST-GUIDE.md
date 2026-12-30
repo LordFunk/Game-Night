@@ -167,6 +167,7 @@ A question that was played doesn't come back until you move it back with the **�
 - **Teams:** People tab → Team mode. A team's result is the **average** of its members, so big teams have no advantage. You can change this to the sum.
 - **Every game counts the same.** The winner gets 10 points, the others get fewer. With more than 10 players or teams, the winner gets as many points as there are participants.
 - **Ties** share the better place.
+- **Speed:** in the question games you start with 10 points and lose one every few seconds. The first right answer gets 2 points on top (⚡).
 - **Bonus or penalty:** Scores tab → *Adjust points*.
 - **All-time table:** Scores tab. It shows who has won the most evenings, and you can put it on the TV. Players are recognised by their name, so always use the same one. In team mode everybody in the winning team wins. Evenings that were not finished don't count.
 - **Clean up:** Game tab → *History*. Tap an evening to delete it, to remove one game, or to take it out of the all-time table.

@@ -13,7 +13,7 @@ test('call during a round: what was written counts when the time runs out, and i
   assert.ok(!r.answers.some(a => a.playerId === ps[0])); assert.equal(see(e, 'player', ps[0]).round.draft.text, 'Schweden'); assert.ok(see(e, 'player', ps[0]).round.canAnswer);
   for (const x of [see(e, 'player', ps[1]), see(e, 'display'), see(e, 'host')]) assert.ok(!JSON.stringify(x.round).includes('Schwe'));
   r.startAt -= 60000; e.tick(); assert.equal(e.g.phase, 'closed');
-  assert.equal(last(r, ps[0]).status, 'correct'); assert.equal(last(r, ps[0]).points, 10); assert.equal(last(r, ps[1]), undefined); assert.equal(last(r, ps[2]).text, 'Sweden');
+  assert.equal(last(r, ps[0]).status, 'correct'); assert.equal(last(r, ps[0]).points, 12); assert.equal(last(r, ps[1]), undefined); assert.equal(last(r, ps[2]).text, 'Sweden');
 });
 test('drafts: also after a pause, for lists, orders, pins, own words and titles; useless ones are ignored', () => {
   const { e, ps } = mk(2); let r = open(e, 'pn-1'); e.saveDraft(ps[0], { roundId: r.id, lat: r.pin.lat, lon: r.pin.lon }); e.saveDraft(ps[1], { roundId: r.id, lat: 'x' });
