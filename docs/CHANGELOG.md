@@ -4,6 +4,16 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## Next version
+- **The finale has a rhythm.** Question, answer, then everybody looks up: the right answer in big letters, and every pedestal goes up or down. Then 3, 2, 1, next question. It still gets faster every 3 questions. George explains the rules before it starts.
+- **Final table.** One page with every game, all points, the finale and the winner of the winners. It stays on the TV and the phones, and the host can open it again.
+- **Hear it first.** In Write the answer and Crap, I knew that the question appears when George is done. You can write and send while he is talking.
+- **iPhone:** Send works with the first tap, and the keyboard stays open.
+- **Lists:** every language counts, also in "Countries that start with D". The number of right answers is not shown any more.
+- **Blink quiz:** the picture stays for 5 seconds, and the note after it is gone at once.
+- **Stop the clock** shows how far everybody was off, and no buzzers while the clock runs. It is switched off at first, like Bad tooth.
+- **First window:** only the Wi-Fi and what comes next. The code to join appears after it.
+
 ## v1.3.0
 - **The first right answer gets 2 points more.** In every question game where speed counts, with a ⚡ on the TV and the phone. Nobody ever loses points for being slow.
 - **New game: Crap, I knew that.** Questions everybody should know and everybody forgets. No choices, you type the answer in English, German or Swedish. 691 questions in all three languages: school science, animals, geography, history, food, everyday things, films and music. George introduces the game and reads every question in English. When he is done you have 15 seconds, and the last five tick. Without George you get 5 seconds more to read. The faster you are, the more points you get.

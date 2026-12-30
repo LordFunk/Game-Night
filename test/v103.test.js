@@ -7,7 +7,7 @@ test('lists: a word counts in every language, the same thing only once', () => {
   assert.deepEqual(st(['Earth', 'Jorden', 'Merkurius', 'Merkur', 'Saturnus', 'Pluto'], load('l-11', 'en')), ['correct', 'duplicate', 'correct', 'duplicate', 'correct', 'incorrect']);
   assert.deepEqual(st(['Grand danois', 'Great Dane', 'Tax', 'Jämthund'], load('l-245', 'de')), ['correct', 'duplicate', 'correct', 'correct']);
   assert.deepEqual(st(['Z', 'Y'], load('l-174', 'de')), ['correct', 'incorrect']);   // the German keyboard stays German
-  const r = load('l-245', 'en'), v = viewFor(e, 'host', {}, {}); assert.equal(v.round.listSize, parse(ITEMS.find(i => i.id === 'l-245').answer).length); assert.ok(!r.answer.includes('Jämthund'));
+  const r = load('l-245', 'en'), v = viewFor(e, 'host', {}, {}); assert.equal(v.round.listSize, undefined); assert.ok(!r.answer.includes('Jämthund'));
 });
 test('lists: every stored word is accepted in every language of the game', () => {
   for (const it of ITEMS.filter(i => i.kind === 'list' && !i.retired && !i.country && i.id !== 'l-174')) for (const lang of ['en', 'de', 'sv']) { const r = load(it.id, lang); for (const a of [it.answer, it.i18n.de.answer, it.i18n.sv.answer]) for (const x of parse(a)) { const res = [x.main, ...x.alts].map(w => e.checkList([w], r)[0]); assert.ok(res.every(q => q.status === 'correct' && q.k === res[0].k), `${lang} ${it.id} ${x.main}`); } }

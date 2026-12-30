@@ -23,7 +23,7 @@ test('the game is in the programme, also after an update, and plays from start t
 test('15 seconds after George, 5 more to read when he is silent; fast answers get more', () => {
   for (const [voice, lim] of [[true, 15], [false, 20]]) {
     const e = mk(), P = ['A', 'B', 'C'].map(name => { const p = e.join({ name }); return p.player || e.g.players.find(x => x.name === name); }); e.recording = () => (voice ? { url: '/x.mp3', ms: 3000 } : null);
-    e.loadItem('kn-2'); e.startRound(); const r = e.g.round, real = Date.now, s = r.startAt; assert.equal(r.scoring.timeLimitSec, lim); if (voice) assert.throws(() => e.submitAnswer(P[0].id, { text: '21' }, s - 500), /countdown/);
+    e.loadItem('kn-2'); e.startRound(); const r = e.g.round, real = Date.now, s = r.startAt; assert.equal(r.scoring.timeLimitSec, lim); if (voice) assert.throws(() => e.submitAnswer(P[0].id, { text: '21' }, s - 5000), /countdown/);
     try { [1, 7, 14.9].forEach((x, i) => { const at = s + (x + lim - 15) * 1000; Date.now = () => at; e.submitAnswer(P[i].id, { text: '21', roundId: r.id }, at); }); } finally { Date.now = real; }
     assert.deepEqual(r.answers.map(a => a.points), [10, 7, 2]);
   }

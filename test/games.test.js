@@ -595,14 +595,14 @@ test('practice round: works like a normal round, awards no points, and leaves no
   assert.ok(!e.lib.playlists.some(p => p.id === 'game-samples'));
 });
 
-test('blink quiz: 250 pictures, sound questions in 3 languages, the host sets 1-3 seconds per round', () => {
+test('blink quiz: 250 pictures, sound questions in 3 languages, the host sets 1-5 seconds per round', () => {
   const Q = require('../lib/picture-quiz.json'), fs2 = require('node:fs'); assert.equal(Q.length, 250);
   assert.equal(new Set(Q.map(q => fs2.readFileSync(path.join(__dirname, '../public/pictures', q.file), 'utf8'))).size, 250, '250 different pictures');
   for (const p of Q) { assert.ok(p.q.length >= 3, p.title); for (const q of p.q) for (const l of ['en', 'de', 'sv']) { assert.equal(q[l].length, 5); assert.ok(q[l].every(Boolean)); assert.equal(new Set(q[l].slice(1)).size, 4); } }
   const { e } = mk(2), g = e.lib.playlists.find(p => p.id === 'game-flash'); assert.ok(g.enabled && g.itemIds.length === 250);
-  e.loadItem(g.itemIds[3]); let r = e.g.round; assert.equal(r.flashSec, 3); assert.match(r.mediaUrl, /^\/pictures\/p04\.svg$/);
-  const base = r.scoring.timeLimitSec - 3; e.updateRound({ flashSec: 1 }); assert.equal(r.flashSec, 1); assert.equal(r.scoring.timeLimitSec, base + 1);
-  e.updateRound({ flashSec: 9 }); assert.equal(r.flashSec, 3); e.updateRound({ flashSec: 2 });
+  e.loadItem(g.itemIds[3]); let r = e.g.round; assert.equal(r.flashSec, 5); assert.match(r.mediaUrl, /^\/pictures\/p04\.svg$/);
+  const base = r.scoring.timeLimitSec - 5; e.updateRound({ flashSec: 1 }); assert.equal(r.flashSec, 1); assert.equal(r.scoring.timeLimitSec, base + 1);
+  e.updateRound({ flashSec: 9 }); assert.equal(r.flashSec, 5); e.updateRound({ flashSec: 2 });
   e.loadItem(g.itemIds[4]); assert.equal(e.g.round.flashSec, 2, 'the last choice stays'); assert.equal(e.g.round.scoring.timeLimitSec, base + 2);
   const seen = new Set(); for (let i = 0; i < 60; i++) { e.loadItem(g.itemIds[0]); seen.add(e.g.round.prompt); } assert.ok(seen.size > 1, 'different questions about one picture');
   e.updateRound({ countdownSec: 0 }); e.startRound(); assert.throws(() => e.updateRound({ flashSec: 1 }));

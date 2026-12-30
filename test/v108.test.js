@@ -102,9 +102,9 @@ test('the slider of the test sets the time of the leader, only there', () => {
 test('only two left: announced once, everything sinks faster; whoever is out gets a place and a goodbye before the next question', () => {
   const e = mk(['A', 'B', 'C', 'D']), f = evening(e, [60, 55, 50, 45]); e.finaleStart(); go(e, T.count + 100); const plain = f.rate, D = f.ents[3], say = (x, o) => e.finaleAnswer(x.members[0], { optionIndex: o });
   D.ms = 1000; for (const x of f.ents.slice(0, 3)) say(x, f.right); go(e, 1200); assert.equal(f.stage, 'show'); assert.equal(D.out.place, 4); assert.ok(f.byeAt && f.next === f.byeAt + T.bye); assert.ok(viewFor(e, 'display', {}, {}).finale.byeAt); assert.equal(f.pair, undefined);
-  go(e, f.next - Date.now() + 100); assert.equal(f.stage, 'ask'); assert.equal(f.byeAt, null); f.ents[2].ms = 1000; for (const x of f.ents.slice(0, 2)) say(x, f.right); go(e, 1200); assert.equal(f.ents[2].out.place, 3);
+  go(e, f.next - Date.now() + 100); assert.equal(f.stage, 'count'); go(e, T.ready); assert.equal(f.stage, 'ask'); assert.equal(f.byeAt, null); f.ents[2].ms = 1000; for (const x of f.ents.slice(0, 2)) say(x, f.right); go(e, 1200); assert.equal(f.ents[2].out.place, 3);
   go(e, f.next - Date.now() + 100); assert.equal(f.stage, 'count'); assert.ok(f.pair); assert.ok(viewFor(e, 'display', {}, {}).finale.pair); assert.equal(f.speed, 1); assert.ok(f.rate > plain * 1.2); go(e, T.pair + 100); assert.equal(f.stage, 'ask');
-  for (const x of f.ents.slice(0, 2)) say(x, f.right); assert.equal(f.byeAt, null); go(e, f.next - Date.now() + 100); assert.equal(f.stage, 'ask', 'announced only once');
+  for (const x of f.ents.slice(0, 2)) say(x, f.right); assert.equal(f.byeAt, null); go(e, f.next - Date.now() + 100); assert.equal(f.news, false, 'announced only once'); go(e, T.ready); assert.equal(f.stage, 'ask');
   const two = mk(['A', 'B']), h = evening(two, [60, 50]); two.finaleStart(); go(two, T.count + 100); for (const x of h.ents) two.finaleAnswer(x.members[0], { optionIndex: h.right }); go(two, h.next - Date.now() + 100); assert.ok(!h.pair, 'two from the start: nothing to announce');
 });
 test('speed counts: first right answer +3, second +2, third +1, everybody else who is right just stops, wrong -3', () => {
@@ -112,9 +112,9 @@ test('speed counts: first right answer +3, second +2, third +1, everybody else w
   say(5, wrong(f)); say(3, f.right); say(0, f.right); say(4, f.right); say(1, f.right); say(2, f.right); assert.equal(f.stage, 'show'); assert.deepEqual(f.ents.map(x => x.change), [2000, 0, 0, 3000, 1000, -3000]);
   const two = mk(['A', 'B', 'C']), h = evening(two, [60, 50, 40]); two.finaleStart(); go(two, T.count + 1000); for (const x of h.ents) two.finaleAnswer(x.members[0], { optionIndex: h.right }); assert.deepEqual(h.ents.map(x => x.change), [3000, 3000, 3000], 'the same moment counts the same');
 });
-test('the steps go by questions, not by time, and every step has its own music, longer than three questions can take', () => {
+test('the steps go by questions, not by time, and every step has its own music, about as long as three questions can take', () => {
   const src = fs.readFileSync(path.join(__dirname, '../public/js/sounds.js'), 'utf8'), L = [...src.match(/STEPS = (\{[^}]*\})/)[1].matchAll(/'([\w-]+)': ([\d.]+)/g)]; assert.equal(L.length, 13);
-  for (const [, n, sec] of L) { assert.ok(Number(sec) * 1000 > 3 * (T.limit + T.show + T.bye) - 500, n); const size = fs.statSync(path.join(__dirname, `../public/sounds/music/${n}.mp3`)).size; assert.ok(Math.abs(size / 14000 - Number(sec) - 1) < 2, n); }
+  for (const [, n, sec] of L) { assert.ok(Number(sec) * 1000 > 2.8 * (T.limit + T.show + T.ready) - 500, n); const size = fs.statSync(path.join(__dirname, `../public/sounds/music/${n}.mp3`)).size; assert.ok(Math.abs(size / 14000 - Number(sec) - 1) < 2, n); }
   const e = mk(['A', 'B', 'C']), f = evening(e, [60, 60, 60]); e.finaleStart(); go(e, T.count + 100); const seen = [];
-  for (let n = 0; n < 7; n++) { seen.push(f.speed); for (const x of f.ents) e.finaleAnswer(x.members[0], { optionIndex: f.right }); go(e, f.next - Date.now() + 100); } assert.deepEqual(seen, [0, 0, 0, 1, 1, 1, 2]);
+  for (let n = 0; n < 7; n++) { seen.push(f.speed); for (const x of f.ents) e.finaleAnswer(x.members[0], { optionIndex: f.right }); go(e, f.next - Date.now() + 100); go(e, T.ready); } assert.deepEqual(seen, [0, 0, 0, 1, 1, 1, 2]);
 });

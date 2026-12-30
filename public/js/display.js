@@ -1,10 +1,11 @@
 import { Explain, AnyLang } from './about.js';
 import { ruleText } from './draw.js';
-import { html, render, nightName, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
+import { html, render, offBy, nightName, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
 import { Outline, Letters } from './map.js';
 import { BluffTV, BluffVoteTV, BluffReveal } from './bluff.js';
 import { HiloTV } from './hilo.js';
 import { PartyTV, PartyReadyTV, PartyResultTV, PartySound } from './party.js';
+import { FinalTable } from './finaltable.js';
 import { FinaleTV, Crown, DUEL, NAME as FINALE } from './finale.js';
 import { Decor } from './looks.js';
 import { PinTV, PinReveal, CardsTV, Fill, HiloResultTV } from './newgames.js';
@@ -67,13 +68,13 @@ function Playing({ s }) {
     ${r.spotify && html`<div class="tv-title">🎵</div>`}
     ${r.mediaType === 'audio' && html`<${Media} round=${r} phase=${s.phase} reversible=${true} /><div class="tv-title">${r.reverse ? '⏪' : r.gameId === 'game-sound' ? html`<span class="listen"><i></i><i></i><i></i>👂</span>` : '🎵'}</div>`}
     ${r.letters && html`<${Letters} round=${r} />`}
+    ${r.hearing && c.countdown <= 0 && html`<div class="tv-prompt ask">🎧 <span>${tt('Listen!')}</span></div><div class="tv-task">${tt('You can already write your answer.')}</div>`}
     ${r.prompt && !r.cards && !r.letters && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${askClass(r)}>${r.prompt}</div><//>`}
     ${r.cards && html`<${CardsTV} r=${r} /><div class="tv-sub">${tt('✍️ Write your funniest words on your phone!')}</div>`}
     ${r.kind === 'quip' && !r.cards && html`<div class="tv-sub">${r.draw ? html`🎨 <span>Draw it on your phone!</span>${r.drawRule ? ' · ' + ruleText(r.drawRule) : ''}` : 'Write your funniest answer on your phone!'}</div>`}
-    ${r.kind === 'list' && r.listSize && html`<div class="tv-sub">${r.listSize} correct answers exist — write them down on your phone!</div>`}
     ${(r.kind === 'choice' || r.kind === 'majority') && html`<div class=${'tv-opts' + optClass(r)}>${r.options.map((o, i) => html`<div style=${optStyle(r, i)}><${Shape} i=${i} /> <span class="ot">${o}</span></div>`)}</div>`}
     ${r.kind === 'order' && html`<div class="tl-mix">${r.options.map((o, i) => html`<div key=${i} style=${'--c:' + OPT_COLORS[i % 6]}>${o}</div>`)}</div>`}
-    ${r.kind !== 'quip' && !(r.kind === 'list' && r.listSize) && taskText(r) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
+    ${r.kind !== 'quip' && !r.hearing && !r.flashSec && taskText(r) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
     <div class="tv-time"><${TimerBar} round=${r} /></div>
     
     <div class=${'tv-players desks' + (s.players.length > 8 ? ' many' : '')}>${s.players.map(p => html`<div class=${'tv-pl ' + (r.answeredIds.includes(p.id) ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} /><span class="nm">${p.name}</span></div>`)}</div>
@@ -164,7 +165,7 @@ function Suspense({ s }) {
     ${r.explanation && !photo && html`<div class="tv-sub" style="max-width:80vw;font-size:clamp(14px,1.7vw,30px)">${r.explanation}</div>`}
     <div class=${'tv-rows c' + (rows.length > 14 ? 3 : rows.length > 5 ? 2 : 1)}>${rows.map((a, i) => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'trow' + (ok ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}>
       <${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.fast ? html` <i class="streak">⚡+${a.fast}</i>` : a.playerId === fast ? ' ⚡' : ''}${ok && n >= 3 ? html` <i class="streak">🔥${n}</i>` : ''}</span>
-      <span class="tx">${a.text || ''}${guess && a.text && a.status !== 'none' ? unit : ''}</span><b>${guess ? (a.rank ? '#' + a.rank : '') : a.status === 'correct' ? '✓' : a.status === 'review' ? '…' : a.status === 'none' ? '–' : '✗'}</b></div>`; })}</div>
+      <span class="tx">${a.text || ''}${guess && a.text && a.status !== 'none' ? unit : ''}${r.kind === 'stopclock' && a.status !== 'none' ? html` <b class="off-by">${offBy(r, a, true)}</b>` : ''}</span><b>${guess ? (a.rank ? '#' + a.rank : '') : a.status === 'correct' ? '✓' : a.status === 'review' ? '…' : a.status === 'none' ? '–' : '✗'}</b></div>`; })}</div>
   </div>`;
 }
 
@@ -187,7 +188,8 @@ function AwardTV({ s, a, no, total }) {
     <div class="aw-val"><b>${a.value}</b> ${tt(A.unit)}</div></div>`;
 }
 
-function Final({ s }) {
+function Final({ s }) { return s.final?.table && s.final.tableOn ? html`<${FinalTable} s=${s} />` : html`<${Podium} s=${s} />`; }
+function Podium({ s }) {
   const f = s.final; if (!f) return null;
   const shown = [...f.revealed].sort((a, b) => a.rank - b.rank), r = shown[0]?.rank, tops = shown.filter(x => x.rank === r), others = shown.filter(x => x.rank !== r), key = tops.map(t => t.id).join(), MEDAL = { 1: '🥇', 2: '🥈', 3: '🥉' };
   useEffect(() => { if (f.drumroll) sounds.drumroll(5); }, [f.drumroll]);
@@ -273,7 +275,7 @@ function Display() {
       : s.phase === 'closed' ? (s.round?.kind === 'quip' && s.round.quip ? html`<${QuipTV} s=${s} />` : s.round?.bluff ? html`<${BluffVoteTV} s=${s} />` : s.round?.hilo || s.round?.party ? html`<div class="tv-main"><div class="tv-title">And the winner is…</div></div>` : html`<div class="tv-main"><div class="tv-title">Time's up!</div><div class="tv-sub">Checking the answers…</div></div>`)
       : s.phase === 'revealed' ? html`<${Revealed} s=${s} />`
       : s.phase === 'ended' ? html`<${Final} s=${s} />` : null}<//>
-    ${s.phase === 'ended' && !table && party > 0 && html`<${Confetti} key=${winTop} power=${party} />`}
+    ${s.phase === 'ended' && !table && !s.final?.tableOn && party > 0 && html`<${Confetti} key=${winTop} power=${party} />`}
     <${PartySound} s=${s} /><${JoinSplash} s=${s} /><${Flying} /><${TickSound} s=${s} />
     ${!soundUnlocked() && html`<div class="tv-sound">Click once anywhere to enable sound</div>`}
   </div>`;

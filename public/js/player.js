@@ -1,4 +1,5 @@
 import { FinalePad, Crown } from './finale.js';
+import { FinalCard } from './finaltable.js';
 import { DrawingPad } from './draw.js';
 import { BluffPad, BluffVote, BluffResult } from './bluff.js';
 import { HiloPad } from './hilo.js';
@@ -7,7 +8,7 @@ import { Explain, AnyLang } from './about.js';
 import { PartyPad, PartyResult } from './party.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, Fill, HiloResult, kmText } from './newgames.js';
-import { html, render, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Hold, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText } from './lib.js';
+import { html, render, offBy, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Hold, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText, earlyBird } from './lib.js';
 import { SouvenirCard } from './souvenir.js';
 
 const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
@@ -98,7 +99,7 @@ function Others({ s }) {
   if (!['text', 'choice', 'guess', 'stopclock', 'reaction', 'order', 'pin', 'hilo', 'majority', 'list'].includes(r.kind) || !(r.results || []).length) return null;
   const silent = s.players.filter(p => !r.results.some(a => a.playerId === p.id));
   const rows = [...r.results].sort((a, b) => ['order', 'pin', 'hilo', 'list'].includes(r.kind) ? (b.points || 0) - (a.points || 0) || (a.km || 0) - (b.km || 0) : guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
-  return html`<div class="card"><h3>What everybody answered</h3>${rows.map(a => { const ok = a.status === 'correct' || a.points > 0, n = r.streaks?.[a.playerId] || 0; return html`<div class=${'orow' + (a.playerId === s.me.id ? ' me' : '')} key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${30} /><b>${byId[a.playerId]?.name}${n >= 3 && ok && !['order', 'pin', 'hilo'].includes(r.kind) ? ` 🔥${n}` : ''}</b><span>${r.kind === 'reaction' ? (a.status === 'correct' ? (a.elapsedMs / 1000).toFixed(2) + ' s' : '') : r.kind === 'order' ? html`<span class="tl-dots">${a.order.map((o, k) => html`<i key=${k} class=${r.order[k] === o ? 'y' : 'n'} style=${'--c:' + OC[o % 6]}>${yearText(r.years[o])}</i>`)}</span>` : r.kind === 'list' ? html`<span class="said-ph">${(a.items || []).map((i, k) => html`<i key=${k} class=${i.status === 'correct' ? 'y' : 'n'}>${i.text}</i> `)}</span>` : r.kind === 'pin' ? kmText(a.km) : r.kind === 'hilo' ? `${a.text} ✓${a.alive ? ' 👑' : ''}` : a.text}</span><i class=${ok ? 'pos' : 'neg'}>${['pin', 'hilo'].includes(r.kind) ? '' : r.kind === 'order' ? `${a.hit}/${r.order.length}` : r.kind === 'list' ? (a.items || []).filter(i => i.status === 'correct').length : guess ? '#' + a.rank : ok ? '✓' : '✗'}</i></div>`; })}
+  return html`<div class="card"><h3>What everybody answered</h3>${rows.map(a => { const ok = a.status === 'correct' || a.points > 0, n = r.streaks?.[a.playerId] || 0; return html`<div class=${'orow' + (a.playerId === s.me.id ? ' me' : '')} key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${30} /><b>${byId[a.playerId]?.name}${n >= 3 && ok && !['order', 'pin', 'hilo'].includes(r.kind) ? ` 🔥${n}` : ''}</b><span>${r.kind === 'reaction' ? (a.status === 'correct' ? (a.elapsedMs / 1000).toFixed(2) + ' s' : '') : r.kind === 'order' ? html`<span class="tl-dots">${a.order.map((o, k) => html`<i key=${k} class=${r.order[k] === o ? 'y' : 'n'} style=${'--c:' + OC[o % 6]}>${yearText(r.years[o])}</i>`)}</span>` : r.kind === 'list' ? html`<span class="said-ph">${(a.items || []).map((i, k) => html`<i key=${k} class=${i.status === 'correct' ? 'y' : 'n'}>${i.text}</i> `)}</span>` : r.kind === 'pin' ? kmText(a.km) : r.kind === 'hilo' ? `${a.text} ✓${a.alive ? ' 👑' : ''}` : r.kind === 'stopclock' ? `${a.text} s · ${offBy(r, a)}` : a.text}</span><i class=${ok ? 'pos' : 'neg'}>${['pin', 'hilo'].includes(r.kind) ? '' : r.kind === 'order' ? `${a.hit}/${r.order.length}` : r.kind === 'list' ? (a.items || []).filter(i => i.status === 'correct').length : guess ? '#' + a.rank : ok ? '✓' : '✗'}</i></div>`; })}
     ${silent.map(p => html`<div class="orow" key=${p.id} style="opacity:.55"><${Avatar} p=${p} size=${30} /><b>${p.name}</b><span>${tt('no answer')}</span><i>–</i></div>`)}</div>`;
 }
 
@@ -139,7 +140,7 @@ function Round({ s }) {
   useTick(100);
   const c = clock(r);
   const paused = s.phase === 'paused';
-  const before = c.sinceStart < 0;
+  const before = c.sinceStart < 0 && !earlyBird(r, c);
   const mine = r.myAnswers || [];
   const falseStart = mine.some(a => a.status === 'falsestart');
   const answered = mine.some(a => a.status !== 'falsestart');
@@ -163,12 +164,12 @@ function Round({ s }) {
     const list = r.kind === 'list', emo = EMOJI_ONLY.test(r.prompt || ''), last = mine[0], flat = x => String(x ?? '').trim().replace(/\s+/g, ' ');
     if (last && was.current.id !== last.id) was.current = { id: last.id, text: list ? lines.join('\n') : text };   // the words as they were when they were sent
     const same = !!last && (list ? lines.join('\n') === was.current.text : flat(text) === flat(was.current.text) || flat(text) === flat(last.text));
-    const task = taskText(r), top = r.cards ? html`<div class="fb-prompt"><${Fill} prompt=${r.prompt} card=${text.trim()} /></div>` : html`${r.prompt && html`<h2 class=${'q' + (emo ? ' emo' : r.gameId === 'game-anagram' ? ' plain' : list || r.prompt.length > 80 ? ' long' : '')}>${r.prompt}</h2>`}${!list && r.kind !== 'quip' && task && task !== r.prompt && r.mediaType !== 'outline' && html`<p class="task">${tt(task)}</p>`}`;
+    const task = taskText(r), top = r.cards ? html`<div class="fb-prompt"><${Fill} prompt=${r.prompt} card=${text.trim()} /></div>` : html`${r.prompt && html`<h2 class=${'q' + (emo ? ' emo' : r.gameId === 'game-anagram' ? ' plain' : list || r.prompt.length > 80 ? ' long' : '')}>${r.prompt}</h2>`}${!list && !r.hearing && r.kind !== 'quip' && task && task !== r.prompt && r.mediaType !== 'outline' && html`<p class="task">${tt(task)}</p>`}`;
     const media = r.mediaUrl && r.videoOnPhones && html`<${Media} round=${r} phase=${s.phase} />`;
     return html`<${TypePad} r=${r} s=${s} top=${top} el=${el} value=${text} onInput=${e => { setText(e.target.value); setErr(''); }} onSend=${() => send(list ? { items: lines } : { text })} sent=${last && (last.text || ' ')} same=${same} err=${err} list=${list}
       disabled=${lock || (list ? !lines.length : text.trim().length < (r.cards ? 2 : 1))} maxlength=${r.cards ? 80 : r.kind === 'quip' ? 120 : undefined} inputmode=${r.kind === 'guess' ? 'decimal' : 'text'} body=${media || (r.mediaType === 'outline' ? html`<div>📺 <span>${screenText('The country is only on the TV!')}</span></div>` : r.mediaType && r.mediaType !== 'audio' ? html`<div>📺 <span>Look at the TV!</span></div>` : null)}
       placeholder=${before ? 'Get ready…' : list ? 'Sweden, Spain, France …' : r.kind === 'guess' ? 'Your guess (a number)' : r.cards ? 'Your funniest words' : r.kind === 'quip' ? 'Your funniest answer' : 'Type your answer'}
-      note=${list && html`<span>Enter, space or comma between the answers.</span>${r.listSize ? html` <b>${r.listSize}</b> <span>are right.</span>` : ''}`} who=${html`<${Thinking} s=${s} />`} />`;
+      note=${list && html`<span>Enter, space or comma between the answers.</span>`} who=${html`<${Thinking} s=${s} />`} />`;
   }
   return html`<div><${Hold} round=${r} />
     ${r.mediaUrl && r.videoOnPhones && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} />`}
@@ -301,12 +302,12 @@ function RoundResults({ s }) {
   const right = guess ? [] : (r.results || []).filter(a => a.status === 'correct').sort((a, b) => a.elapsedMs - b.elapsedMs), place = right.findIndex(a => a.playerId === s.me.id) + 1, streak = r.streaks?.[s.me.id] || 0;
   useEffect(() => { vibrate(good ? [50, 50, 50, 50, 120] : last ? 220 : 0); }, [r.id]);
   return html`<div class="card center">
-    <div class=${'result pop ' + (!last ? 'neutral' : good ? 'good' : guess ? 'neutral' : 'bad')}>${!last ? 'No answer' : guess ? (mineRes?.rank ? `You were #${mineRes.rank}` : 'Guess in') : good ? 'Correct! 🎉' : last.status === 'review' ? 'Waiting for the host…' : last.status === 'falsestart' ? 'False start' : 'Not this time'}</div>
+    <div class=${'result pop ' + (!last ? 'neutral' : good ? 'good' : guess ? 'neutral' : 'bad')}>${!last ? 'No answer' : guess ? (mineRes?.rank ? `${tt('You were number')} ${mineRes.rank}` : 'Guess in') : good ? 'Correct! 🎉' : last.status === 'review' ? 'Waiting for the host…' : last.status === 'falsestart' ? 'False start' : 'Not this time'}</div>
     ${good && place > 0 && (mineRes?.fast || right.length > 1 && r.pointsCfg?.deduction > 0) && html`<div class="fast">${mineRes?.fast ? html`<span>⚡ First right answer!</span> +${mineRes.fast}` : place === 1 ? '⚡ You were the fastest!' : place === 2 ? 'You were the 2nd fastest' : place === 3 ? 'You were the 3rd fastest' : html`<span>You were number</span> ${place}`}</div>`}
     ${good && streak >= 2 && html`<div class="streak-card">🔥 <b>${streak}</b> <span>right in a row!</span></div>`}
     ${good && (place === 1 || streak >= 3 || (guess && mineRes?.rank === 1)) && html`<${Confetti} power=${1} />`}
     ${last && last.points !== undefined && !(guess && !last.points && !mineRes?.rank) && html`<p class="mid mt">${last.points > 0 ? '+' : ''}${fmtPts(last.points)} points</p>`}
-    ${guess && last && html`<p class="muted">${r.kind === 'stopclock' ? 'You stopped at' : 'You guessed'} ${last.text}${mineRes?.diff !== undefined ? ` — off by ${+mineRes.diff.toFixed(3)}` : ''}</p>`}
+    ${guess && last && html`<p class="muted">${r.kind === 'stopclock' ? 'You stopped at' : 'You guessed'} ${last.text}${r.kind === 'stopclock' ? html` s<br /><b class="mid">${offBy(r, last)}</b>` : mineRes?.diff !== undefined ? ` — off by ${+mineRes.diff.toFixed(3)}` : ''}</p>`}
     ${r.icon && html`<div class="snd-icon emo">${r.icon}</div>`}
     ${r.kind !== 'reaction' && html`<p class="mt muted">${r.kind === 'stopclock' ? 'The target was' : 'The answer was'}</p><h2>${r.kind === 'choice' ? r.options[r.correctIndex] : r.answer}${r.kind === 'stopclock' ? ' s' : ''}</h2>`}
     ${r.explanation && html`<p class="muted">${r.explanation}</p>`}
@@ -321,7 +322,8 @@ function Final({ s }) {
   const won = f.revealed.some(r => r.rank === 1), aw = f.awards?.length && !f.revealed.length ? f.awards[f.awards.length - 1] : null, A = aw && (AWARDS[aw.key] || {}), mine = !!aw?.ids.includes(s.me.id);
   useEffect(() => { if (mine) vibrate([80, 60, 80, 60, 200]); }, [aw?.key]);
   if (aw) return html`<div class=${'card center award-ph' + (mine ? ' mine' : '')} key=${aw.key}>${mine && html`<${Confetti} power=${1} />`}<div class="ph-icon" style="font-size:72px;line-height:1.1">${A.icon}</div><h2>${tt(A.title)}</h2><p class="muted">${tt(A.text)}</p><div class="mid mt">${mine ? 'That is you! 🎉' : aw.ids.map(id => s.players.find(p => p.id === id)?.name).filter(Boolean).join(' & ')}</div><p class="small muted"><b>${aw.value}</b> ${tt(A.unit)}</p></div>`;
-  return html`<div><${SouvenirCard} s=${s} /><div class="card center">${won && html`<${Confetti} power=${2} />`}<h2>${won ? '🏆 ' : ''}Final results</h2>${f.drumroll && html`<div class="banner">🥁 And the winner is…</div>`}
+  if (f.table) return html`<div>${won && html`<${Confetti} power=${1} />`}${s.tiebreak && html`<div class="banner">🍌 Tie-break: banana in the box! <b>${s.tiebreak.starter}</b> starts.</div>`}<${FinalCard} s=${s} /></div>`;
+  return html`<div><div class="card center">${won && html`<${Confetti} power=${2} />`}<h2>${won ? '🏆 ' : ''}Final results</h2>${f.drumroll && html`<div class="banner">🥁 And the winner is…</div>`}
     ${s.tiebreak && html`<div class="banner">🍌 Tie-break: banana in the box! <b>${s.tiebreak.starter}</b> starts.</div>`}
     <${Crown} c=${f.crown} />
     ${f.revealed.length === 0 && html`<p class="muted">The host is about to reveal the results…</p>`}
@@ -358,7 +360,7 @@ function PlayerApp({ onLeave }) {
     ${live && ['playing', 'paused'].includes(s.phase) && (s.round.party ? html`<${PartyPad} s=${s} />` : s.round.hilo ? html`<${HiloPad} s=${s} />` : s.round.kind === 'bluff' ? html`<${BluffPad} key=${s.round.id} s=${s} Thinking=${Thinking} />` : html`<${Round} s=${s} />`)}
     ${live && s.phase === 'closed' && (s.round.kind === 'quip' ? html`<${QuipVote} s=${s} />` : s.round.bluff ? html`<${BluffVote} key=${s.round.id} s=${s} />` : html`<div class="card center"><h2>${s.round.hilo || s.round.party ? 'The round is over' : 'Time\'s up'}</h2><p class="muted">Waiting for the host to reveal the answer…</p></div>`)}
     ${live && s.phase === 'revealed' && html`<${Results} s=${s} />`}
-    ${s.phase === 'ended' && html`<${Final} s=${s} /><${FavVote} s=${s} />`}
+    ${s.phase === 'ended' && html`<${Final} s=${s} /><${FavVote} s=${s} />${s.final?.table && html`<${SouvenirCard} s=${s} />`}`}
     <${Board} s=${s} />
     <${ReactBar} s=${s} />
   </div>`;

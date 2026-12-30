@@ -203,6 +203,7 @@ function Ceremony({ s, act }) {
     ${f?.awardsTotal > 0 && html`<p class="small">🏅 <span>Awards shown:</span> <b>${f.awardStep}/${f.awardsTotal}</b>${f.awardStep > 0 && inAwards ? html` · ${AWARDS[f.awards[f.awardStep - 1].key]?.icon} ${tt(AWARDS[f.awards[f.awardStep - 1].key]?.title)}` : ''}</p>`}
     ${inAwards && html`<button class="block ghost" onClick=${() => act('awards.skip')}>Skip the awards</button>`}
     <div class="grid2 mt"><button class=${f?.auto ? 'warn' : 'sec'} disabled=${done && !f?.auto} onClick=${() => act('game.autoReveal')}>🎬 Play automatically</button><button class="sec" onClick=${() => act('game.revealReset')}>Hide all / restart</button></div>
+    ${f?.table && html`<div class="grid2 mt"><button class=${f.tableOn ? 'good' : 'sec'} onClick=${() => act('final.table', { on: true })}>📋 <span>${tt('Final table')}</span></button><button class=${f.tableOn ? 'sec' : 'good'} onClick=${() => act('final.table', { on: false })}>🏆 <span>${tt('The winner')}</span></button></div>`}
     <p class="small muted">Put the TV on the display page first and click it once so the fanfare can play.</p>
     ${f && html`<p class="small muted mt">${f.step}/${f.total} steps</p><${Crown} c=${f.crown} /><div class="list">${f.revealed.map(r => html`<div class="row" key=${r.id}><b>${r.rank}.</b><span class="grow">${r.name}</span><b>${f.finale ? (r.lasted ? tt('Question') + ' ' + r.lasted : '👑') : fmtPts(r.score)}</b></div>`)}</div>`}
     ${!done && html`<button class="block ghost mt" onClick=${() => closeCeremony(act)}>✕ <span>Close the ceremony</span></button>`}</div>`;
@@ -267,7 +268,7 @@ function nextAction(s, act, openAsk, sort) {
     if (!ev && nextItem) return go(tt('Next round') + ' →', 'playlist.next');
     return start();
   }
-  if (ph === 'ended') { const f = s.final; if (!f || !f.next) return { label: '✔ ' + tt('Close the ceremony'), cls: 'good', run: () => closeCeremony(act) }; return go(f.next === 'award' ? `🏅 ${tt('Next award')} (${f.awardStep + 1}/${f.awardsTotal})` : f.next === 'winner' ? '🥁 ' + tt('Reveal the winner!') : f.next === 'more' ? '▶ ' + tt('Next') : f.next === 'table' ? '📋 ' + tt('Show the rest of the table') : `▶ ${tt('Reveal')} ${tt(f.next)}`, 'game.revealNext'); }
+  if (ph === 'ended') { const f = s.final; if (f && !f.next && f.table && !f.tableOn) return go('📋 ' + tt('Show the final table'), 'final.table', { on: true }); if (!f || !f.next) return { label: '✔ ' + tt('Close the ceremony'), cls: 'good', run: () => closeCeremony(act) }; return go(f.next === 'award' ? `🏅 ${tt('Next award')} (${f.awardStep + 1}/${f.awardsTotal})` : f.next === 'winner' ? '🥁 ' + tt('Reveal the winner!') : f.next === 'more' ? '▶ ' + tt('Next') : f.next === 'table' ? '📋 ' + tt('Show the rest of the table') : `▶ ${tt('Reveal')} ${tt(f.next)}`, 'game.revealNext'); }
   return start();
 }
 function ActionBar({ s, act, openAsk, sort }) {
@@ -286,8 +287,8 @@ function BlinkSlider({ r, act }) {
   const [v, setV] = useState(r.flashSec); useEffect(() => setV(r.flashSec), [r.flashSec, r.id]);
   const set = n => { setV(n); act('round.update', { flashSec: n }); };
   return html`<div class="blink"><b>👀 How long is the picture shown?</b><div class="blink-now">${v} <small>${v === 1 ? 'second' : 'seconds'}</small></div>
-    <input type="range" min="1" max="3" step="1" value=${v} aria-label="Seconds" onInput=${e => setV(Number(e.target.value))} onChange=${e => set(Number(e.target.value))} />
-    <div class="blink-marks">${[[1, 'hard'], [2, 'medium'], [3, 'easy']].map(([n, t]) => html`<button type="button" key=${n} class=${v === n ? 'on' : ''} onClick=${() => set(n)}><b>${n} s</b> <span>${t}</span></button>`)}</div></div>`;
+    <input type="range" min="1" max="5" step="1" value=${v} aria-label="Seconds" onInput=${e => setV(Number(e.target.value))} onChange=${e => set(Number(e.target.value))} />
+    <div class="blink-marks">${[[1, 'hard'], [3, 'medium'], [5, 'easy']].map(([n, t]) => html`<button type="button" key=${n} class=${v === n ? 'on' : ''} onClick=${() => set(n)}><b>${n} s</b> <span>${t}</span></button>`)}</div></div>`;
 }
 
 function Live({ s, act, st }) {
@@ -628,7 +629,7 @@ function HostApp() {
       <button class=${voice ? '' : 'off'} aria-pressed=${voice} title="The narrator on or off" onClick=${() => { act('settings.set', { narrator: voice ? 'off' : 'on' }, voice ? 'Narrator off' : 'Narrator on'); if (voice) narrate(null); }}>${voice ? '🎙' : '🤐'}<small>${voice ? 'Voice on' : 'Voice off'}</small></button>
       <button class=${s.settings.showTotals ? 'on' : ''} title="Totals are hidden from players and the TV until you show them" onClick=${() => act('settings.set', { showTotals: !s.settings.showTotals }, s.settings.showTotals ? 'Totals hidden' : 'Totals visible to everyone')}>${s.settings.showTotals ? '👁' : '🙈'}<small>${s.settings.showTotals ? 'Totals on' : 'Totals off'}</small></button>
       <button class=${sheet === 'notes' ? 'on' : ''} onClick=${() => setSheet(sheet === 'notes' ? '' : 'notes')}>📝<small>Notes</small></button></div></div>
-    ${help && html`<${Welcome} s=${s} act=${act} onClose=${() => setHelp(false)} />`}
+    ${help && html`<${Welcome} s=${s} act=${act} first=${s.phase === 'lobby' && welcomeFirst(s)} onClose=${() => setHelp(false)} />`}
     ${help === false && !sheet && askDe(s) && html`<${DeAsk} s=${s} act=${act} />`}
     ${sheet === 'notes' && html`<${Notes} s=${s} onClose=${() => setSheet('')} />`}
     ${sheet === 'look' && html`<div class="sheet" onClick=${e => e.target === e.currentTarget && setSheet('')}><div><${LookCard} s=${s} act=${act} onClose=${() => setSheet('')} /></div></div>`}

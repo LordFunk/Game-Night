@@ -137,6 +137,14 @@ export function useKeyboard(on) {
   }, [on]);
   return el;
 }
+// A button next to an open keyboard. iPhones close the keyboard on the first tap, the page jumps and the tap is lost.
+// So the finger itself counts, not the "click" that comes after it, and the keyboard stays where it is.
+export function usePress(fn) {
+  const R = useRef({ t: 0 }); R.current.fn = fn; const fire = () => { if (Date.now() - R.current.t < 500) return; R.current.t = Date.now(); R.current.fn(); }, stay = e => { if (e.cancelable) e.preventDefault(); };
+  return { onMouseDown: stay, onTouchEnd: e => { stay(e); const t = e.changedTouches[0], b = e.currentTarget.getBoundingClientRect(); if (t && t.clientX > b.left - 24 && t.clientX < b.right + 24 && t.clientY > b.top - 24 && t.clientY < b.bottom + 24) fire(); }, onClick: e => { e.preventDefault(); fire(); } };
+}
+// George is reading and typed answers count already (engine.js, earlyBird)
+export const earlyBird = (r, c = clock(r)) => !!r?.read && !r.flashSec && r.kind === 'text' && c.countdown <= 0;
 export function useGame() {
   const [, set] = useState(0);
   if (conn.state?.settings?.lang) setLang(conn.state.settings.lang);
@@ -264,7 +272,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
     if (live && round.flashSec) {
       if (c.sinceStart < 0) return html`<div class=${'media flashgap ' + className}>Get ready…</div>`;
       if (phase === 'paused' && c.sinceStart < round.flashSec * 1000) return html`<div class=${'media flashgap ' + className}>⏸</div>`;   // nobody studies the picture during a break
-      if (c.sinceStart >= round.flashSec * 1000) return html`<div class=${'media flashgap ' + className}>🙈 It's gone — now answer!</div>`;
+      if (c.sinceStart >= round.flashSec * 1000) return c.sinceStart < round.flashSec * 1000 + 1000 ? html`<div class=${'media flashgap ' + className}>🙈</div>` : null;
     }
     if (live && round.revealStyle) return html`<${RevealImage} round=${round} className=${className} />`;
     let st = '';
@@ -394,6 +402,8 @@ export function Bar({ pct, label, sec }) {
   return html`<div class="timer"><div class="bar"><i style=${`width:${pct}%`}></i></div><span>${label}</span></div>`;
 }
 
+// How far from the target: "0.43 s too late"
+export const offBy = (r, a, short) => { const d = Math.round((Number(a.text) - Number(r.answer)) * 100) / 100; return !Number.isFinite(d) ? '' : short ? `${d > 0 ? '+' : d < 0 ? '−' : '±'}${Math.abs(d).toFixed(2)} s` : d === 0 ? tt('Exactly!') : `${Math.abs(d).toFixed(2)} s ${tt(d > 0 ? 'too late' : 'too early')}`; };
 // Stop-the-clock display: the running clock is visible only for the first hideAfterSec seconds.
 export function StopClock({ round, big }) {
   useTick(50);

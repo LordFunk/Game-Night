@@ -1,0 +1,38 @@
+// v1.4: everything from the first real evening with 1.3
+const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
+const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), { parse } = require('../lib/lists'), F = require('../lib/finale').T;
+const mk = (n = 3) => { const e = new Engine(new Store(fs.mkdtempSync(path.join(os.tmpdir(), 'gn-111-'))), () => {}); e.syncSeed(); e.recording = () => ({ url: '/x.mp3', ms: 3000 }); const ps = ['A', 'B', 'C', 'D', 'E'].slice(0, n).map(name => { const r = e.join({ name }); return r.player || e.g.players.find(p => p.name === name); }); return { e, ps }; };
+const at = (t, f) => { const real = Date.now; Date.now = () => t; try { return f(); } finally { Date.now = real; } };
+test('George reads: the question is not on any screen, but everybody can write and send', () => {
+  const { e, ps } = mk(); e.setSettings({ autoRevealSec: 0 }); e.loadItem('kn-2'); e.startRound(); const r = e.g.round, s = r.startAt, t = s - 1000;
+  at(t, () => { for (const v of [viewFor(e, 'player', { playerId: ps[0].id }, {}), viewFor(e, 'display', {}, {}), viewFor(e, 'host', {}, {})]) { assert.equal(v.round.prompt, undefined); assert.ok(v.round.hearing); assert.ok(!JSON.stringify(v.round).includes(r.prompt)); } });
+  at(t, () => e.submitAnswer(ps[1].id, { text: '21', roundId: r.id })); at(t + 300, () => e.submitAnswer(ps[0].id, { text: '21', roundId: r.id }));
+  assert.throws(() => at(s - 5000, () => e.submitAnswer(ps[2].id, { text: '21', roundId: r.id })), /countdown/);
+  at(s + 100, () => { const v = viewFor(e, 'player', { playerId: ps[0].id }, {}); assert.equal(v.round.prompt, r.prompt); assert.ok(!v.round.hearing); });
+  at(s + 2000, () => e.closeRound()); const p = id => r.answers.find(a => a.playerId === id).points; assert.deepEqual([p(ps[1].id), p(ps[0].id)], [12, 10]);   // whoever was first gets the bonus, also while he reads
+  const { e: e2 } = mk(); e2.loadItem('tr-1' in {} ? 'tr-1' : e2.lib.playlists.find(x => x.id === 'game-gk').itemIds[0]); e2.startRound(); at(e2.g.round.startAt - 500, () => { assert.ok(viewFor(e2, 'display', {}, {}).round.prompt); });   // other games stay as they were
+});
+test('lists: every language counts in every language, also "countries that start with D"', () => {
+  const { e } = mk(1), ids = e.lib.playlists.find(p => p.id === 'game-countries').itemIds;
+  for (const lang of ['en', 'de', 'sv']) { e.setSettings({ lang }); for (const id of ids) { if (id === 'l-174') continue; const it = e.item(id); e.g.phase = 'lobby'; e.loadItem(id); for (const l of ['en', 'de', 'sv']) for (const x of parse(l === 'en' ? it.answer : it.i18n?.[l]?.answer)) assert.ok(e.checkList([x.main], e.g.round).some(i => i.status === 'correct'), `${lang} ${id} ${x.main}`); } }
+  e.setSettings({ lang: 'en' }); e.g.phase = 'lobby'; e.loadItem('l-37'); const st = t => e.checkList([t], e.g.round)[0].status; assert.equal(st('Deutschland'), 'correct'); assert.equal(st('Denmark'), 'correct'); assert.equal(st('Germany'), 'incorrect'); assert.ok(viewFor(e, 'player', { playerId: e.g.players[0].id }, {}).round.listSize === undefined);
+});
+test('Blink quiz: 5 seconds; Stop the clock and Bad tooth are off', () => {
+  const { e } = mk(1); e.loadItem(e.lib.playlists.find(p => p.id === 'game-flash').itemIds[0]); assert.equal(e.g.round.flashSec, 5); e.updateRound({ flashSec: 9 }); assert.equal(e.g.round.flashSec, 5); e.updateRound({ flashSec: 2 }); assert.equal(e.g.round.flashSec, 2);
+  for (const id of ['game-stop', 'game-croc']) assert.equal(e.lib.playlists.find(p => p.id === id).enabled, false);
+});
+test('finale: question, answer with time to look up, 3 seconds, next question; faster after every third one', () => {
+  const { e } = mk(4); e.g.phase = 'revealed'; e.openFinale(); e.finaleYes(); e.finaleStart(); const f = e.g.finale, rates = []; let t = f.askAt + 1;
+  for (let q = 1; q <= 7; q++) {
+    at(t, () => e.finaleTick(t)); assert.equal(f.stage, 'ask'); assert.equal(f.q, q); rates.push(f.rate); at(t + 100, () => { for (const x of f.ents) if (!x.out) e.finaleAnswer(x.members[0], { optionIndex: f.right }); });
+    assert.equal(f.stage, 'show'); const v = e.finaleView('display'); assert.equal(v.right, f.right); const next = f.next; assert.ok(next - (t + 100) >= 7000 - 5); assert.ok(F.show >= 7000);
+    at(next, () => e.finaleTick(next)); assert.equal(f.stage, 'count'); assert.equal(f.askAt - next, 3000); assert.equal(e.finaleView('display').prompt, undefined); t = f.askAt + 1;
+  }
+  assert.ok(rates[0] === rates[2] && rates[3] > rates[2] && rates[6] > rates[5]);
+});
+test('the final table has every game, all points and stays until the host closes it', () => {
+  const { e, ps } = mk(4); e.startEvening({ gameIds: ['game-knew'] }); e.g.evening.queue[0].itemIds.length = 1; e.nextStep(); if (e.g.phase === 'ready') e.startRound(); const r = e.g.round; at(r.startAt + 1000, () => { ps.forEach((p, i) => e.submitAnswer(p.id, { text: i < 2 ? r.answer : 'nonsense', roundId: r.id })); if (e.g.phase === 'playing') e.closeRound(); e.revealRound(); });
+  e.endGame(); e.skipAwards(); assert.throws(() => e.showFinalTable({}), /winner/); for (let i = 0; i < 6; i++) { e.g.finalWinnerAt = 0; e.revealNext(); } e.g.finalWinnerAt = 1;
+  e.showFinalTable({}); const v = viewFor(e, 'display', {}, {}).final; assert.ok(v.tableOn); assert.equal(v.table.cols.length, 1); assert.equal(v.table.rows.length, 4); for (const x of v.table.rows) assert.equal(Math.round((Object.values(x.by).reduce((a, b) => a + b, 0) + x.rest) * 100), Math.round(x.total * 100)); assert.equal(v.table.rows[0].rank, 1);
+  e.showFinalTable({ on: false }); assert.ok(!viewFor(e, 'player', { playerId: ps[0].id }, {}).final.tableOn); assert.ok(viewFor(e, 'player', { playerId: ps[0].id }, {}).final.table);
+});

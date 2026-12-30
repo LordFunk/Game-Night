@@ -22,5 +22,5 @@ test('pause: everybody had answered already, so the round still ends by itself a
 });
 test('pause in the blink quiz: the question stays hidden until the picture was shown long enough', () => {
   const { e, ps } = mk(1), id = e.lib.playlists.find(p => p.id === 'game-flash').itemIds[0], r = open(e, id); r.startAt -= 500; e.pauseRound(); r.pausedAt -= 20000; r.startAt -= 20000;
-  assert.equal(see(e, 'player', ps[0]).prompt, undefined); assert.deepEqual(see(e, 'display').options, []); e.resumeRound(); assert.equal(see(e, 'player', ps[0]).prompt, undefined); r.startAt -= 4000; assert.ok(see(e, 'player', ps[0]).prompt);
+  assert.equal(see(e, 'player', ps[0]).prompt, undefined); assert.deepEqual(see(e, 'display').options, []); e.resumeRound(); assert.equal(see(e, 'player', ps[0]).prompt, undefined); r.startAt -= 6000; assert.ok(see(e, 'player', ps[0]).prompt);
 });
