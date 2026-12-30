@@ -362,6 +362,7 @@ export const NEW = [
 ["Photo credits", "Bildnachweise", "Fotografer"],
 ["Thank you to everybody who took the photos of Blurry reveal and shares them for free. They were made smaller for this game.", "Danke an alle, die die Fotos von Unscharfes Bild gemacht haben und kostenlos teilen. Für dieses Spiel wurden sie verkleinert.", "Tack till alla som har tagit fotona i Suddig bild och delar dem gratis. De har gjorts mindre för det här spelet."],
 ["Search…", "Suchen…", "Sök…"],
+["😩 You know this one! Type the answer!", "😩 Das weißt du doch! Tipp die Antwort!", "😩 Det här kan du! Skriv svaret!"],
 ["💡 Nothing to choose from: type the answer!", "💡 Keine Auswahl: Tippt die Antwort!", "💡 Inget att välja på: skriv svaret!"],
 ["Write the answer", "Schreib die Antwort", "Skriv svaret"],
 ["Write the answer (30 s, 10 → 1)", "Schreib die Antwort (30 s, 10 → 1)", "Skriv svaret (30 s, 10 → 1)"],

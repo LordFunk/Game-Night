@@ -58,6 +58,7 @@ After the last game you are asked: *Ready for the real final?*
 |---|---|
 | 🧠 General knowledge | Tap the right answer. Faster is better. |
 | 💡 Write the answer | A question without answers to choose from. Type the right one. Small spelling mistakes are fine, English, German and Swedish all count. |
+| 😩 Crap, I knew that | Questions everybody should know and everybody forgets. Type the answer, there are no choices. |
 | 🗺️ Countries & lists | Write down as many as you can. |
 | 🤥 Who is lying? | Find the lie. |
 | 🧩 Word intruder | Find the word that doesn't belong. |

@@ -4,6 +4,9 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v1.3.0
+- **New game: Crap, I knew that.** Questions everybody should know and everybody forgets. No choices, you type the answer in English, German or Swedish. 691 questions in all three languages: school science, animals, geography, history, food, everyday things, films and music. The faster you are, the more points you get. George does not speak in this game yet.
+
 ## v1.2.0
 - **The finale looks and feels new.** Round pedestals sink into glowing holes. Below 10 seconds they turn red, shake and crack, and whoever is out tumbles in.
 - **Only two are left:** both pedestals get big and everything sinks faster.

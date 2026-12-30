@@ -1,6 +1,6 @@
 // Five kinds of games. A game that is not in the list (one of your own) gets its own group at the end.
 export const CATS = [
-  ['trivia', '🧠', 'Trivia', ['gk', 'write', 'countries', 'lying', 'intruder', 'first', 'timeline', 'hilo', 'anagram']],
+  ['trivia', '🧠', 'Trivia', ['gk', 'write', 'knew', 'countries', 'lying', 'intruder', 'first', 'timeline', 'hilo', 'anagram']],
   ['guess', '🔍', 'Guessing', ['blur', 'flash', 'sound', 'doodle', 'outline', 'map', 'emoji', 'music', 'reverse', 'spotify']],
   ['funny', '😂', 'Funny & creative', ['quip', 'cards', 'art', 'draw', 'majority']],
   ['party', '⚡', 'Party games on the phone', ['chairs', 'light', 'croc', 'stop']],
