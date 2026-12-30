@@ -32,7 +32,7 @@ const PLACE = n => T3(`${n}${n === 2 ? 'nd' : n === 3 ? 'rd' : n > 20 && n % 10 
 // Goodbye to whoever is out, between the answer and the next question
 function Bye({ f }) {
   const L = f.ents.filter(e => e.out?.q === f.q), size = Math.round(innerHeight * (L.length > 3 ? 0.17 : 0.3));
-  return html`<div class="tv-main fin fin-bye"><div class="row">${L.map(e => html`<div key=${e.id} class="bye-one"><${Avatar} p=${e} size=${size} ring="#ff5b4b" /><b>${e.name}</b></div>`)}</div><div class="tv-title">${L.length === 1 ? `${L[0].name} ${OUT()}` : OUT().replace(/^\S+ /, '')}</div>${L[0]?.out.place && html`<div class="tv-sub">${PLACE(L[0].out.place)}</div>`}</div>`;
+  return html`<div class="tv-main fin fin-bye"><div class="row">${L.map(e => html`<div key=${e.id} class="bye-one"><${Avatar} p=${e} size=${size} ring="#ff5b4b" /><b>${e.name}</b>${L.length > 1 && e.out.place ? html`<span class="muted" style="font-size:.8em">${PLACE(e.out.place)}</span>` : ''}</div>`)}</div><div class="tv-title">${L.length === 1 ? `${L[0].name} ${OUT()}` : T3('They are out!', 'Sie sind raus!', 'De är ute!')}</div>${L.length === 1 && L[0].out.place && html`<div class="tv-sub">${PLACE(L[0].out.place)}</div>`}</div>`;
 }
 
 export function FinaleTV({ s }) {
