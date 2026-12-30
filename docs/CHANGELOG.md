@@ -4,6 +4,9 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## Next version
+- Finale: when somebody falls, the whole screen no longer gets smaller for a moment.
+
 ## v1.1.1
 - Messages like *The lobby is locked* or *You already answered* are now in German and Swedish too, and so is the name of the evening.
 - Finale: phones say when it is paused. After a restart an evening that was already over stays over.
