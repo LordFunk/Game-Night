@@ -21,7 +21,7 @@ Pick the look of the evening: quiz show in a tux (the standard), 1920s, seventie
 
 ### Step 1: Download
 
-Click the **[green download button](#-game-night)** at the top. The file is about 220 MB. Wait until the download is finished.
+Click the **[green download button](#-game-night)** at the top. The file is about 390 MB. Wait until the download is finished.
 
 ### Step 2: Unpack
 
