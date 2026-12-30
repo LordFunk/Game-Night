@@ -4,7 +4,7 @@
 
 Newest first. Older entries describe the game as it was then.
 
-## Next version
+## v1.2.0
 - **The finale looks and feels new.** Round pedestals sink into glowing holes. Below 10 seconds they turn red, shake and crack, and whoever is out tumbles in.
 - **Only two are left:** both pedestals get big and everything sinks faster.
 - Whoever is out gets a short goodbye with their place before the next question, and at the end the pedestal of the winner rises into the light.

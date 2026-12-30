@@ -6,6 +6,8 @@
 
 The game starts by itself. Every step in detail, and how the players join: [installation](https://github.com/LordFunk/Game-Night#-installation-step-by-step). For a Mac: [guide for the Mac](https://github.com/LordFunk/Game-Night/blob/main/README-MAC.md).
 
+**New in 1.2:** the finale looks and feels new. Round pedestals sink into glowing holes, the last two play a duel, whoever is out gets a goodbye, and the winner rises into the light. The fastest right answers get 3, 2 and 1 seconds, and the music gets more stressful step by step.
+
 **New in 1.1.1:** messages on the phones are now in German and Swedish too, the phones say when the finale is paused, the music needs less memory, and small fixes.
 
 **New in 1.1:** a real finale. After the last game the points become time, everybody stands on a sinking pedestal, and the last one standing wins the evening. Also a new game, *Write the answer*, relaxed music that fits every game, and Blurry reveal without internet.
