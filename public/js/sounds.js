@@ -49,19 +49,22 @@ function ring(b, { vol = 0.9, queue = true } = {}) {
 }
 
 // ---- music: under the finale, and a relaxed piece for every game while people think. It runs in a loop until another piece (or nothing) is asked for. All of it is our own: tools/make-finale-music.py, tools/music/games.py ----
-const LOOPS = { finale: [184 * 4 * 60 / 144, 0.5], boss: [136 * 4 * 60 / 178, 0.55] }, GAMES = {'game-anagram': 113.898305, 'game-art': 120.0, 'game-blur': 114.285714, 'game-cards': 115.862069, 'game-chop': 130.909091, 'game-countries': 115.862069, 'game-croc': 129.230769, 'game-cups': 112.941176, 'game-darts': 120.0, 'game-doodle': 120.0, 'game-draw': 124.444444, 'game-emoji': 124.137931, 'game-first': 120.0, 'game-flash': 123.870968, 'game-gk': 120.0, 'game-hilo': 116.363636, 'game-intruder': 120.0, 'game-lying': 129.230769, 'game-majority': 125.217391, 'game-map': 121.904762, 'game-outline': 129.230769, 'game-padel': 128.0, 'game-quip': 121.904762, 'game-relay': 116.756757, 'game-stop': 133.333333, 'game-timeline': 115.2, 'game-write': 117.55102}, spot = new Map(), tunes = new Map(); let playing = null, wanted = '', later = 0;
+const LOOPS = { finale: [184 * 4 * 60 / 144, 0.5], boss: [136 * 4 * 60 / 178, 0.55] }, GAMES = {'game-anagram': 113.898305, 'game-art': 120.0, 'game-blur': 114.285714, 'game-cards': 115.862069, 'game-chop': 130.909091, 'game-countries': 115.862069, 'game-croc': 129.230769, 'game-cups': 112.941176, 'game-darts': 120.0, 'game-doodle': 120.0, 'game-draw': 124.444444, 'game-emoji': 124.137931, 'game-first': 120.0, 'game-flash': 123.870968, 'game-gk': 120.0, 'game-hilo': 116.363636, 'game-intruder': 120.0, 'game-lying': 129.230769, 'game-majority': 125.217391, 'game-map': 121.904762, 'game-outline': 129.230769, 'game-padel': 128.0, 'game-quip': 121.904762, 'game-relay': 116.756757, 'game-stop': 133.333333, 'game-timeline': 115.2, 'game-write': 117.55102}, MORE = { finale: 8 * 4 * 60 / 144, boss: 8 * 4 * 60 / 178 }, PUSH = [0.5, 0.42, 0.4], spot = new Map(), tunes = new Map(); let playing = null, wanted = '', later = 0;
 const drop = keep => { for (const k of tunes.keys()) if (k !== keep && k !== wanted) tunes.delete(k); };   // five minutes of music take 100 MB: only what is needed now stays in the memory
+const drumTunes = new Map(), drumTune = n => { if (!drumTunes.has(n)) drumTunes.set(n, fetch(`/sounds/music/${n}.mp3`).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(a => ac().decodeAudioData(a)).catch(() => { drumTunes.delete(n); return null; })); return drumTunes.get(n); };
 const tune = n => { drop(n); if (!tunes.has(n)) tunes.set(n, fetch(`/sounds/music/${n}.mp3`).then(r => { if (!r.ok) throw new Error('missing'); return r.arrayBuffer(); }).then(a => ac().decodeAudioData(a)).catch(() => { tunes.delete(n); return null; })); return tunes.get(n); };
 // name '' = silence; speed rises a little from question to question; at = when it starts (the clock of the server)
-export async function music(name, { speed = 1, from = 0 } = {}) {
-  clearTimeout(later); if (name && from > at()) { wanted = ''; hush(); try { tune(name); } catch { /* tried again */ } later = setTimeout(() => music(name, { speed }), from - at()); return; }
-  wanted = name || ''; if (playing && playing.name === wanted) { playing.src.playbackRate.setTargetAtTime(speed, ctx.currentTime, 0.6); return; }
+// layers: how many of the three drum layers (finale-1.mp3 …) play along
+export async function music(name, { speed = 1, from = 0, layers = 0 } = {}) {
+  clearTimeout(later); if (name && from > at()) { wanted = ''; hush(); try { tune(name); } catch { /* tried again */ } later = setTimeout(() => music(name, { speed, layers }), from - at()); return; }
+  wanted = name || ''; if (playing && playing.name === wanted) { for (const s of [playing.src, ...playing.drums.map(d => d.src)]) s.playbackRate.setTargetAtTime(speed, ctx.currentTime, 0.6); playing.drums.forEach((d, i) => d.g.gain.setTargetAtTime(i < layers ? PUSH[i] : 0, ctx.currentTime, 0.5)); return; }
   hush(); if (!name || !soundUnlocked()) return; const game = GAMES[name];
-  try { const b = await tune(name); if (!b || wanted !== name || playing) return; const c = ac(), [len, vol] = LOOPS[name] || [game, 0.25], off = spot.get(name) || 0, src = c.createBufferSource(), g = c.createGain(); src.buffer = b; src.loop = true; src.loopStart = 0.5; src.loopEnd = 0.5 + len; src.playbackRate.value = speed; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(vol, c.currentTime + 0.25); src.connect(g); g.connect(master); src.start(c.currentTime, 0.5 + off); playing = { name, src, g, len, off, t: c.currentTime }; } catch { /* no music is no problem */ }
+  try { const [b, ...D] = await Promise.all([tune(name), ...(MORE[name] ? [1, 2, 3].map(i => drumTune(`${name}-${i}`)) : [])]); if (!b || wanted !== name || playing) return; const c = ac(), [len, vol] = LOOPS[name] || [game, 0.25], off = spot.get(name) || 0, src = c.createBufferSource(), g = c.createGain(); src.buffer = b; src.loop = true; src.loopStart = 0.5; src.loopEnd = 0.5 + len; src.playbackRate.value = speed; g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.exponentialRampToValueAtTime(vol, c.currentTime + 0.25); const g2 = c.createGain(); g2.connect(master); src.connect(g); g.connect(master); src.start(c.currentTime, 0.5 + off); const drums = D.filter(Boolean).map((buf, i) => { const s = c.createBufferSource(), v = c.createGain(); s.buffer = buf; s.loop = true; s.loopStart = 0.5; s.loopEnd = 0.5 + MORE[name]; s.playbackRate.value = speed; v.gain.value = i < layers ? PUSH[i] : 0; s.connect(v); v.connect(g2); s.start(c.currentTime, 0.5); return { src: s, g: v }; }); playing = { name, src, g, g2, drums, len, off, t: c.currentTime }; } catch { /* no music is no problem */ }
 }
 function hush() { const p = playing; playing = null; if (!p) return; if (GAMES[p.name]) spot.set(p.name, (p.off + ctx.currentTime - p.t) % p.len);   // the next question goes on where the music stopped
-  try { p.g.gain.cancelScheduledValues(ctx.currentTime); p.g.gain.setTargetAtTime(0, ctx.currentTime, 0.25); p.src.stop(ctx.currentTime + 1.6); } catch { /* had ended */ } }
+  try { p.g.gain.cancelScheduledValues(ctx.currentTime); p.g.gain.setTargetAtTime(0, ctx.currentTime, 0.25); p.src.stop(ctx.currentTime + 1.6); p.g2.gain.setTargetAtTime(0, ctx.currentTime, 0.25); for (const d of p.drums) d.src.stop(ctx.currentTime + 1.6); } catch { /* had ended */ } }
 export const musicNow = () => playing?.name || '';
+export const musicState = () => playing && { name: playing.name, speed: playing.src.playbackRate.value, drums: playing.drums.map(d => Math.round(d.g.gain.value * 100) / 100) };
 
 // ---- the narrator: a recorded voice reads the rules before every game (always in English, files in /voice/<game>.mp3) ----
 const clips = new Map(); let speech = null, turn = 0;
@@ -100,6 +103,7 @@ export const sounds = {
   points: safe(() => [N.G5, N.C6].forEach((f, i) => tone(f, i * 0.09, 0.22, { type: 'triangle', vol: 0.13 }))),
   nobody: safe(() => buzz('trombone', { vol: 0.5, queue: false })),
   climb: safe(() => tone(420, 0, 0.7, { type: 'triangle', vol: 0.12, to: 1250 })),
+  rise: safe(() => { for (let i = 0; i < 14; i++) noise(i * 0.06, 0.1, 0.05 + i * 0.012, 500 + i * 420); tone(110, 0, 0.9, { type: 'sawtooth', vol: 0.05, to: 440 }); }),   // the speed goes up
   fall: safe(() => { tone(620, 0, 0.75, { type: 'triangle', vol: 0.2, to: 70 }); noise(0.72, 0.35, 0.35, 120); tone(62, 0.72, 0.4, { type: 'sine', vol: 0.4 }); }),
   ding: safe(() => { tone(N.E5, 0, 0.25, { type: 'triangle', vol: 0.18 }); tone(N.C6, 0.12, 0.45, { type: 'triangle', vol: 0.16 }); }),
   pop: safe(() => { const t = performance.now(); if (t - lastPop < 90) return; lastPop = t; tone(500 + Math.random() * 500, 0, 0.09, { type: 'sine', vol: 0.1, to: 1500, attack: 0.004 }); }),
@@ -127,8 +131,7 @@ function gameMusic(s) {
 function finaleMusic(f, was) {
   if (!f) { if (was) music(''); return; }
   if (f.pausedAt || ['offer', 'intro', 'over'].includes(f.stage)) { music(''); if (soundUnlocked()) tune(f.stage === 'over' ? 'boss' : 'finale'); }
-  else if (f.duel) music('boss');
-  else music('finale', { speed: Math.min(1.12, 1 + 0.01 * (f.q - 1)) });
+  else { const k = f.stage === 'tease' ? 0 : f.speed || 0; music(f.duel ? 'boss' : 'finale', { speed: Math.min(1.3, 1 + 0.05 * k), layers: Math.min(3, k) }); }   // every time the pedestals sink faster, the music gets faster too and more drums join in
 }
 export function makeDirector() {
   let prev = null, tickKey = '', rang = { id: '', who: new Set() }; const settle = new Map();
@@ -143,7 +146,7 @@ export function makeDirector() {
       }
       const F = s.finale, G = p.finale;
       if (F && G) {
-        if (F.stage === 'ask' && (G.stage !== 'ask' || G.id !== F.id)) sounds.start(); if (F.stage === 'show' && G.stage !== 'show') sounds.points(); if (F.stage === 'over' && G.stage !== 'over') sounds.fanfare(3);
+        if (F.stage === 'ask' && (G.stage !== 'ask' || G.id !== F.id)) sounds.start(); if (F.stage === 'show' && G.stage !== 'show') sounds.points(); if (F.speed > G.speed && ['ask', 'count'].includes(F.stage)) sounds.rise(); if (F.stage === 'over' && G.stage !== 'over') sounds.fanfare(3);
         if (F.stage === 'ask' && G.id === F.id) for (const e of F.ents) if (e.at && !G.ents.find(x => x.id === e.id)?.at) sounds.pling(true);
       } else if (F) sounds.fanfare(2);
       const r = s.round, pr = p.round, same = r && pr && r.id === pr.id;

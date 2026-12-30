@@ -5,7 +5,13 @@
 Newest first. Older entries describe the game as it was then.
 
 ## Next version
-- Finale: when somebody falls, the whole screen no longer gets smaller for a moment.
+- **The finale looks and feels new.** Round pedestals sink into glowing holes. Below 10 seconds they turn red, shake and crack, and whoever is out tumbles in.
+- **Only two are left:** both pedestals get big and everything sinks faster.
+- Whoever is out gets a short goodbye with their place before the next question, and at the end the pedestal of the winner rises into the light.
+- Every time the pedestals sink faster, the music gets faster too and more drums join in.
+- Below 10 seconds the phone pulses red and vibrates like a heartbeat (iPhones only pulse, they cannot vibrate in the browser).
+- When somebody falls, the whole screen no longer gets smaller for a moment.
+- Long words in the answers no longer break on phones in Steampunk and Seventies.
 
 ## v1.1.1
 - Messages like *The lobby is locked* or *You already answered* are now in German and Swedish too, and so is the name of the evening.
