@@ -1,6 +1,7 @@
 // Last one standing, the end of the evening: pedestals on the TV, four answers on the phones, the start on the host's screen. The rules are in lib/finale.js.
 import { html, rpc, useState, useEffect, useRef, useTick, now, Avatar, tt, vibrate, sounds, Confetti, Shape, optStyle, optClass, getLang } from './lib.js';
 import { Stage, Rise } from './pedestals.js';
+import { says } from './about.js';
 
 const T3 = (en, de, sv) => ({ de, sv })[getLang()] || en;
 export const NAME = () => T3('Last one standing', 'Wer bleibt stehen?', 'Sist kvar');
@@ -11,15 +12,13 @@ const ONLY = () => T3('Only the winning team answers.', 'Nur das Gewinnerteam an
 const DID = () => T3('The more you did for the win, the higher you stand.', 'Je mehr du zum Sieg beigetragen hast, desto höher stehst du.', 'Ju mer du bidrog till vinsten, desto högre står du.');
 const toGo = f => Math.max(1, Math.ceil((f.goAt - (f.pausedAt || now())) / 1000));
 const WINS = f => (f.duel ? T3('is the winner of the winners!', 'ist Sieger der Sieger!', 'är vinnarnas vinnare!') : T3('wins the evening!', 'gewinnt den Abend!', 'vinner kvällen!'));
-const RULES = f => [
-  ['⬇️', T3('Your points are the height of your pedestal. While a question runs, it sinks until you (or your whole team) have answered. Every 3 questions it gets faster.', 'Eure Punkte sind die Höhe eures Podests. Solange eine Frage läuft, sinkt es, bis ihr (oder euer ganzes Team) geantwortet habt. Alle 3 Fragen wird es schneller.', 'Era poäng är höjden på er pelare. Medan en fråga är igång sjunker den tills ni (eller hela laget) har svarat. Var tredje fråga går det snabbare.')],
-  ['⚡', T3('First right answer: +3 seconds. Second: +2. Third: +1. Everybody else who is right just stops. Wrong: −3.', 'Erste richtige Antwort: +3 Sekunden. Zweite: +2. Dritte: +1. Wer sonst richtig liegt, bleibt nur stehen. Falsch: −3.', 'Första rätta svaret: +3 sekunder. Andra: +2. Tredje: +1. Alla andra som har rätt stannar bara. Fel: −3.')],
-  f.ents.some(e => e.n > 1) ? ['👥', T3('Teams: a team is right when all of you are right, and wrong when all are wrong. Mixed = nothing happens.', 'Teams: Ein Team liegt richtig, wenn alle richtig liegen, und falsch, wenn alle falsch liegen. Gemischt = nichts passiert.', 'Lag: ett lag har rätt när alla har rätt, och fel när alla har fel. Blandat = inget händer.')] : ['☝️', T3('Your first tap counts. Nobody reads the question to you.', 'Der erste Tipp zählt. Niemand liest euch die Frage vor.', 'Första trycket räknas. Ingen läser frågan för er.')],
-  ['👀', T3('After every question, look up at the TV: the right answer, and how high you still stand. Then 3, 2, 1, and the next question.', 'Schaut nach jeder Frage hoch zum TV: die richtige Antwort und wie hoch ihr noch steht. Dann 3, 2, 1 und die nächste Frage.', 'Titta upp på TV:n efter varje fråga: rätt svar och hur högt ni står. Sedan 3, 2, 1 och nästa fråga.')],
-  ['👑', T3('Whoever touches the floor is out. The last one standing wins the evening.', 'Wer den Boden berührt, ist raus. Wer zuletzt steht, gewinnt den Abend.', 'Den som når golvet är ute. Den som står kvar sist vinner kvällen.')]
+// George says it (public/george.json), below are only the exact numbers
+const NUMBERS = f => [
+  ['⚡', T3('First right answer +3 seconds, second +2, third +1. Wrong −3.', 'Erste richtige Antwort +3 Sekunden, zweite +2, dritte +1. Falsch −3.', 'Första rätta svaret +3 sekunder, andra +2, tredje +1. Fel −3.')],
+  ...(f.ents.some(e => e.n > 1) ? [['👥', T3('A team is right when all of you are right, and wrong when all are wrong. It sinks until the last one has answered.', 'Ein Team liegt richtig, wenn alle richtig liegen, und falsch, wenn alle falsch liegen. Es sinkt, bis der Letzte geantwortet hat.', 'Ett lag har rätt när alla har rätt, och fel när alla har fel. Det sjunker tills den sista har svarat.')]] : [])
 ];
 const ASK = () => T3('Ready for the real final?', 'Bereit für das echte Finale?', 'Redo för den riktiga finalen?');
-const Rules = ({ f }) => html`<div class="fin-rules">${RULES(f).map(([i, t]) => html`<div key=${i}><span>${i}</span><p>${t}</p></div>`)}</div>`;
+const Rules = ({ f }) => html`<p class="says fin-says">${says('finale')}</p><div class="fin-rules">${NUMBERS(f).map(([i, t]) => html`<div key=${i}><span>${i}</span><p>${t}</p></div>`)}</div>`;
 
 // What is left of a pedestal right now, in ms. After the answer is shown it first stays where it was, then it jumps.
 const level = (f, e, moved) => { if (f.stage === 'show') return moved ? e.ms : e.from ?? e.ms; if (e.out || f.stage !== 'ask') return e.ms; const t = f.pausedAt || now(); return Math.max(0, e.ms - Math.max(0, Math.min(e.at ?? t, t, f.endAt) - f.askAt) * f.rate); };

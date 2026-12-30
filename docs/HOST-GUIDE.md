@@ -71,7 +71,7 @@ After the last game you are asked: *Ready for the real final?*
 
 | Game | What you do |
 |---|---|
-| 🖼️ Blurry reveal | The picture slowly becomes clear. |
+| 🖼️ Picture reveal | The picture slowly becomes clear. |
 | 👀 Blink quiz | See a picture for 5 seconds, then answer a question about it. You can make it shorter before every round. |
 | 👂 Guess the sound | The TV plays a noise. Pick the right one of 4 answers. Faster = more points. *Needs sound on the TV.* |
 | ✏️ Guess the doodle | A doodle draws itself, line by line. Pick what it is. Faster = more points. |
@@ -117,7 +117,7 @@ After the last game you are asked: *Ready for the real final?*
 
 **Test round:** on the intro screen of every game, tap 🧪 *Play a test round first*. Nothing counts, and it uses a question that is not planned for tonight.
 
-Games that need songs stay off until you add some. Blurry reveal switches itself on when its pictures are there.
+Games that need songs stay off until you add some. Picture reveal switches itself on when its pictures are there.
 
 ## Musical chairs, Red light green light, Bad tooth
 
@@ -147,7 +147,7 @@ Games that need songs stay off until you add some. Blurry reveal switches itself
 - **Write the answer uses the same questions:** a question that was played in one of the two games does not come in the other one either, until you move it back with ↩. About 1,600 questions work without the four answers; the others ("Which of these…") stay in General knowledge. Numbers have to be exactly right. Is the game not sure about a spelling, it asks you.
 - **Look through the questions:** Library → Questions → *General knowledge: look through the questions*. Every folder shows its questions with the right answers. Tap 🚩 and a question never comes again.
 - **Questions only for people from the USA or the UK:** 91 questions that hardly anybody else knows are in a box of their own (Library → Questions) and are not played. You can search the box, let single questions back in, or switch them all on. Put more in with the 🗽 button in the list.
-- **Pictures for Blurry reveal:** 330 photos are part of the game and work without internet. The photographer is named on the TV with every answer. The whole list: Library → Questions → *Photo credits*.
+- **Pictures for Picture reveal:** 330 photos are part of the game and work without internet. The photographer is named on the TV with every answer. The whole list: Library → Questions → *Photo credits*.
 - **More quiz questions:** Library → Questions → *More questions*. This downloads free questions in English.
 - **Your own timeline:** Library → Questions → New question → ⏳. Write one event per line, for example `1969 | The first people on the Moon`.
 - **Your own questions:** Library → Questions. You can also paste many at once, one per line:

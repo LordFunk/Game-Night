@@ -229,7 +229,7 @@ function Flying() {
 }
 const director = makeDirector();
 function TickSound({ s }) { useTick(100); const r = s.round; if (r && s.phase === 'playing') { const c = clock(r); if (!c.wait) director.clock(s, c.remaining); }; return null; }
-const IntroTV = ({ s }) => { const c = s.evening.current; return html`<div class="tv-main intro-in" key=${c.id + s.evening.gi}><div class="tv-sub"><span>Game</span> ${s.evening.gi + 1} <span>of</span> ${s.evening.total}</div><div class="intro-icon">${c.icon}</div><div class="tv-title">${c.name}</div><div class="tv-prompt intro-about"><${Explain} players g=${c} /></div><${AnyLang} g=${c} />${c.pace === 'calm' && html`<div class="tv-sub" style="color:var(--gold)">⏱ <span>No timer tonight: speed does not count.</span></div>`}<div class="tv-sub">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span></div></div>`; };
+const IntroTV = ({ s }) => { const c = s.evening.current; return html`<div class="tv-main intro-in" key=${c.id + s.evening.gi}><div class="tv-sub"><span>Game</span> ${s.evening.gi + 1} <span>of</span> ${s.evening.total}</div><div class="intro-icon">${c.icon}</div><div class="tv-title">${c.name}</div><div class="tv-prompt intro-about"><${Explain} players g=${c} /></div><${AnyLang} g=${c} /><div class="tv-sub">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span></div></div>`; };
 
 function AllTimeTV({ t }) {
   const rows = t.rows.slice(0, 12), two = rows.length > 6;

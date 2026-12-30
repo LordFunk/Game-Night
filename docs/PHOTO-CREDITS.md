@@ -1,4 +1,4 @@
-# Who took the photos of Blurry reveal
+# Who took the photos of Picture reveal
 
 Thank you to everybody who shares their photos on [Wikimedia Commons](https://commons.wikimedia.org). Changes: made smaller for this game. Every photo keeps its own licence.
 

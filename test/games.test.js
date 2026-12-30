@@ -43,14 +43,14 @@ test('secret majority: only the most-chosen answer scores, ties share', () => {
 test('list answers: aliases, duplicates, wrong entries, host item review adds a correction delta', () => {
   const { e, ps, id } = mk(2);
   const r = open(e, 'l-eu');
-  e.submitAnswer(id(0), { items: ['Sverige', 'Sweden', 'Finnland', 'Finland', 'Atlantis', 'Germany'] }, r.startAt + 2000);
+  e.submitAnswer(id(0), { items: ['Swedn', 'Sweden', 'Finlnad', 'Finland', 'Atlantis', 'Germany'] }, r.startAt + 2000);
   const a0 = r.answers.find(a => a.playerId === id(0) && a.status !== 'voided');
   assert.deepEqual(a0.items.map(i => i.status), ['correct', 'duplicate', 'correct', 'duplicate', 'incorrect', 'correct']);
   // a list can be changed until time is up: the newest list counts
   e.submitAnswer(id(0), { items: ['France'] }, r.startAt + 3000);
   assert.equal(r.answers.filter(a => a.playerId === id(0) && a.status !== 'voided').length, 1);
-  e.submitAnswer(id(0), { items: ['Sverige', 'Sweden', 'Finnland', 'Finland', 'Atlantis', 'Germany'] }, r.startAt + 3500);
-  e.submitAnswer(id(1), { text: 'Italia\nSpain\nNorway' }, r.startAt + 2000);
+  e.submitAnswer(id(0), { items: ['Swedn', 'Sweden', 'Finlnad', 'Finland', 'Atlantis', 'Germany'] }, r.startAt + 3500);
+  e.submitAnswer(id(1), { text: 'Italy\nSpain\nNorway' }, r.startAt + 2000);
   close(e);
   assert.equal(sc(e, 0, ps), 3); assert.equal(sc(e, 1, ps), 2);   // Norway is not in the EU
   const b = r.answers.find(a => a.playerId === id(1));

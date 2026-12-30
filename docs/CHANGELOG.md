@@ -9,7 +9,10 @@ Newest first. Older entries describe the game as it was then.
 - **Final table.** One page with every game, all points, the finale and the winner of the winners. It stays on the TV and the phones, and the host can open it again.
 - **Hear it first.** In Write the answer and Crap, I knew that the question appears when George is done. You can write and send while he is talking.
 - **iPhone:** Send works with the first tap, and the keyboard stays open.
-- **Lists:** every language counts, also in "Countries that start with D". The number of right answers is not shown any more.
+- **Lists are played in one language:** the language of the game. "Germany" is right in an English game, "Deutschland" is not. The number of right answers is not shown any more.
+- **George has new texts,** more like a nature film. The explanation on the TV and the phones is now exactly what he says, in German and Swedish as a translation.
+- **Fastest answer:** only a right answer can be the first one. That also holds when the host changes a decision in an earlier round, then the next right answer moves up. The ⚡ can no longer be picked as a face, so nobody looks like the fastest by accident.
+- **Blurry reveal is now called Picture reveal,** because not every picture starts blurred.
 - **Blink quiz:** the picture stays for 5 seconds, and the note after it is gone at once.
 - **Stop the clock** shows how far everybody was off, and no buzzers while the clock runs. It is switched off at first, like Bad tooth.
 - **First window:** only the Wi-Fi and what comes next. The code to join appears after it.

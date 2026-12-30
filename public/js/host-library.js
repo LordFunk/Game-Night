@@ -92,12 +92,12 @@ function Trivia({ s, act }) {
     <button class="block mt" disabled=${busy} onClick=${go}>${busy ? 'Downloading…' : '⬇ Download trivia questions (500 takes about a minute)'}</button>${msg && html`<p class="small mt">${msg}</p>`}</details>`;
 }
 
-// Who took the photos of "Blurry reveal". The list comes from the server when the card is opened.
+// Who took the photos of "Picture reveal". The list comes from the server when the card is opened.
 function PhotoCredits({ s }) {
   const [L, setL] = useState(null), [q, setQ] = useState(''), k = { en: 1, de: 2, sv: 3 }[s.settings.lang] || 1, f = q.trim().toLowerCase();
   const load = e => { if (e.target === e.currentTarget && e.target.open && !L) fetch('/api/photo-credits').then(r => r.json()).then(setL).catch(() => setL([])); };
   const found = (L || []).filter(p => !f || (p.names[k - 1] + ' ' + p.by).toLowerCase().includes(f));
-  return html`<details class="card mt" onToggle=${load}><summary>📷 <b>Photo credits</b></summary><p class="small muted">Thank you to everybody who took the photos of Blurry reveal and shares them for free. They were made smaller for this game.</p>
+  return html`<details class="card mt" onToggle=${load}><summary>📷 <b>Photo credits</b></summary><p class="small muted">Thank you to everybody who took the photos of Picture reveal and shares them for free. They were made smaller for this game.</p>
     <input placeholder=${tt('Search…')} value=${q} onInput=${e => setQ(e.target.value)} /><div class="list" style="max-height:60vh;overflow:auto" translate="no">${found.map(p => html`<div key=${p.page}><b>${p.names[k - 1]}</b><div class="small">📷 ${p.by}</div><div class="small muted">${p.licUrl ? html`<a href=${p.licUrl} target="_blank" rel="noreferrer">${p.lic}</a>` : p.lic} · <a href=${p.page} target="_blank" rel="noreferrer">Wikimedia Commons</a></div></div>`)}</div></details>`;
 }
 
