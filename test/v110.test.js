@@ -20,3 +20,11 @@ test('the game is in the programme, also after an update, and plays from start t
   const p = e.join({ name: 'A' }).player || e.g.players[0]; e.startEvening({ gameIds: ['game-knew'] }); let n = 0; for (let k = 0; k < 60 && !e.g.evening.done && e.g.phase !== 'finale' && e.g.phase !== 'ended'; k++) { if (e.g.phase === 'ready') { e.startRound(); e.g.round.startAt = Date.now() - 1000; e.submitAnswer(p.id, { text: e.item(e.g.round.itemId).answer, roundId: e.g.round.id }); if (e.g.phase === 'playing') e.closeRound(); if (e.g.phase === 'closed') e.revealRound(); n++; } else e.nextStep(); }
   assert.equal(n, 8); assert.ok(e.scores().players[p.id] > 0);
 });
+test('15 seconds after George, 5 more to read when he is silent; fast answers get more', () => {
+  for (const [voice, lim] of [[true, 15], [false, 20]]) {
+    const e = mk(), P = ['A', 'B', 'C'].map(name => { const p = e.join({ name }); return p.player || e.g.players.find(x => x.name === name); }); e.recording = () => (voice ? { url: '/x.mp3', ms: 3000 } : null);
+    e.loadItem('kn-2'); e.startRound(); const r = e.g.round, real = Date.now, s = r.startAt; assert.equal(r.scoring.timeLimitSec, lim); if (voice) assert.throws(() => e.submitAnswer(P[0].id, { text: '21' }, s - 500), /countdown/);
+    try { [1, 7, 14.9].forEach((x, i) => { const at = s + (x + lim - 15) * 1000; Date.now = () => at; e.submitAnswer(P[i].id, { text: '21', roundId: r.id }, at); }); } finally { Date.now = real; }
+    assert.deepEqual(r.answers.map(a => a.points), [10, 7, 2]);
+  }
+});

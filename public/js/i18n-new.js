@@ -365,6 +365,7 @@ export const NEW = [
 ["😩 You know this one! Type the answer!", "😩 Das weißt du doch! Tipp die Antwort!", "😩 Det här kan du! Skriv svaret!"],
 ["💡 Nothing to choose from: type the answer!", "💡 Keine Auswahl: Tippt die Antwort!", "💡 Inget att välja på: skriv svaret!"],
 ["Write the answer", "Schreib die Antwort", "Skriv svaret"],
+["Crap, I knew that (15 s, 10 → 1)", "Mist, das wusste ich (15 s, 10 → 1)", "Attans, det visste jag (15 s, 10 → 1)"],
 ["Write the answer (30 s, 10 → 1)", "Schreib die Antwort (30 s, 10 → 1)", "Skriv svaret (30 s, 10 → 1)"],
 ["This game takes its questions from General knowledge by itself. A question that was played there does not come here, and the other way round.", "Dieses Spiel nimmt seine Fragen von selbst aus dem Allgemeinwissen. Eine Frage, die dort dran war, kommt hier nicht mehr, und umgekehrt.", "Det här spelet tar sina frågor från Allmänbildning av sig självt. En fråga som har spelats där kommer inte här, och tvärtom."],
 ["Question", "Frage", "Fråga"],
