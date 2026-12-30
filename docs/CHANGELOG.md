@@ -8,7 +8,8 @@ Newest first. Older entries describe the game as it was then.
 - **The finale looks and feels new.** Round pedestals sink into glowing holes. Below 10 seconds they turn red, shake and crack, and whoever is out tumbles in.
 - **Only two are left:** both pedestals get big and everything sinks faster.
 - Whoever is out gets a short goodbye with their place before the next question, and at the end the pedestal of the winner rises into the light.
-- Every time the pedestals sink faster, the music gets faster too and more drums join in.
+- Speed counts more: the first right answer gives 3 seconds, the second 2, the third 1. Everybody else who is right just stops. A wrong answer costs 3, for a team too.
+- Every time the pedestals sink faster, a new and more stressful piece of music starts: 7 steps in the finale, 6 in the round of the winners.
 - Below 10 seconds the phone pulses red and vibrates like a heartbeat (iPhones only pulse, they cannot vibrate in the browser).
 - When somebody falls, the whole screen no longer gets smaller for a moment.
 - Long words in the answers no longer break on phones in Steampunk and Seventies.

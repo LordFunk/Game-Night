@@ -1,4 +1,4 @@
-# Building blocks for games.py (the finished finale music is made by tools/make-finale-music.py)
+# Building blocks for games.py and steps.py
 import re,random,subprocess,sys
 src=open(__file__.rsplit('/',1)[0]+'/make.py').read(); exec(src[:src.index("def boss():")])   # S, chord, quiz (the first 32 bars stay exactly as they are)
 def long():

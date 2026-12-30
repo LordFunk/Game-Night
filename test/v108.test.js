@@ -16,7 +16,7 @@ test('sinking stops with the answer; everybody who is right goes up, the wrong o
   const e = mk(), f = evening(e); e.finaleStart(); assert.equal(viewFor(e, 'player', { playerId: P(e, 'Anna').id }, {}).finale.prompt, undefined); assert.throws(() => say(e, 'Anna', 0), /countdown/); go(e, T.count + 100); assert.equal(f.stage, 'ask');
   const a = E(f, 'Anna').ms, b = E(f, 'Ben').ms, c = E(f, 'Cleo').ms, t = () => Date.now() - f.askAt; go(e, 2000); const ta = t(); say(e, 'Cleo', wrong(f)); go(e, 1000); const tb = t(); say(e, 'Ben', f.right); go(e, 1000); const tc = t();
   for (const r of ['player', 'display', 'host']) { const v = viewFor(e, r, { playerId: P(e, 'Anna').id }, {}).finale; assert.equal(v.right, undefined); assert.ok(v.ents.every(x => x.marks === undefined)); }
-  say(e, 'Anna', f.right); assert.equal(f.stage, 'show'); assert.equal(E(f, 'Ben').ms, b - tb + T.lift); assert.equal(E(f, 'Anna').ms, Math.min(T.cap, a - tc + T.lift)); assert.equal(E(f, 'Cleo').ms, c - ta - T.drop); assert.throws(() => say(e, 'Anna', 0), /No round/);
+  say(e, 'Anna', f.right); assert.equal(f.stage, 'show'); assert.equal(E(f, 'Ben').ms, b - tb + T.gain[0]); assert.equal(E(f, 'Anna').ms, Math.min(T.cap, a - tc + T.gain[1])); assert.equal(E(f, 'Cleo').ms, c - ta - T.drop); assert.throws(() => say(e, 'Anna', 0), /No round/);
 });
 test('a question lasts 15 seconds at most, and the first answer cannot be changed', () => {
   const e = mk(), f = evening(e); e.finaleStart(); go(e, T.count + 100); const id = f.id, a = E(f, 'Anna').ms; say(e, 'Ben', wrong(f)); say(e, 'Ben', f.right); assert.equal(E(f, 'Ben').picks[P(e, 'Ben').id], wrong(f)); go(e, 14700); assert.equal(f.stage, 'ask'); go(e, 300); assert.equal(f.stage, 'show'); assert.equal(E(f, 'Anna').ms, a - 15000); go(e, T.show + 100); assert.notEqual(f.id, id); assert.equal(f.q, 2);
@@ -31,7 +31,7 @@ test('who touches the floor is out and plays on for fun; the last one standing w
 test('teams share a pedestal and stay together', () => {
   const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, [40, 10, 5, 1]); assert.equal(f.ents.length, 2); e.finaleStart(); go(e, T.count + 100);
   const t = f.ents[0], [x, y] = t.members; const say2 = (a, b) => { const was = t.ms, from = Date.now(); while (f.stage !== 'ask') go(e, 100); e.finaleAnswer(x, { optionIndex: a() }); assert.equal(t.at, null, 'sinks until the team is complete'); go(e, 1000); e.finaleAnswer(y, { optionIndex: b() }); assert.ok(t.at); for (const m of f.ents[1].members) e.finaleAnswer(m, { optionIndex: f.right }); assert.equal(f.stage, 'show'); return t.change; };
-  assert.equal(say2(() => f.right, () => wrong(f)), 0); assert.equal(say2(() => wrong(f), () => wrong(f)), -2 * T.drop); t.ms = 20e3; assert.equal(say2(() => f.right, () => f.right), 2 * T.lift);
+  assert.equal(say2(() => f.right, () => wrong(f)), 0); assert.equal(say2(() => wrong(f), () => wrong(f)), -T.drop); t.ms = 20e3; assert.equal(say2(() => f.right, () => f.right), T.gain[0]);
 });
 test('nobody answers at all: it still ends, and equal pedestals get up again', () => {
   const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, []); e.finaleStart(); go(e, 20 * 60e3); assert.equal(f.stage, 'over'); assert.ok(e.finaleRows().length === 2 && e.finaleRows()[0].rank === 1);
@@ -93,9 +93,8 @@ test('the winners stand at different heights: the more somebody did for the win,
 });
 test('a team does not wait for a phone that has lost the connection', () => {
   const e = mk(['A', 'B', 'C', 'D'], { teams: true }), f = evening(e, [40, 10, 5, 1]); for (const p of e.g.players) e.setConnected(p.id, true); e.finaleStart(); go(e, T.count + 100); const t = f.ents[0], [x, y] = t.members; e.finaleAnswer(x, { optionIndex: f.right }); go(e, 1000); assert.equal(t.at, null); e.setConnected(y, false); go(e, 200); assert.ok(t.at);
-  for (const m of f.ents[1].members) e.finaleAnswer(m, { optionIndex: f.right }); assert.equal(t.change, T.lift); assert.equal(f.ents[1].change, 2 * T.lift);
+  for (const m of f.ents[1].members) e.finaleAnswer(m, { optionIndex: f.right }); assert.deepEqual([t.change, f.ents[1].change].sort(), [T.gain[1], T.gain[0]]);
 });
-test('the music of the finale is there', () => { for (const n of ['finale', 'boss']) assert.ok(fs.statSync(path.join(__dirname, `../public/sounds/music/${n}.mp3`)).size > 3e5); });
 test('the slider of the test sets the time of the leader, only there', () => {
   const e = mk(['A', 'B', 'C', 'D']); e.openFinale({ test: true, bots: [], max: T.max }); const f = e.g.finale; e.finaleLength({ sec: 120 }); assert.equal(f.ents[0].ms, 120e3); assert.ok(f.ents.every(x => x.ms >= 60e3)); assert.equal(viewFor(e, 'host', {}, {}).finale.top, 120e3); assert.throws(() => e.finaleLength({ sec: 5 })); e.finaleTestDuel(); assert.equal(e.g.finale.ents[0].ms, 60e3); e.finaleSkip();
   const g = evening(e); assert.equal(g.ents[0].ms, T.max); assert.throws(() => e.finaleLength({ sec: 100 }));
@@ -108,4 +107,14 @@ test('only two left: announced once, everything sinks faster; whoever is out get
   for (const x of f.ents.slice(0, 2)) say(x, f.right); assert.equal(f.byeAt, null); go(e, f.next - Date.now() + 100); assert.equal(f.stage, 'ask', 'announced only once');
   const two = mk(['A', 'B']), h = evening(two, [60, 50]); two.finaleStart(); go(two, T.count + 100); for (const x of h.ents) two.finaleAnswer(x.members[0], { optionIndex: h.right }); go(two, h.next - Date.now() + 100); assert.ok(!h.pair, 'two from the start: nothing to announce');
 });
-test('the drum layers of the finale are there', () => { for (const n of ['finale', 'boss']) for (const i of [1, 2, 3]) assert.ok(fs.statSync(path.join(__dirname, `../public/sounds/music/${n}-${i}.mp3`)).size > 1e5); });
+test('speed counts: first right answer +3, second +2, third +1, everybody else who is right just stops, wrong -3', () => {
+  const e = mk(['A', 'B', 'C', 'D', 'E', 'F']), f = evening(e, [60, 55, 50, 45, 40, 35]); e.finaleStart(); go(e, T.count + 1000); const say = (n, o) => { e.finaleAnswer(f.ents[n].members[0], { optionIndex: o }); go(e, 300); };
+  say(5, wrong(f)); say(3, f.right); say(0, f.right); say(4, f.right); say(1, f.right); say(2, f.right); assert.equal(f.stage, 'show'); assert.deepEqual(f.ents.map(x => x.change), [2000, 0, 0, 3000, 1000, -3000]);
+  const two = mk(['A', 'B', 'C']), h = evening(two, [60, 50, 40]); two.finaleStart(); go(two, T.count + 1000); for (const x of h.ents) two.finaleAnswer(x.members[0], { optionIndex: h.right }); assert.deepEqual(h.ents.map(x => x.change), [3000, 3000, 3000], 'the same moment counts the same');
+});
+test('the steps go by questions, not by time, and every step has its own music, longer than three questions can take', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../public/js/sounds.js'), 'utf8'), L = [...src.match(/STEPS = (\{[^}]*\})/)[1].matchAll(/'([\w-]+)': ([\d.]+)/g)]; assert.equal(L.length, 13);
+  for (const [, n, sec] of L) { assert.ok(Number(sec) * 1000 > 3 * (T.limit + T.show + T.bye) - 500, n); const size = fs.statSync(path.join(__dirname, `../public/sounds/music/${n}.mp3`)).size; assert.ok(Math.abs(size / 14000 - Number(sec) - 1) < 2, n); }
+  const e = mk(['A', 'B', 'C']), f = evening(e, [60, 60, 60]); e.finaleStart(); go(e, T.count + 100); const seen = [];
+  for (let n = 0; n < 7; n++) { seen.push(f.speed); for (const x of f.ents) e.finaleAnswer(x.members[0], { optionIndex: f.right }); go(e, f.next - Date.now() + 100); } assert.deepEqual(seen, [0, 0, 0, 1, 1, 1, 2]);
+});

@@ -332,6 +332,6 @@ Recordings from freesound.org, public domain (CC0) unless another licence is nam
 
 ## Music of the finale and of the games
 
-- **Music** (`public/sounds/music/finale.mp3` and `boss.mp3`): composed for this game with `tools/make-finale-music.py`.
+- **Music** (`public/sounds/music/finale-s1…7.mp3` and `last-s1…6.mp3`): composed for this game with `tools/music/steps.py`.
 - **Relaxed music of the games** (`public/sounds/music/game-*.mp3`): composed for this game with `tools/music/games.py`.
 - **Instruments:** the soundfont Fluid R3 GM (MIT licence). Copyright (c) 2000-2002, 2008 Frank Wen, 2008 Toby Smithe.
