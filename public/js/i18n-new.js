@@ -477,5 +477,8 @@ export const NEW = [
 ["There are no questions left for the finale.", "Für das Finale sind keine Fragen mehr übrig.", "Det finns inga frågor kvar till finalen."],
 ["Pick an answer.", "Wähle eine Antwort.", "Välj ett svar."],
 ["Not now.", "Jetzt nicht.", "Inte nu."],
+["It is already decided.", "Es ist schon entschieden.", "Det är redan bestämt."],
+["Somebody else is choosing.", "Jemand anderes wählt gerade.", "Någon annan väljer just nu."],
+["Skip", "Überspringen", "Hoppa över"],
 ["Game night", "Spieleabend", "Spelkväll"],
 ];

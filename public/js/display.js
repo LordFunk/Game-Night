@@ -1,3 +1,4 @@
+import { JourneyTV, Say } from './journey.js';
 import { Explain, AnyLang } from './about.js';
 import { ruleText } from './draw.js';
 import { html, render, offBy, nightName, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
@@ -255,16 +256,18 @@ function Display() {
   useEffect(() => { document.body.classList.add('tv'); probeSound(); const f = () => setSnd(x => x + 1); addEventListener('pointerdown', f, { once: true }); }, []);
   useEffect(() => { if (s) director.state(s); }, [s]);
   if (!s) return html`<p class="boot">Connecting to the game…</p>`;
-  const inGame = !['lobby', 'ended', 'finale'].includes(s.phase), gid = inGame ? (s.phase !== 'intro' && s.round?.gameId) || s.evening?.current?.id || '' : '', icon = inGame ? s.evening?.current?.icon : s.phase === 'finale' ? '👑' : s.phase === 'ended' ? '🏆' : '🎲';
+  const inGame = !s.show && !['lobby', 'ended', 'finale'].includes(s.phase), gid = inGame ? (s.phase !== 'intro' && s.round?.gameId) || s.evening?.current?.id || '' : '', icon = inGame ? s.evening?.current?.icon : s.phase === 'finale' ? '👑' : s.phase === 'ended' ? '🏆' : '🎲';
   const f = s.final, winTop = f && !f.drumroll && f.revealed.length ? Math.min(...f.revealed.map(r => r.rank)) : 0, party = winTop > 0 && winTop <= 3 ? 4 - winTop : 0;
   const table = s.phase !== 'finale' && s.tvTable && s.allTime && !['playing', 'paused'].includes(s.phase);
   const showBoard = s.settings.showTotals && !['playing', 'paused', 'ended', 'intro', 'finale'].includes(s.phase);
-  return html`<div class=${'tv-stage' + (isWide(s, table, showBoard) ? ' wide-stage' : '') + (isShow(s) ? ' show-stage' : '')} data-phase=${s.phase} style=${`--hue:${gameHue(gid)}`}>
+  const says = s.phase === 'revealed' && s.round?.react && !table && !showBoard && !(s.gameResult?.shown && s.gameResult.roundNo === s.round.no);   // room for his sentence from the start, so nothing jumps
+  return html`<div class=${'tv-stage' + (says ? ' has-say' : '') + (isWide(s, table, showBoard) ? ' wide-stage' : '') + (isShow(s) ? ' show-stage' : '')} data-phase=${s.phase} data-show=${s.show && !table ? s.show.stage : undefined} style=${`--hue:${gameHue(gid)}`}>
     <${Decor} />
     <div class="backdrop" key=${gid + icon}>${Array.from({ length: 14 }, (_, i) => html`<span key=${i} style=${`left:${(i * 37 + 5) % 96}%;font-size:${4 + (i * 7) % 7}vh;animation-duration:${26 + (i * 11) % 22}s;animation-delay:-${(i * 17) % 40}s`}>${icon || '🎲'}</span>`)}</div>
     <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${nightName(s.gameName)}</span><span class="grow"></span>${s.finale ? s.finale.q > 0 && s.finale.stage !== 'over' && html`<span>${s.finale.duel ? DUEL() : FINALE()} · ${s.finale.q}</span>` : s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
     ${(s.phase === 'paused' || s.finale?.pausedAt) && html`<div class="tv-paused">${tt('⏸ Paused')}</div>`}
-    <${Fit}>${table ? html`<${AllTimeTV} t=${s.allTime} />` : showBoard ? html`<${Board} s=${s} />`
+    ${s.show && !table ? html`<${JourneyTV} s=${s} />` : ''}
+    <${Fit}>${s.show && !table ? '' : table ? html`<${AllTimeTV} t=${s.allTime} />` : showBoard ? html`<${Board} s=${s} />`
       : s.phase === 'finale' ? html`<${FinaleTV} s=${s} />`
       : s.phase === 'lobby' ? html`<${Lobby} s=${s} />`
       : s.phase === 'intro' && s.evening?.current ? html`<${IntroTV} s=${s} />`
@@ -276,6 +279,7 @@ function Display() {
       : s.phase === 'revealed' ? html`<${Revealed} s=${s} />`
       : s.phase === 'ended' ? html`<${Final} s=${s} />` : null}<//>
     ${s.phase === 'ended' && !table && !s.final?.tableOn && party > 0 && html`<${Confetti} key=${winTop} power=${party} />`}
+    ${says ? html`<${Say} line=${s.round.react} s=${s} />` : ''}
     <${PartySound} s=${s} /><${JoinSplash} s=${s} /><${Flying} /><${TickSound} s=${s} />
     ${!soundUnlocked() && html`<div class="tv-sound">Click once anywhere to enable sound</div>`}
   </div>`;

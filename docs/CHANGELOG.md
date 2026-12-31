@@ -9,6 +9,11 @@ Newest first. Older entries describe the game as it was then.
 - **Final table.** One page with every game, all points, the finale and the winner of the winners. It stays on the TV and the phones, and the host can open it again.
 - **Hear it first.** In Write the answer and Crap, I knew that the question appears when George is done. You can write and send while he is talking.
 - **iPhone:** Send works with the first tap, and the keyboard stays open.
+- **The evening is an expedition.** At the start everybody walks in with their face and their buzzer noise, and George introduces the herd. Between the games all of you walk along a trail: the leader in front, the mountain with the finale at the end. It gets darker from game to game.
+- **Whoever is last chooses the next game** from up to three games of the evening, on the phone. After about 20 seconds a game is taken by itself.
+- **George comments:** after some rounds he says a sentence about what has just happened, for example when nobody knew the answer. He does not repeat himself until all sentences have been said. The text is on the TV too.
+- The expedition and the choosing can be switched off: Game tab, card "Expedition". Without the narrator there are no comments after the rounds.
+- **Fixed:** the last round of every game was not counted for the awards and for the right answers in a row.
 - **Lists are played in one language:** the language of the game. "Germany" is right in an English game, "Deutschland" is not. The number of right answers is not shown any more.
 - **George has new texts,** more like a nature film. The explanation on the TV and the phones is now exactly what he says, in German and Swedish as a translation.
 - **Fastest answer:** only a right answer can be the first one. That also holds when the host changes a decision in an earlier round, then the next right answer moves up. The ⚡ can no longer be picked as a face, so nobody looks like the fastest by accident.

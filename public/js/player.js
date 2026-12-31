@@ -1,3 +1,4 @@
+import { JourneyPad } from './journey.js';
 import { FinalePad, Crown } from './finale.js';
 import { FinalCard } from './finaltable.js';
 import { DrawingPad } from './draw.js';
@@ -345,14 +346,15 @@ function PlayerApp({ onLeave }) {
   const live = ['playing', 'paused', 'closed', 'revealed'].includes(s.phase) && s.round;
   return html`<div class=${"wrap nonav" + (busy || !s.settings.reactions ? "" : " has-react")}>
     <div class="top"><${Avatar} p=${s.players.find(p => p.id === s.me.id) || s.me} size=${38} /><div class="grow"><b>${s.me.name} <${ConnBadge} /></b></div>
-      ${s.evening?.current && !s.evening.done && !['ended', 'finale'].includes(s.phase) && html`<span class="pill">${s.evening.current.icon} ${s.evening.gi + 1}/${s.evening.total}</span>`}
+      ${s.evening?.current && !s.show && !s.evening.done && !['ended', 'finale'].includes(s.phase) && html`<span class="pill">${s.evening.current.icon} ${s.evening.gi + 1}/${s.evening.total}</span>`}
       ${!busy && s.phase !== 'lobby' && html`<button class=${'xs ' + (look ? '' : 'sec')} onClick=${() => setLook(!look)}>${look ? '✕' : '🔊 Buzzer'}</button>`}</div>
     ${look && html`<${Look} s=${s} />`}
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting… your answers are safe.</div>`}
     <${ScoreStrip} s=${s} />
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
     ${s.phase === 'finale' && s.finale && html`<${FinalePad} s=${s} />`}
-    ${s.phase === 'intro' && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><div class="intro-about"><${Explain} players g=${s.evening.current} /></div><${AnyLang} g=${s.evening.current} /><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
+    ${s.show && html`<${JourneyPad} key=${s.show.stage} s=${s} />`}
+    ${s.phase === 'intro' && !s.show && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><div class="intro-about"><${Explain} players g=${s.evening.current} /></div><${AnyLang} g=${s.evening.current} /><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.phase === 'paused' && html`<div class="ph-paused">⏸ <span>Short break. The clock has stopped.</span></div>`}
     ${s.practice && html`<div class="banner">🧪 <span>Test round: no points yet!</span></div>`}
     ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>${screenText('Look at the TV! You see the country only there.')}</b></div>`}${TYPED(s.round) && html`<button type="button" class="block sec mt" onClick=${() => document.getElementById('kb')?.focus()}>⌨️ <span>Open my keyboard already</span></button>`}</div>`}

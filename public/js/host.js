@@ -1,3 +1,4 @@
+import { JourneyHost, JourneySwitch } from './journey.js';
 import { NAME, DUEL, Crown, FinaleHost, VersionLine, finaleAction } from './finale.js';
 import { html, render, nightName, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, Hold, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate, now, showMs, screenText } from './lib.js';
 import { BluffHost } from './bluff.js';
@@ -248,6 +249,7 @@ function nextAction(s, act, openAsk, sort) {
     return { label: '▶ ' + tt('Start the evening'), cls: 'good', sure: !s.players.length, sureText: 'Nobody has joined yet. Tap again to start anyway', run: () => { if (s.spotifySongs > 0) { sort.open(); openAsk(); } else act('evening.start', { order: sort.on ? SORTED.ids : on.map(g => g.id) }); } };
   };
   if (ph === 'finale') return finaleAction(s, act);
+  if (s.show) return { ...go(s.show.stage === 'trail' && s.show.choose ? '▶ ' + tt('Next') : '▶ ' + tt('Skip'), 'show.next'), cls: 'sec' };
   if (ph === 'intro') return go('▶ ' + tt('Start') + ' ' + (ev?.current?.name || ''), 'evening.next');
   if (ph === 'ready' && r.party && !r.party.mode) return { label: '👆 ' + tt('Choose: on the phones or for real?'), cls: 'sec', wait: true, run: () => {} };
   if (ph === 'ready') return go('▶ ' + tt('Start round'), 'round.start');
@@ -272,7 +274,7 @@ function nextAction(s, act, openAsk, sort) {
   return start();
 }
 function ActionBar({ s, act, openAsk, sort }) {
-  const a = nextAction(s, act, openAsk, sort), [block, setBlock] = useState(false), [sure, setSure] = useState(false), key = `${s.phase}|${s.round?.id}|${s.round?.party?.mode}|${s.round?.party?.mode === 'live' && s.round.party.stage}|${s.evening?.gi}|${s.final?.step}|${s.final?.awardStep}|${s.round?.quip?.shown}|${s.gameResult?.shown}|${s.finale?.stage}|${!!s.finale?.pausedAt}|${sort.on}`;
+  const a = nextAction(s, act, openAsk, sort), [block, setBlock] = useState(false), [sure, setSure] = useState(false), key = `${s.phase}|${s.round?.id}|${s.round?.party?.mode}|${s.round?.party?.mode === 'live' && s.round.party.stage}|${s.evening?.gi}|${s.final?.step}|${s.final?.awardStep}|${s.round?.quip?.shown}|${s.gameResult?.shown}|${s.finale?.stage}|${!!s.finale?.pausedAt}|${sort.on}|${s.show?.stage}`;
   // a second tap right after the screen changed is almost always an accident
   useEffect(() => { setBlock(true); setSure(false); const t = setTimeout(() => setBlock(false), s.phase === 'playing' ? 1500 : 600); return () => clearTimeout(t); }, [key]);
   useEffect(() => { if (!sure) return; const t = setTimeout(() => setSure(false), 3000); return () => clearTimeout(t); }, [sure]);
@@ -307,7 +309,7 @@ function Live({ s, act, st }) {
     ${ph === 'lobby' && html`<${JoinCard} s=${s} />`}
     ${!s.practice && !s.evening && ph === 'revealed' && html`<div class="card"><b>🧪 Practice round</b><p class="small muted">Let everybody test their phone before the real game starts. Nothing is scored.</p><button class="block sec" onClick=${() => act('practice.start')}>▶ Play a practice round (no points)</button></div>`}
     ${ph === 'finale' && html`<${FinaleHost} s=${s} act=${act} />`}
-    ${ph === 'intro' && html`<${Intro} s=${s} act=${act} />`}
+    ${ph === 'intro' && (s.show ? html`<${JourneyHost} s=${s} act=${act} />` : html`<${Intro} s=${s} act=${act} />`)}
     ${!['intro', 'lobby', 'finale'].includes(ph) && html`<div class="card">
       <div class="row"><span class=${'pill ' + (ph === 'playing' ? 'good' : ph === 'paused' ? 'warn' : 'acc')}>${PHASE[ph]}</span><span class="grow"></span><span class="muted small">${s.players.length} players${s.settings.lobbyLocked ? ' · 🔒 locked' : ''}</span></div>
       ${r && ph !== 'lobby' && ph !== 'ended' && html`<div class="mt"><div class="muted small">Round ${r.no} · ${tt(KIND[r.kind])}</div><h2>${/^Round \d+$/.test(r.title) ? html`Round ${r.no}` : r.title}</h2>
@@ -525,7 +527,8 @@ function ReadSwitch({ s, act }) {
   if (s.settings.narrator === 'off' || s.settings.lang !== 'en') return null; const on = s.settings.readQuestions;
   return html`<label class="inl small mt readsw"><input type="checkbox" checked=${on} onChange=${e => act('settings.set', { readQuestions: e.target.checked }, e.target.checked ? 'George reads the questions, from the next one on' : 'George does not read the questions')} /> <span>🎙 George reads the questions</span></label>`;
 }
-function NarratorCard({ s, act }) {
+function NarratorCard(p) { return html`<${VoiceCard} ...${p} /><${JourneySwitch} ...${p} />`; }
+function VoiceCard({ s, act }) {
   const on = s.settings.narrator !== 'off';
   return html`<div class="card"><h3>🎙 <span>Narrator</span></h3><p class="small muted">Before every game the TV reads the rules aloud, always in English.</p>
     <div class="grid2"><button class=${on ? '' : 'sec'} onClick=${() => { act('settings.set', { narrator: on ? 'off' : 'on' }); if (on) narrate(null); }}>${on ? html`🔊 <span>Narrator is on</span>` : html`🔇 <span>Narrator is off</span>`}</button><button class="sec" onClick=${() => narrate('game-gk', { force: true })}>▶ <span>Listen</span></button></div><${ReadSwitch} s=${s} act=${act} />${s.settings.lang === 'en' && html`<p class="small muted">With a tick he also reads the questions in General knowledge, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. The answers and the clock wait until he is done. Your own questions are not read.</p>`}</div>`;
