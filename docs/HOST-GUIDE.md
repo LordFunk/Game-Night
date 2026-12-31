@@ -39,7 +39,7 @@ Good to know:
 - **A phone lost the connection?** Open the page again and type the same name.
 - **A bad question?** Press **🚩 Bad question** after the round. It never comes back. You find these questions again under Library → Questions.
 - **A round went wrong?** Scores tab → *Rounds of tonight* → 🗑 removes the round and all its points.
-- **At the end:** first the awards, then 3rd place, 2nd place and the winner. Everybody can vote for the best game on the phone. Save the picture of the night, then tap *Close the ceremony*: the result stays in Game → *History*, and the Live tab is ready for the next evening with the same players.
+- **At the end:** first the awards, then 3rd place, 2nd place and the winner. Everybody can vote for the best game on the phone. Save the picture of the night, then tap *Close the ceremony*: the result stays in Game → *History*, and the Live tab is ready for the next evening with the same players. When you close the program, they are gone the next time you open it.
 
 ## The games
 

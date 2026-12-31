@@ -22,7 +22,7 @@ const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catc
 
 function Join({ onJoined }) {
   const params = new URLSearchParams(location.search);
-  const [name, setName] = useState('');
+  const [name, setName] = useState(() => { try { return localStorage.getItem('gn-name') || ''; } catch { return ''; } });   // the name of last time is already there
   const [code, setCode] = useState(params.get('code') || '');
   const [needCode, setNeedCode] = useState(false);
   const [file, setFile] = useState(null);
@@ -42,7 +42,7 @@ function Join({ onJoined }) {
       }
       const r = await fetch('/api/join', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name, photo, code }) });
       const d = await r.json(); if (!r.ok) { if (/code/i.test(d.error)) setNeedCode(true); throw new Error(d.error); }
-      localStorage.setItem(KEY, JSON.stringify(d)); history.replaceState(null, '', '/?view=player'); onJoined(d);
+      localStorage.setItem(KEY, JSON.stringify(d)); localStorage.setItem('gn-name', name.trim()); history.replaceState(null, '', '/?view=player'); onJoined(d);
     } catch (e2) { setErr(e2.message); setBusy(false); }
   };
   return html`<div class="wrap nonav">${crop && html`<${PhotoCropper} file=${crop} onDone=${cropped} onCancel=${() => setCrop(null)} />`}<form class="card" onSubmit=${submit}>

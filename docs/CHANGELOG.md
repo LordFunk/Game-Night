@@ -6,6 +6,7 @@ Newest first. Older entries describe the game as it was then.
 
 ## Next version
 - **Easier to start:** *Start game here*, everybody joins, choose the games, go. All games are listed, and only General knowledge is on at first.
+- **Empty lobby at the start:** when the program is opened again after an evening, or when no evening was started, the players of last time are gone. An evening that is still running goes on with everybody. Phones remember the name.
 - **Films for the games:** George explains 25 games with a short animated film, in every look and all three languages.
 - **More points:** a right answer gives 100 points and slowly less, never under 10. Every round goes straight to the table.
 - **All points after every game,** with arrows for everybody who went up or down. The arrows stay on the walk to the mountain.
