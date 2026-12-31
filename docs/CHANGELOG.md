@@ -5,6 +5,7 @@
 Newest first. Older entries describe the game as it was then.
 
 ## v1.4.0
+- **New look, now the standard: Expedition.** All games look like the journey: behind every question lies the place on the trail where you are, the mountain comes closer with every game, and everybody stands at the bottom, thinks, and hops when they have answered. The other looks are still there under 🎨 *Look*.
 - **Easier to start:** *Start game here*, everybody joins, choose the games, go. All games are listed, and only General knowledge is on at first.
 - **Empty lobby at the start:** when the program is opened again after an evening, or when no evening was started, the players of last time are gone. An evening that is still running goes on with everybody. Phones remember the name.
 - **How it works:** before the first game George explains the evening with a film of about a minute: phones, points for speed, extra points, the Secret gambler, who chooses the next game, the finale. *Skip* goes on at once, and the Game tab has a switch. The phones show the rules in short.

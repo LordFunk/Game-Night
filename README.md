@@ -11,9 +11,9 @@ A party game for your living room. The laptop runs the game, the TV is the big s
 
 ![Everybody joins with a QR code](docs/images/tv-lobby.jpg)
 
-Pick the look of the evening: quiz show in a tux (the standard), 1920s, seventies, steampunk, cyberpunk, light grid or classic.
+Pick the look of the evening: the expedition with its trail and mountain (the standard), quiz show in a tux, 1920s, seventies, steampunk, cyberpunk, light grid or classic.
 
-![Six of the seven looks](docs/images/looks.jpg)
+![Six of the other looks](docs/images/looks.jpg)
 
 ## 💾 Installation, step by step
 

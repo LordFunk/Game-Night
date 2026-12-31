@@ -8,6 +8,7 @@ const load = src => new Promise(res => { if (!src) return res(null); const i = n
 const PLAIN = { font: '', disp: '', soft: '#aab3d8', light: '#dfe4ff', head: '#b9b2ff', gold: '#ffd24a', white: '#fff', box: '#ffffff14', bg: ['#352a7a', '#141a38', '#5a1f5c'], round: 1 };
 const LOOK = {
   gatsby: { font: 'Josefin,', disp: 'Limelight,Josefin,', load: ['400 60px Limelight', '600 30px Josefin', '700 30px Josefin'], soft: '#a5b3a8', light: '#f8efd8', head: '#e2bd6d', gold: '#e9c87c', white: '#fbeec4', box: '#070b0bcc', line: '#d3aa57', bg: ['#1d3a33', '#0c1816', '#070b0b'], round: 0, back: deco },
+  expedition: { font: '', disp: '', dw: 800, soft: '#b9c7e6', light: '#fff', head: '#ffd98a', gold: '#ffd98a', white: '#fff', box: '#070d20cc', bg: ['#0a1330', '#2b4c8c', '#162c5a'], round: 1, back: peak },
   tux: { font: 'Jost,', disp: 'Jost,', dw: 700, load: ['600 30px Jost', '700 60px Jost'], soft: '#a9b7d2', light: '#f4ecdb', head: '#d9b56b', gold: '#e2c07a', white: '#f4ecdb', box: '#0a142bdd', line: '#d9b56b88', bg: ['#213a68', '#13244a', '#0a142b'], round: 0, back: beams },
   seventies: { font: 'Jost,', disp: 'Shrikhand,Jost,', load: ['400 60px Shrikhand', '600 30px Jost', '700 30px Jost'], soft: '#e0bf9d', light: '#fff3d9', head: '#eeb04a', gold: '#f3bd5c', white: '#fff3d9', box: '#36110ee6', line: '#ecd3a066', bg: ['#4f1c18', '#4f1c18', '#36110e'], round: 1, back: arch },
   steampunk: { font: 'Digits,Playfair,', disp: 'Abril,Playfair,', load: ['400 60px Abril', '600 30px Digits', '600 30px Playfair', '700 30px Playfair'], soft: '#c3a67a', light: '#f6e6c2', head: '#e3b661', gold: '#e3b661', white: '#f6e6c2', box: '#150c06e0', line: '#b9822f', bg: ['#2b1b10', '#1b120c', '#120a05'], round: 0.4, back: photo('/themes/steampunk-bg.jpg', '#150c06', '#c98f3a') },
@@ -22,6 +23,12 @@ function deco(g, H) {   // rays from the winner, a double gold frame around ever
   g.save(); g.globalAlpha = 0.3; g.strokeStyle = '#d3aa57'; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; g.lineWidth = i % 2 ? 1.5 : 4; g.beginPath(); g.moveTo(W / 2 + Math.cos(a) * 190, CY + Math.sin(a) * 190); g.lineTo(W / 2 + Math.cos(a) * 1900, CY + Math.sin(a) * 1900); g.stroke(); } g.restore();
   fadeTo(g, H, 420, 900, '#0c181600', '#0a1312');
   g.strokeStyle = G; g.lineWidth = 8; g.strokeRect(20, 20, W - 40, H - 40); g.lineWidth = 2; g.strokeRect(34, 34, W - 68, H - 68);
+}
+function peak(g, H) {   // the mountain behind the winner, as at the end of the trail
+  for (let i = 0; i < 90; i++) { g.globalAlpha = 0.25 + (i * 37 % 60) / 100; g.fillStyle = '#fff'; g.beginPath(); g.arc((i * 397) % W, (i * 211) % 520, 1 + i % 3, 0, 7); g.fill(); } g.globalAlpha = 1;
+  const hill = (c, P) => { g.fillStyle = c; g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.fill(); };
+  hill('#34559a', [[-60, 900], [250, 520], [330, 560], [540, 170], [740, 540], [800, 500], [1140, 900]]); hill('#f4f7ff', [[540, 170], [470, 300], [520, 280], [560, 315], [612, 302]]); hill('#22407a', [[0, 820], [300, 740], [620, 830], [900, 750], [W, 800], [W, 1000], [0, 1000]]);
+  fadeTo(g, H, 620, 1000, '#0d1b3c00', '#0d1b3c'); g.fillStyle = '#0d1b3c'; g.fillRect(0, 1000, W, H - 1000);
 }
 function beams(g, H) {
   for (const [x, w, a] of [[-160, 90, 0.42], [150, 80, 0.2], [420, 70, 0.06], [660, 70, -0.06], [930, 80, -0.2], [1240, 90, -0.42]]) { const f = g.createLinearGradient(0, 0, 0, 1000); f.addColorStop(0, '#dfe8ff2e'); f.addColorStop(1, '#dfe8ff00'); g.fillStyle = f; g.beginPath(); g.moveTo(x - w / 3, 0); g.lineTo(x + w / 3, 0); g.lineTo(x + a * 1000 + w * 1.6, 1000); g.lineTo(x + a * 1000 - w * 1.6, 1000); g.fill(); }

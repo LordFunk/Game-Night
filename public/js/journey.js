@@ -11,7 +11,7 @@ const KINDS = [
 ];
 // sky above, sky below, light at the horizon, far mountains, hills, near hills, ground, trail, lamp light
 export const LOOK = {
-  tux: ['#070e22', '#24437c', '#e7b872', '#2f4d86', '#1f3868', '#142750', '#0b1733', '#f4ecdb', '#ffd98a'], gatsby: ['#050807', '#1c4a3f', '#e2b85f', '#245a4c', '#184238', '#0f2f28', '#081a16', '#d3aa57', '#fbeec4'],
+  expedition: ['#0a1330', '#2b4c8c', '#f0bd78', '#34559a', '#22407a', '#162c5a', '#0d1b3c', '#f4ecdb', '#ffd98a'], tux: ['#070e22', '#24437c', '#e7b872', '#2f4d86', '#1f3868', '#142750', '#0b1733', '#f4ecdb', '#ffd98a'], gatsby: ['#050807', '#1c4a3f', '#e2b85f', '#245a4c', '#184238', '#0f2f28', '#081a16', '#d3aa57', '#fbeec4'],
   seventies: ['#36110e', '#b5472a', '#f0b04a', '#c4592f', '#93321f', '#652019', '#36110e', '#fff3d9', '#ffd27a'], steampunk: ['#140b06', '#6b4322', '#e9a24f', '#7a4e2a', '#583519', '#3a210f', '#1f1108', '#f1cf86', '#ffc24d'],
   cyberpunk: ['#04060c', '#1b1f4a', '#e8445e', '#1d2f55', '#14233f', '#0c182b', '#060c16', '#2ad4c2', '#ff5f7c'], grid: ['#01060b', '#07304a', '#5fd4ff', '#0b4260', '#083149', '#052233', '#021019', '#a5edff', '#dff8ff'], classic: ['#0d1130', '#4b3f9e', '#ff9d6b', '#4a4196', '#352f74', '#241f55', '#141233', '#eef1ff', '#ffd24a']
 };
@@ -33,7 +33,7 @@ function plan(S, W, t, n) {
 }
 const ground = (x, W, H) => H * 0.735 + (Math.sin(x / W * 2.1) * 0.022 + Math.sin(x / W * 4.7 + 1) * 0.011) * H;
 
-function land(x, c, W, H, cam, D, camps, done, t, end) {
+export function land(x, c, W, H, cam, D, camps, done, t, end) {
   const calm = still(), P = clamp((cam + W * 0.7) / (camps * D)), night = clamp(P * 1.15); let g = x.createLinearGradient(0, 0, 0, H * 0.75);
   g.addColorStop(0, c[0]); g.addColorStop(0.62, mixc(c[1], c[0], night * 0.45)); g.addColorStop(1, mixc(c[2], c[1], 0.25 + night * 0.6)); x.fillStyle = g; x.fillRect(0, 0, W, H);
   for (let i = 0; i < 90; i++) { const a = (0.15 + night * 0.75) * (0.45 + 0.55 * (calm ? 1 : Math.sin(t / 700 + i * 2.3) ** 2)); x.globalAlpha = a; x.fillStyle = '#fff'; const r = (0.6 + rnd(i) * 1.5) * H / 900; x.beginPath(); x.arc((rnd(i + 50) * W * 1.1 - cam * 0.012 + W * 9) % (W * 1.1), rnd(i + 99) * H * 0.5, r, 0, 7); x.fill(); } x.globalAlpha = 1;

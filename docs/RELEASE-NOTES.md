@@ -6,7 +6,7 @@
 
 The game starts by itself. Every step in detail, and how the players join: [installation](https://github.com/LordFunk/Game-Night#-installation-step-by-step). For a Mac: [guide for the Mac](https://github.com/LordFunk/Game-Night/blob/main/README-MAC.md).
 
-**New in 1.4:** the evening is now an expedition. Everybody walks in, George explains how it works and introduces every game with a short film. After every game you see all points and walk on towards the mountain, and whoever is last chooses the next game. A right answer gives up to 100 points, with extra points for the fastest, for streaks and for the Secret gambler. Starting is easier, and the players of last time are gone when you open the game again. Musical chairs, Red light green light, Bad tooth and Stop the clock were taken out.
+**New in 1.4:** the evening is now an expedition, with a new look for all games. Everybody walks in, George explains how it works and introduces every game with a short film. After every game you see all points and walk on towards the mountain, and whoever is last chooses the next game. A right answer gives up to 100 points, with extra points for the fastest, for streaks and for the Secret gambler. Starting is easier, and the players of last time are gone when you open the game again. Musical chairs, Red light green light, Bad tooth and Stop the clock were taken out.
 
 **New in 1.3:** a new game, *Crap, I knew that*. 691 questions everybody should know and everybody forgets. There is nothing to choose from: George reads the question, then you have 15 seconds to type the answer on your phone. Also new in all question games where speed counts: the first right answer gets 2 points more.
 

@@ -17,7 +17,7 @@
 - **Expedition:** at the start everybody walks in (about 45 seconds), and between the games all of you walk towards the mountain, the leader in front. Whoever is last chooses the next game on the phone. Everything goes on by itself; the button *Skip* goes on at once. If the phone is gone, tap the game on the host page. Switch it off in the Game tab, card *Expedition*.
 - **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. 🎙 *Voice on/off* at the top switches it, without touching the other sounds.
 - **More time or no timer:** Game tab → *Time for all games*.
-- **Look of the evening** 🎨: tap **🎨 Look** at the top and choose a picture: 1920s, quiz show in a tux, seventies, steampunk, cyberpunk, light grid or classic. The TV and all phones change at once; your own screen stays as it is. You can also change it between two games.
+- **Look of the evening** 🎨: tap **🎨 Look** at the top and choose a picture: Expedition (the standard), 1920s, quiz show in a tux, seventies, steampunk, cyberpunk, light grid or classic. The TV and all phones change at once; your own screen stays as it is. You can also change it between two games.
 
 ## During the evening
 
