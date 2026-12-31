@@ -45,10 +45,10 @@ const songFolder = require('./lib/songfolder');
 const songsOk = songFolder.ensureFolder(SONGS_DIR);
 // Musical chairs has its own sub-folder. Empty = the built-in piano music.
 const CHAIRS_DIR = path.join(SONGS_DIR, songFolder.CHAIRS);
-songFolder.ensureChairs(CHAIRS_DIR);
+const PARTY = !require('./lib/seed').RESTING.length; if (PARTY) songFolder.ensureChairs(CHAIRS_DIR); else songFolder.dropChairs(CHAIRS_DIR);   // the party games rest: an empty folder goes away, songs in it stay
 // Once, at the first start after 1.0: the songs from the old folders. Only once, otherwise deleted songs would come back.
 const MOVED = path.join(DATA_DIR, 'songs-moved.txt');
-const songsMoved = fs.existsSync(MOVED) ? Promise.resolve() : songFolder.bringSongs(process.env.OLD_SONGS_HOME || ROOT, SONGS_DIR).then(r => { log.add(`old songs: ${r.copied} taken along, ${r.failed} failed`); if (!r.failed) fs.writeFileSync(MOVED, new Date().toISOString()); }).catch(e => log.add('old songs: ' + e.message));
+const songsMoved = fs.existsSync(MOVED) ? Promise.resolve() : songFolder.bringSongs(process.env.OLD_SONGS_HOME || ROOT, SONGS_DIR, PARTY).then(r => { log.add(`old songs: ${r.copied} taken along, ${r.failed} failed`); if (!r.failed) fs.writeFileSync(MOVED, new Date().toISOString()); }).catch(e => log.add('old songs: ' + e.message));
 async function rescanChairs() { await songsMoved; try { engine.chairSongs = await songFolder.scanChairs(CHAIRS_DIR); scheduleBroadcast(); } catch { /* the built-in music plays */ } }
 setTimeout(rescanChairs, 300);
 try { let t; fs.watch(CHAIRS_DIR, { recursive: true }, () => { clearTimeout(t); t = setTimeout(rescanChairs, 2500); }); } catch { /* looked at again with Rescan */ }
@@ -267,6 +267,6 @@ server.listen(PORT, '0.0.0.0', () => {
 const showFolder = dir => { const [cmd, args] = process.platform === 'win32' ? ['explorer.exe', [dir]] : process.platform === 'darwin' ? ['open', [dir]] : ['xdg-open', [dir]]; require('child_process').spawn(cmd, args, { detached: true, stdio: 'ignore' }).on('error', e => log.add('folder not opened: ' + e.message)).unref(); };
 function openSongs(game) {
   const dir = game === 'game-music' ? path.join(SONGS_DIR, songFolder.MUSIC) : game === 'game-reverse' ? path.join(SONGS_DIR, songFolder.REVERSE) : game === 'game-chairs' ? CHAIRS_DIR : SONGS_DIR;
-  songFolder.ensureFolder(SONGS_DIR); songFolder.ensureChairs(CHAIRS_DIR); (module.exports.showFolder || showFolder)(dir); return { dir };
+  songFolder.ensureFolder(SONGS_DIR); if (PARTY) songFolder.ensureChairs(CHAIRS_DIR); (module.exports.showFolder || showFolder)(dir); return { dir };
 }
 module.exports = { showFolder: null, saveNow: () => { log.add('the program was closed'); log.flushNow(); store.flushNow(); } };   // the Windows program saves before it closes

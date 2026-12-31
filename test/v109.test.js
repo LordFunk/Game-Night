@@ -1,5 +1,6 @@
 'use strict';
 // The relaxed music of the games
+process.env.PARTY_GAMES = '1';   // the party games rest, but their code is still tested
 const { test } = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), P = f => path.join(__dirname, '../public', f);
 const src = fs.readFileSync(P('js/sounds.js'), 'utf8'), names = [...src.match(/GAMES = (\{[^}]*\})/)[1].matchAll(/'(game-\w+)': ([\d.]+)/g)];

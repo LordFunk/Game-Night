@@ -84,7 +84,7 @@ Double-click **Game Night** on your desktop. That's all.
 ## 🎵 Your own songs
 
 1. Double-click **GameNightSongs** on your desktop. (It is in your home folder: **Finder**, **Go**, **Home**.)
-2. Put your songs into **Music quiz**, **Reverse music quiz** or **Musical chairs**.
+2. Put your songs into **Music quiz** or **Reverse music quiz**.
 3. Name the songs for the two quizzes like this: `Queen - Bohemian Rhapsody.mp3`
 
 ## 🔄 Update to a new version

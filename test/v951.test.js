@@ -1,4 +1,5 @@
 // v0.9.51: five groups of games, close the ceremony
+process.env.PARTY_GAMES = '1';   // the party games rest, but their code is still tested
 const { test } = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { GAMES } = require('../lib/seed');
 const mk = () => { const e = new Engine(new Store(fs.mkdtempSync(path.join(os.tmpdir(), 'gn-951-'))), () => {}); e.syncSeed(); for (const name of ['Anna', 'Ben']) e.join({ name }); return e; };
@@ -14,6 +15,6 @@ test('after the ceremony: the result is in the history, a fresh lobby with the s
   const s = e.g.settings; assert.deepEqual([s.hostBlind, s.autoContinueSec, s.teamScoring, s.theme, s.showTotals, s.lobbyLocked], [false, 7, 'sum', 'tux', false, false]);
 });
 test('every built-in game has an explanation in three languages, and George says exactly that', () => {
-  const T = require('../public/george.json'), N = require('../tools/narration'); for (const id of [...GAMES.map(g => g.id), 'finale', 'duel', '_fast', '_calm']) { const a = T[id]; assert.equal(a?.length, 3, id); assert.equal(new Set(a).size, 3, id); assert.ok(a.every(x => x.length > 60 && /[.!?]$/.test(x)), id); assert.equal(N[id], a[0]); }
+  const T = require('../public/george.json'), N = require('../tools/narration'); for (const id of [...GAMES.map(g => g.id), 'finale', 'duel', '_slow', '_calm']) { const a = T[id]; assert.equal(a?.length, 3, id); assert.equal(new Set(a).size, 3, id); assert.ok(a.every(x => x.length > 60 && /[.!?]$/.test(x)), id); assert.equal(N[id], a[0]); }
   assert.match(fs.readFileSync(path.join(__dirname, '../public/js/about.js'), 'utf8'), /george\.json/);
 });

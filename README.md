@@ -57,9 +57,8 @@ The music quizzes play **your** songs. Put them in the folder **GameNightSongs**
 |---|---|
 | **Music quiz** | Name the song |
 | **Reverse music quiz** | The song plays backwards. Use only very famous songs |
-| **Musical chairs** | Music for musical chairs. Without your own songs you hear a piano |
 
-3. Name the songs for the two quizzes like this: `Queen - Bohemian Rhapsody.mp3`. The game takes the right answer from the name.
+3. Name the songs like this: `Queen - Bohemian Rhapsody.mp3`. The game takes the right answer from the name.
 4. In the game, switch the music quiz on under **Choose the games**.
 
 New songs appear after a few seconds. The folder is in your Windows **Music** folder.
@@ -93,7 +92,7 @@ More help is in the [host guide](docs/HOST-GUIDE.md).
 
 1. Start **Game Night** on the laptop. Press **F2** to open the TV screen. No TV? Skip this: the laptop then shows the game itself.
 2. Players scan the **QR code** and choose a name, a photo and a buzzer noise.
-3. Pick tonight's games under **Choose the games**. At first only the trivia games are on.
+3. Pick tonight's games under **Choose the games**. At first only General knowledge is on.
 4. Press the **big button at the bottom**. It is always the next step.
 
 At the end come the awards, the winner and a picture of the night to share.

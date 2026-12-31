@@ -1,4 +1,5 @@
 // v1.4: everything from the first real evening with 1.3
+process.env.PARTY_GAMES = '1';   // the party games rest, but their code is still tested
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), { parse } = require('../lib/lists'), F = require('../lib/finale').T;
 const mk = (n = 3) => { const e = new Engine(new Store(fs.mkdtempSync(path.join(os.tmpdir(), 'gn-111-'))), () => {}); e.syncSeed(); e.recording = () => ({ url: '/x.mp3', ms: 3000 }); const ps = ['A', 'B', 'C', 'D', 'E'].slice(0, n).map(name => { const r = e.join({ name }); return r.player || e.g.players.find(p => p.name === name); }); return { e, ps }; };

@@ -1,8 +1,8 @@
 {
-"_fast": [
-"And remember: the faster the right answer, the more points it earns. The very first one gets five points extra. And whoever is first again and again, gets more and more.",
-"Und denkt daran: Je schneller die richtige Antwort, desto mehr Punkte. Die allererste bekommt fünf Punkte extra. Und wer immer wieder zuerst dran ist, bekommt immer mehr.",
-"Och kom ihåg: ju snabbare rätt svar, desto fler poäng. Det allra första får fem poäng extra. Och den som är först gång på gång får mer och mer."
+"_slow": [
+"One more thing: in this game, speed is not rewarded. Think first, then tap.",
+"Und noch etwas: In diesem Spiel wird Tempo nicht belohnt. Erst denken, dann tippen.",
+"En sak till: i det här spelet belönas inte snabbhet. Tänk först, tryck sen."
 ],
 "_calm": [
 "Tonight, there is no hurry. Speed does not count, so take your time.",
@@ -60,9 +60,9 @@
 "Här ser vi ett ord i sin naturliga miljö. Något har skrämt det, och bokstäverna har flytt åt alla håll. Bara den första, tappra lilla varelse, har stannat på sin plats. Nu behöver det er hjälp. Sätt bokstäverna i ordning igen och skriv ordet på mobilen."
 ],
 "game-blur": [
-"Early morning. Thick mist lies over the valley. And there, very slowly, something begins to take shape. Is it an animal? Is it a building? Is it lunch? The picture on the television clears little by little. On your phone, you see four answers. Choose the right one, as early as you dare. A hundred points at the beginning, and only ten at the end.",
-"Früher Morgen. Dichter Nebel liegt über dem Tal. Und dort nimmt ganz langsam etwas Gestalt an. Ist es ein Tier? Ist es ein Gebäude? Ist es das Mittagessen? Das Bild auf dem Fernseher wird nach und nach klarer. Auf dem Handy seht ihr vier Antworten. Wählt die richtige, so früh ihr euch traut. Hundert Punkte am Anfang und nur zehn am Ende.",
-"Tidig morgon. Tjock dimma ligger över dalen. Och där, mycket sakta, börjar något ta form. Är det ett djur? Är det en byggnad? Är det lunch? Bilden på tv:n klarnar lite i taget. På mobilen ser ni fyra svar. Välj det rätta, så tidigt ni vågar. Hundra poäng i början, och bara tio i slutet."
+"Early morning. Thick mist lies over the valley. And there, very slowly, something begins to take shape. Is it an animal? Is it a building? Is it lunch? The picture on the television clears little by little. On your phone, you see four answers. Choose the right one, as early as you dare.",
+"Früher Morgen. Dichter Nebel liegt über dem Tal. Und dort nimmt ganz langsam etwas Gestalt an. Ist es ein Tier? Ist es ein Gebäude? Ist es das Mittagessen? Das Bild auf dem Fernseher wird nach und nach klarer. Auf dem Handy seht ihr vier Antworten. Wählt die richtige, so früh ihr euch traut.",
+"Tidig morgon. Tjock dimma ligger över dalen. Och där, mycket sakta, börjar något ta form. Är det ett djur? Är det en byggnad? Är det lunch? Bilden på tv:n klarnar lite i taget. På mobilen ser ni fyra svar. Välj det rätta, så tidigt ni vågar."
 ],
 "game-flash": [
 "Do not blink. In the wild, a single moment decides between dinner and hunger. A picture will appear on the screen. You have only a few seconds to take in every tiny detail. Then it is gone, and it will not come back. Now comes the question about what you have just seen. Or about what you only think you have seen. Tap the right answer on your phone.",

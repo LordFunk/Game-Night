@@ -28,7 +28,7 @@ Start-Process $exe -RedirectStandardOutput out.txt -RedirectStandardError err.tx
 Check "the game runs, version $($i.version)" ($i.version -eq $version)
 $page = Invoke-WebRequest $i.joinUrl -UseBasicParsing; Check "a phone gets the page at $($i.joinUrl)" ($page.StatusCode -eq 200)
 Start-Sleep 12; Picture 'started'
-Check 'songs of version 1.0 came along' ((Test-Path "$music\Reverse music quiz\Abba - One.mp3") -and (Test-Path "$music\Musical chairs\walk.mp3") -and (Test-Path "$v1\Songs\Reverse music quiz\Abba - One.mp3"))
+Check 'songs of version 1.0 came along' ((Test-Path "$music\Reverse music quiz\Abba - One.mp3") -and (Test-Path "$v1\Songs\Reverse music quiz\Abba - One.mp3"))
 $sl = Join-Path ([Environment]::GetFolderPath('Desktop')) 'GameNightSongs.lnk'; Check 'icon for the songs' ((Test-Path $sl) -and (New-Object -ComObject WScript.Shell).CreateShortcut($sl).TargetPath -eq $music)
 Check 'old songs came along' (Test-Path "$music\Music quiz\Queen - Old Song.mp3"); Check 'old icon is gone' (-not (Test-Path $link)); Check 'old songs are still in the old place' (Test-Path 'C:\Games\Game Night\Songs\Music quiz\Queen - Old Song.mp3')
 $data = "$env:APPDATA\game-night-platform\data"; Check 'players and points are in the usual place' (Test-Path $data)

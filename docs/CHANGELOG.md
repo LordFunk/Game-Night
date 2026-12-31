@@ -4,10 +4,12 @@
 
 Newest first. Older entries describe the game as it was then.
 
-## Next version
+## v1.4.0
 - **Easier to start:** *Start game here*, everybody joins, choose the games, go. All games are listed, and only General knowledge is on at first.
 - **Empty lobby at the start:** when the program is opened again after an evening, or when no evening was started, the players of last time are gone. An evening that is still running goes on with everybody. Phones remember the name.
-- **Films for the games:** George explains 25 games with a short animated film, in every look and all three languages.
+- **How it works:** before the first game George explains the evening with a film of about a minute: phones, points for speed, extra points, the Secret gambler, who chooses the next game, the finale. *Skip* goes on at once, and the Game tab has a switch. The phones show the rules in short.
+- **Films for the games:** George explains 25 games with a short animated film, in every look and all three languages. He no longer says before every game that speed counts, only when it does not.
+- **Taken out:** Musical chairs, Red light green light, Bad tooth and Stop the clock. An empty folder *Musical chairs* disappears, songs in it stay.
 - **More points:** a right answer gives 100 points and slowly less, never under 10. Every round goes straight to the table.
 - **All points after every game,** with arrows for everybody who went up or down. The arrows stay on the walk to the mountain.
 - **Extra points and awards:** the Professor (10 right in a row), the Dominator (3 games won in a row), the Secret gambler (double points for one game), the streak breaker (gets what the streak was worth), and the fastest answer: 5 points, in a row 10, 15, 20 and 25 at most.
@@ -25,7 +27,6 @@ Newest first. Older entries describe the game as it was then.
 - **Fastest answer:** only a right answer can be the first one. That also holds when the host changes a decision in an earlier round, then the next right answer moves up. The ⚡ can no longer be picked as a face, so nobody looks like the fastest by accident.
 - **Blurry reveal is now called Picture reveal,** because not every picture starts blurred.
 - **Blink quiz:** the picture stays for 5 seconds, and the note after it is gone at once.
-- **Stop the clock** shows how far everybody was off, and no buzzers while the clock runs. It is switched off at first, like Bad tooth.
 - **First window:** only the Wi-Fi and what comes next. The code to join appears after it.
 
 ## v1.3.0

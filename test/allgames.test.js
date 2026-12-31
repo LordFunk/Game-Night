@@ -1,6 +1,7 @@
 'use strict';
 // Every game that is built in is played to the end, with the fewest and with many players, in all three languages.
 // Nobody has to remember to add a new game here: the list comes from the seed.
+process.env.PARTY_GAMES = '1';   // the party games rest, but their code is still tested
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), { GAMES, ITEMS } = require('../lib/seed');
 const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';

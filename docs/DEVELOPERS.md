@@ -35,6 +35,7 @@ On Windows without the command line: double-click `start.bat`.
 | `public/js/bluff.js`, `tools/data/paintings.txt` | Screens and titles of "What is it called?" (v0.9.32) |
 | `public/pictures/`, `public/doodles.json`, `public/sounds/quiz/` | Pictures, drawings and sounds for the games |
 | `tools/questions.js`, `tools/make-questions.py` | George reads the English questions: `public/voice/q`, one file per text. After changing English questions run it again, only new texts are recorded |
+| `lib/party.js`, `public/js/party.js` | Musical chairs, Red light green light, Bad tooth. They rest since 1.4, together with Stop the clock: `RESTING` in `lib/seed.js`. `PARTY_GAMES=1` switches them on again |
 | `tools/` | Makes the pictures and the timeline rounds; word lists in `tools/data/` |
 | `electron/main.js` | The Windows program around it |
 | `test/` | Automatic tests |

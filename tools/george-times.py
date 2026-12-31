@@ -2,7 +2,7 @@
 """When does every sentence of the explanations start? Writes public/george-times.json { game: [ms of sentence 1, 2, ..., end] }. The pictures of the introductions follow it.
 A sentence takes about as long as it has sounds; the exact start is the nearest pause in the recording. Needs ffmpeg and numpy."""
 import json, os, re, subprocess, numpy as np
-root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); T = json.load(open(root + '/public/george.json', encoding='utf8')); out = {}
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); T = json.load(open(root + '/public/george.json', encoding='utf8')); T.update({k: v for k, v in json.load(open(root + '/lib/show-lines.json', encoding='utf8')).items() if k.startswith('x-guide-')}); out = {}
 for k, v in T.items():
     raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', f'{root}/public/voice/{k}.mp3', '-ac', '1', '-ar', '16000', '-f', 's16le', '-']); x = np.frombuffer(raw, np.int16) / 32768; n = 160; q = np.sqrt(np.mean(x[:len(x)//n*n].reshape(-1, n)**2, axis=1)) < .006
     gaps = []; i = 0

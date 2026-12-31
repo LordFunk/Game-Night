@@ -1,4 +1,5 @@
 // Engine-level tests for the evening programme, the new round kinds and the tie-break (no server needed).
+process.env.PARTY_GAMES = '1';   // the party games rest, but their code is still tested
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs'), os = require('node:os'), path = require('node:path');

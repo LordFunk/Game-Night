@@ -3,7 +3,7 @@ const test = require('node:test'), assert = require('node:assert'), fs = require
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), { TEXT, MS } = require('../lib/show');
 const mk = (n = 4, games = ['game-gk', 'game-emoji', 'game-intruder', 'game-first', 'game-lying'], rounds = 1) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gn-112-')), e = new Engine(new Store(dir), () => {}); e.syncSeed(); e.shows = true; const ps = ['A', 'B', 'C', 'D', 'E', 'F'].slice(0, n).map(name => { e.join({ name }); const p = e.g.players.find(x => x.name === name); e.setConnected(p.id, true); return p; });
-  e.setSettings({ autoRevealSec: 0, autoContinueSec: 0 }); e.switchAllGames({ enabled: false }); for (const id of games) e.configureGame({ id, enabled: true, roundsToPlay: rounds }); return { e, ps, dir, games };
+  e.setSettings({ autoRevealSec: 0, autoContinueSec: 0, guide: false }); e.switchAllGames({ enabled: false }); for (const id of games) e.configureGame({ id, enabled: true, roundsToPlay: rounds }); return { e, ps, dir, games };
 };
 const sh = e => e.g.evening?.show, done = (e, r = e.g.round, right = []) => { r.startAt = Date.now() - 6000; for (const [i, p] of e.g.players.entries()) if (right[i] !== null) { const ok = right[i]; e.submitAnswer(p.id, { roundId: r.id, ...(r.kind === 'choice' ? { optionIndex: ok ? r.correctIndex : (r.correctIndex + 1 + (i % 3)) % r.options.length } : { text: ok ? r.answer : 'Qwertz' }) }); } e.closeRound(); e.revealRound(); return r; };
 const go = e => { e.nextStep(); if (sh(e)?.stage === 'table') e.showNext(); };

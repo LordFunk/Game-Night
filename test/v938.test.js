@@ -1,4 +1,5 @@
 // v0.9.38: time setting, all-time table, test evenings, bad questions, best game, narrator, save warning.
+process.env.PARTY_GAMES = '1';   // the party games rest, but their code is still tested
 const { test } = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views');
 const mk = (names = ['Anna', 'Ben']) => { const e = new Engine(new Store(fs.mkdtempSync(path.join(os.tmpdir(), 'gn-938-'))), () => {}); for (const name of names) e.join({ name }); for (const p of e.lib.playlists) p.enabled = false; e.setSettings({ placementMode: true }); return e; };

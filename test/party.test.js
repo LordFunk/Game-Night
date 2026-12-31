@@ -1,4 +1,5 @@
 // Musical chairs, Red light green light, Bad tooth
+process.env.PARTY_GAMES = '1';   // the party games rest, but their code is still tested
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), os = require('os');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), P = require('../lib/party'), songs = require('../lib/songfolder');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gn-party-'));

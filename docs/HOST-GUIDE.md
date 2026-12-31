@@ -35,7 +35,8 @@ Good to know:
 - **Wrong decision?** Scores tab → *Review all answers*. You can accept any answer or give any number of points, also later.
 - **Notes:** 📝 at the top opens your notepad on every page, wherever you have scrolled.
 - **All points** are shown after every game, with arrows for everybody who went up or down. *Totals* at the top keeps them on the TV in between.
-- **George introduces every game** with a short film while he explains it. The games in the room, Bad tooth, Stop the clock, Red light green light and Musical chairs only have the text. *Next* skips the film.
+- **How it works:** before the first game George explains the evening in about a minute. *Skip* goes on at once. Off: Game tab → *Expedition* → *George explains the rules at the start*.
+- **George introduces every game** with a short film while he explains it. The games in the room only have the text. *Next* skips the film.
 - **A phone lost the connection?** Open the page again and type the same name.
 - **A bad question?** Press **🚩 Bad question** after the round. It never comes back. You find these questions again under Library → Questions.
 - **A round went wrong?** Scores tab → *Rounds of tonight* → 🗑 removes the round and all its points.
@@ -43,7 +44,7 @@ Good to know:
 
 ## The games
 
-The games are sorted into five groups. The switch next to a group turns all its games on or off. Tap the group to open it. The **?** next to a game explains it; tap again to close.
+The games are sorted into four groups. The switch next to a group turns all its games on or off. Tap the group to open it. The **?** next to a game explains it; tap again to close.
 
 ### 👑 The finale: Last one standing
 
@@ -96,15 +97,6 @@ After the last game you are asked: *Ready for the real final?*
 | 🎨 Draw it! | Draw on the phone, then everybody votes. |
 | 🤫 Secret majority | You only score if you are with the majority. |
 
-### ⚡ Party games on the phone
-
-| Game | What you do |
-|---|---|
-| 🪑 Musical chairs | On the phones or for real, the host chooses. The music stops: grab a chair. Points for the place. |
-| 🚦 Red light, green light | Hold the button to run, let go when the butler turns around. First at the finish wins. |
-| 🐊 Bad tooth | One after the other presses a tooth. The bad one and you are out. The last one left wins. |
-| ⏱️ Stop the clock | Stop at the target time. The clock disappears after 3 seconds. |
-
 ### 🏃 Physical games
 
 | Game | What you do |
@@ -122,15 +114,6 @@ After the last game you are asked: *Ready for the real final?*
 **Test round:** on the intro screen of every game, tap 🧪 *Play a test round first*. Nothing counts, and it uses a question that is not planned for tonight.
 
 Games that need songs stay off until you add some. Picture reveal switches itself on when its pictures are there.
-
-## Musical chairs, Red light green light, Bad tooth
-
-- **Musical chairs:** first tap *On the phones* or *For real, with chairs*, then start the round.
-  - *On the phones:* when the music stops, chairs appear on the phones, always in a different place. Whoever taps too early may only start later. With ten or more players, two are out at a time.
-  - *For real:* put the chairs in a circle, one fewer than players. The TV stops the music by chance after 10 to 30 seconds. Take a chair away and tap *Next song*. At the end tap the names, the winner first, the first one out last, and *Save the places and finish*.
-- **Music for musical chairs:** put your songs into the folder *GameNightSongs* → **Musical chairs**, or tap *Add songs* next to the game. The names of the files do not matter. An empty folder = built-in piano music.
-- **Red light, green light:** everybody has to see the TV. Whoever is still running when the butler looks is out.
-- **Bad tooth:** 8 seconds per turn, then a tooth is chosen by itself. With 12 players one round takes about 4 minutes.
 
 ## Songs
 
@@ -184,7 +167,7 @@ A question that was played doesn't come back until you move it back with the **�
 
 ## Sound
 
-- While people think, every game has its own relaxed music. Off: Game tab → Sound effects → *Relaxed music while people think*. The music quizzes, Guess the sound, Musical chairs and Red light, green light have none, there you need your ears.
+- While people think, every game has its own relaxed music. Off: Game tab → Sound effects → *Relaxed music while people think*. The music quizzes and Guess the sound have none, there you need your ears.
 - The sound effects come from the TV. Without a TV they come from the host's device.
 - **George reads the questions** (only in English): the tick is on the Live tab in every round, and in the Game tab. While he reads, the answers and the clock wait. Without the tick everything starts together. He reads General knowledge, Write the answer, Crap, I knew that, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. The other games ask nearly the same thing in every round, so he is silent there. Questions you added or changed yourself are not read.
 - 🔊 at the top switches the buzzers and sound effects off and on, 🎙 the narrator. The volume is in the Game tab. Songs keep their own volume.

@@ -1,4 +1,5 @@
 'use strict';
+process.env.PARTY_GAMES = '1';   // the party games rest, but their code is still tested
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path'), { spawn } = require('node:child_process');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'gn101-')), put = (r, f) => { fs.mkdirSync(path.dirname(path.join(r, f)), { recursive: true }); fs.writeFileSync(path.join(r, f), 'x'); };
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views');
