@@ -2,7 +2,7 @@
 export const CATS = [
   ['trivia', '🧠', 'Trivia', ['gk', 'write', 'knew', 'countries', 'lying', 'intruder', 'first', 'timeline', 'hilo', 'anagram']],
   ['guess', '🔍', 'Guessing', ['blur', 'flash', 'sound', 'doodle', 'outline', 'map', 'emoji', 'music', 'reverse', 'spotify']],
-  ['funny', '😂', 'Funny & creative', ['quip', 'cards', 'art', 'draw', 'majority']],
+  ['funny', '😂', 'Funny & creative', ['quip', 'cards', 'art', 'draw', 'memory', 'majority']],
   ['party', '⚡', 'Party games on the phone', ['chairs', 'light', 'croc', 'stop']],
   ['live', '🏃', 'Physical games', ['darts', 'relay', 'padel', 'cups', 'chop']]
 ];

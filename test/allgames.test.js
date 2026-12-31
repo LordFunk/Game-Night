@@ -52,7 +52,7 @@ function game(id, n, lang, rounds = 2) {
     e.startEvening({ gameIds: [id], source: id === 'game-spotify' ? 'spotify' : 'folder' }); if (e.g.phase !== 'intro') e.nextStep(); assert.equal(e.g.phase, 'intro', where); look(e, ids, where + ' intro');
     let played = 0; for (let k = 0; k < 12 && !e.g.evening?.done && e.g.phase !== 'ended'; k++) { e.nextStep(); if (e.g.phase === 'finale') { look(e, ids, where + ' finale?'); e.finaleSkip(); } if (e.g.phase === 'ready') { round(e, ids, go, `${where} round ${++played}`); go(20000); } }
     assert.ok(played >= 1, where + ': no round was played'); assert.ok(e.g.phase === 'ended' || e.g.evening?.done, `${where}: the evening does not end (${e.g.phase})`);
-    look(e, ids, where + ' end'); const pts = e.finalRows().map(x => x.score); assert.ok(pts.every(Number.isFinite), where); assert.ok(pts.some(x => x > 0) || ['game-countries', 'game-hilo'].includes(id), where + ': nobody got a point');
+    look(e, ids, where + ' end'); const pts = e.finalRows().map(x => x.score); assert.ok(pts.every(Number.isFinite), where); assert.ok(pts.some(x => x > 0) || ['game-countries', 'game-hilo', 'game-memory', 'game-majority'].includes(id), where + ': nobody got a point');
   });
   e.clearBots?.(); e.stopAutoReveal?.();
 }

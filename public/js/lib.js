@@ -192,7 +192,7 @@ const withRank = rows => rows.map(r => ({ ...r, rank: 1 + rows.filter(o => o.sco
 export const rankPlayers = state => withRank(state.players.filter(p => p.score !== undefined).sort((a, b) => b.score - a.score));
 export const rankTeams = state => withRank(state.teams.filter(t => t.score !== undefined).sort((a, b) => b.score - a.score));
 // What to do in this round, in one line (some games show nothing but emojis or letters).
-const TASK = { 'game-knew': '😩 You know this one! Type the answer!', 'game-write': '💡 Nothing to choose from: type the answer!', 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 Which word do these letters make?', 'game-music': '🎵 What is the name of this song?', 'game-spotify': '🎵 What is the name of this song?', 'game-reverse': '⏪ Which song is playing backwards?', 'game-lying': '🤥 Tap the lie!', 'game-intruder': '🧩 Tap the word that does not belong!', 'game-first': '📜 Tap what came first!', 'game-blur': '🖼️ What is in the picture? Faster = more points!', 'game-majority': '🤫 Pick what you think most people will pick!', 'game-sound': '👂 Listen closely! Faster = more points!', 'game-doodle': '✏️ Faster = more points!', 'game-timeline': '⏳ Oldest at the top, newest at the bottom!', 'game-outline': '🏳️ Type the name of the country!', 'game-map': '📍 Put your pin on the map on your phone!', 'game-cards': '🃏 Play your funniest card!', 'game-stop': '⏱️ Press STOP at the target time!', 'game-countries': '📝 Write down as many as you can!' };
+const TASK = { 'game-knew': '😩 You know this one! Type the answer!', 'game-write': '💡 Nothing to choose from: type the answer!', 'game-emoji': '🎬 Which movie is this?', 'game-anagram': '🔤 Which word do these letters make?', 'game-music': '🎵 What is the name of this song?', 'game-spotify': '🎵 What is the name of this song?', 'game-reverse': '⏪ Which song is playing backwards?', 'game-lying': '🤥 Tap the lie!', 'game-intruder': '🧩 Tap the word that does not belong!', 'game-first': '📜 Tap what came first!', 'game-blur': '🖼️ What is in the picture? Faster = more points!', 'game-majority': '🤫 What will most of us pick?', 'game-sound': '👂 Listen closely! Faster = more points!', 'game-doodle': '✏️ Faster = more points!', 'game-timeline': '⏳ Oldest at the top, newest at the bottom!', 'game-outline': '🏳️ Type the name of the country!', 'game-map': '📍 Put your pin on the map on your phone!', 'game-cards': '🃏 Play your funniest card!', 'game-stop': '⏱️ Press STOP at the target time!', 'game-countries': '📝 Write down as many as you can!' };
 const TASK_KIND = { text: '⌨️ Type your answer on your phone!', choice: '👆 Tap the right answer on your phone!', guess: '🎯 Type a number — the closest wins!', majority: TASK['game-majority'], list: TASK['game-countries'], stopclock: TASK['game-stop'], reaction: '⚡ Tap as soon as the screen turns green!', order: '⏳ Oldest at the top, newest at the bottom!', pin: '📍 Put your pin on the map on your phone!' };
 const SAID = ['game-music', 'game-spotify', 'game-reverse'];   // here the question says it all
 export const taskText = r => (r && !(r.prompt && SAID.includes(r.gameId)) ? TASK[r.gameId] || TASK_KIND[r.kind] || '' : '');
@@ -201,6 +201,7 @@ const HUES = { 'game-knew': 330, 'game-chairs': 28, 'game-light': 150, 'game-cro
 export const gameHue = id => (id ? HUES[id] ?? hue(id) : 250);
 export const vibrate = p => { try { navigator.vibrate?.(p); } catch { /* iPhones cannot do this in the browser */ } };
 export const AWARDS = {
+  answer: { icon: '💬', title: 'Answer of the night', text: 'It was wrong. But it was an answer.', unit: '' }, survivor: { icon: '🛋️', title: 'The survivor', text: 'Was there the whole time', unit: '' },
   fastest: { icon: '⚡', title: 'Fastest finger', text: 'The quickest right answers', unit: 's on average' }, wrong: { icon: '🙈', title: 'Worst guesser', text: 'Very brave. Very wrong.', unit: 'wrong answers' }, comeback: { icon: '🚀', title: 'Biggest comeback', text: 'Climbed the most in the second half', unit: 'places up' },
   streak: { icon: '🔥', title: 'On fire', text: 'The longest winning streak', unit: 'right in a row' }, funny: { icon: '😂', title: 'Comedian of the night', text: 'The funniest answers', unit: 'laugh points' }, artist: { icon: '🎨', title: 'The Picasso', text: 'The best drawings', unit: 'art points' }, clock: { icon: '⏱️', title: 'Human stopwatch', text: 'Closest when stopping the clock', unit: 's off on average' },
   liar: { icon: '🦊', title: 'The master liar', text: 'Fooled the most people with invented titles', unit: 'people fooled' },
@@ -376,6 +377,18 @@ export const yearText = y => (y < 0 ? `${-y} ${tt('BC')}` : String(y));
 
 // Blink quiz: the question only appears once the picture is gone.
 // Before the start only the seconds are shown, on every screen. At zero the question appears everywhere at the same moment, so nobody can read ahead.
+// Word scramble: wooden tiles. The first letter is right and golden; from the tenth second on, one more after the other hops into its place.
+export function Scramble({ round, className = '' }) {
+  const S = [...String(round.prompt || '').split(': ').pop().trim()], K = (round.letters || []).map(x => (x === '_' ? '' : x.replace('ß', 'ẞ').toUpperCase())), fix = i => (i === 0 ? S[0] : K[i] || ''), rest = [...S]; S.forEach((_, i) => { const f = fix(i), at = f ? rest.indexOf(f) : -1; if (at >= 0) rest.splice(at, 1); });
+  const n = K.filter(Boolean).length; useEffect(() => { if (n > 1 && document.body.classList.contains('tv')) sounds.pop(); }, [n]);
+  return html`<div class=${'tiles ' + className} translate="no" style=${`--n:${S.length}`}>${S.map((_, i) => { const f = fix(i); return html`<b key=${i + (f ? 'f' : '')} class=${f ? 'fix' : ''}>${f || rest.shift() || ''}</b>`; })}</div>`;
+}
+// Emoji movies: the pictures come one after the other, from the last to the first, because the first one often gives it away.
+const parts = s => (typeof Intl !== 'undefined' && Intl.Segmenter ? [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(String(s))].map(x => x.segment) : [...String(s)]).filter(x => x.trim());
+export function EmojiRow({ round, live, className = '' }) {
+  useTick(200); const E = parts(round.prompt), n = E.length, step = Math.min(1600, 15000 / Math.max(1, n - 1)), k = live ? Math.min(n, 1 + Math.floor(Math.max(0, clock(round).sinceStart) / step)) : n; useEffect(() => { if (live && k > 1 && document.body.classList.contains('tv')) sounds.pop(); }, [k]);
+  return html`<div class=${'emo-row ' + className} translate="no">${E.map((e, i) => html`<span key=${i} class=${i >= n - k ? 'on' : ''}>${i >= n - k ? e : ''}</span>`)}</div>`;
+}
 // (Stop the clock, reaction and the party games have no question to read.) <Hold/> goes in front: styles.css hides everything that follows it,
 // but it is there already, so pictures are loaded and nothing has to be drawn when it starts.
 export const holding = r => !!r?.startAt && clock(r).countdown > 0 && !['reaction', 'stopclock', 'manual', 'party'].includes(r.kind);
@@ -508,7 +521,8 @@ export const BLUFF_MS = 2600;
 export const bluffPlan = r => { const o = r.bluff?.opts || [], hit = o.filter(x => !x.truth && x.votes?.length).sort((a, b) => a.votes.length - b.votes.length).map(x => [x.id]), rest = o.filter(x => !x.truth && !x.votes?.length).map(x => x.id); return [...hit, ...(rest.length ? [rest] : []), o.filter(x => x.truth).map(x => x.id)]; };
 // Many exposed fakes go faster, so the reveal never drags on.
 export const bluffMs = r => Math.min(BLUFF_MS, 14000 / Math.max(1, bluffPlan(r).length - 1));
-export const answerAfterMs = r => (r?.kind === 'bluff' ? 900 + (bluffPlan(r).length - 1) * bluffMs(r) + 1200 : r?.kind === 'pin' ? 1700 + (r.results?.length || 0) * pinGap(r.results?.length || 0) : r?.kind === 'order' ? 700 + r.options.length * EVENT_MS : hasSuspense(r) ? REVEAL_ANSWER_MS : 0);
+export const quipWin = r => (r?.kind === 'quip' ? (r.results || []).filter(a => a.rank === 1 && a.points > 0) : []);   // the funniest: first the joke alone, then who wrote it (at 4 s), then the list (at 7 s)
+export const answerAfterMs = r => (r?.kind === 'quip' ? (quipWin(r).length ? 4000 : 0) : r?.kind === 'bluff' ? 900 + (bluffPlan(r).length - 1) * bluffMs(r) + 1200 : r?.kind === 'pin' ? 1700 + (r.results?.length || 0) * pinGap(r.results?.length || 0) : r?.kind === 'order' ? 700 + r.options.length * EVENT_MS : hasSuspense(r) ? REVEAL_ANSWER_MS : 0);
 // How long the TV needs until everything is on the screen (the host's button waits for it)
 export const showMs = r => (!r ? 0 : r.kind === 'pin' ? answerAfterMs(r) + 2400 : ['order', 'bluff'].includes(r.kind) ? answerAfterMs(r) + 1200 : hasSuspense(r) ? REVEAL_POINTS_MS : 0);
 // How the round went: everybody with the points of this round, best first; the same points = the same place

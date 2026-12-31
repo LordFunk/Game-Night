@@ -7,7 +7,8 @@ const P = (e, n) => e.g.players.find(p => p.name === n).id, L = ['en', 'de', 'sv
 test('every game has at least 250 rounds in every language; general knowledge 1,000 or more', () => {
   const e = mk(), n = (id, l) => e.availableIds(e.lib.playlists.find(p => p.id === id), l).length;
   for (const l of L) {
-    for (const g of ['countries', 'anagram', 'emoji', 'lying', 'intruder', 'first', 'flash', 'sound', 'doodle', 'timeline', 'art', 'map', 'cards', 'majority', 'quip', 'draw']) assert.ok(n('game-' + g, l) >= 250, `${g} ${l} ${n('game-' + g, l)}`);
+    for (const g of ['countries', 'anagram', 'emoji', 'intruder', 'flash', 'sound', 'doodle', 'timeline', 'art', 'map', 'majority', 'quip', 'draw']) assert.ok(n('game-' + g, l) >= 250, `${g} ${l} ${n('game-' + g, l)}`);
+    assert.equal(n('game-lying', l), 100); assert.equal(n('game-first', l), 170); assert.ok(n('game-memory', l) >= 100);   // new ones, better instead of many
     assert.equal(n('game-hilo', l), 78);   // a new row of 15 every time
     assert.ok(n('game-gk', l) >= 1000, 'gk ' + l); assert.equal(n('game-outline', l), 171);
   }

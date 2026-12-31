@@ -1,0 +1,169 @@
+# What came first? (four things). Nothing here is in Timeline. year|English|German|Swedish
+1088|The University of Bologna|Die Universität Bologna|Universitetet i Bologna
+1163|They start building Notre-Dame in Paris|Baubeginn von Notre-Dame in Paris|Notre-Dame i Paris börjar byggas
+1173|They start building the tower of Pisa|Baubeginn des Turms von Pisa|Tornet i Pisa börjar byggas
+1248|They start building Cologne Cathedral|Baubeginn des Kölner Doms|Kölnerdomen börjar byggas
+1325|The Aztec capital Tenochtitlan|Die Aztekenhauptstadt Tenochtitlan|Aztekernas huvudstad Tenochtitlan
+1386|Heidelberg University|Die Universität Heidelberg|Universitetet i Heidelberg
+1406|They start building the Forbidden City in Beijing|Baubeginn der Verbotenen Stadt in Peking|Förbjudna staden i Peking börjar byggas
+1450|Machu Picchu in Peru|Machu Picchu in Peru|Machu Picchu i Peru
+1477|Uppsala University|Die Universität Uppsala|Uppsala universitet
+1498|The toothbrush with bristles (China)|Die Zahnbürste mit Borsten (China)|Tandborsten med borst (Kina)
+1503|Leonardo starts the Mona Lisa|Leonardo beginnt die Mona Lisa|Leonardo börjar på Mona Lisa
+1516|The German beer purity law|Das deutsche Reinheitsgebot für Bier|Den tyska renhetslagen för öl
+1589|The knitting machine|Die Strickmaschine|Stickmaskinen
+1596|The first flushing toilet|Die erste Toilette mit Spülung|Den första vattentoaletten
+1602|The first shares anybody can buy|Die ersten Aktien, die jeder kaufen kann|De första aktierna som alla kan köpa
+1605|The first printed newspaper|Die erste gedruckte Zeitung|Den första tryckta tidningen
+1636|Harvard University|Die Universität Harvard|Universitetet Harvard
+1656|The pendulum clock|Die Pendeluhr|Pendelklockan
+1661|Europe's first banknotes (in Sweden)|Europas erste Geldscheine (in Schweden)|Europas första sedlar (i Sverige)
+1706|Twinings tea|Twinings-Tee|Twinings te
+1711|The tuning fork|Die Stimmgabel|Stämgaffeln
+1748|Villeroy & Boch|Villeroy & Boch|Villeroy & Boch
+1752|The lightning rod|Der Blitzableiter|Åskledaren
+1760|Roller skates|Rollschuhe|Rullskridskor
+1761|Faber-Castell pencils|Faber-Castell-Stifte|Faber-Castells pennor
+1767|Fizzy water made by hand|Künstliches Sprudelwasser|Konstgjort kolsyrat vatten
+1770|The rubber eraser|Der Radiergummi|Suddgummit
+1774|Birkenstock|Birkenstock|Birkenstock
+1785|The Times newspaper|Die Zeitung „The Times“|Tidningen The Times
+1790|The sewing machine (first patent)|Die Nähmaschine (erstes Patent)|Symaskinen (första patentet)
+1792|The guillotine is used for the first time|Die Guillotine kommt zum ersten Mal zum Einsatz|Giljotinen används för första gången
+1793|The Louvre opens as a museum|Der Louvre öffnet als Museum|Louvren öppnar som museum
+1799|The Rosetta Stone is found|Der Stein von Rosetta wird gefunden|Rosettastenen hittas
+1806|Colgate|Colgate|Colgate
+1807|The first gas street lights in London|Die ersten Gaslaternen in London|De första gaslyktorna i London
+1810|Peugeot (the family company)|Peugeot (die Familienfirma)|Peugeot (familjeföretaget)
+1824|Cadbury's first shop|Der erste Laden von Cadbury|Cadburys första butik
+1830|The lawn mower|Der Rasenmäher|Gräsklipparen
+1837|Tiffany's in New York|Tiffany in New York|Tiffany i New York
+1841|The first package tour (Thomas Cook)|Die erste Pauschalreise (Thomas Cook)|Den första charterresan (Thomas Cook)
+1843|The fax machine (patent)|Das Faxgerät (Patent)|Faxen (patent)
+1845|The rubber band|Das Gummiband|Gummibandet
+1846|The saxophone (patent)|Das Saxofon (Patent)|Saxofonen (patent)
+1847|Carlsberg beer|Carlsberg-Bier|Carlsbergs öl
+1848|Chewing gum in the shops|Kaugummi im Laden|Tuggummi i butikerna
+1850|The dishwasher (first patent)|Die Spülmaschine (erstes Patent)|Diskmaskinen (första patentet)
+1851|The New York Times|Die New York Times|New York Times
+1856|Burberry|Burberry|Burberry
+1858|The pencil with a rubber on the end|Der Bleistift mit Radiergummi am Ende|Blyertspennan med suddgummi
+1862|Bacardi rum|Bacardi-Rum|Bacardi-rom
+1863|The rules of football|Die Fußballregeln|Fotbollens regler
+1868|Tabasco sauce|Tabasco-Soße|Tabascosåsen
+1869|Margarine|Margarine|Margarinet
+1872|The first national park (Yellowstone)|Der erste Nationalpark (Yellowstone)|Den första nationalparken (Yellowstone)
+1873|Blue jeans with rivets|Jeans mit Nieten|Jeans med nitar
+1875|Milk chocolate|Milchschokolade|Mjölkchokladen
+1876|Heinz ketchup|Heinz-Ketchup|Heinz ketchup
+1882|The electric iron|Das elektrische Bügeleisen|Det elektriska strykjärnet
+1883|The Orient Express|Der Orient-Express|Orientexpressen
+1884|The roller coaster on Coney Island|Die Achterbahn auf Coney Island|Berg- och dalbanan på Coney Island
+1887|The gramophone|Das Grammofon|Grammofonen
+1888|Contact lenses|Kontaktlinsen|Kontaktlinser
+1889|The Moulin Rouge in Paris|Das Moulin Rouge in Paris|Moulin Rouge i Paris
+1891|The Swiss Army knife|Das Schweizer Taschenmesser|Den schweiziska armékniven
+1892|The bottle cap|Der Kronkorken|Kapsylen
+1894|Corn flakes|Cornflakes|Cornflakes
+1895|The first cinema show|Die erste Kinovorführung|Den första biovisningen
+1895|Volleyball|Volleyball|Volleyboll
+1898|The first remote control (for a boat)|Die erste Fernsteuerung (für ein Boot)|Den första fjärrkontrollen (till en båt)
+1899|FC Barcelona|Der FC Barcelona|FC Barcelona
+1900|FC Bayern Munich|Der FC Bayern München|FC Bayern München
+1900|The Michelin guide|Der Michelin-Führer|Michelinguiden
+1902|Real Madrid|Real Madrid|Real Madrid
+1903|The windscreen wiper|Der Scheibenwischer|Vindrutetorkaren
+1904|The New York subway|Die U-Bahn in New York|Tunnelbanan i New York
+1904|FIFA|Die FIFA|Fifa
+1905|Las Vegas is founded|Las Vegas wird gegründet|Las Vegas grundas
+1907|Persil washing powder|Persil-Waschpulver|Tvättmedlet Persil
+1909|L'Oréal|L'Oréal|L'Oréal
+1910|Sweden's last execution|Die letzte Hinrichtung in Schweden|Den sista avrättningen i Sverige
+1911|Nivea cream|Nivea-Creme|Niveakrämen
+1911|Hollywood's first film studio|Das erste Filmstudio in Hollywood|Hollywoods första filmstudio
+1913|The crossword puzzle|Das Kreuzworträtsel|Korsordet
+1915|Lipstick in a metal tube|Lippenstift in der Metallhülse|Läppstift i metallhylsa
+1919|The Bauhaus school|Das Bauhaus|Bauhausskolan
+1920|The sticking plaster|Das Heftpflaster (Band-Aid)|Plåstret (Band-Aid)
+1921|The lie detector|Der Lügendetektor|Lögndetektorn
+1922|The Ottoman Empire ends|Das Osmanische Reich endet|Osmanska riket upphör
+1922|The BBC|Die BBC|BBC
+1924|Paper tissues (Kleenex)|Papiertaschentücher (Kleenex)|Pappersnäsdukar (Kleenex)
+1926|The first television demonstration|Die erste Vorführung des Fernsehens|Den första tv-demonstrationen
+1927|The spray can|Die Spraydose|Sprejburken
+1928|Bubble gum|Kaugummi zum Blasenmachen|Bubbelgummit
+1928|Penicillin is discovered|Penicillin wird entdeckt|Penicillinet upptäcks
+1930|Frozen food in the shops|Tiefkühlkost im Laden|Djupfryst mat i butikerna
+1930|Clear sticky tape|Durchsichtiges Klebeband|Genomskinlig tejp
+1932|The Zippo lighter|Das Zippo-Feuerzeug|Zippotändaren
+1937|Volkswagen|Volkswagen|Volkswagen
+1938|Teflon|Teflon|Teflon
+1938|Nescafé|Nescafé|Nescafé
+1940|Fanta|Fanta|Fanta
+1941|M&M's|M&M's|M&M's
+1942|Super glue is discovered|Sekundenkleber wird entdeckt|Superlimmet upptäcks
+1946|Tupperware|Tupperware|Tupperware
+1947|The instant camera|Die Sofortbildkamera|Direktbildskameran
+1948|The first Land Rover|Der erste Land Rover|Den första Land Rovern
+1953|Playboy magazine|Der Playboy|Tidningen Playboy
+1954|The solar cell that really works|Die erste brauchbare Solarzelle|Den första användbara solcellen
+1955|The Guinness Book of Records|Das Guinness-Buch der Rekorde|Guinness rekordbok
+1956|The hard disk|Die Festplatte|Hårddisken
+1957|The Frisbee|Die Frisbee-Scheibe|Frisbeen
+1957|Bubble wrap|Luftpolsterfolie|Bubbelplasten
+1958|The hula hoop craze|Der Hula-Hoop-Reifen wird Mode|Rockringen blir en fluga
+1960|The laser|Der Laser|Lasern
+1961|Pampers|Pampers|Pampers
+1962|Pizza Hawaii|Pizza Hawaii|Pizza Hawaii
+1962|Walmart's first shop|Der erste Laden von Walmart|Walmarts första butik
+1963|The lava lamp|Die Lavalampe|Lavalampan
+1963|The yellow smiley|Der gelbe Smiley|Den gula smileyn
+1964|The bullet train in Japan|Der Schnellzug Shinkansen in Japan|Snabbtåget Shinkansen i Japan
+1964|The computer mouse|Die Computermaus|Datormusen
+1966|The series Star Trek|Die Serie „Star Trek“|Serien Star Trek
+1966|The game Twister|Das Spiel Twister|Spelet Twister
+1967|The Big Mac|Der Big Mac|Big Mac
+1968|Hot Wheels cars|Hot-Wheels-Autos|Hot Wheels-bilarna
+1969|Sesame Street|Die Sesamstraße|Sesame Street
+1969|The first message on the internet's forerunner|Die erste Nachricht im Vorläufer des Internets|Det första meddelandet på internets föregångare
+1971|The first email|Die erste E-Mail|Det första mejlet
+1971|Walt Disney World in Florida|Walt Disney World in Florida|Walt Disney World i Florida
+1972|The suitcase on wheels (patent)|Der Koffer mit Rollen (Patent)|Resväskan med hjul (patent)
+1973|The Sydney Opera House opens|Das Opernhaus in Sydney öffnet|Operahuset i Sydney öppnar
+1974|The game Dungeons & Dragons|Das Spiel „Dungeons & Dragons“|Spelet Dungeons & Dragons
+1975|The digital camera|Die Digitalkamera|Digitalkameran
+1976|Concorde's first flight with passengers|Der erste Linienflug der Concorde|Concordes första flygning med passagerare
+1977|France uses the guillotine for the last time|Frankreich benutzt die Guillotine zum letzten Mal|Frankrike använder giljotinen för sista gången
+1978|The first test-tube baby|Das erste Retortenbaby|Det första provrörsbarnet
+1978|The first spam email|Die erste Spam-Mail|Det första skräpmejlet
+1980|The news channel CNN|Der Nachrichtensender CNN|Nyhetskanalen CNN
+1981|The first PC from IBM|Der erste PC von IBM|Den första pc:n från IBM
+1982|The first :-) in a message|Das erste :-) in einer Nachricht|Den första :-) i ett meddelande
+1982|Diet Coke|Coca-Cola light (USA)|Coca-Cola Light (USA)
+1983|Chicken McNuggets in all of the USA|Chicken McNuggets in den ganzen USA|Chicken McNuggets i hela USA
+1984|Tetris|Tetris|Tetris
+1984|Women may vote in Liechtenstein|Frauen dürfen in Liechtenstein wählen|Kvinnor får rösta i Liechtenstein
+1985|The first .com address|Die erste .com-Adresse|Den första .com-adressen
+1985|The first Super Mario Bros.|Das erste „Super Mario Bros.“|Det första Super Mario Bros.
+1990|Mr. Bean on television|Mr. Bean im Fernsehen|Mr. Bean på tv
+1991|Sonic the Hedgehog|Sonic the Hedgehog|Sonic the Hedgehog
+1991|Linux|Linux|Linux
+1991|The first webcam (for coffee)|Die erste Webcam (für Kaffee)|Den första webbkameran (för kaffe)
+1994|The QR code|Der QR-Code|QR-koden
+1994|The first phone with a touchscreen|Das erste Handy mit Touchscreen|Den första mobilen med pekskärm
+1994|The first advert on a website|Die erste Werbung auf einer Webseite|Den första annonsen på en webbplats
+1998|The International Space Station is started|Der Bau der Raumstation ISS beginnt|Rymdstationen ISS börjar byggas
+2001|The iPod|Der iPod|Ipoden
+2002|The Roomba robot vacuum cleaner|Der Saugroboter Roomba|Robotdammsugaren Roomba
+2003|Concorde's last flight|Der letzte Flug der Concorde|Concordes sista flygning
+2004|The browser Firefox|Der Browser Firefox|Webbläsaren Firefox
+2005|Reddit|Reddit|Reddit
+2007|The Kindle e-reader|Der Kindle|Läsplattan Kindle
+2008|Airbnb|Airbnb|Airbnb
+2008|Apple's App Store|Der App Store von Apple|Apples App Store
+2009|Bitcoin|Bitcoin|Bitcoin
+2009|Uber|Uber|Uber
+2011|The finished version of Minecraft|Die fertige Version von Minecraft|Den färdiga versionen av Minecraft
+2013|The PlayStation 4|Die PlayStation 4|Playstation 4
+2014|Alexa by Amazon|Alexa von Amazon|Alexa från Amazon
+2015|The Apple Watch|Die Apple Watch|Apple Watch

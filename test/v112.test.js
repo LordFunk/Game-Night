@@ -1,7 +1,7 @@
 // The expedition: opening, trail, the reins, George's comments
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), { TEXT, MS } = require('../lib/show');
-const mk = (n = 4, games = ['game-gk', 'game-emoji', 'game-intruder', 'game-first', 'game-lying'], rounds = 1) => {
+const mk = (n = 4, games = ['game-gk', 'game-emoji', 'game-intruder'], rounds = 1) => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gn-112-')), e = new Engine(new Store(dir), () => {}); e.syncSeed(); e.shows = true; const ps = ['A', 'B', 'C', 'D', 'E', 'F'].slice(0, n).map(name => { e.join({ name }); const p = e.g.players.find(x => x.name === name); e.setConnected(p.id, true); return p; });
   e.setSettings({ autoRevealSec: 0, autoContinueSec: 0, guide: false }); e.switchAllGames({ enabled: false }); for (const id of games) e.configureGame({ id, enabled: true, roundsToPlay: rounds }); return { e, ps, dir, games };
 };
@@ -32,8 +32,8 @@ test('no answer from the last one: the reins are put on; without the switch ther
   const { e } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); go(e); e.showNext(); assert.equal(sh(e).stage, 'reins'); e.showNext(); assert.equal(sh(e).stage, 'tied'); assert.equal(e.g.reins.list.length, 1); e.showNext();
   play(e, [1, 1, 1, 0]); e.setSettings({ lastPicks: false }); go(e); assert.ok(!sh(e).choose); e.showNext(); assert.ok(!sh(e)); assert.equal(e.g.phase, 'intro');
 });
-test('phone of the last one is gone: somebody else in last place or nobody gets the reins, the evening goes on', () => {
-  const { e, ps } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); e.setConnected(ps[3].id, false); go(e); e.showNext(); assert.ok(!sh(e)); assert.equal(e.g.phase, 'intro');
+test('phone of the last one is gone: the last one who is still there gets the reins, the evening goes on', () => {
+  const { e, ps } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); e.setConnected(ps[3].id, false); go(e); const low = Math.min(...sh(e).walk.filter(w => w.id !== ps[3].id).map(w => w.score)); e.showNext(); const p = sh(e).picker; assert.equal(sh(e).walk.find(w => w.id === p).score, low); assert.notEqual(p, ps[3].id); e.setConnected(ps[1].id, false); e.setConnected(ps[2].id, false); e.showNext(); if (sh(e)) e.showNext(); assert.ok(!sh(e)); assert.equal(e.g.phase, 'intro');
 });
 test('teams walk as teams, one of the last team holds the reins', () => {
   const { e, ps } = mk(); e.setSettings({ teamsEnabled: true }); const t = (e.createTeams({ count: 2 }), e.g.teams); ps.forEach((p, i) => { p.teamId = t[i % 2].id; }); e.startEvening(); e.nextStep(); play(e, [1, 0, 1, 0]); go(e); const s = sh(e); assert.deepEqual(s.walk.map(w => w.id), [t[0].id, t[1].id]); e.showNext(); assert.ok([ps[1].id, ps[3].id].includes(sh(e).picker));
@@ -63,6 +63,6 @@ test('the last round of a game is kept too: awards, right answers in a row', () 
   assert.ok(e.g.rounds.slice(0, -1).every(x => x.snap)); assert.equal(e.runs(e.g.round)[e.g.players[0].id], 4); assert.equal(viewFor(e, 'display', {}, {}).round.streaks[e.g.players[0].id], 5);
 });
 test('after every game the table with all points: what the game brought, who went up and who went down', () => {
-  const { e, ps } = mk(3); e.startEvening(); e.nextStep(); play(e, [1, 0, 0]); e.showGameResult(); e.nextStep(); let w = id => viewFor(e, 'display', {}, {}).show.walk.find(x => x.id === id); assert.equal(sh(e).stage, 'table'); assert.ok(viewFor(e, 'display', {}, {}).show.first); assert.equal(w(ps[0].id).gain, w(ps[0].id).score); assert.equal(w(ps[0].id).up, 0); e.showNext(); e.showNext(); e.showNext(); if (sh(e)) e.showNext();
-  e.adjust({ playerId: ps[1].id, points: 500 }); play(e, [0, 0, 0]); e.nextStep(); assert.equal(sh(e).stage, 'table'); assert.equal(w(ps[1].id).up, 1); assert.equal(w(ps[1].id).old, 2); assert.equal(w(ps[0].id).up, -1); assert.ok(w(ps[1].id).gain >= 500);
+  const { e, ps } = mk(3); e.startEvening(); e.nextStep(); play(e, [1, 0, 0]); e.showGameResult(); e.nextStep(); let w = id => viewFor(e, 'display', {}, {}).show.walk.find(x => x.id === id); assert.equal(sh(e).stage, 'trail', 'the table and the walk are one picture'); assert.ok(viewFor(e, 'display', {}, {}).show.first); assert.equal(w(ps[0].id).gain, w(ps[0].id).score); assert.equal(w(ps[0].id).up, 0); e.showNext(); e.showNext(); if (sh(e)) e.showNext();
+  e.adjust({ playerId: ps[1].id, points: 500 }); play(e, [0, 0, 0]); e.nextStep(); assert.equal(sh(e).stage, 'trail'); assert.equal(w(ps[1].id).up, 1); assert.equal(w(ps[1].id).old, 2); assert.equal(w(ps[0].id).up, -1); assert.ok(w(ps[1].id).gain >= 500);
 });

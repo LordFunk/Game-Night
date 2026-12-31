@@ -7,7 +7,7 @@ const P = (e, n) => e.g.players.find(p => p.name === n).id, open = (e, id) => { 
 const done = e => viewFor(e, 'display', {}, {}).round.answeredIds.length;
 
 test('somebody deletes the answer while the last person sends one: the round waits for the new answer', async () => {
-  for (const [id, a, b] of [['co-SE', { text: 'Norway' }, { text: 'Sweden' }], ['l-eu', { items: ['Sweden'] }, { items: ['Sweden', 'Spain'] }], ['fb-1', { text: 'first idea' }, { text: 'second idea' }], ['s-guess', { text: '300' }, { text: '330' }]]) {
+  for (const [id, a, b] of [['co-SE', { text: 'Norway' }, { text: 'Sweden' }], ['l-eu', { items: ['Sweden'] }, { items: ['Sweden', 'Spain'] }], ['fb-6', { text: 'first idea' }, { text: 'second idea' }], ['s-guess', { text: '300' }, { text: '330' }]]) {
     const e = mk(), r = open(e, id), A = P(e, 'Anna'), B = P(e, 'Ben'), draft = x => e.saveDraft(A, { roundId: r.id, ...x });
     e.submitAnswer(A, a); draft(a); assert.equal(done(e), 1, id); draft(a.items ? { items: [] } : { text: '' }); assert.equal(done(e), 0, id + ': thinking again');
     e.submitAnswer(B, a); e.tick(); await wait(160); e.tick(); assert.equal(e.g.phase, 'playing', id); draft(b.items ? { items: ['Swe'] } : { text: String(b.text).slice(0, 2) }); await wait(160); e.tick(); assert.equal(e.g.phase, 'playing', id);

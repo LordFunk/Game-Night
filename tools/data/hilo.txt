@@ -177,5 +177,3 @@
 🌊|The Congo|Der Kongo|Kongofloden|4700
 🌊|The Indus|Der Indus|Indus|3180
 🌊|The Colorado River|Der Colorado|Coloradofloden|2330
-🛣️|The A7 motorway (Germany)|Die Autobahn A7 (Deutschland)|Motorvägen A7 (Tyskland)|963
-🛣️|The E4 in Sweden|Die E4 in Schweden|E4 genom Sverige|1590

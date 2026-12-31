@@ -158,11 +158,11 @@ test('loadStarterPack is idempotent; importTrivia builds a switched-off game', (
 
 test('views: no answer leaks for the new kinds while playing', () => {
   const { e, ps, id } = mk(2);
-  for (const itemId of ['l-eu', 'c-1', 'v-1', 'w-1']) {
+  for (const itemId of ['l-eu', 'c-1', 'v-1', 'li-1']) {
     const r = open(e, itemId); e.submitAnswer(id(0), itemId === 'l-eu' ? { items: ['Sweden'] } : itemId === 'v-1' ? { optionIndex: 0 } : itemId === 'c-1' ? {} : { optionIndex: 1 }, r.startAt + 20000 > Date.now() ? r.startAt + 6000 : Date.now());
     const raw = JSON.stringify(viewFor(e, 'player', { playerId: id(1) }, {})) + JSON.stringify(viewFor(e, 'display', {}, {}));
     if (itemId === 'l-eu') assert.ok(!/Finland|Austria/.test(raw), 'list answers leaked');
-    if (itemId === 'w-1') assert.ok(!raw.includes('The lie:'), 'explanation leaked');
+    if (itemId === 'li-1') assert.ok(!raw.includes(e.g.round.explanation || 'The lie:'), 'explanation leaked');
     const pv = viewFor(e, 'player', { playerId: id(0) }, {}).round; assert.ok(!('answerList' in pv) && !('votes' in pv));
     close(e); e.revealRound();
   }
@@ -227,8 +227,8 @@ test('content: ~50+ per content game, English anagrams, misheard phrases accept 
   assert.ok(e.lib.playlists.filter(p => p.itemIds.length >= 40).every(p => p.shuffle && p.roundsToPlay > 0 && p.roundsToPlay < p.itemIds.length), 'big games shuffle and play a subset by default');
   const an = e.lib.items.filter(i => /^an-\d+$/.test(i.id)); assert.ok(an.every(i => /^[a-z]+$/.test(i.answer)), 'english words');
   const { validateAnswer } = require('../lib/answers');
-  for (const it of e.lib.items.filter(i => i.kind === 'choice' && i.id.startsWith('w-'))) assert.equal(it.options.length, 4, it.title);
-  for (const it of e.lib.items.filter(i => i.id.startsWith('fr-'))) assert.ok(!/\d{3,4}/.test(it.options.join(' ')), 'no years in what-came-first options: ' + it.title);
+  for (const it of e.lib.items.filter(i => i.kind === 'choice' && i.id.startsWith('li-'))) assert.equal(it.options.length, 4, it.title);
+  for (const it of e.lib.items.filter(i => i.id.startsWith('ff-'))) assert.ok(it.options.length === 4 && !/\d{3,4}/.test(it.options.join(' ')), 'no years in what-came-first options: ' + it.title);
   // the host note stays host-only
   e.startEvening({ gameIds: ['game-emoji'] });
   const hv = viewFor(e, 'host', {}, {}), pv = viewFor(e, 'display', {}, {});
@@ -390,7 +390,7 @@ test('automatic flow: answer shown after the last answer, continues unless dispu
   e.setSettings({ autoRevealSec: 0.2, autoContinueSec: 0.3, changeGraceSec: 0 });
   e.startEvening({ gameIds: ['game-gk'] }); e.configureGame({ id: 'game-gk', roundsToPlay: 3 });
   const it = e.nextAutoItem; assert.equal(typeof it, 'function');
-  e.nextStep(); e.updateRound({ countdownSec: 0 }); e.startRound();
+  e.nextStep(); assert.equal(e.g.phase, 'playing', 'one press starts the game'); e.g.round.startAt = Date.now();
   const r = e.g.round; r.autoFlow = false;
   e.submitAnswer(id(0), { optionIndex: r.correctIndex }, r.startAt + 500); e.submitAnswer(id(1), { optionIndex: (r.correctIndex + 1) % r.options.length }, r.startAt + 700);
   assert.equal(e.g.phase, 'closed'); assert.ok(r.autoFlow);
@@ -403,7 +403,7 @@ test('automatic flow: no dispute means the next question starts by itself', asyn
   const { e, id } = mk(2);
   e.setSettings({ autoRevealSec: 0.1, autoContinueSec: 0.2, changeGraceSec: 0 });
   e.configureGame({ id: 'game-gk', roundsToPlay: 3 }); e.startEvening({ gameIds: ['game-gk'] });
-  e.nextStep(); e.updateRound({ countdownSec: 0 }); e.startRound();
+  e.nextStep(); e.g.round.startAt = Date.now();
   const r = e.g.round;
   e.submitAnswer(id(0), { optionIndex: r.correctIndex }, r.startAt + 500); e.submitAnswer(id(1), { optionIndex: r.correctIndex }, r.startAt + 600);
   await new Promise(res => setTimeout(res, 300)); assert.equal(e.g.phase, 'revealed'); assert.ok(r.autoContinueAt > r.revealedAt + 4000, 'first everybody sees the answers'); e.flow(r.autoContinueAt + 1);
@@ -647,7 +647,7 @@ test('timeline: order on the phone, 20 points per event in the right place, noth
   for (const role of ['player', 'display', 'host']) { const v = viewFor(e, role, { playerId: id(1) }, {}).round; assert.ok(!v.years && !v.order && !JSON.stringify({ ...v, options: 0 }).includes(r.answer), role); }
   e.closeRound(); { const v = viewFor(e, 'player', { playerId: id(1) }, {}).round; assert.ok(!v.years && v.myAnswers.every(a => !a.text)); }
   e.revealRound(); const sc = e.scores().raw?.players || e.scores().players, pts = i => r.answers.find(a => a.playerId === id(i) && a.status !== 'voided')?.points || 0; void sc;
-  assert.equal(pts(0), 100); assert.equal(pts(1), 60); assert.equal(pts(2), 20); assert.ok(r.answers.find(a => a.playerId === id(0) && a.status !== 'voided').perfect);
+  assert.equal(pts(0), 100); assert.equal(pts(1), 75); assert.equal(pts(2), 0); assert.ok(r.answers.find(a => a.playerId === id(0) && a.status !== 'voided').perfect);
   const v = viewFor(e, 'display', {}, {}).round; assert.deepEqual(v.order, r.order); assert.equal(v.years.length, 5);
   // own timeline
   const own = e.saveItem({ kind: 'order', title: 'Mine', prompt: 'Order!', answer: '2007 | iPhone\n-776 | Olympia\n1969; Moon' }); assert.equal(e.item(own).answer, '-776 | Olympia\n1969 | Moon\n2007 | iPhone');

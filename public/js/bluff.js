@@ -11,11 +11,13 @@ export function BluffTV({ s }) {
     <div style="width:100%"><${TimerBar} round=${r} /></div>
     <div class="tv-players">${s.players.map(p => { const d = r.answeredIds.includes(p.id); return html`<div class=${'tv-pl ' + (d ? 'done' : '')} key=${p.id} style=${'font-size:clamp(12px,1.3vw,22px)' + (d ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${s.players.length > 10 ? 38 : 48} />${p.name}</div>`; })}</div></div></div>`;
 }
+// The titles come one by one, so somebody can read them out loud. The phones wait.
+const EACH = 1900, titles = b => (b.at ? Math.min(b.opts.length, Math.floor((now() - b.at - 300) / EACH) + 1) : b.opts.length), allOut = b => !b.at || now() > b.at + 300 + b.opts.length * EACH;
 export function BluffVoteTV({ s }) {
-  const r = s.round, b = r.bluff;
+  const r = s.round, b = r.bluff; useTick(200); const n = Math.max(0, titles(b)), all = allOut(b); useEffect(() => { if (n > 0 && !all) sounds.pop(); }, [n]);
   return html`<div class=${'tv-main art-tv' + (b.opts.length > 8 ? ' wide' : '')}><${Art} r=${r} /><div class="art-side"><div class="tv-title small">${tt('Which title is real?')}</div>
-    <div class=${'art-opts' + (b.opts.length > 8 ? ' many' : '')}>${b.opts.map((o, i) => html`<div key=${o.id} style=${`animation-delay:${i * 0.12}s`}><b>${LET(i)}</b><span>${o.text}</span></div>`)}</div>
-    <div class="tv-sub">🗳 <b class="hi">${b.votedIds.length}/${s.players.length}</b> ${tt('have voted')}</div></div></div>`;
+    <div class=${'art-opts' + (b.opts.length > 8 ? ' many' : '')}>${b.opts.slice(0, n).map((o, i) => html`<div key=${o.id} class=${!all && i === n - 1 ? 'new' : ''}><b>${LET(i)}</b><span>${o.text}</span></div>`)}</div>
+    <div class="tv-sub" style=${all ? '' : 'visibility:hidden'}>🗳 <b class="hi">${b.votedIds.length}/${s.players.length}</b> ${tt('have voted')}</div></div></div>`;
 }
 // The fakes are exposed one by one (the ones that fooled somebody), then the real title.
 export function BluffReveal({ s }) {
@@ -38,8 +40,10 @@ export function BluffPad({ s, Thinking }) {
     placeholder="Your invented title" body=${html`<div>📺 <span>${screenText('The picture is only on the TV!')}</span><small>Make it sound real. You get points for everybody who falls for it.</small></div>`} who=${html`<${Thinking} s=${s} />`} />`;
 }
 export function BluffVote({ s }) {
+  useTick(300);
   const r = s.round, b = r.bluff, [err, setErr] = useState(''), [pick, setPick] = useState(null), cur = pick || b?.myVote; if (!b) return null;
   const vote = async id => { setPick(id); vibrate(20); try { setErr(''); await rpc('bluffVote', { id }); } catch (e) { setErr(e.message); setPick(null); } };
+  if (s.displays > 0 && !allOut(b)) return html`<div class="card center"><div class="look-tv">📺</div><h2>${screenText('Look at the TV!')}</h2><p class="muted">${tt('Read the titles out loud!')}</p></div>`;
   return html`<div class="card art-ph"><h3 class="mb0">🗳 Which title is real?</h3><p class="small muted">Points if you find it.</p>
     <div class="stack">${b.opts.map((o, i) => html`<button key=${o.id} type="button" disabled=${o.own} class=${'quip-opt ' + (cur === o.id ? 'picked' : '') + (o.own ? ' own' : '')} onClick=${() => vote(o.id)}><span class="medal">${o.own ? '✍️' : cur === o.id ? '✓' : LET(i)}</span><span>${o.text}${o.own ? html` <span class="small muted">(your title)</span>` : ''}</span></button>`)}</div>
     <p class="small muted center mt">${cur ? tt('You can still change your vote.') + ' ' : ''}${b.votedIds.length}/${s.players.length} ${tt('have voted')}</p>${err && html`<div class="err center">${err}</div>`}</div>`;

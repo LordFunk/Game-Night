@@ -1,0 +1,211 @@
+# Who is lying? T = true, but it sounds invented. L = a lie that sounds true, then what is right. English|German|Swedish
+## Animals
+T|Octopuses have blue blood|Tintenfische haben blaues Blut|Bläckfiskar har blått blod
+T|Flamingos eat with their heads upside down|Flamingos fressen mit dem Kopf nach unten|Flamingor äter med huvudet upp och ner
+T|A woodpecker's tongue wraps around its skull|Die Zunge des Spechts wickelt sich um seinen Schädel|Hackspettens tunga går runt hela skallen
+T|Giraffes often sleep less than two hours a day|Giraffen schlafen oft weniger als zwei Stunden am Tag|Giraffer sover ofta mindre än två timmar per dygn
+T|Reindeer eyes change colour in winter|Die Augen von Rentieren ändern im Winter ihre Farbe|Renars ögon byter färg på vintern
+T|With seahorses, the male gets pregnant|Bei Seepferdchen wird das Männchen schwanger|Hos sjöhästar är det hanen som blir gravid
+T|A Greenland shark can live for more than 250 years|Ein Grönlandhai kann über 250 Jahre alt werden|En håkäring kan bli över 250 år gammal
+T|Cats cannot taste sweet things|Katzen können nichts Süßes schmecken|Katter kan inte känna smaken av sött
+T|A tiger's skin is striped too, not only its fur|Beim Tiger ist auch die Haut gestreift, nicht nur das Fell|Tigerns hud är också randig, inte bara pälsen
+T|An ostrich's eye is bigger than its brain|Das Auge des Straußes ist größer als sein Gehirn|Strutsens öga är större än dess hjärna
+T|Crocodiles swallow stones|Krokodile schlucken Steine|Krokodiler sväljer stenar
+T|Crocodiles cannot stick out their tongues|Krokodile können die Zunge nicht herausstrecken|Krokodiler kan inte räcka ut tungan
+T|A kangaroo uses its tail as a fifth leg|Kängurus benutzen den Schwanz als fünftes Bein|Kängurur använder svansen som ett femte ben
+T|The platypus glows under ultraviolet light|Das Schnabeltier leuchtet unter UV-Licht|Näbbdjuret lyser i uv-ljus
+L|Penguins have no knees|Pinguine haben keine Knie|Pingviner har inga knän|Penguins do have knees, hidden under the feathers.|Pinguine haben Knie, sie stecken unter den Federn.|Pingviner har knän, de sitter gömda under fjädrarna.
+L|Polar bears have white skin|Eisbären haben weiße Haut|Isbjörnar har vit hud|Under the fur, their skin is black.|Unter dem Fell ist ihre Haut schwarz.|Under pälsen är huden svart.
+L|Owls can roll their eyes in all directions|Eulen können ihre Augen in alle Richtungen rollen|Ugglor kan rulla ögonen åt alla håll|Their eyes are fixed. That is why they turn the whole head.|Ihre Augen sind starr. Darum drehen sie den ganzen Kopf.|Ögonen sitter fast. Därför vrider de hela huvudet.
+L|Giraffes have more neck bones than humans|Giraffen haben mehr Halswirbel als Menschen|Giraffer har fler halskotor än människor|Both have seven. The giraffe's are just very long.|Beide haben sieben. Bei der Giraffe sind sie nur sehr lang.|Båda har sju. Giraffens är bara väldigt långa.
+L|Among mosquitoes, males and females both bite|Bei Mücken stechen Männchen und Weibchen|Hos myggor sticks både hanar och honor|Only the females bite. They need the blood for their eggs.|Nur die Weibchen stechen. Sie brauchen das Blut für ihre Eier.|Bara honorna sticks. De behöver blodet till sina ägg.
+L|The heaviest animal of all time was a dinosaur|Das schwerste Tier aller Zeiten war ein Dinosaurier|Tidernas tyngsta djur var en dinosaurie|As far as we know it is the blue whale, and it is still around.|Soweit wir wissen, ist es der Blauwal, und den gibt es noch.|Så vitt vi vet är det blåvalen, och den finns fortfarande.
+L|A butterfly keeps growing for its first few weeks|Ein Schmetterling wächst in den ersten Wochen noch|En fjäril fortsätter växa de första veckorna|It does not grow at all. Only the caterpillar grows.|Er wächst gar nicht mehr. Nur die Raupe wächst.|Den växer inte alls. Det är bara larven som växer.
+L|Snakes close their eyes when they sleep|Schlangen schließen beim Schlafen die Augen|Ormar blundar när de sover|Snakes have no eyelids. They sleep with open eyes.|Schlangen haben keine Augenlider. Sie schlafen mit offenen Augen.|Ormar har inga ögonlock. De sover med öppna ögon.
+L|Elephants drink through their trunk like through a straw|Elefanten trinken durch den Rüssel wie durch einen Strohhalm|Elefanter dricker genom snabeln som genom ett sugrör|They suck the water up and then spray it into the mouth.|Sie saugen das Wasser an und spritzen es dann ins Maul.|De suger upp vattnet och sprutar det sedan i munnen.
+L|The cheetah is the fastest animal in the world|Der Gepard ist das schnellste Tier der Welt|Geparden är världens snabbaste djur|A diving peregrine falcon is about three times as fast.|Ein Wanderfalke im Sturzflug ist etwa dreimal so schnell.|En störtdykande pilgrimsfalk är ungefär tre gånger så snabb.
+L|In a pride of lions, the males do most of the hunting|Im Löwenrudel jagen meistens die Männchen|I en lejonflock är det mest hanarna som jagar|Most of the hunting is done by the lionesses.|Meistens jagen die Löwinnen.|Det är mest lejoninnorna som jagar.
+L|Frogs drink with their tongue|Frösche trinken mit der Zunge|Grodor dricker med tungan|They take in water through the skin.|Sie nehmen Wasser über die Haut auf.|De tar upp vatten genom huden.
+L|The kiwi lays one of the smallest eggs for its size|Der Kiwi legt für seine Größe eines der kleinsten Eier|Kivin lägger ett av de minsta äggen i förhållande till sin storlek|Its egg is huge: up to a fifth of the bird's own weight.|Sein Ei ist riesig: bis zu ein Fünftel des eigenen Gewichts.|Ägget är enormt: upp till en femtedel av fågelns egen vikt.
+L|Rabbits are rodents, like mice|Kaninchen sind Nagetiere, wie Mäuse|Kaniner är gnagare, precis som möss|Rabbits and hares form a group of their own.|Kaninchen und Hasen bilden eine eigene Gruppe.|Kaniner och harar är en egen grupp.
+## Food
+T|A banana is a berry, a strawberry is not|Die Banane ist eine Beere, die Erdbeere nicht|Bananen är ett bär, jordgubben är det inte
+T|Ketchup was once sold as a medicine|Ketchup wurde früher als Medizin verkauft|Ketchup såldes en gång som medicin
+T|The first carrots people grew were purple|Die ersten angebauten Karotten waren lila|De första odlade morötterna var lila
+T|Pizza with pineapple was invented in Canada|Pizza mit Ananas wurde in Kanada erfunden|Pizza med ananas uppfanns i Kanada
+T|The Caesar salad was invented in Mexico|Der Caesar Salad wurde in Mexiko erfunden|Caesarsalladen uppfanns i Mexiko
+T|Cashews hang on the outside of a fruit|Cashewkerne hängen außen an einer Frucht|Cashewnötter hänger på utsidan av en frukt
+T|Peanuts grow under the ground|Erdnüsse wachsen unter der Erde|Jordnötter växer under jorden
+T|Worcestershire sauce is made with anchovies|In Worcestersoße stecken Sardellen|Det finns sardeller i worcestersås
+T|Most of the wasabi in Europe is coloured horseradish|Das meiste Wasabi in Europa ist gefärbter Meerrettich|Det mesta av wasabin i Europa är färgad pepparrot
+T|Vanilla comes from an orchid|Vanille kommt von einer Orchidee|Vanilj kommer från en orkidé
+T|Fanta was invented in Germany|Fanta wurde in Deutschland erfunden|Fanta uppfanns i Tyskland
+T|The croissant has its roots in Austria|Das Croissant stammt ursprünglich aus Österreich|Croissanten har sitt ursprung i Österrike
+T|Green and black tea come from the same plant|Grüner und schwarzer Tee kommen von derselben Pflanze|Grönt och svart te kommer från samma växt
+T|7 Up once contained a drug against depression|In 7 Up steckte früher ein Mittel gegen Depressionen|7 Up innehöll en gång ett medel mot depression
+L|Fortune cookies are an old Chinese tradition|Glückskekse sind eine alte chinesische Tradition|Lyckokakor är en gammal kinesisk tradition|They became famous in California. In China, hardly anybody knows them.|Bekannt wurden sie in Kalifornien. In China kennt sie kaum jemand.|De blev kända i Kalifornien. I Kina känner knappt någon till dem.
+L|White chocolate contains nothing from the cocoa bean|In weißer Schokolade steckt nichts von der Kakaobohne|I vit choklad finns inget från kakaobönan|It contains cocoa butter. Only the brown part is missing.|Kakaobutter ist drin. Nur der braune Teil fehlt.|Den innehåller kakaosmör. Bara den bruna delen saknas.
+L|Green and black olives come from different trees|Grüne und schwarze Oliven kommen von verschiedenen Bäumen|Gröna och svarta oliver kommer från olika träd|They are the same fruit. The black ones are riper.|Es ist dieselbe Frucht. Die schwarzen sind reifer.|Det är samma frukt. De svarta är mognare.
+L|When you cook with wine, all the alcohol disappears|Beim Kochen mit Wein verschwindet der ganze Alkohol|När man lagar mat med vin försvinner all alkohol|Some of it stays, even after an hour of cooking.|Ein Teil bleibt, auch nach einer Stunde Kochen.|En del blir kvar, även efter en timmes kokning.
+L|Brown sugar has only half the calories of white sugar|Brauner Zucker hat nur halb so viele Kalorien wie weißer|Brunt socker har hälften så många kalorier som vitt|They have almost exactly the same number of calories.|Beide haben fast genau gleich viele Kalorien.|De har nästan exakt lika många kalorier.
+L|The hottest part of a chilli is the seeds|Am schärfsten an der Chili sind die Kerne|Det starkaste i en chili är kärnorna|It is the white part the seeds sit on.|Es ist das Weiße, an dem die Kerne sitzen.|Det är det vita som kärnorna sitter på.
+L|Decaf coffee contains no caffeine at all|Entkoffeinierter Kaffee enthält gar kein Koffein|Koffeinfritt kaffe innehåller inget koffein alls|A little is always left.|Ein kleiner Rest bleibt immer.|Lite grann finns alltid kvar.
+L|White, green and black pepper are three different plants|Weißer, grüner und schwarzer Pfeffer sind drei Pflanzen|Vit-, grön- och svartpeppar är tre olika växter|It is the same plant, only picked and treated differently.|Es ist dieselbe Pflanze, nur anders geerntet und behandelt.|Det är samma växt, bara skördad och behandlad på olika sätt.
+L|The real spaghetti carbonara is made with cream|In die echte Spaghetti Carbonara gehört Sahne|I äkta spaghetti carbonara ska det vara grädde|Only egg, cheese, pepper and bacon from the pig's cheek.|Nur Ei, Käse, Pfeffer und Speck von der Schweinebacke.|Bara ägg, ost, peppar och fläsk från grisens kind.
+L|A small espresso has more caffeine than a mug of filter coffee|Ein Espresso hat mehr Koffein als ein Becher Filterkaffee|En liten espresso har mer koffein än en mugg bryggkaffe|It is stronger per sip, but the big mug has more in total.|Pro Schluck ist er stärker, aber im Becher ist insgesamt mehr.|Den är starkare per klunk, men i muggen finns det mer totalt.
+L|Saffron is made from the root of the crocus|Safran wird aus der Wurzel des Krokus gemacht|Saffran görs av krokusens rot|It is the three red threads in the flower.|Es sind die drei roten Fäden in der Blüte.|Det är de tre röda trådarna i blomman.
+L|The Romans already ate potatoes and tomatoes|Schon die Römer aßen Kartoffeln und Tomaten|Redan romarna åt potatis och tomater|Both come from America and arrived after 1492.|Beide kommen aus Amerika und kamen erst nach 1492.|Båda kommer från Amerika och kom hit efter 1492.
+## Geography
+T|France's longest land border is with Brazil|Frankreichs längste Landgrenze ist die mit Brasilien|Frankrikes längsta landgräns är den mot Brasilien
+T|Denmark and Canada share a land border|Dänemark und Kanada haben eine Landgrenze|Danmark och Kanada har en landgräns
+T|Russia and the USA are less than five kilometres apart|Russland und die USA sind weniger als fünf Kilometer voneinander entfernt|Ryssland och USA ligger mindre än fem kilometer från varandra
+T|Africa is bigger than the USA, China and India together|Afrika ist größer als die USA, China und Indien zusammen|Afrika är större än USA, Kina och Indien tillsammans
+T|Australia is wider than the Moon|Australien ist breiter als der Mond|Australien är bredare än månen
+T|The largest desert in the world is covered in ice|Die größte Wüste der Welt ist mit Eis bedeckt|Världens största öken är täckt av is
+T|Rome is further north than New York|Rom liegt weiter nördlich als New York|Rom ligger längre norrut än New York
+T|Sweden has more islands than any other country|Schweden hat mehr Inseln als jedes andere Land|Sverige har fler öar än något annat land
+T|All of China has one single time zone|Ganz China hat eine einzige Zeitzone|Hela Kina har en enda tidszon
+T|Bolivia has a navy, but no coast|Bolivien hat eine Marine, aber keine Küste|Bolivia har en flotta men ingen kust
+T|There is a village called Hell in Norway|In Norwegen gibt es ein Dorf namens Hell|I Norge finns en by som heter Hell
+T|Nepal has the only national flag that is not a rectangle|Nepal hat die einzige Nationalflagge, die nicht rechteckig ist|Nepal har den enda nationsflaggan som inte är rektangulär
+T|One country lies completely inside South Africa|Ein Land liegt komplett in Südafrika|Ett land ligger helt inne i Sydafrika
+L|The largest city in Australia is also its capital|Die größte Stadt Australiens ist auch die Hauptstadt|Australiens största stad är också huvudstad|The capital is Canberra. Sydney is about ten times as big.|Die Hauptstadt ist Canberra. Sydney ist rund zehnmal so groß.|Huvudstaden är Canberra. Sydney är ungefär tio gånger så stort.
+L|The Nile flows from north to south|Der Nil fließt von Norden nach Süden|Nilen rinner från norr till söder|It flows north, into the Mediterranean.|Er fließt nach Norden, ins Mittelmeer.|Den rinner norrut, till Medelhavet.
+L|The Sahara covers more than half of Africa|Die Sahara bedeckt mehr als die Hälfte Afrikas|Sahara täcker mer än hälften av Afrika|It is a bit less than a third.|Es ist knapp ein Drittel.|Det är knappt en tredjedel.
+L|Reykjavik lies north of the Arctic Circle|Reykjavik liegt nördlich des Polarkreises|Reykjavik ligger norr om polcirkeln|All of mainland Iceland lies just south of it.|Das ganze isländische Festland liegt knapp südlich davon.|Hela Islands fastland ligger strax söder om den.
+L|Africa's highest mountain stands in Kenya|Afrikas höchster Berg steht in Kenia|Afrikas högsta berg ligger i Kenya|Kilimanjaro stands in Tanzania, close to the border.|Der Kilimandscharo steht in Tansania, nahe der Grenze.|Kilimanjaro ligger i Tanzania, nära gränsen.
+L|The capital of Switzerland is Zurich|Die Hauptstadt der Schweiz ist Zürich|Schweiz huvudstad är Zürich|Zurich is the biggest city, but the government sits in Bern.|Zürich ist die größte Stadt, aber die Regierung sitzt in Bern.|Zürich är störst, men regeringen sitter i Bern.
+L|Brazil borders every other country in South America|Brasilien grenzt an alle anderen Länder Südamerikas|Brasilien gränsar till alla andra länder i Sydamerika|Not to Chile and Ecuador.|Nicht an Chile und Ecuador.|Inte till Chile och Ecuador.
+L|Greenland is an independent country|Grönland ist ein unabhängiges Land|Grönland är ett självständigt land|It governs itself, but belongs to the Kingdom of Denmark.|Es regiert sich selbst, gehört aber zum Königreich Dänemark.|Det styr sig självt men hör till Kungariket Danmark.
+L|The Danube is the longest river in Europe|Die Donau ist der längste Fluss Europas|Donau är Europas längsta flod|The Volga is longer.|Die Wolga ist länger.|Volga är längre.
+L|Mont Blanc stands in Switzerland|Der Mont Blanc steht in der Schweiz|Mont Blanc ligger i Schweiz|It stands on the border between France and Italy.|Er steht an der Grenze zwischen Frankreich und Italien.|Det ligger på gränsen mellan Frankrike och Italien.
+L|Copenhagen lies on the Danish mainland|Kopenhagen liegt auf dem dänischen Festland|Köpenhamn ligger på det danska fastlandet|It lies on the island of Zealand.|Es liegt auf der Insel Seeland.|Det ligger på ön Själland.
+L|Turkey lies completely in Asia|Die Türkei liegt komplett in Asien|Turkiet ligger helt i Asien|A small part is in Europe. Istanbul lies on both continents.|Ein kleiner Teil liegt in Europa. Istanbul liegt auf beiden Kontinenten.|En liten del ligger i Europa. Istanbul ligger på båda kontinenterna.
+L|Norway is a member of the EU|Norwegen ist Mitglied der EU|Norge är med i EU|The Norwegians voted no twice.|Die Norweger haben zweimal mit Nein gestimmt.|Norrmännen har röstat nej två gånger.
+## History
+T|Oxford University is older than the Aztec Empire|Die Universität Oxford ist älter als das Reich der Azteken|Universitetet i Oxford är äldre än aztekernas rike
+T|Cleopatra lived closer to the Moon landing than to the pyramids|Kleopatra lebte näher an der Mondlandung als am Bau der Pyramiden|Kleopatra levde närmare månlandningen än bygget av pyramiderna
+T|The shortest war in history was over in less than an hour|Der kürzeste Krieg der Geschichte dauerte keine Stunde|Historiens kortaste krig var över på mindre än en timme
+T|The Romans washed clothes with urine|Die Römer wuschen Kleidung mit Urin|Romarna tvättade kläder med urin
+T|Australia once lost a "war" against birds|Australien verlor einmal einen „Krieg“ gegen Vögel|Australien förlorade en gång ett ”krig” mot fåglar
+T|In 1518, people in Strasbourg danced for days and could not stop|1518 tanzten Menschen in Straßburg tagelang und konnten nicht aufhören|År 1518 dansade folk i Strasbourg i flera dagar och kunde inte sluta
+T|The Eiffel Tower was meant to be pulled down after 20 years|Der Eiffelturm sollte nach 20 Jahren wieder abgebaut werden|Eiffeltornet skulle rivas efter 20 år
+T|The London Underground is older than the Eiffel Tower|Die Londoner U-Bahn ist älter als der Eiffelturm|Londons tunnelbana är äldre än Eiffeltornet
+T|In the Middle Ages, animals were put on trial|Im Mittelalter standen Tiere vor Gericht|På medeltiden ställdes djur inför rätta
+T|The fax machine was patented before the telephone|Das Faxgerät wurde vor dem Telefon patentiert|Faxen patenterades före telefonen
+T|France used the guillotine until the year Star Wars came out|Frankreich benutzte die Guillotine bis in das Jahr, in dem „Star Wars“ anlief|Frankrike använde giljotinen ända till året då Star Wars kom
+T|The Colosseum was once filled with water for a sea battle|Das Kolosseum wurde einmal für eine Seeschlacht geflutet|Colosseum fylldes en gång med vatten för ett sjöslag
+T|Sweden switched to driving on the right in a single night|Schweden stellte in einer einzigen Nacht auf Rechtsverkehr um|Sverige gick över till högertrafik på en enda natt
+L|Vikings wore helmets with horns in battle|Wikinger trugen im Kampf Helme mit Hörnern|Vikingarna hade hjälmar med horn i strid|No such helmet was ever found. The horns come from the opera.|So ein Helm wurde nie gefunden. Die Hörner kommen aus der Oper.|Ingen sådan hjälm har hittats. Hornen kommer från operan.
+L|Napoleon was much shorter than most men of his time|Napoleon war viel kleiner als die meisten Männer seiner Zeit|Napoleon var mycket kortare än de flesta män på sin tid|He was about 1.68 m, which was normal then.|Er war etwa 1,68 m groß, das war damals normal.|Han var ungefär 1,68 m, vilket var normalt då.
+L|Marie Antoinette was born in Paris|Marie Antoinette wurde in Paris geboren|Marie Antoinette föddes i Paris|She came from Vienna.|Sie kam aus Wien.|Hon kom från Wien.
+L|The Hundred Years' War lasted exactly 100 years|Der Hundertjährige Krieg dauerte genau 100 Jahre|Hundraårskriget varade i exakt 100 år|It lasted 116 years, with breaks.|Er dauerte 116 Jahre, mit Pausen.|Det varade i 116 år, med pauser.
+L|Columbus was the first European in America|Kolumbus war der erste Europäer in Amerika|Columbus var den första europén i Amerika|Vikings were there about 500 years before him.|Wikinger waren etwa 500 Jahre vor ihm dort.|Vikingar var där ungefär 500 år före honom.
+L|Albert Einstein was bad at maths at school|Albert Einstein war in der Schule schlecht in Mathe|Albert Einstein var dålig på matte i skolan|He was excellent at it.|Er war darin hervorragend.|Han var utmärkt på det.
+L|The Titanic sank on its way from New York to England|Die Titanic sank auf dem Weg von New York nach England|Titanic sjönk på väg från New York till England|She was sailing the other way, to New York.|Sie fuhr in die andere Richtung, nach New York.|Hon var på väg åt andra hållet, till New York.
+L|Julius Caesar was the first Roman emperor|Julius Caesar war der erste römische Kaiser|Julius Caesar var den första romerska kejsaren|The first emperor was Augustus.|Der erste Kaiser war Augustus.|Den första kejsaren var Augustus.
+L|The Berlin Wall stood for more than 40 years|Die Berliner Mauer stand mehr als 40 Jahre|Berlinmuren stod i mer än 40 år|It stood for 28 years, from 1961 to 1989.|Sie stand 28 Jahre, von 1961 bis 1989.|Den stod i 28 år, från 1961 till 1989.
+L|Mozart had been dead for years when Beethoven was born|Mozart war schon lange tot, als Beethoven geboren wurde|Mozart hade varit död i flera år när Beethoven föddes|Mozart was only 14 years older.|Mozart war nur 14 Jahre älter.|Mozart var bara 14 år äldre.
+L|Cleopatra came from an old Egyptian family|Kleopatra stammte aus einer alten ägyptischen Familie|Kleopatra kom från en gammal egyptisk släkt|Her family was Greek, from Macedonia.|Ihre Familie war griechisch und kam aus Makedonien.|Hennes släkt var grekisk och kom från Makedonien.
+L|The first modern Olympic Games took place in Paris|Die ersten Olympischen Spiele der Neuzeit waren in Paris|De första moderna olympiska spelen hölls i Paris|They were held in Athens in 1896.|Sie fanden 1896 in Athen statt.|De hölls i Aten 1896.
+L|The warship Vasa sank in a battle|Das Kriegsschiff Vasa sank in einer Schlacht|Regalskeppet Vasa sjönk i ett slag|It sank in the harbour of Stockholm, on its first trip.|Sie sank im Hafen von Stockholm, auf ihrer ersten Fahrt.|Det sjönk i Stockholms hamn, på sin första resa.
+## The body
+T|Humans glow a tiny bit, but too weakly to see|Menschen leuchten ein kleines bisschen, aber zu schwach zum Sehen|Människor lyser lite grann, men för svagt för att synas
+T|You are taller in the morning than in the evening|Morgens bist du größer als abends|Du är längre på morgonen än på kvällen
+T|A baby has more bones than an adult|Ein Baby hat mehr Knochen als ein Erwachsener|En bebis har fler ben än en vuxen
+T|You cannot breathe and swallow at the same time|Man kann nicht gleichzeitig atmen und schlucken|Man kan inte andas och svälja samtidigt
+T|Your tongue print is as unique as your fingerprint|Der Abdruck deiner Zunge ist so einmalig wie dein Fingerabdruck|Din tungas avtryck är lika unikt som ditt fingeravtryck
+T|More than half of your bones are in your hands and feet|Mehr als die Hälfte deiner Knochen sitzt in Händen und Füßen|Mer än hälften av dina ben sitter i händerna och fötterna
+T|Part of the eye gets its oxygen straight from the air|Ein Teil des Auges holt sich den Sauerstoff direkt aus der Luft|En del av ögat får sitt syre direkt från luften
+T|Your stomach renews its lining every few days|Der Magen erneuert seine Schleimhaut alle paar Tage|Magsäcken förnyar sin slemhinna med några dagars mellanrum
+T|A piece of liver can grow back to full size|Ein Stück Leber kann wieder zur vollen Größe nachwachsen|En bit lever kan växa tillbaka till full storlek
+T|The brain itself feels no pain|Das Gehirn selbst spürt keinen Schmerz|Själva hjärnan känner ingen smärta
+T|Fingernails grow faster than toenails|Fingernägel wachsen schneller als Zehennägel|Fingernaglar växer snabbare än tånaglar
+T|You cannot tickle yourself properly|Man kann sich selbst nicht richtig kitzeln|Man kan inte kittla sig själv på riktigt
+L|Hair and nails keep growing for days after death|Haare und Nägel wachsen nach dem Tod noch tagelang|Hår och naglar växer i flera dagar efter döden|The skin shrinks, so they only look longer.|Die Haut zieht sich zurück, sie sehen nur länger aus.|Huden drar ihop sig, så de ser bara längre ut.
+L|We use only about a tenth of our brain|Wir nutzen nur etwa ein Zehntel unseres Gehirns|Vi använder bara ungefär en tiondel av hjärnan|We use all of it, just not everything at once.|Wir nutzen alles, nur nicht alles gleichzeitig.|Vi använder hela, bara inte allt på en gång.
+L|Blood without oxygen is blue|Blut ohne Sauerstoff ist blau|Blod utan syre är blått|It is always red. The veins only look blue through the skin.|Es ist immer rot. Adern sehen durch die Haut nur blau aus.|Det är alltid rött. Ådrorna ser bara blå ut genom huden.
+L|You taste sweet only with the tip of your tongue|Süß schmeckt man nur mit der Zungenspitze|Man känner sött bara med tungspetsen|Every part of the tongue can taste everything.|Jede Stelle der Zunge kann alles schmecken.|Alla delar av tungan kan känna alla smaker.
+L|Shaved hair grows back thicker|Rasierte Haare wachsen dicker nach|Rakat hår växer ut tjockare|It only feels like stubble because the tip is cut off.|Es fühlt sich nur so an, weil die Spitze fehlt.|Det känns bara så, eftersom spetsen är avklippt.
+L|Cracking your knuckles gives you arthritis|Vom Fingerknacken bekommt man Arthrose|Man får artros av att knäcka fingrarna|Studies have found no connection.|Studien haben keinen Zusammenhang gefunden.|Studier har inte hittat något samband.
+L|We lose about half of our body heat through the head|Etwa die Hälfte der Körperwärme verlieren wir über den Kopf|Vi förlorar ungefär hälften av kroppsvärmen genom huvudet|It is about a tenth, like its share of the body.|Es ist rund ein Zehntel, so viel wie sein Anteil am Körper.|Det är ungefär en tiondel, lika mycket som dess del av kroppen.
+L|Your heart stops for a moment when you sneeze|Beim Niesen bleibt das Herz kurz stehen|Hjärtat stannar en stund när man nyser|It goes on beating. Only the rhythm can change a little.|Es schlägt weiter. Nur der Rhythmus ändert sich etwas.|Det fortsätter slå. Bara rytmen kan ändras lite.
+L|Reading in bad light ruins your eyes for good|Lesen bei schlechtem Licht macht die Augen dauerhaft kaputt|Att läsa i dåligt ljus förstör ögonen för alltid|It makes them tired, but does no lasting harm.|Es macht sie müde, schadet aber nicht auf Dauer.|Det gör dem trötta men ger inga bestående skador.
+L|Swallowed chewing gum stays in you for seven years|Verschluckter Kaugummi bleibt sieben Jahre im Bauch|Nedsvalt tuggummi stannar i kroppen i sju år|It comes out after a few days, like everything else.|Er kommt nach ein paar Tagen raus, wie alles andere.|Det kommer ut efter några dagar, som allt annat.
+L|The heart sits completely on the left side|Das Herz sitzt ganz auf der linken Seite|Hjärtat sitter helt på vänster sida|It sits nearly in the middle and leans to the left.|Es sitzt fast in der Mitte und neigt sich nach links.|Det sitter nästan i mitten och lutar åt vänster.
+L|The liver is the heaviest organ of all|Die Leber ist das schwerste Organ von allen|Levern är det tyngsta organet av alla|The skin is an organ too, and much heavier.|Auch die Haut ist ein Organ, und viel schwerer.|Huden är också ett organ, och mycket tyngre.
+L|Identical twins have the same fingerprints|Eineiige Zwillinge haben dieselben Fingerabdrücke|Enäggstvillingar har samma fingeravtryck|They are similar, but never the same.|Sie sind ähnlich, aber nie gleich.|De är lika, men aldrig likadana.
+## Science
+T|A lightning bolt is hotter than the surface of the Sun|Ein Blitz ist heißer als die Oberfläche der Sonne|En blixt är hetare än solens yta
+T|With 23 people in a room, two probably share a birthday|Bei 23 Leuten haben wahrscheinlich zwei am selben Tag Geburtstag|Bland 23 personer fyller troligen två år samma dag
+T|A well-shuffled deck of cards is in an order never seen before|Ein gut gemischtes Kartenspiel liegt in einer Reihenfolge, die es noch nie gab|En väl blandad kortlek ligger i en ordning som aldrig funnits förut
+T|Bananas are slightly radioactive|Bananen sind ein bisschen radioaktiv|Bananer är lite radioaktiva
+T|Water can boil and freeze at the same time|Wasser kann gleichzeitig kochen und gefrieren|Vatten kan koka och frysa samtidigt
+T|The Eiffel Tower gets taller in summer|Der Eiffelturm wird im Sommer höher|Eiffeltornet blir högre på sommaren
+T|Trees can warn each other of insects|Bäume können einander vor Insekten warnen|Träd kan varna varandra för insekter
+T|Diamonds and pencil lead are made of the same stuff|Diamanten und Bleistiftminen bestehen aus demselben Stoff|Diamanter och blyertsstift består av samma ämne
+T|There is a metal that melts in your hand|Es gibt ein Metall, das in der Hand schmilzt|Det finns en metall som smälter i handen
+T|Liquid oxygen is blue|Flüssiger Sauerstoff ist blau|Flytande syre är blått
+T|Honey from ancient Egypt could still be eaten|Honig aus dem alten Ägypten wäre noch essbar|Honung från det gamla Egypten går fortfarande att äta
+T|Sound travels faster in water than in air|Schall ist im Wasser schneller als in der Luft|Ljud går snabbare i vatten än i luft
+L|Lightning never strikes the same place twice|Ein Blitz schlägt nie zweimal am selben Ort ein|Blixten slår aldrig ner två gånger på samma plats|The Empire State Building is hit about 20 times a year.|Das Empire State Building wird etwa 20-mal im Jahr getroffen.|Empire State Building träffas ungefär 20 gånger om året.
+L|Air is mostly oxygen|Luft besteht zum größten Teil aus Sauerstoff|Luft består mest av syre|Nearly four fifths of it is nitrogen.|Fast vier Fünftel sind Stickstoff.|Nästan fyra femtedelar är kväve.
+L|Water boils at 100 degrees everywhere on Earth|Wasser kocht überall auf der Erde bei 100 Grad|Vatten kokar vid 100 grader överallt på jorden|On Mount Everest it boils at about 70 degrees.|Auf dem Mount Everest kocht es bei etwa 70 Grad.|På Mount Everest kokar det vid ungefär 70 grader.
+L|A coin dropped from the Eiffel Tower could kill somebody|Eine Münze vom Eiffelturm könnte jemanden töten|Ett mynt från Eiffeltornet skulle kunna döda någon|Air slows it down. It would only hurt a little.|Die Luft bremst sie. Es würde nur ein wenig wehtun.|Luften bromsar det. Det skulle bara göra lite ont.
+L|Without air, a hammer falls faster than a feather|Ohne Luft fällt ein Hammer schneller als eine Feder|Utan luft faller en hammare snabbare än en fjäder|They land together. An astronaut showed it on the Moon.|Beide landen gleichzeitig. Ein Astronaut hat es auf dem Mond gezeigt.|De landar samtidigt. En astronaut visade det på månen.
+L|Old windows are thicker at the bottom because glass flows|Alte Fenster sind unten dicker, weil Glas fließt|Gamla fönster är tjockare nertill eftersom glas rinner|Glass does not flow. The panes were made unevenly.|Glas fließt nicht. Die Scheiben waren von Anfang an ungleich.|Glas rinner inte. Rutorna var ojämna från början.
+L|In space you would hear an explosion very quietly|Im Weltall würde man eine Explosion ganz leise hören|I rymden skulle man höra en explosion mycket svagt|You would hear nothing. Sound needs air.|Man würde gar nichts hören. Schall braucht Luft.|Man skulle inte höra något. Ljud behöver luft.
+L|A magnet attracts every metal|Ein Magnet zieht jedes Metall an|En magnet drar till sig alla metaller|Not gold, copper or aluminium.|Gold, Kupfer und Aluminium nicht.|Inte guld, koppar eller aluminium.
+L|The air we breathe out is mostly carbon dioxide|Was wir ausatmen, ist vor allem Kohlendioxid|Det vi andas ut är mest koldioxid|It is only about four percent. Most of it is nitrogen.|Es sind nur etwa vier Prozent. Das meiste ist Stickstoff.|Det är bara ungefär fyra procent. Det mesta är kväve.
+L|Salt water freezes sooner than fresh water|Salzwasser gefriert früher als Süßwasser|Saltvatten fryser tidigare än sötvatten|It needs more cold. That is why we put salt on roads.|Es braucht mehr Kälte. Darum streut man Salz auf Straßen.|Det måste vara kallare. Därför saltar man vägar.
+L|Steel is a pure metal, like gold|Stahl ist ein reines Metall, wie Gold|Stål är en ren metall, precis som guld|It is iron mixed with a little carbon.|Es ist Eisen mit etwas Kohlenstoff.|Det är järn med lite kol i.
+## Space
+T|A day on Venus is longer than its year|Auf der Venus ist ein Tag länger als ein Jahr|På Venus är en dag längre än ett år
+T|Sunsets on Mars are blue|Auf dem Mars ist der Sonnenuntergang blau|På Mars är solnedgången blå
+T|Saturn would float on water|Der Saturn würde auf Wasser schwimmen|Saturnus skulle flyta på vatten
+T|The Moon moves away from us every year|Der Mond entfernt sich jedes Jahr von uns|Månen flyttar sig längre bort varje år
+T|The footprints on the Moon will last for millions of years|Die Fußspuren auf dem Mond bleiben Millionen Jahre lang|Fotspåren på månen finns kvar i miljontals år
+T|Astronauts get taller in space|Astronauten werden im Weltall größer|Astronauter blir längre i rymden
+T|There are more trees on Earth than stars in our galaxy|Es gibt mehr Bäume auf der Erde als Sterne in unserer Galaxie|Det finns fler träd på jorden än stjärnor i vår galax
+T|The biggest volcano we know of is on Mars|Der größte bekannte Vulkan steht auf dem Mars|Den största kända vulkanen finns på Mars
+T|A day on Jupiter lasts only about ten hours|Ein Tag auf dem Jupiter dauert nur etwa zehn Stunden|En dag på Jupiter är bara ungefär tio timmar lång
+T|The Sun is more than 99 percent of our solar system|Die Sonne macht über 99 Prozent unseres Sonnensystems aus|Solen utgör mer än 99 procent av vårt solsystem
+T|Astronauts say that space smells burnt|Astronauten sagen, dass das Weltall verbrannt riecht|Astronauter säger att rymden luktar bränt
+T|A teaspoon of a neutron star would weigh billions of tonnes|Ein Teelöffel Neutronenstern würde Milliarden Tonnen wiegen|En tesked neutronstjärna skulle väga miljarder ton
+L|One side of the Moon never gets any sunlight|Eine Seite des Mondes bekommt nie Sonnenlicht|Ena sidan av månen får aldrig något solljus|Both sides do. We only never see the far side from here.|Beide bekommen Licht. Wir sehen die Rückseite nur nie.|Båda får ljus. Vi ser bara aldrig baksidan härifrån.
+L|Mercury is the hottest planet, because it is closest to the Sun|Der Merkur ist der heißeste Planet, weil er der Sonne am nächsten ist|Merkurius är den hetaste planeten, eftersom den är närmast solen|Venus is hotter. Its thick air keeps the heat in.|Die Venus ist heißer. Ihre dichte Luft hält die Hitze fest.|Venus är hetare. Dess tjocka luft håller kvar värmen.
+L|Saturn is the only planet with rings|Der Saturn ist der einzige Planet mit Ringen|Saturnus är den enda planeten med ringar|Jupiter, Uranus and Neptune have thin ones too.|Jupiter, Uranus und Neptun haben auch welche, nur dünne.|Jupiter, Uranus och Neptunus har också, fast tunna.
+L|It is summer when the Earth is closest to the Sun|Sommer ist, wenn die Erde der Sonne am nächsten ist|Det är sommar när jorden är närmast solen|In Europe it is winter then. The tilt of the Earth makes the seasons.|In Europa ist dann Winter. Die Schräglage der Erde macht die Jahreszeiten.|I Europa är det vinter då. Jordens lutning ger årstiderna.
+L|There is no gravity on the space station|Auf der Raumstation gibt es keine Schwerkraft|På rymdstationen finns det ingen gravitation|It is about 90 percent of ours. The station is always falling.|Sie ist etwa 90 Prozent so stark. Die Station fällt ständig.|Den är ungefär 90 procent så stark. Stationen faller hela tiden.
+L|Only two people have walked on the Moon|Nur zwei Menschen waren auf dem Mond spazieren|Bara två människor har gått på månen|Twelve people have, between 1969 and 1972.|Es waren zwölf, zwischen 1969 und 1972.|Det var tolv, mellan 1969 och 1972.
+L|A dog was the first animal in space|Ein Hund war das erste Tier im Weltall|En hund var det första djuret i rymden|Fruit flies were there first, in 1947.|Fruchtfliegen waren zuerst dort, 1947.|Bananflugor var först, 1947.
+L|Mars is a little bigger than the Earth|Der Mars ist etwas größer als die Erde|Mars är lite större än jorden|It is only about half as wide.|Er ist nur etwa halb so breit.|Den är bara ungefär hälften så bred.
+L|A light-year is a very long time|Ein Lichtjahr ist eine sehr lange Zeit|Ett ljusår är en mycket lång tid|It is a distance: as far as light gets in one year.|Es ist eine Strecke: so weit kommt Licht in einem Jahr.|Det är en sträcka: så långt ljuset hinner på ett år.
+L|Sunlight reaches us in less than a second|Das Licht der Sonne braucht weniger als eine Sekunde zu uns|Solens ljus når oss på mindre än en sekund|It takes a bit more than eight minutes.|Es braucht gut acht Minuten.|Det tar drygt åtta minuter.
+L|The Milky Way is the largest galaxy we know of|Die Milchstraße ist die größte Galaxie, die wir kennen|Vintergatan är den största galaxen vi känner till|Many are bigger, for example our neighbour Andromeda.|Viele sind größer, zum Beispiel unsere Nachbarin Andromeda.|Många är större, till exempel vår granne Andromeda.
+L|The Sun is a burning ball of fire|Die Sonne ist eine brennende Feuerkugel|Solen är ett brinnande eldklot|Nothing burns there. It melts hydrogen into helium.|Dort brennt nichts. Sie verschmilzt Wasserstoff zu Helium.|Inget brinner där. Den slår ihop väte till helium.
+## Technology
+T|The first "computer bug" they wrote down was a real moth|Der erste notierte „Computer-Bug“ war eine echte Motte|Den första nedskrivna ”datorbuggen” var en riktig nattfjäril
+T|The first webcam watched a coffee pot|Die erste Webcam beobachtete eine Kaffeekanne|Den första webbkameran bevakade en kaffekanna
+T|Nintendo started out by making playing cards|Nintendo stellte am Anfang Spielkarten her|Nintendo började med att tillverka spelkort
+T|Samsung once sold dried fish and noodles|Samsung verkaufte früher Trockenfisch und Nudeln|Samsung sålde en gång torkad fisk och nudlar
+T|The letters in Wi-Fi do not stand for anything|Die Buchstaben in WiFi stehen für gar nichts|Bokstäverna i wifi betyder ingenting
+T|Bluetooth is named after a Viking king|Bluetooth ist nach einem Wikingerkönig benannt|Bluetooth är uppkallat efter en vikingakung
+T|The QR code was invented for car parts|Der QR-Code wurde für Autoteile erfunden|QR-koden uppfanns för bildelar
+T|The first text message said "Merry Christmas"|Die erste SMS lautete „Merry Christmas“|Det första sms:et löd ”Merry Christmas”
+T|The first computer mouse was made of wood|Die erste Computermaus war aus Holz|Den första datormusen var av trä
+T|Lego makes more tyres than any car tyre company|Lego stellt mehr Reifen her als jeder Autoreifenhersteller|Lego tillverkar fler däck än något bildäcksföretag
+T|The lighter was invented before the match|Das Feuerzeug wurde vor dem Streichholz erfunden|Tändaren uppfanns före tändstickan
+T|The microwave oven was invented because a chocolate bar melted|Die Mikrowelle wurde erfunden, weil ein Schokoriegel schmolz|Mikrovågsugnen uppfanns för att en chokladbit smälte
+L|Thomas Edison made the very first light bulb|Thomas Edison baute die allererste Glühbirne|Thomas Edison gjorde den allra första glödlampan|Others were earlier. His was the first that lasted and sold.|Andere waren früher dran. Seine hielt als Erste lange und verkaufte sich.|Andra var före. Hans var den första som höll länge och sålde.
+L|The first iPhone already had an App Store|Das erste iPhone hatte schon einen App Store|Den första iPhonen hade redan en App Store|The App Store came a year later, in 2008.|Der App Store kam erst ein Jahr später, 2008.|App Store kom ett år senare, 2008.
+L|Google was the first search engine on the internet|Google war die erste Suchmaschine im Internet|Google var internets första sökmotor|Yahoo, AltaVista and others were there before.|Yahoo, AltaVista und andere gab es schon vorher.|Yahoo, AltaVista och andra fanns redan.
+L|Bluetooth was invented in Denmark|Bluetooth wurde in Dänemark erfunden|Bluetooth uppfanns i Danmark|It was developed at Ericsson in Sweden. Only the king was Danish.|Es kam von Ericsson in Schweden. Nur der König war Däne.|Det utvecklades hos Ericsson i Sverige. Bara kungen var dansk.
+L|The @ sign was invented for email|Das @-Zeichen wurde für die E-Mail erfunden|Snabel-a uppfanns för mejlen|Merchants used it centuries before.|Händler benutzten es schon Jahrhunderte vorher.|Köpmän använde det redan flera hundra år tidigare.
+L|Facebook is older than Google|Facebook ist älter als Google|Facebook är äldre än Google|Google started in 1998, Facebook in 2004.|Google startete 1998, Facebook 2004.|Google startade 1998, Facebook 2004.
+L|The first car by Carl Benz had four wheels|Das erste Auto von Carl Benz hatte vier Räder|Carl Benz första bil hade fyra hjul|It had three.|Es hatte drei.|Den hade tre.
+L|The PlayStation was made by Nintendo at first|Die PlayStation war zuerst von Nintendo|Playstation kom först från Nintendo|Sony built it, after a joint plan with Nintendo had failed.|Sony baute sie, nachdem ein Plan mit Nintendo geplatzt war.|Sony byggde den, sedan en plan med Nintendo hade spruckit.
+L|Food from the microwave is slightly radioactive|Essen aus der Mikrowelle ist leicht radioaktiv|Mat från mikron är lite radioaktiv|It only makes water in the food move and get warm.|Sie bringt nur das Wasser im Essen zum Schwingen, das wird warm.|Den får bara vattnet i maten att röra sig, och det blir varmt.
+L|Tetris was invented in Japan|Tetris wurde in Japan erfunden|Tetris uppfanns i Japan|It comes from Moscow, from 1984.|Es kommt aus Moskau, aus dem Jahr 1984.|Det kommer från Moskva, från 1984.
+L|The internet and the World Wide Web started in the same year|Internet und World Wide Web begannen im selben Jahr|Internet och World Wide Web började samma år|The web came about 20 years after the first network.|Das Web kam gut 20 Jahre nach dem ersten Netz.|Webben kom drygt 20 år efter det första nätet.
+L|The first mobile phone call was made in Finland|Das erste Handygespräch wurde in Finnland geführt|Det första mobilsamtalet ringdes i Finland|It was made in New York in 1973, by a man from Motorola.|Es war 1973 in New York, von einem Mann von Motorola.|Det var i New York 1973, av en man från Motorola.

@@ -15,9 +15,11 @@
 - **Short test:** Live → *More options* → *2 rounds per game*.
 - **Test evenings leave nothing behind.** With the quick test or with test players, nothing is saved: no history, no all-time table, no played questions. A yellow line on the host screen says so.
 - **Expedition:** at the start everybody walks in (about 45 seconds), and between the games all of you walk towards the mountain, the leader in front. Everything goes on by itself. Switch it off in the Game tab, card *Expedition*.
-- **Reins** 🐎: whoever is last finds reins and gets a question on the phone. *Giddy up!* puts them on the leader: in the next game the last one gets the own points **and** all points of the leader. The leader loses nothing. *Save it for later* keeps them. Everybody can use them once per evening, and only from the last place. No answer after a few seconds counts as *Giddy up!*
+- **Reins** 🐎: whoever is last finds reins and gets a question on the phone. *Giddy up!* puts them on the leader: in the next game the last one gets the own points **and** all points of the leader (the normal ones, even when the leader doubles them with the Secret gambler). The leader loses nothing. *Save it for later* keeps them. Everybody can use them once per evening. They appear at most after every second game and before the last one, from the second game on when there are more than three. When the last one has used them, the next to last can get them. No answer after a few seconds counts as *Giddy up!*
 - **Skipping:** *Skip* on your page goes on at once. The phones have the button too: when more than half of them press it, the film or the walk is over. With the three buttons on the page of each game you choose *All films*, *Only new ones* (films you have not seen on this laptop) or *No films*. Then the TV shows the rules in one or two sentences.
 - **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. 🎙 *Voice on/off* at the top switches it, without touching the other sounds.
+- **It runs by itself:** press once to start a game. The next question comes 5 seconds after the answer. In writing and drawing games the answers appear one after the other, and the voting opens and ends by itself. ✋ *Hold* stops it, then you go on with the big button. Game tab → *Automatic flow*: another number of seconds, or 0 to press every time.
+- **A phone is gone** (empty battery, somebody went home): after ten seconds nobody waits for it any more, and you see 📵 behind the name. When it comes back, the player goes on with all points.
 - **More time or no timer:** Game tab → *Time for all games*.
 
 ## During the evening
@@ -25,7 +27,7 @@
 1. Close the note about the Wi-Fi and press **Start game here**.
 2. **First everybody joins:** the players scan the code, and you see them appear. Then press **Everybody is in**.
 3. **Let's choose today's games:** all games are listed, at first only General knowledge is on. Switch on what you want and set the number of rounds.
-4. Press **Start the evening**. From now on it is always the **big button** at the bottom: start, close, reveal, next.
+4. Press **Start the evening**. Now you only press the **big button** at the bottom to start each game. The rest goes by itself, and *Hold* stops it.
 5. Before the programme starts you can play a **practice round** without points (*More options*).
 
 Good to know:
@@ -36,12 +38,12 @@ Good to know:
 - **Wrong decision?** Scores tab → *Review all answers*. You can accept any answer or give any number of points, also later.
 - **Notes:** 📝 at the top opens your notepad on every page, wherever you have scrolled.
 - **All points** are shown after every game, with arrows for everybody who went up or down. *Totals* at the top keeps them on the TV in between.
-- **How it works:** before the first game George explains the evening in about a minute. *Skip* goes on at once. Off: Game tab → *Expedition* → *George explains the rules at the start*.
+- **How it works:** before the first game George explains the evening in about half a minute. *Skip* goes on at once. Off: Game tab → *Expedition* → *George explains the rules at the start*.
 - **George introduces every game** with a short film while he explains it. The games in the room only have the text. *Skip the film* shows the short rules.
 - **A phone lost the connection?** Open the page again and type the same name.
 - **A bad question?** Press **🚩 Bad question** after the round. It never comes back. You find these questions again under Library → Questions.
 - **A round went wrong?** Scores tab → *Rounds of tonight* → 🗑 removes the round and all its points.
-- **At the end:** first the awards, then 3rd place, 2nd place and the winner. Everybody can vote for the best game on the phone. Save the picture of the night, then tap *Close the ceremony*: the result stays in Game → *History*, and the Live tab is ready for the next evening with the same players. When you close the program, they are gone the next time you open it.
+- **At the end:** everything runs by itself. After a finale the winner stands on the summit, then come the awards and the final table. Without a finale the awards come first, then 3rd place, 2nd place and the winner. Everybody can vote for the best game on the phone. Save the picture of the night, then tap *Close the ceremony*: the result stays in Game → *History*, and the Live tab is ready for the next evening with the same players. When you close the program, they are gone the next time you open it.
 
 ## The games
 
@@ -52,7 +54,7 @@ The games are sorted into four groups. The switch next to a group turns all its 
 After the last game you are asked: *Ready for the real final?*
 
 - **No:** the points decide, and the awards start.
-- **Yes:** the points become time. The leader starts with 60 seconds, nobody with less than 30. While a question runs, everybody sinks until they have answered (15 seconds at most). The first right answer gives 3 seconds, the second 2, the third 1, everybody else who is right just stops. A wrong one costs 3. Every three questions the pedestals sink a little faster. When only two are left, they sink faster still. Each time a new, more stressful piece of music starts. The last one standing wins the evening, the others are ranked by how long they lasted. After every question everybody looks up: the right answer, and how high they still stand. Then 3, 2, 1, next question. It takes about 3 to 5 minutes.
+- **Yes:** the points become time. The leader starts with 60 seconds, nobody with less than 30. While a question runs, everybody sinks until they have answered (15 seconds at most). The first right answer gives 3 seconds, the second 2, the third 1, everybody else who is right just stops. A wrong one costs 3, and you go on sinking until everybody has answered. Every three questions the pedestals sink a little faster. When only two are left, they sink faster still. Each time a new, more stressful piece of music starts. The last one standing wins the evening, the others are ranked by how long they lasted. After every question everybody looks up: the right answer, and how high they still stand. Then 3, 2, 1, next question. It takes about 3 to 5 minutes.
 - **Teams** stay together: one pedestal per team, and everybody answers. The team sinks until its last member has answered. A team is right when all are right, and wrong when all are wrong. One right, one wrong: nothing happens. A phone without connection is not waited for.
 - **A surprise for later:** when a whole team wins the evening, it is not over after the winner was shown. About nine seconds later its members play against each other, with half the time. A countdown of 15 seconds starts, and only the winning team answers. Whoever did most for the win starts with 30 seconds, the others lower, but nobody below 20. The winner of the winners is the only one who gets the win in the all-time table. Do not tell anybody before! You can stop this round on the host's screen, then the whole team wins.
 - There is music on the TV, an even faster one in the last round. The switch *Sounds on/off* turns it off.
@@ -66,11 +68,11 @@ After the last game you are asked: *Ready for the real final?*
 | 💡 Write the answer | A question without answers to choose from. Type the right one. Small spelling mistakes are fine, English, German and Swedish all count. |
 | 😩 Crap, I knew that | Questions everybody should know and everybody forgets. Type the answer, there are no choices. |
 | 🗺️ Countries & lists | Write down as many as you can. |
-| 🤥 Who is lying? | Find the lie. |
+| 🤥 Who is lying? | Three things are true and sound invented, one is a lie. Find it. |
 | 🧩 Word intruder | Find the word that doesn't belong. |
-| 📜 What came first? | Choose the older one. |
-| ⏳ Timeline | Drag 5 events into the right order. Points for every event in the right place. |
-| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, the more you get right, the more points. |
+| 📜 What came first? | Four things from the past. Choose the oldest one. |
+| ⏳ Timeline | Drag 5 events into the right order. The longest right order counts, so one mistake costs little. |
+| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 10 questions. Guessing brings next to nothing. |
 | 🔤 Word scramble | Unscramble the letters. |
 
 ### 🔍 Guessing
@@ -96,7 +98,8 @@ After the last game you are asked: *Ready for the real final?*
 | ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3. The favourite gets the most points, the others their share. The dark and dirty sentences can be switched off in the Game tab. |
 | 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. Points if you find it, and for everybody who falls for yours. |
 | 🎨 Draw it! | Draw on the phone, then everybody votes. |
-| 🤫 Secret majority | You only score if you are with the majority. |
+| 🖍️ From memory | A shape is on the TV for five seconds. Draw it on your phone. The closer, the more points. |
+| 🤫 Secret majority | You only score if you are with the majority. In "Who of us …?" your names are the answers. |
 
 ### 🏃 Physical games
 

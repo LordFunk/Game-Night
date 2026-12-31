@@ -41,8 +41,8 @@ test('guess the country: every name is accepted in every language', () => {
   for (const l of ['en', 'de', 'sv']) { e.setSettings({ lang: l }); for (const i of e.lib.items.filter(x => Number.isInteger(x.outline))) { const r = open(e, i.id); e.submitAnswer(id(0), { text: r.answer }); e.closeRound(); assert.equal(r.answers.at(-1).status, 'correct', l + ' ' + r.answer); e.revealRound(); } }
 });
 test('higher or lower: 15 fair questions from the whole world, never two equal neighbours, nothing twice', () => {
-  assert.ok(hilo.SETS.length >= 75); const c0 = hilo.chain('sh_prv_smok', 'en').items.map(x => x.cc); assert.ok(c0.length === 16);
-  for (const s of hilo.SETS) for (let k = 0; k < 10; k++) { const c = hilo.chain(s.id, 'sv'); assert.equal(c.items.length, 16, s.id); c.items.forEach((x, i) => { if (i) assert.notEqual(x.v, c.items[i - 1].v, s.id); assert.ok(x.cc || x.name); }); assert.equal(new Set(c.items.map(x => x.cc || x.name)).size, c.items.length); }
+  assert.ok(hilo.SETS.length >= 75); const c0 = hilo.chain('sh_prv_smok', 'en').items.map(x => x.cc); assert.ok(c0.length === 11);
+  for (const s of hilo.SETS) for (let k = 0; k < 10; k++) { const c = hilo.chain(s.id, 'sv'); assert.equal(c.items.length, 11, s.id); c.items.forEach((x, i) => { if (i) assert.notEqual(x.v, c.items[i - 1].v, s.id); assert.ok(x.cc || x.name); }); assert.equal(new Set(c.items.map(x => x.cc || x.name)).size, c.items.length); }
 });
 test('higher or lower: everybody plays all 15 questions, 100 points for all 15, a mistake costs nothing', () => {
   const { e, id } = mk(3), r = open(e, 'hl-' + hilo.SETS[0].id), h = r.hilo, up = () => h.items[h.i + 1].v > h.items[h.i].v; r.startAt = Date.now() - 1;
@@ -53,7 +53,7 @@ test('higher or lower: everybody plays all 15 questions, 100 points for all 15, 
   e.hiloTick(h.until); assert.equal(h.i, 1); e.submitAnswer(id(0), { up: up() }); e.submitAnswer(id(1), { up: !up() });   // Cecilia sleeps
   e.hiloTick(h.until); assert.deepEqual(see(e, 'display').hilo.wrong, [id(1), id(2)]); let n = 2;
   while (e.g.phase === 'playing') { e.hiloTick(h.until); if (h.stage === 'ask' && e.g.phase === 'playing') { n++; e.submitAnswer(id(1), { up: up() }); e.hiloTick(h.until); } }
-  assert.equal(n, 15); assert.deepEqual([0, 1, 2].map(i => r.answers.find(a => a.playerId === id(i)).points), [13, 93, 7]);
+  assert.equal(n, 10); assert.deepEqual([0, 1, 2].map(i => r.answers.find(a => a.playerId === id(i)).points), [0, 85, 0]);
   e.revealRound(); assert.equal(see(e, 'display').results.find(a => a.alive).playerId, id(1));
 });
 test('higher or lower: pause stops the clock; it survives a restart', () => {

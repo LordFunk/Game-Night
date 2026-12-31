@@ -4,6 +4,30 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v1.6.0
+- **The evening runs by itself:** press once to start a game, then every question comes on its own, 5 seconds after the answer. In the games where you write or draw, the answers appear one after the other, and the voting opens and ends by itself. A big ✋ *Hold* button stops it whenever you want to talk about something.
+- **New game: From memory.** A shape is on the TV for five seconds, a country or a drawing. Then everybody draws it on the phone, and the program measures in percent how close you are.
+- **Empty battery?** After ten seconds nobody waits for a phone that is gone. When it is back, the player goes on with all points.
+- **Who is lying? is really hard now:** 100 new questions with true things that sound invented and lies that sound true. After the answer you see what is right.
+- **What came first? has four things** instead of two, 170 new questions, and the years stand on the signs afterwards.
+- **Higher or lower:** the numbers are much closer to each other.
+- **Fairer finale:** a wrong answer costs 3 seconds, and you go on sinking until everybody has answered. Tapping without thinking no longer pays off.
+- **Reins:** when the leader doubles the points with the Secret gambler, the last one only gets the normal ones.
+- **Less twice:** after a game one table instead of three, together with the walk. After the finale the winner goes straight to the summit, then the awards, then the final table. The signs stay where they are when the answer comes, with everybody on the own sign.
+- **Phones:** while George explains, they only show the name of the game. Everybody looks at the TV.
+- **George:** 27 new remarks, also after the funny games, and he remembers what he has already said on other evenings.
+- **The ending runs by itself:** pedestal, summit, awards, final table. At most six awards, never more than two for one person, and if possible one for everybody. The best joke and the best drawing are shown again. New award: Answer of the night.
+- **Funny games:** first the winning answer, big and alone, then who wrote it, then the list. Two people with the same idea share the points. Drawings can have a title.
+- **Secret majority** has 24 new questions about yourselves: "Who of us …?", with your names as the answers.
+- **What is it called?** Mostly strange pictures, and the titles appear one by one.
+- **Reins earlier:** from the second game on in evenings with more than three games. When the last one has used them, the next to last can get them.
+- **Faster:** a shorter film about how it works, and about nine seconds less between two games. An answer nobody can judge no longer stops the evening.
+- **Emoji movies** show one emoji after the other, the hardest first. **Word scramble** has wooden letters, and after ten seconds they go home one by one.
+- **Pictures:** Picture reveal and Blink quiz show them much bigger, and the wrong answers fit better. Guess the sound plays the sound again with the answer.
+- **Fairer points:** Higher or lower has 10 questions and guessing brings next to nothing. Timeline counts the longest right order. Short lists can reach full points.
+- **Phones:** the drawing and the button to send it fit on one screen.
+- **Blink quiz:** the right answer was nearly always in the same place. Wrong or outdated questions are corrected.
+
 ## v1.5.0
 - **Fair points:** every game is worth about the same, 800 to 1,000 points. Games with few rounds count more per round, the winner of a game in the room gets 900. The TV and the phones show it before the game. General knowledge and the music quizzes have 10 rounds now.
 - **Reins instead of choosing the next game:** once per evening whoever is last can put reins on the leader and ride along. In the next game the points of the leader count for both. You see it on the trail, with a sledge.

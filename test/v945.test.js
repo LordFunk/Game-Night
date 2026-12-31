@@ -15,14 +15,14 @@ test('the answer always comes by itself: time up, closed by hand, and when a tim
 });
 test('last round: everybody reads the answers first, then the table of the game comes by itself, and it never jumps to the next game', () => {
   const e = mk(['game-outline', 'game-map'], 1); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round; e.submitAnswer(P(e, 'Anna'), { text: r.answer }); e.closeRound('x', true); e.tick(r.autoRevealAt + 1);
-  assert.equal(e.g.phase, 'revealed'); assert.ok(r.autoTable && r.autoContinueAt - Date.now() > 12000); e.tick(r.autoContinueAt - 100); assert.ok(!e.g.lastSettle.shown);
+  assert.equal(e.g.phase, 'revealed'); assert.ok(r.autoTable && r.autoContinueAt - Date.now() > 7000); e.tick(r.autoContinueAt - 100); assert.ok(!e.g.lastSettle.shown);
   e.tick(r.autoContinueAt + 1); assert.ok(e.g.lastSettle.shown); assert.equal(e.g.round, r); e.tick(Date.now() + 1e6); assert.equal(e.g.round, r); assert.equal(e.g.phase, 'revealed');
   const h = mk(['game-outline'], 1); h.updateRound({ countdownSec: 0 }); h.startRound(); h.closeRound('x', true); h.revealRound(); h.holdRound(); h.tick(Date.now() + 1e6); assert.ok(!h.g.lastSettle?.shown, 'the host can hold it');
 });
 test('timeline: 20 points for every event in the right place', () => {
   const e = mk(['game-timeline']); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round, o = r.order, T = r.startAt + 100;
   e.submitAnswer(P(e, 'Anna'), { order: [o[1], o[2], o[3], o[4], o[0]] }, T); e.submitAnswer(P(e, 'Ben'), { order: [o[0], o[1], o[2], o[4], o[3]] }, T); e.submitAnswer(P(e, 'Cleo'), { order: [...o] }, T); if (e.g.phase === 'playing') e.closeRound(); e.revealRound();
-  assert.deepEqual(['Anna', 'Ben', 'Cleo'].map(n => pts(e, n)), [0, 60, 100]); const v = viewFor(e, 'display', {}, {}).round.results; assert.equal(v.find(a => a.playerId === P(e, 'Ben')).hit, 3);
+  assert.deepEqual(['Anna', 'Ben', 'Cleo'].map(n => pts(e, n)), [75, 75, 100]); const v = viewFor(e, 'display', {}, {}).round.results; assert.equal(v.find(a => a.playerId === P(e, 'Ben')).hit, 4);
 });
 test('map: the closest gets the most, the farthest the fewest, being quick does not matter', () => {
   const e = mk(['game-map']); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round, T = r.startAt, at = d => ({ lat: r.pin.lat > 0 ? r.pin.lat - d : r.pin.lat + d, lon: r.pin.lon });
@@ -46,5 +46,5 @@ test('higher or lower: every topic is a full question in three languages and big
   assert.match(Q.ag_lnd_frst_zs[1], /PERCENTAGE/); const e = mk([]); e.loadItem(e.lib.items.find(i => i.kind === 'hilo' && /frst_zs/.test(JSON.stringify(i))).id); e.startRound(); const v = viewFor(e, 'player', { playerId: P(e, 'Anna') }, {}).round.hilo; assert.ok(!v.note.text, 'no note about the size');
 });
 test('older libraries get the new rules once', () => {
-  const e = mk([]), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); pl.rules = 'old'; delete e.lib.contentV11; e.syncSeed(); assert.match(pl.rules, /right place/); assert.ok(e.lib.contentV11);
+  const e = mk([]), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); pl.rules = 'old'; delete e.lib.contentV11; e.syncSeed(); assert.match(pl.rules, /right order/); assert.ok(e.lib.contentV11);
 });

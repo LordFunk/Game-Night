@@ -1,12 +1,14 @@
+import { T3 } from './scenes-kit.js';
 import { JourneyTV, Say } from './journey.js';
 import { GuideTV, SceneTV, Worth, hasScene } from './intro.js';
 import { SummitTV } from './summit.js';
 import { Explain, AnyLang } from './about.js';
 import { ruleText } from './draw.js';
-import { screenText, Extras, EXTRA, exName, unitOf, html, render, offBy, nightName, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
+import { EmojiRow, Scramble, quipWin, screenText, Extras, EXTRA, exName, unitOf, html, render, offBy, nightName, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
 import { Outline, Letters } from './map.js';
 import { BluffTV, BluffVoteTV, BluffReveal } from './bluff.js';
 import { HiloTV } from './hilo.js';
+import { CAMP, CampTV, CampResultTV } from './camp-games.js';
 import { PartyTV, PartyReadyTV, PartyResultTV, PartySound } from './party.js';
 import { FinalTable } from './finaltable.js';
 import { FinaleTV, Crown, DUEL, NAME as FINALE } from './finale.js';
@@ -59,6 +61,7 @@ function Playing({ s }) {
       <div class="tv-main"></div><div class="tv-sub" style="position:fixed;bottom:3vh;left:0;right:0;text-align:center;z-index:11">${done}/${total} reacted</div>`;
   }
   if (r.kind === 'pin') return html`<${PinTV} s=${s} />`;
+  if (CAMP.includes(r.party?.game)) return html`<${CampTV} s=${s} />`;
   if (r.party) return html`<${PartyTV} s=${s} />`;
   if (r.kind === 'bluff') return html`<${BluffTV} s=${s} />`;
   if (r.hilo) return html`<${HiloTV} s=${s} />`;
@@ -66,16 +69,18 @@ function Playing({ s }) {
   if (r.kind === 'stopclock') return html`<div class="tv-main">${r.gameName && html`<div class="tv-sub">${r.gameName}</div>`}<${StopClock} round=${r} big=${true} />
     
     <div class="tv-players">${s.players.map(p => html`<div class="tv-pl" key=${p.id} style=${'font-size:clamp(12px,1.4vw,24px)' + (r.answeredIds.includes(p.id) ? '' : ';opacity:.55')}><${Avatar} p=${p} size=${44} />${p.name}${r.answeredIds.includes(p.id) ? ' ⏹' : ''}</div>`)}</div></div>`;
-  return html`<div class=${'tv-main' + (r.mediaType === 'doodle' ? ' doodle-play' : ' std' + (r.mediaUrl && r.mediaType !== 'audio' ? ' med' : ''))}>
-    ${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className=${'tv-media' + (r.flashSec ? ' blink-media' : '')} reversible=${true} />`}
+  return html`<div class=${'tv-main' + (r.mediaType === 'doodle' || (r.revealStyle && r.kind === 'choice') ? ' doodle-play' + (r.mediaType === 'doodle' ? '' : ' pic-play') : ' std' + (r.mediaUrl && r.mediaType !== 'audio' ? ' med' : ''))}>
+    ${r.mediaUrl && r.mediaType !== 'audio' && html`<${Media} round=${r} phase=${s.phase} className=${'tv-media' + (r.flashSec ? ' blink-media' : '')} reversible=${true} />`}${r.flashSec > 0 && c.countdown <= 0 && c.sinceStart < r.flashSec * 1000 ? html`<div class="blink-bar"><i style=${`width:${100 - c.sinceStart / r.flashSec / 10}%`}></i></div>` : ''}
     ${r.spotify && html`<div class="tv-title">🎵</div>`}
     ${r.mediaType === 'audio' && html`<${Media} round=${r} phase=${s.phase} reversible=${true} /><div class="tv-title">${r.reverse ? '⏪' : r.gameId === 'game-sound' ? html`<span class="listen"><i></i><i></i><i></i>👂</span>` : '🎵'}</div>`}
-    ${r.letters && html`<${Letters} round=${r} />`}
+    ${r.letters && r.gameId !== 'game-anagram' && html`<${Letters} round=${r} />`}
     ${r.hearing && c.countdown <= 0 && html`<div class="tv-prompt ask">🎧 <span>${tt('Listen!')}</span></div><div class="tv-task">${tt('You can already write your answer.')}</div>`}
-    ${r.prompt && !r.cards && !r.letters && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${askClass(r)}>${r.prompt}</div><//>`}
+    ${r.gameId === 'game-emoji' && c.countdown <= 0 ? html`<${EmojiRow} round=${r} live=${true} />` : ''}${r.gameId === 'game-anagram' && html`<${Scramble} round=${r} />`}
+    ${r.nasty && html`<div class="tv-sub hi nasty">😈 ${T3('Last question. This one is nasty.', 'Letzte Frage. Die ist gemein.', 'Sista frågan. Den är elak.')}</div>`}
+    ${r.prompt && !r.cards && !r.letters && !['game-emoji', 'game-anagram'].includes(r.gameId) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${askClass(r)}>${r.prompt}</div><//>`}
     ${r.cards && html`<${CardsTV} r=${r} /><div class="tv-sub">${tt('✍️ Write your funniest words on your phone!')}</div>`}
     ${r.kind === 'quip' && !r.cards && html`<div class="tv-sub">${r.draw ? html`🎨 <span>Draw it on your phone!</span>${r.drawRule ? ' · ' + ruleText(r.drawRule) : ''}` : 'Write your funniest answer on your phone!'}</div>`}
-    ${(r.kind === 'choice' || r.kind === 'majority') && html`<div class=${'tv-opts' + optClass(r)}>${r.options.map((o, i) => html`<div style=${optStyle(r, i)}><${Shape} i=${i} /> <span class="ot">${o}</span></div>`)}</div>`}
+    ${(r.kind === 'choice' || r.kind === 'majority') && html`<div class=${'tv-opts' + optClass(r)}>${r.options.map((o, i) => html`<div class=${r.gameId === 'game-intruder' && !clock(r).reading && clock(r).sinceStart < i * 1100 ? 'later' : r.gameId === 'game-intruder' ? 'come' : ''} style=${optStyle(r, i)}><${Shape} i=${i} /> <span class="ot">${o}</span></div>`)}</div>`}
     ${r.kind === 'order' && html`<div class="tl-mix">${r.options.map((o, i) => html`<div key=${i} style=${'--c:' + OPT_COLORS[i % 6]}>${o}</div>`)}</div>`}
     ${r.kind !== 'quip' && !r.hearing && !r.flashSec && taskText(r) && html`<${AfterFlash} round=${r} phase=${s.phase}><div class=${'tv-task' + (r.prompt && !/[a-z]{3}/i.test(r.prompt) ? ' big' : '')}>${tt(taskText(r))}</div><//>`}
     <div class="tv-time"><${TimerBar} round=${r} /></div>
@@ -99,14 +104,7 @@ function Revealed({ s }) {
       ${aw.length > 0 && html`<div ...${two(aw.length)}>${aw.map((a, i) => { const x = a.playerId ? byId[a.playerId] : tById[a.teamId]; return html`<div class="rank" key=${i} style="font-size:clamp(18px,2.6vw,44px)"><${Avatar} p=${x} size=${56} /><span class="grow">${x?.name}</span><span class="sc" style=${'color:' + (a.points >= 0 ? 'var(--good)' : 'var(--bad)')}>${a.points > 0 ? '+' : ''}${fmtPts(a.points)}</span></div>`; })}</div>`}</div>`;
   }
   if (r.bluff) return html`<${BluffReveal} key=${r.id} s=${s} />`;
-  if (r.kind === 'quip') {
-    const rows = [...(r.results || [])].sort((a, b) => (a.rank || 99) - (b.rank || 99));
-    if (r.draw) return html`<div class="tv-main"><div class="tv-sub">${r.prompt}</div><div class="tv-title small">The best drawings</div>
-      <div class="gallery">${rows.map((a, i) => html`<div key=${a.playerId} class=${a.rank === 1 ? 'best' : ''} style=${`animation-delay:${Math.min(i * 0.08, 0.9)}s`}><img src=${a.image} alt="" /><b>${a.rank}. ${byId[a.playerId]?.name}</b><span>+${fmtPts(a.points || 0)}</span></div>`)}</div></div>`;
-    return html`<div class="tv-main"><div class="tv-sub">${r.cards ? html`<${Fill} prompt=${r.prompt} />` : r.prompt}</div><div class="tv-title">${r.draw ? 'The best drawings' : 'The funniest answers'}</div>
-      <div ...${two(rows.length)}>${rows.map(a => html`<div class="rank" key=${a.playerId} style="font-size:clamp(16px,2.1vw,34px);padding:.6vh 0"><span class="n">${a.rank}</span><${Avatar} p=${byId[a.playerId]} size=${48} />
-        <span class="grow"><b>${byId[a.playerId]?.name}</b>${a.image ? html`<img src=${a.image} class="draw-row" />` : html`<div class="quip-text">${r.cards ? a.text : `“${a.text}”`}</div>`}</span><span style="margin-right:1.5vw">${medals(a.votes)}</span>${a.points !== undefined && html`<span class="sc" style="color:var(--good)">+${fmtPts(a.points)}</span>`}</div>`)}</div></div>`;
-  }
+  if (r.kind === 'quip') return html`<${QuipReveal} key=${r.id} s=${s} />`;
   if (r.kind === 'majority') {
     const tot = (r.votes || []).reduce((a, b) => a + b, 0), top = Math.max(0, ...(r.votes || []));
     return html`<div class="tv-main"><${RoundTable} s=${s} /><div class=${askClass(r)}>${r.prompt}</div>
@@ -114,14 +112,30 @@ function Revealed({ s }) {
   }
   if (r.kind === 'list') {
     const rows = [...r.results].map(a => ({ ...a, n: (a.items || []).filter(i => i.status === 'correct').length })).sort((a, b) => b.n - a.n);
-    return html`<div class="tv-main"><${RoundTable} s=${s} /><div class="tv-sub">Possible answers</div><div class="tv-prompt" style=${'font-size:' + ((r.answerList || []).length > 40 ? 'clamp(12px,1.3vw,22px)' : 'clamp(14px,1.8vw,30px)')}>${(r.answerList || []).join(' · ')}</div>
+    const say = new Map(); for (const a of rows) for (const i of a.items || []) if (i.status === 'correct') { const k = String(i.k ?? i.text).toLowerCase(); say.set(k, [...(say.get(k) || []), { a, i }]); } const solo = s.players.length > 1 ? [...say.values()].filter(v => v.length === 1).map(v => v[0]).slice(0, 3) : [];   // what only one of them knew
+    return html`<div class="tv-main"><${RoundTable} s=${s} />${solo.length > 0 && html`<div class="tv-sub hi solo">💎 ${solo.map(({ a, i }) => `${T3('Only', 'Nur', 'Bara')} ${byId[a.playerId]?.name}: ${i.text}`).join(' · ')}</div>`}<div class="tv-sub">Possible answers</div><div class="tv-prompt" style=${'font-size:' + ((r.answerList || []).length > 40 ? 'clamp(12px,1.3vw,22px)' : 'clamp(14px,1.8vw,30px)')}>${(r.answerList || []).join(' · ')}</div>
       <div class=${'said' + (rows.length > 3 ? ' two' : '')}>${rows.map(a => html`<div key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${40} /><b>${byId[a.playerId]?.name} <small>${a.n} ✓</small></b><span>${(a.items || []).map((i, k) => html`<i key=${k} class=${i.status === 'correct' ? 'y' : i.status === 'duplicate' ? 'd' : 'n'}>${i.text}</i>`)}</span></div>`)}</div></div>`;
   }
+  if (CAMP.includes(r.party?.game)) return html`<${CampResultTV} s=${s} />`;
   if (r.party) return html`<${PartyResultTV} key=${r.id} s=${s} />`;
   if (r.kind === 'pin') return html`<${PinReveal} key=${r.id} s=${s} />`;
   if (r.hilo) return html`<${HiloResultTV} s=${s} />`;
   if (r.kind === 'order') return html`<${TimelineTV} key=${r.id} s=${s} />`;
   return html`<${Suspense} key=${r.id} s=${s} />`;
+}
+
+// The funniest one: alone and big, then the face with the buzzer noise, then everybody's.
+function QuipReveal({ s }) {
+  useTick(150); const r = s.round, byId = Object.fromEntries(s.players.map(p => [p.id, p])), t = r.revealedAt ? now() - r.revealedAt : 1e9, rows = [...(r.results || [])].sort((a, b) => (a.rank || 99) - (b.rank || 99)), w = quipWin(r), texts = new Set(w.map(a => a.text)), one = r.draw ? w.length === 1 : texts.size === 1, st = !w.length || (!one && w.length > 2) ? 2 : t < 4000 ? 0 : t < 7000 ? 1 : 2, a = w[0];
+  useEffect(() => { if (st === 0) sounds.suspense(3.6); if (st === 1) { sounds.reveal(); const b = byId[a.playerId]?.buzzer; if (b) setTimeout(() => sounds.buzz(b), 350); } if (st === 2 && t < 9000) sounds.points(); }, [st]);
+  const joke = x => (x.image ? html`<figure class="q-pic"><img src=${x.image} alt="" />${x.title && html`<figcaption>“${x.title}”</figcaption>`}</figure>` : r.cards ? html`<div class="quip-big fb-big"><${Fill} prompt=${r.prompt} card=${x.text} /></div>` : html`<div class="quip-big">“${x.text}”</div>`);
+  if (st < 2) return html`<div class="tv-main q-win">${!r.cards && html`<div class="tv-sub">${r.prompt}</div>`}<div class="q-jokes">${(one ? [a] : w).map(x => html`<div key=${x.playerId}>${joke(x)}</div>`)}</div>
+    <div class="q-who">${st === 0 ? html`<div class="tv-title small pulse">${tt(r.draw ? 'Who drew this?' : 'Who wrote this?')}</div>` : w.map(x => html`<div class="q-face" key=${x.playerId}><${Avatar} p=${byId[x.playerId]} size=${110} ring="var(--gold)" /><b>${byId[x.playerId]?.name}</b></div>`)}</div>${st === 1 && one && w.length > 1 && html`<div class="tv-sub">🧠🧠 ${tt('Two brains, one thought')}</div>`}</div>`;
+  if (r.draw) return html`<div class="tv-main"><div class="tv-sub">${r.prompt}</div><div class="tv-title small">The best drawings</div>
+      <div class=${'gallery' + (rows.length < 7 ? ' big' : '')}>${rows.map((x, i) => html`<div key=${x.playerId} class=${x.rank === 1 ? 'best' : ''} style=${`animation-delay:${Math.min(i * 0.08, 0.9)}s`}><img src=${x.image} alt="" />${x.title && html`<i>“${x.title}”</i>`}<b>${x.rank}. ${byId[x.playerId]?.name}</b><span>+${fmtPts(x.points || 0)}</span></div>`)}</div></div>`;
+  return html`<div class="tv-main"><div class="tv-sub">${r.cards ? html`<${Fill} prompt=${r.prompt} />` : r.prompt}</div>
+      <div ...${two(rows.length)}>${rows.map(x => html`<div class="rank q-row" key=${x.playerId} style="font-size:clamp(16px,2.1vw,34px);padding:.6vh 0"><span class="n">${x.rank}</span><${Avatar} p=${byId[x.playerId]} size=${48} />
+        <span class="grow"><div class="quip-text">${r.cards ? x.text : `“${x.text}”`}</div><small>${byId[x.playerId]?.name}</small></span><span style="margin-right:1.5vw">${medals(x.votes)}</span>${x.points !== undefined && html`<span class="sc" style="color:var(--good)">+${fmtPts(x.points)}</span>`}</div>`)}</div></div>`;
 }
 
 // Timeline: the events appear one after the other, oldest first; then everybody's result.
@@ -139,6 +153,8 @@ function TimelineTV({ s }) {
 }
 
 const Pic = ({ r, className = '', caption }) => (r.mediaType === 'outline' ? html`<${Outline} round=${r} className=${className} flag=${true} />` : r.mediaType === 'doodle' ? html`<${Doodle} round=${r} className=${className} caption=${caption} />` : html`<img class=${className} src=${r.mediaUrl} alt="" />`);
+// Guess the sound: with the answer everybody hears it once more
+function Again({ url }) { useEffect(() => { const a = new Audio(url); a.volume = 0.7; const t = setTimeout(() => a.play().catch(() => {}), 900), u = setTimeout(() => a.pause(), 5200); return () => { clearTimeout(t); clearTimeout(u); a.pause(); }; }, []); return null; }
 // 1. what everybody picked  2. the right answer  3. the points
 function Suspense({ s }) {
   useTick(120);
@@ -150,20 +166,35 @@ function Suspense({ s }) {
   const right = r.kind === 'choice' ? r.options[r.correctIndex] : r.answer, photo = r.mediaType === 'image' && /^📷/.test(r.explanation || ''), pic = ((r.flashSec > 0 || photo) && r.mediaType === 'image') || ['doodle', 'outline'].includes(r.mediaType) ? r.mediaUrl : '';   // blink quiz and blurry reveal: the picture comes back with the answer
   if (st < 2) {
     const groups = r.kind === 'choice' ? null : Object.values(r.results.reduce((o, a) => { const k = String(a.text || '').toLowerCase(); (o[k] ||= { text: a.text, list: [], ok: false }).list.push(a); if (a.status === 'correct') o[k].ok = true; return o; }, {})).sort((a, b) => (guess ? parseFloat(a.text) - parseFloat(b.text) : b.list.length - a.list.length));
+    if (pic && r.kind === 'choice') return html`<div class="tv-main signs-end with-pic"><div class="pic-side">${st > 0 || r.mediaType === 'doodle' ? html`<${Pic} r=${r} />` : html`<div class="pic-wait">?</div>`}</div>${r.prompt && html`<div class=${askClass(r)}>${r.prompt}</div>`}
+      <div class="tv-opts reveal pts one">${r.options.map((o, i) => { const v = r.results.filter(a => a.optionIndex === i); return html`<div key=${i} class=${st ? (i === r.correctIndex ? 'ok' : 'dim') : ''} style=${optStyle(r, i)}><span class="grow"><${Shape} i=${i} /> <span class="ot">${o}</span></span>${faces(v)}</div>`; })}</div></div>`;   // picture left, signs right, from the first moment to the points: nothing jumps
     return html`<div class="tv-main">${r.prompt && html`<div class=${askClass(r)}>${r.prompt}</div>`}
       ${pic && (st > 0 || r.mediaType === 'doodle') && html`<${Pic} r=${r} className="blink-pic" />`}
       ${r.icon && st > 0 && html`<div class="snd-icon emo">${r.icon}</div>`}
       ${r.kind !== 'choice' && html`<div class=${'tv-title answer-line ' + (st ? 'show' : '')}>${st ? html`${right}${unit}` : '? ? ?'}</div>`}
-      ${r.kind === 'choice' ? html`<div class=${'tv-opts reveal' + optClass(r)}>${r.options.map((o, i) => { const v = r.results.filter(a => a.optionIndex === i); return html`<div key=${i} class=${st ? (i === r.correctIndex ? 'ok' : 'dim') : ''} style=${optStyle(r, i)}><span class="grow"><${Shape} i=${i} /> <span class="ot">${o}</span></span>${faces(v)}<b class="cnt">${v.length}</b></div>`; })}</div>`
+      ${r.kind === 'choice' ? html`<div class=${'tv-opts reveal' + optClass(r)}>${r.options.map((o, i) => { const v = r.results.filter(a => a.optionIndex === i); return html`<div key=${i} class=${(st ? (i === r.correctIndex ? 'ok' : 'dim') : '') + (v.length > (r.options.length > 4 ? 1 : 2) ? ' lng' : '')} style=${optStyle(r, i)}><span class="grow"><${Shape} i=${i} /> <span class="ot">${o}</span></span>${faces(v)}<b class="cnt">${v.length}</b></div>`; })}</div>`
         : html`<div class="picks">${groups.map((g, i) => html`<div key=${g.text} class=${'pick ' + (st && !guess ? (g.ok ? 'ok' : 'dim') : '')} style=${`animation-delay:${Math.min(i * 0.09, 1)}s`}><b>${g.text}${unit}</b>${faces(g.list)}</div>`)}</div>`}
     </div>`;
+  }
+  // Signs: they stay where they are. The right one shines, and everybody stands on the own sign with the points.
+  if (r.kind === 'choice' && r.options.length > 1) {
+    const none = s.players.filter(p => !r.results.some(a => a.playerId === p.id && a.optionIndex !== null)), pts = a => html`<span class=${'fp' + (a.status === 'correct' ? ' y' : '')} key=${a.playerId}><${Avatar} p=${byId[a.playerId]} size=${44} /><small>${a.status === 'correct' ? html`+${fmtPts(a.points || 0)}` : byId[a.playerId]?.name}</small>${a.extra ? html`<i><${Extras} a=${a} /></i>` : (r.streaks?.[a.playerId] || 0) >= 3 ? html`<i>🔥${r.streaks[a.playerId]}</i>` : ''}</span>`;
+    const Y = r.options.map(o => String(r.explanation || '').split(' · ').find(x => x.startsWith(o + ': '))?.slice(o.length + 2)), years = Y.every(y => /^\d{3,4}$/.test(y || ''));   // What came first?: the year stands on its sign
+    const R0 = r.results.filter(x => x.optionIndex !== null), herd = R0.length >= 3 && R0.length === s.players.length && new Set(R0.map(x => x.optionIndex)).size === 1 && R0[0].optionIndex !== r.correctIndex;
+    return html`<div class=${'tv-main signs-end' + (pic ? ' with-pic' : '')}><${RoundTable} s=${s} />
+      ${pic && html`<div class=${'pic-side' + (photo ? ' photo' : '')}><${Pic} r=${r} caption=${true} />${photo && html`<div class="by" translate="no">${r.explanation}</div>`}</div>`}
+      ${r.icon && html`<div class="snd-icon emo bounce-on">${r.icon}</div>`}${r.gameId === 'game-sound' && r.mediaUrl && html`<${Again} key=${r.id} url=${r.mediaUrl} />`}${r.prompt && html`<div class=${askClass(r)}>${r.prompt}</div>`}
+      <div class=${'tv-opts reveal pts' + (pic ? ' one' : optClass(r))}>${r.options.map((o, i) => { const v = r.results.filter(a => a.optionIndex === i).sort((a, b) => a.elapsedMs - b.elapsedMs); return html`<div key=${i} class=${(i === r.correctIndex ? 'ok' : 'dim') + ((v.length > 1 && r.options.length > 4) || (v.length > 2 && (v.length > 4 || o.length > 14 || /\S{9}/.test(o))) ? ' lng' : '')} style=${optStyle(r, i)}><span class="grow"><${Shape} i=${i} /> <span class="ot">${o}${years && html`<b class="year">${Y[i]}</b>`}</span></span>${v.length > 0 && html`<span class=${'fps' + (v.length > 4 ? ' many' : '')}>${v.map(pts)}</span>`}</div>`; })}</div>
+      ${r.explanation && !photo && !years && html`<div class="tv-sub why">${r.explanation}</div>`}
+      ${herd && html`<div class="tv-sub hi">🐑 ${T3('All together. All wrong.', 'Alle zusammen. Alle falsch.', 'Alla tillsammans. Alla fel.')}</div>`}
+      ${none.length > 0 && html`<div class="tv-sub none">${tt('no answer')}: ${none.map(p => p.name).join(', ')}</div>`}</div>`;
   }
   const all = [...r.results, ...s.players.filter(p => !r.results.some(x => x.playerId === p.id)).map(p => ({ playerId: p.id, text: tt('no answer'), status: 'none', elapsedMs: 1e12 }))];
   const rows = [...all].sort((a, b) => guess ? (a.rank || 99) - (b.rank || 99) : (a.status === 'correct' ? 0 : 1) - (b.status === 'correct' ? 0 : 1) || a.elapsedMs - b.elapsedMs);
   const fast = r.kind === 'reaction' && rows.filter(a => a.status === 'correct').length > 1 ? rows[0].playerId : null;
   return html`<div class=${'tv-main' + (pic ? ' with-pic' : '')}><${RoundTable} s=${s} />
     ${pic && html`<div class=${'pic-side' + (photo ? ' photo' : '')}><${Pic} r=${r} caption=${true} />${photo ? html`<div class="by" translate="no">${r.explanation}</div>` : html`<div class="tv-sub">${r.prompt}</div>`}</div>`}
-    ${r.icon && html`<div class="snd-icon emo">${r.icon}</div>`}
+    ${r.icon && html`<div class="snd-icon emo bounce-on">${r.icon}</div>`}${r.gameId === 'game-sound' && r.mediaUrl && html`<${Again} key=${r.id} url=${r.mediaUrl} />`}
     ${r.kind !== 'reaction' && html`<div class="tv-sub">${r.kind === 'stopclock' ? 'The target' : 'The answer'}</div><div class="tv-title" style="color:var(--good)">${right}${unit}</div>`}
     ${r.explanation && !photo && html`<div class="tv-sub" style="max-width:80vw;font-size:clamp(14px,1.7vw,30px)">${r.explanation}</div>`}
     <div class=${'tv-rows c' + (rows.length > 14 ? 3 : rows.length > 5 ? 2 : 1)}>${rows.map((a, i) => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'trow' + (ok ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}>
@@ -175,8 +206,8 @@ function Suspense({ s }) {
 function QuipTV({ s }) {
   const r = s.round, q = r.quip, items = q.items, last = items[items.length - 1];
   if (q.stage === 'show') return html`<div class="tv-main">${r.cards ? '' : html`<div class="tv-sub">${r.prompt}</div>`}
-    ${last && r.cards ? html`<div class="quip-big fb-big" key=${last.id}><${Fill} prompt=${r.prompt} card=${last.text} /></div>` : last ? (last.image ? html`<img key=${last.id} src=${last.image} class="draw-tv" />` : html`<div class="quip-big" key=${last.id}>“${last.text}”</div>`) : html`<div class="tv-title">Get ready…</div>`}
-    <div class="tv-sub">${r.draw ? 'Drawing' : 'Answer'} ${q.shown} of ${q.total}</div>
+    ${last && r.cards ? html`<div class="quip-big fb-big" key=${last.id}><${Fill} prompt=${r.prompt} card=${last.text} /></div>` : last ? (last.image ? html`<figure class="q-pic" key=${last.id}><img src=${last.image} class="draw-tv" />${last.title && html`<figcaption>“${last.title}”</figcaption>`}</figure>` : html`<div class="quip-big" key=${last.id}>“${last.text}”</div>`) : html`<div class="tv-title">Get ready…</div>`}
+    <div class="tv-sub">${r.draw ? 'Drawing' : 'Answer'} ${q.shown} of ${q.total}</div>${last?.twice && html`<div class="tv-sub hi">🧠🧠 ${tt('Two brains, one thought')}</div>`}
     ${!r.draw && html`<div class="quip-chips">${items.slice(0, -1).map(i => html`<span key=${i.id}>${i.text}</span>`)}</div>`}</div>`;
   return html`<div class="tv-main"><div class=${r.cards ? 'tv-prompt' : 'tv-sub'}>${r.cards ? html`<${Fill} prompt=${r.prompt} />` : r.prompt}</div><div class="tv-title">🗳 Vote on your phones!</div>
     ${r.draw ? html`<div class="draw-grid">${items.map(i => html`<img key=${i.id} src=${i.image} />`)}</div>` : html`<div class="quip-grid">${items.map(i => html`<div key=${i.id}>${i.text}</div>`)}</div>`}
@@ -188,7 +219,7 @@ function AwardTV({ s, a, no, total }) {
   useEffect(() => { sounds.fanfare(1); }, [a.key]);
   return html`<div class="tv-main award" key=${a.key}><div class="tv-sub"><span>Award no.</span> ${no}/${total}</div><div class="aw-icon">${A.icon}</div><div class="tv-title">${tt(A.title)}</div><div class="tv-sub">${tt(A.text)}</div>
     <div class="aw-who">${who.map(p => html`<div class="spot" key=${p.id}><${Avatar} p=${p} size=${150} ring="var(--gold)" /><div class="spot-name" style="font-size:clamp(28px,4.6vw,84px)">${p.name}</div></div>`)}</div>
-    <div class="aw-val"><b>${a.value}</b> ${unitOf(a)}</div></div>`;
+    ${a.show ? html`<div class="aw-show">${a.show.image ? html`<img src=${a.show.image} alt="" />` : ''}<div><small>${a.show.prompt}</small>${a.show.text && html`<b>“${a.show.text}”</b>`}</div></div>` : a.value !== '' && html`<div class="aw-val"><b>${a.value}</b> ${unitOf(a)}</div>`}</div>`;
 }
 
 function Final({ s }) { return s.final?.table && s.final.tableOn ? html`<${FinalTable} s=${s} />` : html`<${Podium} s=${s} />`; }
@@ -198,7 +229,7 @@ function Podium({ s }) {
   useEffect(() => { if (f.drumroll) sounds.drumroll(5); }, [f.drumroll]);
   useEffect(() => { if (!tops.length || f.drumroll) return; if (r === 1) sounds.fanfare(3); else if (r === 2) sounds.fanfare(2); else if (r === 3) sounds.fanfare(1); else sounds.ding(); }, [key, f.drumroll]);
   const rest = (list, dim, small) => html`<div class=${'rest ' + (list.length > 5 || small ? 'two' : '') + (dim ? ' dim' : '') + (small ? ' small' : '')}>${list.map(x => html`<div class="rest-row" key=${x.id}><span class="n">${x.rank}</span><${Avatar} p=${x} size=${40} /><span class="nm">${x.name}</span><b>${f.finale ? (x.lasted ? tt('Question') + ' ' + x.lasted : '') : fmtPts(x.score)}</b></div>`)}</div>`;
-  if (!tops.length && !f.drumroll && f.awardStep > 0) { const a = f.awards[f.awardStep - 1]; if (a) return html`<${AwardTV} key=${a.key} s=${s} a=${a} no=${f.awardStep} total=${f.awardsTotal} />`; }
+  if (f.finale ? f.award : !tops.length && !f.drumroll && f.awardStep > 0) { const a = f.awards[f.awardStep - 1]; if (a) return html`<${AwardTV} key=${a.key} s=${s} a=${a} no=${f.awardStep} total=${f.awardsTotal} />`; }
   if (!tops.length && !f.drumroll) return html`<div class="tv-main"><div class="trophy">🏆</div><div class="tv-title">The final results</div><div class="tv-sub pulse">${f.awardsTotal > 0 ? 'First: the awards of the night!' : 'Who will it be…?'}</div></div>`;
   if (f.drumroll) return html`<div class="tv-main drum"><div class="tv-sub">And the winner is…</div><div class="drum-box"><span>🥁</span><span>🥁</span><span>🥁</span></div>${rest(shown, true)}</div>`;
   const big = r === 1, many = tops.length > 1;
@@ -263,12 +294,12 @@ function Display() {
   const table = s.phase !== 'finale' && s.tvTable && s.allTime && !['playing', 'paused'].includes(s.phase);
   const showBoard = s.settings.showTotals && !['playing', 'paused', 'ended', 'intro', 'finale'].includes(s.phase);
   const film = s.phase === 'intro' && !s.show && !table && s.evening?.current && s.evening.current.film && !s.evening.current.own && hasScene(s.evening.current.id);
-  const summit = s.phase === 'ended' && !table && s.final && !s.final.tableOn && (s.final.drumroll || (s.final.revealed.length && s.final.revealed.some(x => x.rank === 1)));
+  const summit = s.phase === 'ended' && !table && s.final && !s.final.tableOn && !s.final.award && (s.final.drumroll || (s.final.revealed.length && s.final.revealed.some(x => x.rank === 1)));
   const says = s.phase === 'revealed' && s.round?.react && !table && !showBoard && !(s.gameResult?.shown && s.gameResult.roundNo === s.round.no);   // room for his sentence from the start, so nothing jumps
   return html`<div class=${'tv-stage' + (says ? ' has-say' : '') + (s.phase === 'ended' && s.final?.tableOn && s.final.line ? ' has-say' : '') + (isWide(s, table, showBoard) ? ' wide-stage' : '') + (isShow(s) ? ' show-stage' : '')} data-phase=${s.phase} data-summit=${summit ? (s.final.drumroll ? 'climb' : 'top') : undefined} data-show=${film || (s.show?.stage === 'guide' && !table) ? 'film' : s.show && !table ? s.show.stage : undefined} style=${`--hue:${gameHue(gid)}`}>
     <${Decor} />
     <div class="backdrop" key=${gid + icon}>${Array.from({ length: 14 }, (_, i) => html`<span key=${i} style=${`left:${(i * 37 + 5) % 96}%;font-size:${4 + (i * 7) % 7}vh;animation-duration:${26 + (i * 11) % 22}s;animation-delay:-${(i * 17) % 40}s`}>${icon || '🎲'}</span>`)}</div>
-    <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${nightName(s.gameName)}</span><span class="grow"></span>${s.finale ? s.finale.q > 0 && s.finale.stage !== 'over' && html`<span>${s.finale.duel ? DUEL() : FINALE()} · ${s.finale.q}</span>` : s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
+    <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${nightName(s.gameName)}</span><span class="grow"></span>${s.finale ? s.finale.q > 0 && s.finale.stage !== 'over' && html`<span>${s.finale.duel ? DUEL() : FINALE()} · ${s.finale.q}</span>` : (s.roundNo > 0 || s.phase === 'ready') && html`<span>Round ${s.phase === 'ready' && s.round?.no || s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
     ${(s.phase === 'paused' || s.finale?.pausedAt) && html`<div class="tv-paused">${tt('⏸ Paused')}</div>`}
     ${s.show && !table ? s.show.stage === 'guide' ? html`<${GuideTV} s=${s} />` : html`<${JourneyTV} s=${s} />` : ''}
     ${film ? html`<${SceneTV} key=${s.evening.current.id + s.evening.gi} s=${s} />` : ''}

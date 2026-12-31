@@ -20,9 +20,9 @@
 "Innan jakten börjar lär vi oss vildmarkens lagar. Frågorna bor på tv:n. Svaren bor i er mobil."
 ],
 "x-guide-2": [
-"In most games, speed is rewarded. A right answer earns a hundred points at first, and fewer with every moment, down to ten. A wrong one earns nothing. The fastest gets five points extra. Be the fastest again and again, and it becomes more and more. And whoever breaks the streak of another, takes what it was worth.",
-"In den meisten Spielen wird Tempo belohnt. Eine richtige Antwort bringt am Anfang hundert Punkte und mit jedem Moment weniger, bis nur noch zehn übrig sind. Eine falsche bringt nichts. Der Schnellste bekommt fünf Punkte extra. Wer immer wieder der Schnellste ist, bekommt immer mehr. Und wer die Serie eines anderen beendet, nimmt sich, was sie wert war.",
-"I de flesta spel belönas snabbhet. Ett rätt svar ger hundra poäng i början och färre för varje ögonblick, ner till tio. Ett fel svar ger ingenting. Den snabbaste får fem poäng extra. Den som är snabbast gång på gång får mer och mer. Och den som bryter någon annans svit tar det den var värd."
+"In most games, speed is rewarded. A right answer earns a hundred points at first, and fewer with every moment, down to ten. A wrong one earns nothing.",
+"In den meisten Spielen wird Tempo belohnt. Eine richtige Antwort bringt am Anfang hundert Punkte und mit jedem Moment weniger, bis nur noch zehn übrig sind. Eine falsche bringt nichts.",
+"I de flesta spel belönas snabbhet. Ett rätt svar ger hundra poäng i början och färre för varje ögonblick, ner till tio. Ett fel svar ger ingenting."
 ],
 "x-guide-3": [
 "Once tonight, each of you may become the secret gambler. Press the button before a game, and every right answer counts double. Tell nobody. Nature rewards silence.",
@@ -289,6 +289,11 @@
 "Weit hinter den anderen ist ein kleines Wesen stehen geblieben. Es hat verstanden, dass andere das für einen erledigen können.",
 "Långt bakom de andra har en liten varelse slutat gå. Den har förstått att andra kan göra det åt en."
 ],
+"x-reins-4": [
+"Somebody is a long way behind tonight. In nature, that would be the end of the story. Here, there is a pair of reins.",
+"Jemand liegt heute weit zurück. In der Natur wäre die Geschichte hier zu Ende. Hier gibt es ein Paar Zügel.",
+"Någon ligger långt efter i kväll. I naturen hade historien slutat här. Här finns ett par tyglar."
+],
 "x-tied-1": [
 "The reins are on. The leader has noticed nothing. It believes that it is simply getting older.",
 "Die Zügel sitzen. Der Anführer hat nichts gemerkt. Er glaubt, er wird einfach nur älter.",
@@ -333,5 +338,155 @@
 "And so, we leave them here. Tired, loud, and a little wiser. We thank them for letting us watch. Sleep well, strange creatures.",
 "Und so lassen wir sie hier zurück. Müde, laut und ein bisschen klüger. Wir danken ihnen, dass wir zuschauen durften. Schlaft gut, ihr seltsamen Wesen.",
 "Och så lämnar vi dem här. Trötta, högljudda och lite klokare. Vi tackar för att vi fick titta på. Sov gott, underliga varelser."
+],
+"x-flop-1": [
+"The reins held. The speed did not. It is still last, but at least it could sit down.",
+"Die Zügel haben gehalten. Das Tempo nicht. Es ist immer noch Letzter, aber wenigstens durfte es sitzen.",
+"Tyglarna höll. Farten gjorde det inte. Den är fortfarande sist, men fick åtminstone sitta."
+],
+"x-flop-2": [
+"It was pulled along for a whole game, and arrived exactly where it started. A sightseeing tour.",
+"Ein ganzes Spiel lang wurde es gezogen und kam genau dort an, wo es losging. Eine Rundfahrt.",
+"Den drogs med ett helt spel och kom fram precis där den började. En rundtur."
+],
+"x-level-1": [
+"Nobody is ahead. Nobody is behind. In nature, this is called a queue.",
+"Niemand ist vorn. Niemand ist hinten. In der Natur nennt man das eine Schlange.",
+"Ingen är först. Ingen är sist. I naturen kallas det en kö."
+],
+"x-novote-1": [
+"Not a single vote. A brave silence.",
+"Keine einzige Stimme. Eine tapfere Stille.",
+"Inte en enda röst. En modig tystnad."
+],
+"x-novote-2": [
+"One joke has died tonight. It leaves nobody behind who laughed.",
+"Heute Abend ist ein Witz gestorben. Er hinterlässt niemanden, der gelacht hat.",
+"Ett skämt har dött i kväll. Det efterlämnar ingen som skrattade."
+],
+"x-slide-1": [
+"Nearly every vote for the same one. The others are pretending to be happy for it.",
+"Fast alle Stimmen für einen. Die anderen tun so, als würden sie sich freuen.",
+"Nästan alla röster till en och samma. De andra låtsas vara glada för dess skull."
+],
+"x-slide-2": [
+"The group has chosen its clown. There is no way back.",
+"Die Gruppe hat ihren Clown gewählt. Es gibt kein Zurück.",
+"Gruppen har valt sin clown. Det finns ingen väg tillbaka."
+],
+"x-fool-1": [
+"They all believed it. The forger says nothing, and grins.",
+"Sie haben es alle geglaubt. Der Fälscher sagt nichts und grinst.",
+"De trodde på det allihop. Förfalskaren säger inget och flinar."
+],
+"x-fool-2": [
+"A whole herd, fooled by a single animal. Nature is cruel. And very funny.",
+"Eine ganze Herde, von einem einzigen Tier hereingelegt. Die Natur ist grausam. Und sehr lustig.",
+"En hel flock, lurad av ett enda djur. Naturen är grym. Och väldigt rolig."
+],
+"x-truth-1": [
+"Everyone found the real title. The forgers may go home and practise in front of a mirror.",
+"Alle haben den echten Titel gefunden. Die Fälscher dürfen nach Hause gehen und vor dem Spiegel üben.",
+"Alla hittade den riktiga titeln. Förfalskarna kan gå hem och öva framför spegeln."
+],
+"x-split-1": [
+"Everybody thinks something different. This herd would not survive the night.",
+"Jeder denkt etwas anderes. Diese Herde würde die Nacht nicht überleben.",
+"Alla tycker olika. Den här flocken skulle inte överleva natten."
+],
+"x-herd-1": [
+"All of them chose the same. One brain, and very many legs.",
+"Alle haben dasselbe gewählt. Ein Gehirn und sehr viele Beine.",
+"Alla valde samma. En hjärna och väldigt många ben."
+],
+"x-alone-1": [
+"One of them stands all alone, and says that the others are wrong. They always say that.",
+"Einer steht ganz allein da und sagt, dass die anderen falsch liegen. Das sagen sie immer.",
+"En av dem står helt ensam och säger att de andra har fel. Det säger de alltid."
+],
+"x-paint-1": [
+"Remarkable. It saw the thing for five seconds, and remembered nearly all of it. Where it put its keys, it does not know.",
+"Bemerkenswert. Fünf Sekunden hat es das Ding gesehen und fast alles behalten. Wo sein Schlüssel liegt, weiß es nicht.",
+"Anmärkningsvärt. Den såg saken i fem sekunder och mindes nästan allt. Var nycklarna ligger vet den inte."
+],
+"x-scrawl-1": [
+"Nobody knows what this was meant to be. Not even the artists.",
+"Niemand weiß, was das werden sollte. Nicht einmal die Künstler.",
+"Ingen vet vad det här skulle bli. Inte ens konstnärerna."
+],
+"x-lead-3": [
+"A new leader. The old one looks as if it had planned this.",
+"Ein neuer Anführer. Der alte schaut, als hätte er das so geplant.",
+"En ny ledare. Den gamla ser ut som om det var meningen."
+],
+"x-keep-3": [
+"Still the same one in front. The others have begun to study its heels.",
+"Immer noch derselbe vorn. Die anderen kennen inzwischen seine Fersen.",
+"Fortfarande samma i täten. De andra har börjat studera dess hälar."
+],
+"x-keep-4": [
+"Nothing changes at the top. It is lonely up there, and the air is thin.",
+"An der Spitze ändert sich nichts. Es ist einsam dort oben, und die Luft ist dünn.",
+"Inget ändras i toppen. Det är ensamt där uppe, och luften är tunn."
+],
+"x-climb-3": [
+"One of them has woken up, and strolls past the others as if nothing had happened.",
+"Einer ist aufgewacht und schlendert an den anderen vorbei, als wäre nichts gewesen.",
+"En av dem har vaknat och strosar förbi de andra som om inget hade hänt."
+],
+"x-tight-3": [
+"They walk side by side, and pretend not to look at each other.",
+"Sie laufen Seite an Seite und tun so, als würden sie sich nicht anschauen.",
+"De går sida vid sida och låtsas att de inte tittar på varandra."
+],
+"x-tie-2": [
+"Two leaders. Nature usually solves this with horns. We have a quiz.",
+"Zwei Anführer. Die Natur löst das meistens mit Hörnern. Wir haben ein Quiz.",
+"Två ledare. Naturen löser det oftast med horn. Vi har en frågesport."
+],
+"x-far-2": [
+"The leader is far ahead. It has begun to talk to itself.",
+"Der Anführer ist weit voraus. Er hat angefangen, mit sich selbst zu reden.",
+"Ledaren är långt före. Den har börjat prata med sig själv."
+],
+"x-asleep-2": [
+"No answer at all. We throw a small stone. Something moves.",
+"Keine einzige Antwort. Wir werfen einen kleinen Stein. Etwas bewegt sich.",
+"Inte ett enda svar. Vi kastar en liten sten. Något rör sig."
+],
+"x-first-3": [
+"The first stretch is done. They already have favourites, and excuses.",
+"Das erste Stück ist geschafft. Sie haben schon Favoriten und Ausreden.",
+"Första sträckan är avklarad. De har redan favoriter, och ursäkter."
+],
+"x-all-3": [
+"All of them knew it. The question goes home in shame.",
+"Alle haben es gewusst. Die Frage geht beschämt nach Hause.",
+"Alla visste det. Frågan går hem och skäms."
+],
+"x-streak-3": [
+"Right again. And again. The others are checking its ears for a cable.",
+"Wieder richtig. Und wieder. Die anderen suchen in seinem Ohr nach einem Kabel.",
+"Rätt igen. Och igen. De andra letar efter en sladd i dess öra."
+],
+"x-late-3": [
+"One second before the end. It was not thinking. It was looking for its glasses.",
+"Eine Sekunde vor Schluss. Es hat nicht nachgedacht. Es hat seine Brille gesucht.",
+"En sekund före slutet. Den tänkte inte. Den letade efter sina glasögon."
+],
+"x-ride-3": [
+"It has not run a single step, and it is out of breath. From laughing.",
+"Es ist keinen einzigen Schritt gelaufen und ganz außer Atem. Vom Lachen.",
+"Den har inte sprungit ett enda steg och är helt andfådd. Av skratt."
+],
+"x-ride-4": [
+"The leader did all the work. The passenger asks if it can go a little faster next time.",
+"Der Anführer hat die ganze Arbeit gemacht. Der Mitfahrer fragt, ob es nächstes Mal etwas schneller geht.",
+"Ledaren gjorde allt arbete. Passageraren undrar om det kan gå lite fortare nästa gång."
+],
+"x-tied-3": [
+"One rope, two animals, and only one of them is walking.",
+"Ein Seil, zwei Tiere, und nur eines davon läuft.",
+"Ett rep, två djur, och bara ett av dem går."
 ]
 }

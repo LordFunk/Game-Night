@@ -35,7 +35,7 @@ const engine = new Engine(store, scheduleBroadcast);
 store.onProblem = () => { log.add(store.problem ? 'PROBLEM: the game cannot be saved' : 'saving works again'); scheduleBroadcast(); };
 engine.log = t => log.add(t);
 engine.syncSeed(); if (engine.freshStart()) log.add('new start: the players of last time have left');
-engine.onFx = m => sendFx(m); if (!process.env.NO_READING) engine.recording = require('./lib/reading').recording; engine.shows = !process.env.NO_SHOW; engine.even = !process.env.NO_EVEN;
+engine.onFx = m => sendFx(m); if (!process.env.NO_READING) engine.recording = require('./lib/reading').recording; engine.shows = !process.env.NO_SHOW; engine.even = !process.env.NO_EVEN; if (!process.env.NO_AUTO) engine.auto = 5;
 const spotify = new Spotify(DATA_DIR);
 engine.music = c => { spotify.command(c).then(() => scheduleBroadcast(), e => engine.musicFailed(e.message)); };
 
@@ -105,13 +105,13 @@ const hostOps = {
   'playlist.play': a => engine.playPlaylist(a), 'playlist.next': () => engine.nextInPlaylist(),
   'game.end': () => engine.endGame(), 'game.revealNext': () => engine.revealNext(), 'game.revealReset': () => engine.revealReset(), 'final.table': a => engine.showFinalTable(a), 'game.autoReveal': () => engine.autoReveal(), 'game.new': a => engine.newGame(a),
   'round.manualScores': a => engine.manualScores(a), 'items.import': a => locked() && engine.importItems(a),
-  'evening.start': a => engine.startEvening(a), 'evening.next': () => engine.nextStep(), 'step.back': () => engine.goBack(), 'game.showResult': () => engine.showGameResult(), 'evening.jump': a => engine.jumpToGame(a), 'evening.stop': () => engine.stopEvening(),
+  'evening.start': a => engine.startEvening(a), 'evening.next': () => engine.nextStep({ byHost: true }), 'step.back': () => engine.goBack(), 'game.showResult': () => engine.showGameResult(), 'evening.jump': a => engine.jumpToGame(a), 'evening.stop': () => engine.stopEvening(),
   'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.order': a => engine.setGameOrder(a), 'evening.reorder': a => engine.reorderEvening(a), 'answer.reviewItem': a => engine.reviewItem(a),
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
   'game.all': a => engine.switchAllGames(a), 'item.flag': a => engine.flagItem(a), 'item.usuk': a => engine.usukItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'show.next': () => { engine.showNext(); return null; }, 'show.reins': a => engine.putReins({ on: a.on !== false, host: true }), 'film.skip': () => engine.skipFilm(), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
   'history.delete': a => engine.historyDelete(a), 'history.count': a => engine.historyCount(a), 'history.removeGame': a => engine.historyRemoveGame(a),
-  'finale.yes': () => engine.finaleYes(), 'finale.start': () => engine.finaleStart(), 'finale.length': a => engine.finaleLength(a), 'finale.skip': () => engine.finaleSkip(), 'finale.pause': () => engine.finalePause(), 'finale.resume': () => engine.finaleResume(), 'finale.test': a => engine.finaleTest(a), 'finale.testDuel': () => engine.finaleTestDuel(),
+  'finale.yes': () => engine.finaleYes(), 'finale.start': () => engine.finaleStart(), 'finale.length': a => engine.finaleLength(a), 'finale.skip': () => engine.finaleSkip(), 'finale.pause': () => engine.finalePause(), 'finale.resume': () => engine.finaleResume(), 'finale.test': a => engine.finaleTest(a), 'lab.game': a => engine.labGame(a), 'finale.testDuel': () => engine.finaleTestDuel(),
   'awards.skip': () => engine.skipAwards(),
   'backup.now': () => store.backup(true),
   'item.save': a => locked() && engine.saveItem(a.item), 'item.delete': a => locked() && engine.deleteItem(a.id), 'item.duplicate': a => locked() && engine.duplicateItem(a.id),

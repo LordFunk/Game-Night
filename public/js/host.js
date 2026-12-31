@@ -63,7 +63,7 @@ function Answers({ s, act }) {
         <button class=${'sm ' + (a.status === 'correct' ? 'good' : 'sec')} onClick=${() => act('answer.review', { answerId: a.id, correct: true })}>✓ Correct</button>
         <button class=${'sm ' + (a.status === 'incorrect' ? 'bad' : 'sec')} onClick=${() => act('answer.review', { answerId: a.id, correct: false })}>✗ Wrong</button>
         ${['playing'].includes(s.phase) && html`<button class="sm ghost" onClick=${() => act('answer.reset', { playerId: a.playerId }, 'Player can answer again')}>↺</button>`}</div>`}</div>`)}</div>
-    ${waiting.length > 0 && html`<p class="small muted mt">Waiting for: ${waiting.map(p => p.name).join(', ')}</p>`}</div>`;
+    ${waiting.length > 0 && html`<p class="small muted mt">Waiting for: ${waiting.map(p => p.name + (p.connected === false && !p.bot ? ' 📵' : '')).join(', ')}</p>`}</div>`;
 }
 
 function ManualPanel({ s, act }) {
@@ -202,7 +202,7 @@ const closeCeremony = act => confirm(tt('Close the ceremony?') + '\n\n' + tt('Th
 function Ceremony({ s, act }) {
   const f = s.final, done = f && f.step >= f.total;
   const inAwards = f?.next === 'award';
-  return html`<div><p class="muted">First the awards, then the podium: 3rd, 2nd and the winner. One more tap shows the whole table. The TV and phones show only what you've revealed.</p>
+  return html`<div>${f?.finale ? html`<p class="muted">${tt('Everybody has seen who won. Now the awards, then the final table.')}</p>` : html`<p class="muted">First the awards, then the podium: 3rd, 2nd and the winner. One more tap shows the whole table. The TV and phones show only what you've revealed.</p>`}
     ${f?.awardsTotal > 0 && html`<p class="small">🏅 <span>Awards shown:</span> <b>${f.awardStep}/${f.awardsTotal}</b>${f.awardStep > 0 && inAwards ? html` · ${AWARDS[f.awards[f.awardStep - 1].key]?.icon} ${tt(AWARDS[f.awards[f.awardStep - 1].key]?.title)}` : ''}</p>`}
     ${inAwards && html`<button class="block ghost" onClick=${() => act('awards.skip')}>Skip the awards</button>`}
     <div class="grid2 mt"><button class=${f?.auto ? 'warn' : 'sec'} disabled=${done && !f?.auto} onClick=${() => act('game.autoReveal')}>🎬 Play automatically</button><button class="sec" onClick=${() => act('game.revealReset')}>Hide all / restart</button></div>
@@ -285,6 +285,8 @@ function ActionBar({ s, act, openAsk, sort }) {
   useEffect(() => { if (!sure) return; const t = setTimeout(() => setSure(false), 3000); return () => clearTimeout(t); }, [sure]);
   if (!a) return null;
   if (a.two) return html`<div class="action two even">${a.two.map(x => html`<button key=${x.label} class=${x.cls} disabled=${block} onClick=${x.run}>${x.label}</button>`)}</div>`;
+  const alone = (s.phase === 'revealed' && s.autoContinueAt) || (s.phase === 'closed' && s.round?.alone);
+  if (alone && !a.wait) return html`<div class="action two"><button class="warn pause" onClick=${() => act('round.hold')}>✋ <span>${tt('Hold')}</span></button><button class=${'block ' + a.cls} disabled=${block} onClick=${() => a.run()}>${a.label}</button></div>`;
   const pause = s.phase === 'playing' && !['reaction', 'manual'].includes(s.round?.kind);
   return html`<div class=${'action' + (pause ? ' two' : '')}>${pause && html`<button class="warn pause" onClick=${() => act('round.pause')}>⏸ <span>Pause</span></button>`}<button class=${'block ' + (sure ? 'warn' : a.cls)} disabled=${block || a.wait} onClick=${() => { if (a.sure && !sure) { setSure(true); return; } a.run(); }}>${sure ? a.sureText ? tt(a.sureText) : s.round?.party ? 'The game is still running. Tap again to end it' : 'Not everybody has answered. Tap again to close' : a.label}</button></div>`;
 }
@@ -448,7 +450,7 @@ function HostPlays({ s, act }) {
 function AutoNext({ at, act, table }) {
   useTick(500);
   const left = Math.max(0, Math.ceil((at - Date.now() - conn.offset) / 1000));
-  return html`<div class="card" style="border-color:var(--warn,#f5b942)"><div class="row"><div class="grow"><span>${table ? 'The game table comes in' : 'Next question starts in'}</span> <b>${left}</b> s</div><button class="warn" onClick=${() => act('round.hold')}>✋ Dispute / hold</button></div></div>`;
+  return html`<div class="card" style="border-color:var(--warn,#f5b942)"><div class="row"><div class="grow"><span>${table ? 'The game table comes in' : 'Next question starts in'}</span> <b>${left}</b> s</div></div></div>`;
 }
 
 function ReviewAnswers({ s, act }) {
@@ -595,7 +597,7 @@ function Game({ s, act, toast, go }) {
     <${TimeCard} s=${s} act=${act} />
     <${NarratorCard} s=${s} act=${act} />
     <${SoundCard} s=${s} act=${act} />
-    <div class="card"><h3>Automatic flow</h3><p class="small muted">Answers are always scored automatically. Show the correct answer this many seconds after the last answer, and carry on to the next question after this many seconds unless you press “Dispute / hold” or an answer needs your judgement. 0 = off.</p>
+    <div class="card"><h3>Automatic flow</h3><p class="small muted">Answers are always scored automatically. Show the correct answer this many seconds after the last answer, and carry on to the next question after this many seconds unless you press “Hold” or an answer needs your judgement. 0 = off.</p>
       <${HostPlays} s=${s} act=${act} />
       <div class="grid2 mt"><label class="small">Show the answer after (s)<input type="number" min="0" max="60" value=${s.settings.autoRevealSec} onChange=${e => act('settings.set', { autoRevealSec: e.target.value })} /></label>
       <label class="small">Wait after the last answer (s)<input type="number" min="0" max="30" value=${s.settings.changeGraceSec} onChange=${e => act('settings.set', { changeGraceSec: e.target.value })} /></label>

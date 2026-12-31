@@ -20,7 +20,7 @@ test('drafts: also after a pause, for lists, orders, pins, own words and titles;
   e.pauseRound(); r.pausedAt -= 5000; r.startAt -= 6000; e.closeRound(); assert.equal(last(r, ps[0]).points, 100); assert.equal(last(r, ps[1]), undefined); assert.equal(r.drafts, null);
   r = open(e, 'l-viking'); e.submitAnswer(ps[0], { items: ['England'] }); last(r, ps[0]).submittedAt -= 50; e.saveDraft(ps[0], { roundId: r.id, items: ['England', 'France', ''] }); e.closeRound(); assert.equal(last(r, ps[0]).points, 20);
   const tl = e.lib.items.find(i => i.kind === 'order'); r = open(e, tl.id); e.saveDraft(ps[0], { roundId: r.id, order: r.order }); e.saveDraft(ps[1], { roundId: r.id, order: [0, 0, 0] }); e.closeRound(); assert.ok(last(r, ps[0]).perfect); assert.equal(last(r, ps[1]), undefined);
-  r = open(e, 'fb-1'); e.saveDraft(ps[0], { roundId: r.id, text: 'my aunt' }); e.closeRound(); assert.deepEqual(r.quip.order.length, 1);
+  r = open(e, 'fb-6'); e.saveDraft(ps[0], { roundId: r.id, text: 'my aunt' }); e.closeRound(); assert.deepEqual(r.quip.order.length, 1);
   r = open(e, 'art-001'); e.saveDraft(ps[0], { roundId: r.id, text: 'The lost sock' }); e.saveDraft(ps[1], { roundId: r.id, text: r.answer }); e.closeRound(); assert.ok(r.bluff.opts.some(o => o.by.includes(ps[0]))); assert.equal(r.bluff.opts.filter(o => o.truth).length, 1);
 });
 test('lists: space, enter and comma are the same; names with two words stay together', () => {
@@ -37,11 +37,11 @@ test('test round: before a game, without points, and then the real first round',
   assert.equal(see(e, 'host').evening.current.canTest, true); e.startPractice(); let r = e.g.round; assert.ok(r.practice && !planned.includes(r.itemId)); assert.equal(e.g.phase, 'ready');
   e.updateRound({ countdownSec: 0 }); e.startRound(); e.submitAnswer(ps[0], { text: r.answer }); e.closeRound(); e.revealRound(); assert.equal(e.g.ledger.length, 0); assert.ok(!r.autoContinueAt); assert.ok(!e.lib.played?.[r.itemId]);
   const first = r.itemId; e.startPractice(); assert.notEqual(e.g.round.itemId, first); e.endPractice(); assert.equal(e.g.phase, 'intro'); assert.equal(e.g.roundNo, 0);
-  e.nextStep(); assert.equal(e.g.round.itemId, planned[0]); assert.ok(!e.g.round.practice); assert.equal(e.g.round.no, 1); assert.throws(() => e.startPractice(), /before the first real round/);
-  e.updateRound({ countdownSec: 0 }); e.startRound(); e.submitAnswer(ps[0], { text: e.g.round.answer }); e.closeRound(); assert.ok(e.g.ledger.length > 0);
+  e.nextStep(); assert.equal(e.g.round.itemId, planned[0]); assert.ok(!e.g.round.practice); assert.equal(e.g.round.no, 1); assert.throws(() => e.startPractice(), /before the first real round|Close the round first/);
+  assert.equal(e.g.phase, 'playing'); e.g.round.startAt = Date.now() - 1; e.submitAnswer(ps[0], { text: e.g.round.answer }); e.closeRound(); assert.ok(e.g.ledger.length > 0);
 });
 test('fill in the blank: own words, everybody votes for three', () => {
-  const { e, ps } = mk(5), r = open(e, 'fb-1'); ps.forEach((p, i) => e.submitAnswer(p, { text: 'word ' + i })); e.closeRound(); e.quipOpenVoting(); const a = i => last(r, ps[i]).id;
+  const { e, ps } = mk(5), r = open(e, 'fb-6'); ps.forEach((p, i) => e.submitAnswer(p, { text: 'word ' + i })); e.closeRound(); e.quipOpenVoting(); const a = i => last(r, ps[i]).id;
   assert.equal(see(e, 'player', ps[0]).round.quip.need, 3); assert.throws(() => e.quipVote(ps[0], { picks: [a(1), a(2)] }), /three favourites/); assert.throws(() => e.quipVote(ps[0], { picks: [a(0), a(1), a(2)] }), /your own/);
   e.quipVote(ps[0], { picks: [a(1), a(2), a(3)] }); e.quipVote(ps[4], { picks: [a(1), a(3), a(2)] }); e.revealRound(); assert.deepEqual([1, 2, 3, 0].map(i => last(r, ps[i]).points), [100, 50, 50, 0]);
 });

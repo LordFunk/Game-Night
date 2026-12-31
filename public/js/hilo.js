@@ -20,7 +20,7 @@ export function HiloCards({ h, b = true }) {
 // Total of the country, or per person / share? Always written under the question.
 export const HiloNote = ({ h }) => (h.note?.text ? html`<div class=${'hl-note ' + h.note.sort}>${h.note.sort === 'T' ? '🌍' : '⚖️'} ${h.note.text}</div>` : null);
 export function HiloAsk({ h, b }) {
-  if (!b) return html`<div class="hl-ask">${tt('Remember this number!')}</div>`;
+  if (!b) return html`<div class="hl-ask">${tt('Get ready…')}</div>`;
   if (h.open) { const up = h.b.v > h.a.v; return html`<div class=${'hl-ask ' + (up ? 'up' : 'down')}><b>${hiloName(h.b)}</b>: ${up ? '▲ ' + tt('higher') : '▼ ' + tt('lower')}</div>`; }
   return html`<div class="hl-ask"><b>${hiloName(h.b)}</b>: <span>${tt('higher or lower than')}</span> <span class="nb">${hiloName(h.a)}?</span></div>`;
 }
