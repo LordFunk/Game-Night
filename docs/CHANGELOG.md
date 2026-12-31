@@ -4,7 +4,7 @@
 
 Newest first. Older entries describe the game as it was then.
 
-## Next version
+## v1.5.0
 - **Fair points:** every game is worth about the same, 800 to 1,000 points. Games with few rounds count more per round, the winner of a game in the room gets 900. The TV and the phones show it before the game. General knowledge and the music quizzes have 10 rounds now.
 - **Reins instead of choosing the next game:** once per evening whoever is last can put reins on the leader and ride along. In the next game the points of the leader count for both. You see it on the trail, with a sledge.
 - **Skipping:** the game master can skip every film and every walk at once, the players when more than half of the phones want it. The films can also be shown only when they are new, or not at all.
