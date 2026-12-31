@@ -23,7 +23,7 @@ test('map: a round from pins to points; the place never leaks; pins can be moved
   const seen = all(e, id(1)); assert.ok(!seen.includes('"pin":{"lat":' + lat + ',"lon":' + lon + ',"scope"')); assert.ok(!seen.includes('"cc"')); assert.ok(!/"km":\d/.test(seen));
   assert.equal(r.answers.filter(a => a.status !== 'voided').length, 2);
   e.closeRound(); e.revealRound(); const v = see(e, 'player', id(0)), a = v.results.find(x => x.playerId === id(0)), b = v.results.find(x => x.playerId === id(1));
-  assert.equal(a.points, 10); assert.equal(a.rank, 1); assert.ok(Math.abs(b.km - 1112) < 3); assert.equal(b.rank, 2); assert.equal(v.pin.cc, r.pin.cc);
+  assert.equal(a.points, 100); assert.equal(a.rank, 1); assert.ok(Math.abs(b.km - 1112) < 3); assert.equal(b.rank, 2); assert.equal(v.pin.cc, r.pin.cc);
 });
 test('map: every place is on the map it is asked on', () => {
   const { e } = mk(1), L = e.lib.items.filter(i => i.kind === 'pin'); assert.equal(L.length, 283);
@@ -44,7 +44,7 @@ test('higher or lower: 15 fair questions from the whole world, never two equal n
   assert.ok(hilo.SETS.length >= 75); const c0 = hilo.chain('sh_prv_smok', 'en').items.map(x => x.cc); assert.ok(c0.length === 16);
   for (const s of hilo.SETS) for (let k = 0; k < 10; k++) { const c = hilo.chain(s.id, 'sv'); assert.equal(c.items.length, 16, s.id); c.items.forEach((x, i) => { if (i) assert.notEqual(x.v, c.items[i - 1].v, s.id); assert.ok(x.cc || x.name); }); assert.equal(new Set(c.items.map(x => x.cc || x.name)).size, c.items.length); }
 });
-test('higher or lower: everybody plays all 15 questions, one point per right answer, a mistake costs nothing', () => {
+test('higher or lower: everybody plays all 15 questions, 100 points for all 15, a mistake costs nothing', () => {
   const { e, id } = mk(3), r = open(e, 'hl-' + hilo.SETS[0].id), h = r.hilo, up = () => h.items[h.i + 1].v > h.items[h.i].v; r.startAt = Date.now() - 1;
   assert.equal(see(e, 'player', id(0)).hilo.b.v, undefined); assert.equal(see(e, 'host').hilo.b.v, undefined);
   for (const i of [0, 1, 2]) e.submitAnswer(id(i), { up: up() }); e.submitAnswer(id(0), { up: !up() }); e.submitAnswer(id(0), { up: up() });   // changed twice
@@ -53,7 +53,7 @@ test('higher or lower: everybody plays all 15 questions, one point per right ans
   e.hiloTick(h.until); assert.equal(h.i, 1); e.submitAnswer(id(0), { up: up() }); e.submitAnswer(id(1), { up: !up() });   // Cecilia sleeps
   e.hiloTick(h.until); assert.deepEqual(see(e, 'display').hilo.wrong, [id(1), id(2)]); let n = 2;
   while (e.g.phase === 'playing') { e.hiloTick(h.until); if (h.stage === 'ask' && e.g.phase === 'playing') { n++; e.submitAnswer(id(1), { up: up() }); e.hiloTick(h.until); } }
-  assert.equal(n, 15); assert.deepEqual([0, 1, 2].map(i => r.answers.find(a => a.playerId === id(i)).points), [2, 14, 1]);
+  assert.equal(n, 15); assert.deepEqual([0, 1, 2].map(i => r.answers.find(a => a.playerId === id(i)).points), [13, 93, 7]);
   e.revealRound(); assert.equal(see(e, 'display').results.find(a => a.alive).playerId, id(1));
 });
 test('higher or lower: pause stops the clock; it survives a restart', () => {

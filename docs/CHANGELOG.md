@@ -5,6 +5,11 @@
 Newest first. Older entries describe the game as it was then.
 
 ## Next version
+- **Easier to start:** *Start game here*, everybody joins, choose the games, go. All games are listed, and only General knowledge is on at first.
+- **Films for the games:** George explains 25 games with a short animated film, in every look and all three languages.
+- **More points:** a right answer gives 100 points and slowly less, never under 10. Every round goes straight to the table.
+- **All points after every game,** with arrows for everybody who went up or down. The arrows stay on the walk to the mountain.
+- **Extra points and awards:** the Professor (10 right in a row), the Dominator (3 games won in a row), the Secret gambler (double points for one game), the streak breaker, and the fastest answer that gets more each time in a row.
 - **The finale has a rhythm.** Question, answer, then everybody looks up: the right answer in big letters, and every pedestal goes up or down. Then 3, 2, 1, next question. It still gets faster every 3 questions. George explains the rules before it starts.
 - **Final table.** One page with every game, all points, the finale and the winner of the winners. It stays on the TV and the phones, and the host can open it again.
 - **Hear it first.** In Write the answer and Crap, I knew that the question appears when George is done. You can write and send while he is talking.

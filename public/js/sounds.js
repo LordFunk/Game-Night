@@ -75,7 +75,7 @@ export async function narrate(id, { off = false, pace = '', wait = 0, force = fa
   const dir = '/voice/', load = [clip(dir + encodeURIComponent(id) + '.mp3'), pace ? clip(`${dir}_${pace}.mp3`) : null], t0 = performance.now(), parts = (await Promise.all(load));
   if (!parts[0]) return;   // a game of your own has no recording
   await new Promise(r => setTimeout(r, Math.max(0, wait - (performance.now() - t0))));
-  for (const b of parts.filter(Boolean)) { if (my !== turn) return; await new Promise(done => { const s = ac().createBufferSource(), g = ac().createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g); g.connect(voice); s.onended = done; speech = s; s.start(); }); await new Promise(r => setTimeout(r, 350)); }
+  for (const b of parts.filter(Boolean)) { if (my !== turn) return; if (b === parts[0]) dispatchEvent(new CustomEvent('gn-voice', { detail: id })); await new Promise(done => { const s = ac().createBufferSource(), g = ac().createGain(); s.buffer = b; g.gain.value = 1.25; s.connect(g); g.connect(voice); s.onended = done; speech = s; s.start(); }); await new Promise(r => setTimeout(r, 350)); }
 }
 // The question of a round (English, one file each). Every new state of the game comes here: starts, stops, and after a break goes on where it stopped.
 let q = { id: '', src: null, run: 0 };

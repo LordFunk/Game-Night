@@ -15,7 +15,7 @@ test('every game comes in a random order, also your own games, songs and games s
 test('pause: the clock stops, the field stays, what was written counts, and points are not lost', async () => {
   const { e, ps } = mk(2), r = open(e, 'co-SE'); r.startAt -= 2000; e.saveDraft(ps[0], { roundId: r.id, text: 'Schweden' }); e.pauseRound(); r.pausedAt -= 100;
   assert.equal(see(e, 'player', ps[0]).canAnswer, true); assert.throws(() => e.submitAnswer(ps[0], { text: 'Schweden' }), /paused/); const before = e.elapsedMs(r); await wait(120); e.tick(Date.now() + 600000); assert.equal(e.g.phase, 'paused'); assert.equal(e.elapsedMs(r), before);
-  r.pausedAt -= 60000; r.startAt -= 60000; e.resumeRound(); assert.ok(Math.abs(e.elapsedMs(r) - before) < 50); e.submitAnswer(ps[0], { text: 'Schweden' }); assert.equal(r.answers.at(-1).points, 10);
+  r.pausedAt -= 60000; r.startAt -= 60000; e.resumeRound(); assert.ok(Math.abs(e.elapsedMs(r) - before) < 50); e.submitAnswer(ps[0], { text: 'Schweden' }); assert.ok(r.answers.at(-1).points >= 88 && r.answers.at(-1).points < 101);
 });
 test('pause: everybody had answered already, so the round still ends by itself afterwards', async () => {
   const { e, ps } = mk(2); e.setSettings({ changeGraceSec: 0.05 }); const r = open(e, 'an-1'); for (const p of ps) e.submitAnswer(p, { text: 'Sweden' }); e.pauseRound(); await wait(150); assert.equal(e.g.phase, 'paused'); e.resumeRound(); await wait(150); assert.equal(e.g.phase, 'closed'); assert.ok(r.closedAt);

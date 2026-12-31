@@ -9,7 +9,7 @@ import { Explain, AnyLang } from './about.js';
 import { PartyPad, PartyResult } from './party.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, Fill, HiloResult, kmText } from './newgames.js';
-import { html, render, offBy, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Hold, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText, earlyBird } from './lib.js';
+import { Extras, EXTRA, html, render, offBy, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Hold, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText, earlyBird } from './lib.js';
 import { SouvenirCard } from './souvenir.js';
 
 const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
@@ -225,7 +225,7 @@ function OrderResult({ s }) {
   const r = s.round, m = (r.results || []).find(x => x.playerId === s.me.id);
   useEffect(() => { vibrate(m?.perfect ? [50, 50, 50, 50, 120] : m ? 80 : 0); }, [r.id]);
   return html`<div class="card"><div class=${'result pop ' + (!m ? 'neutral' : m.perfect ? 'good' : m.points > 0 ? 'neutral' : 'bad')}>${!m ? 'No answer' : m.perfect ? 'Perfect order! 🎉' : html`<span>In the right place:</span> ${m.hit}/${r.order.length}`}</div>
-    ${m?.perfect && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt center">${m.points ? '+' : ''}${fmtPts(m.points || 0)} points</p>`}<p class="small muted center">2 points for every event in the right place</p>
+    ${m?.perfect && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt center">${m.points ? '+' : ''}${fmtPts(m.points || 0)} points</p>`}<p class="small muted center">20 points for every event in the right place</p>
     <div class="tl-res mt">${r.order.map((o, k) => html`<div key=${o} class=${m ? (m.order[k] === o ? 'y' : 'n') : ''} style=${'--c:' + OC[o % 6]}><b>${yearText(r.years[o])}</b><span class="grow">${r.options[o]}</span>${m && html`<i>${m.order[k] === o ? '✓' : html`<span>your place:</span> ${m.order.indexOf(o) + 1}`}</i>`}</div>`)}</div></div>`;
 }
 
@@ -246,12 +246,19 @@ function QuipVote({ s }) {
     ${err && html`<div class="err center">${err}</div>`}</div>`;
 }
 
+// Before a game with right answers: double points for this whole game, once an evening. Nobody else sees it.
+function Gamble({ s }) {
+  const q = s.me.gamble, [busy, setBusy] = useState(false); if (!q || (!q.ok && !q.used)) return null;
+  if (q.used) return html`<p class="small muted mt">🎲 <span>You have already used the Secret gambler tonight.</span></p>`;
+  return html`<div class=${'gamble' + (q.on ? ' on' : '')}><button type="button" class=${'block ' + (q.on ? 'good' : 'sec')} aria-pressed=${q.on} disabled=${busy} onClick=${async () => { setBusy(true); vibrate(q.on ? 20 : [40, 40, 80]); try { await rpc('gamble', { on: !q.on }); } catch { /* the game has started */ } setBusy(false); }}>🎲 <b>${tt(q.on ? 'You are the Secret gambler!' : 'Secret gambler')}</b></button>
+    <p class="small muted">${tt(q.on ? 'Every right answer in this game counts double. Tap again to take it back.' : 'Double points for every right answer in this game. You can do this once an evening, and nobody sees it.')}</p></div>`;
+}
 function GameResultCard({ s }) {
   const g = s.gameResult, r = s.round; if (!g || g.roundNo !== r.no) return null;
   const id = g.byTeam ? s.me.teamId : s.me.id, me = g.rows.find(x => x.id === id);
   return html`<div class="card center"><div class="tv-sub small muted">Game result</div><h2>${g.name}</h2>
     ${me ? html`<div class="result good">You are #${me.rank}</div><p class="mid mt">+${fmtPts(me.points)} points</p>` : html`<div class="result neutral">No result</div>`}
-    <div class="stack mt" style="text-align:left">${g.rows.slice(0, 10).map(x => html`<div class="rank" key=${x.id}><span class="n">${x.rank}</span><span class="grow">${x.name}${x.id === id ? ' ←' : ''}</span><span class="muted" style="margin-right:10px">${x.raw === null ? '' : fmtPts(x.raw) + (g.lower ? ' s' : '')}</span><b style="color:var(--good)">+${fmtPts(x.points)}</b></div>`)}</div></div>`;
+    <div class="stack mt" style="text-align:left">${g.rows.slice(0, 10).map(x => html`<div class="rank" key=${x.id}><span class="n">${x.rank}</span><span class="grow">${x.name}${x.id === id ? ' ←' : ''}</span><span class="muted" style="margin-right:10px">${(g.extra || []).filter(q => q.id === x.id).map(q => `${EXTRA[q.x]}+${q.p} `)}${x.raw === null || !g.byPlace ? '' : fmtPts(x.raw) + (g.lower ? ' s' : '')}</span><b style="color:var(--good)">+${fmtPts(x.points)}</b></div>`)}</div></div>`;
 }
 
 // First of all: how the round went.
@@ -305,6 +312,7 @@ function RoundResults({ s }) {
   return html`<div class="card center">
     <div class=${'result pop ' + (!last ? 'neutral' : good ? 'good' : guess ? 'neutral' : 'bad')}>${!last ? 'No answer' : guess ? (mineRes?.rank ? `${tt('You were number')} ${mineRes.rank}` : 'Guess in') : good ? 'Correct! 🎉' : last.status === 'review' ? 'Waiting for the host…' : last.status === 'falsestart' ? 'False start' : 'Not this time'}</div>
     ${good && place > 0 && (mineRes?.fast || right.length > 1 && r.pointsCfg?.deduction > 0) && html`<div class="fast">${mineRes?.fast ? html`<span>⚡ First right answer!</span> +${mineRes.fast}` : place === 1 ? '⚡ You were the fastest!' : place === 2 ? 'You were the 2nd fastest' : place === 3 ? 'You were the 3rd fastest' : html`<span>You were number</span> ${place}`}</div>`}
+    ${mineRes?.extra && Object.entries(mineRes.extra).filter(([k]) => k !== 'fast').map(([k, p]) => html`<div class="streak-card" key=${k}>${EXTRA[k]} <span>${{ prof: tt('The Professor: 10 or more right in a row!'), breaker: tt('You broke a streak!'), gamble: tt('Secret gambler: double points!') }[k]}</span> <b>+${p}</b></div>`)}
     ${good && streak >= 2 && html`<div class="streak-card">🔥 <b>${streak}</b> <span>right in a row!</span></div>`}
     ${good && (place === 1 || streak >= 3 || (guess && mineRes?.rank === 1)) && html`<${Confetti} power=${1} />`}
     ${last && last.points !== undefined && !(guess && !last.points && !mineRes?.rank) && html`<p class="mid mt">${last.points > 0 ? '+' : ''}${fmtPts(last.points)} points</p>`}
@@ -354,7 +362,7 @@ function PlayerApp({ onLeave }) {
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
     ${s.phase === 'finale' && s.finale && html`<${FinalePad} s=${s} />`}
     ${s.show && html`<${JourneyPad} key=${s.show.stage} s=${s} />`}
-    ${s.phase === 'intro' && !s.show && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><div class="intro-about"><${Explain} players g=${s.evening.current} /></div><${AnyLang} g=${s.evening.current} /><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
+    ${s.phase === 'intro' && !s.show && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><div class="intro-about"><${Explain} players g=${s.evening.current} /></div><${AnyLang} g=${s.evening.current} /><${Gamble} s=${s} /><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.phase === 'paused' && html`<div class="ph-paused">⏸ <span>Short break. The clock has stopped.</span></div>`}
     ${s.practice && html`<div class="banner">🧪 <span>Test round: no points yet!</span></div>`}
     ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>${screenText('Look at the TV! You see the country only there.')}</b></div>`}${TYPED(s.round) && html`<button type="button" class="block sec mt" onClick=${() => document.getElementById('kb')?.focus()}>⌨️ <span>Open my keyboard already</span></button>`}</div>`}

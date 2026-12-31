@@ -19,15 +19,15 @@ test('last round: everybody reads the answers first, then the table of the game 
   e.tick(r.autoContinueAt + 1); assert.ok(e.g.lastSettle.shown); assert.equal(e.g.round, r); e.tick(Date.now() + 1e6); assert.equal(e.g.round, r); assert.equal(e.g.phase, 'revealed');
   const h = mk(['game-outline'], 1); h.updateRound({ countdownSec: 0 }); h.startRound(); h.closeRound('x', true); h.revealRound(); h.holdRound(); h.tick(Date.now() + 1e6); assert.ok(!h.g.lastSettle?.shown, 'the host can hold it');
 });
-test('timeline: 2 points for every event in the right place', () => {
+test('timeline: 20 points for every event in the right place', () => {
   const e = mk(['game-timeline']); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round, o = r.order, T = r.startAt + 100;
   e.submitAnswer(P(e, 'Anna'), { order: [o[1], o[2], o[3], o[4], o[0]] }, T); e.submitAnswer(P(e, 'Ben'), { order: [o[0], o[1], o[2], o[4], o[3]] }, T); e.submitAnswer(P(e, 'Cleo'), { order: [...o] }, T); if (e.g.phase === 'playing') e.closeRound(); e.revealRound();
-  assert.deepEqual(['Anna', 'Ben', 'Cleo'].map(n => pts(e, n)), [0, 6, 10]); const v = viewFor(e, 'display', {}, {}).round.results; assert.equal(v.find(a => a.playerId === P(e, 'Ben')).hit, 3);
+  assert.deepEqual(['Anna', 'Ben', 'Cleo'].map(n => pts(e, n)), [0, 60, 100]); const v = viewFor(e, 'display', {}, {}).round.results; assert.equal(v.find(a => a.playerId === P(e, 'Ben')).hit, 3);
 });
 test('map: the closest gets the most, the farthest the fewest, being quick does not matter', () => {
   const e = mk(['game-map']); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round, T = r.startAt, at = d => ({ lat: r.pin.lat > 0 ? r.pin.lat - d : r.pin.lat + d, lon: r.pin.lon });
   e.submitAnswer(P(e, 'Cleo'), at(20), T + 500); e.submitAnswer(P(e, 'Ben'), at(9), T + 9000); e.submitAnswer(P(e, 'Anna'), at(8), T + 39000); if (e.g.phase === 'playing') e.closeRound(); e.revealRound();
-  assert.equal(pts(e, 'Anna'), 10); assert.ok(pts(e, 'Anna') > pts(e, 'Ben') && pts(e, 'Ben') > pts(e, 'Cleo') && pts(e, 'Cleo') > 0, ['Anna', 'Ben', 'Cleo'].map(n => pts(e, n)).join());
+  assert.equal(pts(e, 'Anna'), 100); assert.ok(pts(e, 'Anna') > pts(e, 'Ben') && pts(e, 'Ben') > pts(e, 'Cleo') && pts(e, 'Cleo') > 0, ['Anna', 'Ben', 'Cleo'].map(n => pts(e, n)).join());
 });
 test('game master: plays along = 2 seconds after the tap, only hosts = at once', () => {
   for (const [blind, sec] of [[true, 2], [false, 0]]) { const e = mk(['game-gk']); e.setSettings({ hostBlind: blind }); const t = Date.now(); e.startRound({ byHost: true }); assert.equal(e.g.round.countdownSec, sec); assert.ok(Math.abs(e.g.round.startAt - t - sec * 1000) < 100); }

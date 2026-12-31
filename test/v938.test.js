@@ -1,7 +1,7 @@
 // v0.9.38: time setting, all-time table, test evenings, bad questions, best game, narrator, save warning.
 const { test } = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views');
-const mk = (names = ['Anna', 'Ben']) => { const e = new Engine(new Store(fs.mkdtempSync(path.join(os.tmpdir(), 'gn-938-'))), () => {}); for (const name of names) e.join({ name }); for (const p of e.lib.playlists) p.enabled = false; return e; };
+const mk = (names = ['Anna', 'Ben']) => { const e = new Engine(new Store(fs.mkdtempSync(path.join(os.tmpdir(), 'gn-938-'))), () => {}); for (const name of names) e.join({ name }); for (const p of e.lib.playlists) p.enabled = false; e.setSettings({ placementMode: true }); return e; };
 const on = (e, id, n = 1) => e.configureGame({ id, enabled: true, roundsToPlay: n }), P = (e, n) => e.g.players.find(p => p.name === n), host = e => viewFor(e, 'host', {}, { displays: 0 });
 // plays the next round: `right` answers correctly
 function play(e, right) { e.nextStep(); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round; e.submitAnswer(P(e, right).id, { roundId: r.id, optionIndex: r.correctIndex }); e.closeRound(); e.revealRound(); return r; }
@@ -10,7 +10,7 @@ function evening(e, winner, games = ['game-gk', 'game-lying']) { for (const id o
 test('time setting: relaxed gives half as much time again, off removes the clock and the loss of points', () => {
   const e = mk(), it = e.lib.playlists.find(p => p.id === 'game-gk').itemIds[0], load = m => { e.setSettings({ timeMode: m }); e.loadItem(it); return e.g.round.scoring; };
   const n = { ...load('normal') }, r = { ...load('relaxed') }, o = { ...load('off') };
-  assert.ok(n.timeLimitSec > 0 && n.deduction > 0); assert.equal(r.timeLimitSec, n.timeLimitSec * 1.5); assert.equal(r.intervalSec, n.intervalSec * 1.5); assert.equal(r.maxPoints, n.maxPoints); assert.equal(o.timeLimitSec, 0); assert.equal(o.deduction, 0);
+  assert.ok(n.timeLimitSec > 0 && n.deduction > 0); assert.equal(r.timeLimitSec, n.timeLimitSec * 1.5); assert.ok(Math.abs(r.intervalSec - n.intervalSec * 1.5) < 0.001); assert.equal(r.maxPoints, n.maxPoints); assert.equal(o.timeLimitSec, 0); assert.equal(o.deduction, 0);
   const d = e.lib.playlists.find(p => p.id === 'game-doodle').itemIds[0]; e.loadItem(d); assert.ok(e.g.round.scoring.timeLimitSec > 0, 'a doodle needs its clock');
   const s = e.lib.playlists.find(p => p.id === 'game-stop').itemIds[0]; e.loadItem(s); assert.ok(e.g.round.scoring.timeLimitSec > 0, 'stop the clock keeps its clock');
   const h = e.lib.playlists.find(p => p.id === 'game-hilo').itemIds[0]; e.loadItem(h); e.updateRound({ countdownSec: 0 }); e.startRound(); assert.equal(e.g.round.hilo.total, 29000); e.closeRound();
@@ -49,18 +49,18 @@ test('a bad question never comes back until it is let in again', () => {
 });
 test('removing a round takes its points away and counts the game again', () => {
   const e = mk(); on(e, 'game-gk', 2); e.startEvening(); const a = play(e, 'Anna'), b = play(e, 'Ben'); e.g.ledger.filter(x => x.placement).length; assert.ok(e.g.lastSettle); e.removeRound({ no: b.no });
-  const sc = e.scores(); assert.equal(e.g.rounds.length, 1); assert.equal(sc.raw.players[P(e, 'Ben').id], 0); assert.equal(sc.players[P(e, 'Anna').id], 10); assert.equal(sc.players[P(e, 'Ben').id], 5); assert.equal(a.no, 1);
+  const sc = e.scores(); assert.equal(e.g.rounds.length, 1); assert.equal(sc.raw.players[P(e, 'Ben').id], 0); assert.equal(sc.players[P(e, 'Anna').id], 100); assert.equal(sc.players[P(e, 'Ben').id], 50); assert.equal(a.no, 1);
   e.endGame(); assert.equal(e.allTime().rows[0].name, 'Anna'); e.removeRound({ no: 1 }); assert.equal(e.store.state.history[0].rounds.length, 0); assert.equal(e.scores().players[P(e, 'Anna').id], 0);
 });
 test('a game or an evening can be removed from the history', () => {
-  const e = mk(); evening(e, 'Anna'); const cur = e.store.state.history[0], keys = [...new Set(cur.rounds.map(r => r.gameKey))]; assert.equal(keys.length, 2); assert.equal(cur.players[0].score, 20);
-  e.historyRemoveGame({ id: cur.id, key: keys[0] }); assert.equal(e.store.state.history[0].players[0].score, 10); assert.equal(e.scores().players[P(e, 'Anna').id], 10, 'the evening on the screen changes too');
+  const e = mk(); evening(e, 'Anna'); const cur = e.store.state.history[0], keys = [...new Set(cur.rounds.map(r => r.gameKey))]; assert.equal(keys.length, 2); assert.equal(cur.players[0].score, 200);
+  e.historyRemoveGame({ id: cur.id, key: keys[0] }); assert.equal(e.store.state.history[0].players[0].score, 100); assert.equal(e.scores().players[P(e, 'Anna').id], 100, 'the evening on the screen changes too');
   e.newGame(); const old = e.store.state.history[0]; assert.equal(host(e).history[0].games.length, 1); e.historyRemoveGame({ id: old.id, key: keys[1] }); assert.equal(e.store.state.history[0].players[0].score, 0); e.historyDelete({ id: old.id }); assert.equal(e.store.state.history.length, 0); assert.throws(() => e.historyDelete({ id: old.id }), /not found/);
 });
 test('older evenings without the new fields can be cut and counted, too', () => {
-  const e = mk(); evening(e, 'Ben'); e.newGame(); const h = e.store.state.history[0]; for (const k of ['done', 'place', 'sum', 'favs']) delete h[k]; assert.equal(e.allTime().rows[0].name, 'Ben'); e.historyRemoveGame({ id: h.id, key: h.rounds[0].gameKey }); assert.equal(h.players.find(p => p.name === 'Ben').score, 10);
+  const e = mk(); evening(e, 'Ben'); e.newGame(); const h = e.store.state.history[0]; for (const k of ['done', 'place', 'sum', 'favs']) delete h[k]; assert.equal(e.allTime().rows[0].name, 'Ben'); e.historyRemoveGame({ id: h.id, key: h.rounds[0].gameKey }); assert.equal(h.players.find(p => p.name === 'Ben').score, 100);
 });
-test('points corrected after the end also change the history', () => { const e = mk(); evening(e, 'Anna'); e.adjust({ playerId: P(e, 'Ben').id, points: 50 }); assert.equal(e.store.state.history[0].players[0].name, 'Ben'); assert.equal(e.allTime().rows[0].name, 'Ben'); });
+test('points corrected after the end also change the history', () => { const e = mk(); evening(e, 'Anna'); e.adjust({ playerId: P(e, 'Ben').id, points: 500 }); assert.equal(e.store.state.history[0].players[0].name, 'Ben'); assert.equal(e.allTime().rows[0].name, 'Ben'); });
 test('best game: one vote each, the TV sees it only at the very end', () => {
   const e = mk(); evening(e, 'Anna'); const [a, b] = e.playedGames(), id = P(e, 'Anna').id; e.voteGame(id, { key: a.key }); e.voteGame(id, { key: b.key }); e.voteGame(P(e, 'Ben').id, { key: b.key }); assert.throws(() => e.voteGame(id, { key: 'x' }), /not found/);
   assert.equal(viewFor(e, 'display', {}, { displays: 1 }).final.fav.result, undefined); assert.equal(viewFor(e, 'player', { playerId: id }, { displays: 1 }).final.fav.mine, b.key); assert.equal(host(e).final.fav.result[0].votes, 2);

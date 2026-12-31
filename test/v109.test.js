@@ -10,7 +10,7 @@ test('every game has its own piece, only the games with their own sound have non
 });
 test('the music can be switched off', () => { const e = mk(); assert.equal(viewFor(e, 'display', {}, {}).settings.gameMusic, true); e.setSettings({ gameMusic: false }); assert.equal(viewFor(e, 'display', {}, {}).settings.gameMusic, false); });
 test('after a restart an old evening stays over: no winners\' round out of nowhere', () => {
-  const mkOld = ago => { const e = mk(); for (const n of ['A', 'B', 'C', 'D']) e.join({ name: n }); const g = e.g; e.setSettings({ teamsEnabled: true }); e.randomTeams({ teamCount: 2 }); g.ledger.push({ id: 'x', teamId: g.teams[0].id, teamAtTime: g.teams[0].id, points: 10, gameKey: 'g:1', placement: true }); g.phase = 'ended'; g.awards = []; g.finalReveal = e.podiumRanks().length; g.finalWinnerAt = Date.now() - ago; return e; };
+  const mkOld = ago => { const e = mk(); for (const n of ['A', 'B', 'C', 'D']) e.join({ name: n }); const g = e.g; e.setSettings({ teamsEnabled: true, placementMode: true }); e.randomTeams({ teamCount: 2 }); g.ledger.push({ id: 'x', teamId: g.teams[0].id, teamAtTime: g.teams[0].id, points: 10, gameKey: 'g:1', placement: true }); g.phase = 'ended'; g.awards = []; g.finalReveal = e.podiumRanks().length; g.finalWinnerAt = Date.now() - ago; return e; };
   const now = mkOld(1000); now.recover(); assert.ok(now.duelPending(), 'a restart during the ceremony changes nothing'); now.duelTick(Date.now() + 10e3); assert.equal(now.g.phase, 'finale');
   const old = mkOld(86400e3); old.recover(); old.duelTick(Date.now()); assert.equal(old.g.phase, 'ended'); assert.ok(!old.duelPending());
 });

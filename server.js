@@ -119,7 +119,7 @@ const hostOps = {
   'playlist.save': a => engine.savePlaylist(a), 'playlist.delete': a => engine.deletePlaylist(a.id),
   'preset.save': a => engine.savePreset(a), 'preset.delete': a => engine.deletePreset(a.id)
 };
-const playerOps = { pickGame: (ws, a) => engine.pickGame({ playerId: ws.playerId, key: a?.key }), voteGame: (ws, a) => engine.voteGame(ws.playerId, a), profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), draft: (ws, a) => engine.saveDraft(ws.playerId, a), bluffVote: (ws, a) => engine.bluffVote(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
+const playerOps = { gamble: (ws, a) => engine.setGamble(ws.playerId, a || {}), pickGame: (ws, a) => engine.pickGame({ playerId: ws.playerId, key: a?.key }), voteGame: (ws, a) => engine.voteGame(ws.playerId, a), profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), draft: (ws, a) => engine.saveDraft(ws.playerId, a), bluffVote: (ws, a) => engine.bluffVote(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
 
 const replies = new Map(), QUIET = new Set(['notes.save', 'scoring.preview', 'item.save', 'playlist.save', 'preset.save', 'items.import']);
 

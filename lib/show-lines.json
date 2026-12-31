@@ -223,5 +223,45 @@
 "The trail ends here. Nobody can walk any further. From now on, they must climb.",
 "Hier endet der Weg. Niemand kann mehr weitergehen. Ab jetzt müssen sie klettern.",
 "Här slutar stigen. Ingen kan gå längre. Från och med nu måste de klättra."
+],
+"x-prof-1": [
+"Ten right answers in a row. We are in the presence of a professor.",
+"Zehn richtige Antworten hintereinander. Vor uns steht ein Professor.",
+"Tio rätta svar i rad. Vi har en professor ibland oss."
+],
+"x-prof-2": [
+"Ten times in a row. The brain of this one must be very heavy.",
+"Zehnmal hintereinander. Dieses Gehirn muss sehr schwer sein.",
+"Tio gånger i rad. Den här hjärnan måste vara mycket tung."
+],
+"x-dom-1": [
+"Three victories in a row. Here walks the ruler of this land. Somebody should do something about that.",
+"Drei Siege hintereinander. Hier geht der Herrscher dieses Landes. Jemand sollte etwas dagegen tun.",
+"Tre segrar i rad. Här går härskaren över detta land. Någon borde göra något åt det."
+],
+"x-dom-2": [
+"It has won again. And again. The others have begun to walk in its shadow.",
+"Schon wieder gewonnen. Und wieder. Die anderen laufen inzwischen in diesem Schatten.",
+"Den har vunnit igen. Och igen. De andra har börjat gå i dess skugga."
+],
+"x-breaker-1": [
+"A streak has been broken. In nature, we call this justice.",
+"Eine Serie ist gerissen. In der Natur nennen wir das Gerechtigkeit.",
+"En svit har brutits. I naturen kallar vi det rättvisa."
+],
+"x-breaker-2": [
+"Somebody has finally ended this. The whole herd breathes out.",
+"Endlich hat jemand dem ein Ende gemacht. Die ganze Herde atmet auf.",
+"Äntligen har någon satt stopp för det. Hela hjorden andas ut."
+],
+"x-gamble-1": [
+"A secret gambler. It has risked everything, and the points count double. Nobody saw it coming.",
+"Ein geheimer Zocker. Er hat alles riskiert, und die Punkte zählen doppelt. Niemand hat es kommen sehen.",
+"En hemlig spelare. Den satsade allt, och poängen räknas dubbelt. Ingen såg det komma."
+],
+"x-gamble-2": [
+"While the others slept, this one made a bet. And it was a good one.",
+"Während die anderen schliefen, hat dieses Exemplar gewettet. Und es war eine gute Wette.",
+"Medan de andra sov slog den här vad. Och det var ett bra vad."
 ]
 }

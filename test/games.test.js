@@ -32,12 +32,12 @@ test('secret majority: only the most-chosen answer scores, ties share', () => {
   const { e, ps, id } = mk(4); const it = find(e, 'majority'); const r = open(e, it.id);
   [0, 0, 0, 1].forEach((opt, i) => e.submitAnswer(id(i), { optionIndex: opt }, r.startAt + 1000));
   close(e);
-  assert.deepEqual([0, 1, 2, 3].map(i => sc(e, i, ps)), [3, 3, 3, 0]);
+  assert.deepEqual([0, 1, 2, 3].map(i => sc(e, i, ps)), [50, 50, 50, 0]);
   assert.deepEqual(e.g.round.votes.slice(0, 2), [3, 1]);
   // tie
   e.revealRound(); const r2 = open(e, it.id);
   [0, 0, 1, 1].forEach((opt, i) => e.submitAnswer(id(i), { optionIndex: opt }, r2.startAt + 500));
-  close(e); assert.deepEqual([0, 1, 2, 3].map(i => sc(e, i, ps)), [6, 6, 6, 3]);
+  close(e); assert.deepEqual([0, 1, 2, 3].map(i => sc(e, i, ps)), [100, 100, 100, 50]);
 });
 
 test('list answers: aliases, duplicates, wrong entries, host item review adds a correction delta', () => {
@@ -52,11 +52,11 @@ test('list answers: aliases, duplicates, wrong entries, host item review adds a 
   e.submitAnswer(id(0), { items: ['Swedn', 'Sweden', 'Finlnad', 'Finland', 'Atlantis', 'Germany'] }, r.startAt + 3500);
   e.submitAnswer(id(1), { text: 'Italy\nSpain\nNorway' }, r.startAt + 2000);
   close(e);
-  assert.equal(sc(e, 0, ps), 3); assert.equal(sc(e, 1, ps), 2);   // Norway is not in the EU
+  assert.equal(sc(e, 0, ps), 30); assert.equal(sc(e, 1, ps), 20);   // Norway is not in the EU
   const b = r.answers.find(a => a.playerId === id(1));
   e.reviewItem({ answerId: b.id, index: 2, correct: true });       // host accepts Norway after all
-  assert.equal(sc(e, 1, ps), 3);
-  assert.ok(e.g.ledger.some(l => l.kind === 'review' && l.points === 1));
+  assert.equal(sc(e, 1, ps), 30);
+  assert.ok(e.g.ledger.some(l => l.kind === 'review' && l.points === 10));
 });
 
 test('stop the clock: closest to target wins, ranked like a guess', () => {
@@ -118,7 +118,7 @@ test('evening: jump, last step marks it done, leaving keeps points', () => {
   e.nextStep(); e.nextStep(); e.startRound(); close(e); e.revealRound();
   e.nextStep(); e.finaleSkip(); assert.equal(e.g.evening.done, true);
   e.jumpToGame({ index: 0 }); assert.equal(e.g.phase, 'intro'); assert.equal(e.g.evening.done, false);
-  e.stopEvening(); assert.equal(e.g.evening, null); assert.equal(sc(e, 0, ps), 20); assert.equal(sc(e, 1, ps), 15);   // 2 players: darts 4 vs 0 -> 10/5; cups: nobody scored -> tie, both 10
+  e.stopEvening(); assert.equal(e.g.evening, null); assert.equal(sc(e, 0, ps), 200); assert.equal(sc(e, 1, ps), 150);   // 2 players: darts 4 vs 0 -> 10/5; cups: nobody scored -> tie, both 10
 });
 
 test('tie-break: only when first place is tied; coin picks one of the tied; clearable', () => {
@@ -168,22 +168,22 @@ test('views: no answer leaks for the new kinds while playing', () => {
 });
 
 test('placement table matches the agreed scenarios', () => {
-  const t = n => placementTable(n).join(',');
+  const t = n => placementTable(n).map(x => x / 10).join(',');
   assert.equal(t(10), '10,9,8,7,6,5,4,3,2,1');
   assert.equal(t(8), '10,8,6,5,4,3,2,1');
   assert.equal(t(5), '10,8,6,4,2');
   assert.equal(t(14), '14,13,12,11,10,9,8,7,6,5,4,3,2,1');
   assert.equal(t(9).slice(0, 4), '10,8');
   assert.equal(t(1), '10'); assert.deepEqual(placementTable(0), []);
-  for (let n = 2; n <= 30; n++) { const a = placementTable(n); assert.ok(a[0] > a[1], 'winner beats 2nd, n=' + n); assert.ok(a[n - 1] >= 1, 'last >= 1, n=' + n); assert.ok(a.every((v, i) => i === 0 || v < a[i - 1])); }
+  for (let n = 2; n <= 30; n++) { const a = placementTable(n); assert.ok(a[0] > a[1], 'winner beats 2nd, n=' + n); assert.ok(a[n - 1] >= 10, 'last >= 1, n=' + n); assert.ok(a.every((v, i) => i === 0 || v < a[i - 1])); }
 });
 
 test('placement ties: shared first place, next skips (3 tied -> 4th place)', () => {
   const vals = [['a', 50], ['b', 50], ['c', 50], ['d', 40], ['e', 10]].map(([id, value]) => ({ id, value }));
-  const r = placementPoints(vals); assert.deepEqual(['a', 'b', 'c', 'd', 'e'].map(i => r.get(i).points), [10, 10, 10, 4, 2]);
+  const r = placementPoints(vals); assert.deepEqual(['a', 'b', 'c', 'd', 'e'].map(i => r.get(i).points), [100, 100, 100, 40, 20]);
   assert.equal(r.get('d').rank, 4);
   const low = placementPoints([{ id: 'x', value: 61 }, { id: 'y', value: 48.5 }, { id: 'z', value: Infinity }], true);
-  assert.deepEqual(['y', 'x', 'z'].map(i => low.get(i).points), [10, 6, 3]);   // 3 entries: 10,6,3
+  assert.deepEqual(['y', 'x', 'z'].map(i => low.get(i).points), [100, 60, 30]);   // 3 entries: 10,6,3
 });
 
 test('team game: members add up (215 beats 200), placement replaces raw in totals, bonus still counts', () => {
@@ -193,14 +193,14 @@ test('team game: members add up (215 beats 200), placement replaces raw in total
   e.startEvening({ gameIds: ['game-darts', 'game-gk'] }); e.nextStep(); e.startRound();
   e.manualScores({ scores: [{ playerId: id(0), points: 210 }, { playerId: id(1), points: 5 }, { playerId: id(2), points: 120 }, { playerId: id(3), points: 80 }] });
   e.closeRound(); e.revealRound();
-  const sc = e.scores(); assert.equal(sc.teams[t1.id], 10); assert.equal(sc.teams[t2.id], 5);   // average 107.5 vs 100 -> 10 and 5 (2 teams)
+  const sc = e.scores(); assert.equal(sc.teams[t1.id], 100); assert.equal(sc.teams[t2.id], 50);   // average 107.5 vs 100 -> 10 and 5 (2 teams)
   assert.equal(e.scores().raw.teams[t1.id], 107.5);
   assert.equal(e.g.lastSettle.rows[0].name, t1.name);
-  e.adjust({ teamId: t2.id, points: 3, reason: 'bonus' }); assert.equal(e.scores().teams[t2.id], 8);
+  e.adjust({ teamId: t2.id, points: 3, reason: 'bonus' }); assert.equal(e.scores().teams[t2.id], 53);
   // host corrects a raw result after settling -> placement updates by itself, history is only appended
   const before = e.g.ledger.length;
   e.manualScores({ scores: [{ playerId: id(3), points: 300 }] });  // team 2 average now 210 > 107.5
-  assert.equal(e.scores().teams[t2.id], 13); assert.equal(e.scores().teams[t1.id], 5);
+  assert.equal(e.scores().teams[t2.id], 103); assert.equal(e.scores().teams[t1.id], 50);
   assert.ok(e.g.ledger.length > before + 1 && e.g.ledger.filter(l => l.placement).length >= 4);
 });
 
@@ -209,11 +209,11 @@ test('timed live game: fastest wins, teams without a time rank last; rounds outs
   e.startEvening({ gameIds: ['game-chop'] }); e.nextStep(); assert.equal(e.g.round.lower, true); e.startRound();
   e.manualScores({ scores: [{ playerId: id(0), points: 61.5 }, { playerId: id(1), points: 48.2 }] });
   e.closeRound(); e.revealRound();
-  assert.deepEqual([0, 1, 2].map(i => e.scores().players[id(i)]), [6, 10, 3]);   // Dag never ran -> last (3 players: 10/6/3)
+  assert.deepEqual([0, 1, 2].map(i => e.scores().players[id(i)]), [60, 100, 30]);   // Dag never ran -> last (3 players: 10/6/3)
   e.stopEvening();
   e.loadItem('m-darts'); e.startRound(); e.manualScores({ scores: [{ playerId: id(2), points: 7 }] });   // not in a programme game
-  assert.equal(e.scores().players[id(2)], 3 + 7);
-  e.setSettings({ placementMode: false }); assert.equal(e.scores().players[id(1)], 48.2);   // raw mode adds raw points
+  assert.equal(e.scores().players[id(2)], 30 + 7);
+  e.setSettings({ placementMode: true }); assert.equal(e.scores().players[id(1)], 100);   // seconds never count as points
 });
 
 
@@ -256,7 +256,7 @@ test('totals stay hidden from players and the TV until the host shows them; the 
   assert.ok(view('player').gameResult && view('player').gameResult.rows.length, 'placement points of the finished game are public once shown');
   assert.equal(view('player').players.find(p => p.id === a).score, undefined, 'totals hidden');
   e.setSettings({ showTotals: true });
-  assert.equal(view('player').players.find(p => p.id === a).score, 10);
+  assert.equal(view('player').players.find(p => p.id === a).score, 100);
   e.setSettings({ showTotals: false });
   assert.equal(view('display').players.find(p => p.id === a).score, undefined);
 });
@@ -287,7 +287,7 @@ test('funniest answer: answers shown one by one anonymously, then top-3 votes sc
   assert.equal(viewFor(e, 'player', { playerId: A }, {}).round.quip.need, 2);
   e.revealRound();
   const pts = Object.fromEntries(e.g.round.answers.map(a => [a.playerId, a.quipPoints]));
-  assert.deepEqual(pts, { [A]: 1.5 + 1.5 + 1, [B]: 3 + 3 + 3, [C]: 1.5 + 3 + 2 }, 'best of m gets 3, then equal steps down to 3/m');
+  assert.deepEqual(pts, { [A]: 44, [B]: 100, [C]: 72 }, 'best of m gets 3, then equal steps down to 3/m');
   assert.equal(e.g.lastSettle.rows[0].name, 'Bo', 'B won the game: 10 placement points');
   const rv = viewFor(e, 'player', { playerId: A }, {}).round; assert.ok(rv.results.every(r => Array.isArray(r.votes)));
 });
@@ -533,17 +533,17 @@ test('v0.9.14: draw game — drawings are validated, can be changed, shown one b
   assert.ok(viewFor(e, 'display', {}, {}).round.results.every(x => x.image), 'the TV can show every drawing');
 });
 
-test('blurred pictures: 4-choice items, 3 s countdown, points count down 10 to 1', async () => {
+test('blurred pictures: 4-choice items, 3 s countdown, points count down 100 to 10', async () => {
   const { e } = mk(2); e.syncSeed();
   const game = e.lib.playlists.find(p => p.id === 'game-blur'); assert.ok(!game.enabled && game.itemIds.length === 330);
   const id = 'pic-lion', it = e.lib.items.find(i => i.id === id);
   assert.equal(it.options.length, 4); assert.equal(it.revealStyle, 'mix'); assert.equal(it.countdownSec, 3);
   e.loadItem(id); const r = e.g.round;
   assert.ok(['blur', 'pixel', 'mosaic', 'zoom'].includes(r.revealStyle)); assert.equal(r.countdownSec, 3); assert.equal(r.scoring.timeLimitSec, 10);
-  const v = viewFor(e, 'display', {}, {}).round; assert.equal(v.revealStyle, r.revealStyle); assert.equal(v.pointsCfg.maxPoints, 10); assert.equal(v.pointsCfg.minPoints, 1);
+  const v = viewFor(e, 'display', {}, {}).round; assert.equal(v.revealStyle, r.revealStyle); assert.equal(v.pointsCfg.maxPoints, 100); assert.equal(v.pointsCfg.minPoints, 10);
   e.startRound(); assert.ok(r.startAt - Date.now() > 2000 && r.startAt - Date.now() <= 3100);
   const { pointsFor } = require('../lib/scoring');
-  assert.equal(pointsFor(0, r.scoring), 10); assert.equal(pointsFor(8500, r.scoring), 2); assert.equal(pointsFor(9999, r.scoring) >= 1, true);
+  assert.equal(pointsFor(0, r.scoring), 100); assert.equal(pointsFor(5000, r.scoring), 55); assert.equal(pointsFor(9999, r.scoring), 10);
 });
 
 test('songs: titles from file names, auto music questions start at 30 s, reverse quiz is separate', () => {
@@ -635,7 +635,7 @@ test('guess the sound and guess the doodle: every file exists, four different an
   const all = e.lib.items.filter(i => i.id.startsWith('sn-')), first = i => i.variants[0]; assert.ok(all.every(i => i.variants.every(v => v.options[v.correctIndex] === first(i).options[first(i).correctIndex])), 'the right answer is the same thing in every variant');
 });
 
-test('timeline: order on the phone, 2 points per event in the right place, nothing leaks', () => {
+test('timeline: order on the phone, 20 points per event in the right place, nothing leaks', () => {
   const { e, id } = mk(4), { viewFor } = require('../lib/views'), pl = e.lib.playlists.find(p => p.id === 'game-timeline'); e.builtInPhotos(); assert.equal(pl.itemIds.length, 250);
   for (const i of pl.itemIds) { const it = e.item(i), ys = s => s.split('\n').map(l => Number(l.split('|')[0])); const y = ys(it.answer); assert.equal(y.length, 5); assert.deepEqual(y, [...new Set(y)].sort((a, b) => a - b)); for (const l of ['de', 'sv']) assert.deepEqual(ys(it.i18n[l].answer), y); }
   e.g.settings.hostBlind = true; e.loadItem(pl.itemIds[0]); const r = e.g.round; assert.equal(r.options.length, 5); assert.notDeepEqual(r.order, [0, 1, 2, 3, 4]);
@@ -646,7 +646,7 @@ test('timeline: order on the phone, 2 points per event in the right place, nothi
   for (const role of ['player', 'display', 'host']) { const v = viewFor(e, role, { playerId: id(1) }, {}).round; assert.ok(!v.years && !v.order && !JSON.stringify({ ...v, options: 0 }).includes(r.answer), role); }
   e.closeRound(); { const v = viewFor(e, 'player', { playerId: id(1) }, {}).round; assert.ok(!v.years && v.myAnswers.every(a => !a.text)); }
   e.revealRound(); const sc = e.scores().raw?.players || e.scores().players, pts = i => r.answers.find(a => a.playerId === id(i) && a.status !== 'voided')?.points || 0; void sc;
-  assert.equal(pts(0), 10); assert.equal(pts(1), 6); assert.equal(pts(2), 2); assert.ok(r.answers.find(a => a.playerId === id(0) && a.status !== 'voided').perfect);
+  assert.equal(pts(0), 100); assert.equal(pts(1), 60); assert.equal(pts(2), 20); assert.ok(r.answers.find(a => a.playerId === id(0) && a.status !== 'voided').perfect);
   const v = viewFor(e, 'display', {}, {}).round; assert.deepEqual(v.order, r.order); assert.equal(v.years.length, 5);
   // own timeline
   const own = e.saveItem({ kind: 'order', title: 'Mine', prompt: 'Order!', answer: '2007 | iPhone\n-776 | Olympia\n1969; Moon' }); assert.equal(e.item(own).answer, '-776 | Olympia\n1969 | Moon\n2007 | iPhone');

@@ -205,6 +205,8 @@ export const AWARDS = {
   streak: { icon: '🔥', title: 'On fire', text: 'The longest winning streak', unit: 'right in a row' }, funny: { icon: '😂', title: 'Comedian of the night', text: 'The funniest answers', unit: 'laugh points' }, artist: { icon: '🎨', title: 'The Picasso', text: 'The best drawings', unit: 'art points' }, clock: { icon: '⏱️', title: 'Human stopwatch', text: 'Closest when stopping the clock', unit: 's off on average' },
   liar: { icon: '🦊', title: 'The master liar', text: 'Fooled the most people with invented titles', unit: 'people fooled' },
   map: { icon: '🧭', title: 'The navigator', text: 'The best pins on the map', unit: 'km away on average' },
+  professor: { icon: '🎓', title: 'The Professor', text: '10 right answers in a row, and more', unit: 'extra points' }, dominator: { icon: '👑', title: 'The Dominator', text: 'Won 3 games in a row, and more', unit: 'extra points' },
+  breaker: { icon: '🔨', title: 'The streak breaker', text: 'Ended the streaks of the others', unit: 'streaks broken' }, gambler: { icon: '🎲', title: 'The Secret gambler', text: 'Got the most out of the double points', unit: 'extra points' },
   brain: { icon: '🧠', title: 'The brain', text: 'The most right answers', unit: 'right answers' }, herd: { icon: '🐑', title: 'Herd animal', text: 'Always with the majority', unit: 'times in the majority' }, slow: { icon: '🐌', title: 'Sleepyhead', text: 'Took the longest to answer', unit: 's on average' }
 };
 
@@ -514,10 +516,13 @@ export function roundRows(s) {
   const sum = {}; for (const a of s.round.results || []) sum[a.playerId] = (sum[a.playerId] || 0) + (a.points || 0);
   const rows = s.players.map(p => ({ p, pts: sum[p.id] || 0 })).sort((a, b) => b.pts - a.pts); for (const x of rows) x.rank = 1 + rows.filter(y => y.pts > x.pts).length; return rows;
 }
+// The extra points of one answer as little signs (lib/bonus.js)
+export const EXTRA = { fast: '⚡', prof: '🎓', breaker: '🔨', gamble: '🎲', dom: '👑' };
+export const Extras = ({ a, only }) => (a?.extra ? html`${Object.entries(a.extra).filter(([k]) => EXTRA[k] && (!only || only.includes(k))).map(([k, p]) => html` <i class=${'streak x-' + k} key=${k}>${EXTRA[k]}${k === 'gamble' ? '×2' : '+' + p}</i>`)}` : null);
 // Always on top after a round: how it went.
 export function RoundTable({ s }) {
   const rows = roundRows(s), n = rows.length;
-  return html`<div class=${'rt' + (n > 12 ? ' many' : '')}>${rows.map((x, i) => html`<div key=${x.p.id} class=${x.pts > 0 ? (x.rank === 1 ? 'top' : '') : 'zero'} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><span class="n">${x.pts > 0 ? x.rank : '–'}</span><${Avatar} p=${x.p} size=${n > 12 ? 30 : 40} /><span class="nm">${x.p.name}</span><b>${x.pts > 0 ? '+' : ''}${fmtPts(x.pts)}</b></div>`)}</div>`;
+  return html`<div class=${'rt' + (n > 12 ? ' many' : '')}>${rows.map((x, i) => html`<div key=${x.p.id} class=${x.pts > 0 ? (x.rank === 1 ? 'top' : '') : 'zero'} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}><span class="n">${x.pts > 0 ? x.rank : '–'}</span><${Avatar} p=${x.p} size=${n > 12 ? 30 : 40} /><span class="nm">${x.p.name}${['list', 'order'].includes(s.round.kind) && html`<${Extras} a=${s.round.results.find(a => a.playerId === x.p.id)} />`}</span><b>${x.pts > 0 ? '+' : ''}${fmtPts(x.pts)}</b></div>`)}</div>`;
 }
 export function revealStage(r) { if (!hasSuspense(r) || !r.revealedAt) return 2; const t = now() - r.revealedAt; return t < REVEAL_ANSWER_MS ? 0 : t < REVEAL_POINTS_MS ? 1 : 2; }
 // Shrinks its content just enough to fit the space, so nothing is ever cut off with many players or a small TV.

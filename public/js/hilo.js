@@ -46,7 +46,7 @@ export function HiloPad({ s }) {
   const wait = now() < r.startAt, b = asking(h) && !wait, lock = s.phase === 'paused' || h.stage !== 'ask' || !b, right = h.right?.[me] || 0;
   return html`<div class="card hl-ph"><${Hold} round=${r} /><div class="row"><span class="pill acc">${h.i + 1}/${h.n}</span><span class="grow"></span><span class="small muted">${right} ✓</span></div><h2 class="mt" style="font-size:1.1rem">${h.icon} ${h.q}</h2><${HiloNote} h=${h} />
     <${HiloCards} h=${h} b=${b} /><${HiloAsk} h=${h} b=${b} /><${HiloBar} h=${h} startAt=${r.startAt} /></div>
-    ${h.open ? html`<div class=${'result pop ' + (ok ? 'good' : 'bad')}>${ok ? 'Correct! +1 point' : h.mine === undefined ? 'No answer' : 'Not this time'}</div>`
+    ${h.open ? html`<div class=${'result pop ' + (ok ? 'good' : 'bad')}>${ok ? 'Correct!' : h.mine === undefined ? 'No answer' : 'Not this time'}</div>`
       : html`<div class="hl-btns"><button class=${'up' + (mine === 1 || mine === true ? ' picked' : '')} disabled=${lock} onClick=${() => pick(true)}><span>▲</span>${tt('Higher')}<small>${b ? hiloName(h.b) : ''}</small></button><button class=${'down' + (mine === 0 || mine === false ? ' picked' : '')} disabled=${lock} onClick=${() => pick(false)}><span>▼</span>${tt('Lower')}<small>${b ? hiloName(h.b) : ''}</small></button></div>`}
     ${err && html`<div class="err center">${err}</div>`}`;
 }

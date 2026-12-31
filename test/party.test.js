@@ -29,7 +29,7 @@ test('musical chairs: first come, first served; too early = later; without a cha
 test('for real: music, stop, next song, and the host enters first to last', () => clock(go => {
   const e = mk(0, 4), ids = e.g.players.map(p => p.id); load(e, 'pc-1', 'live'); e.startRound(); const p = e.g.round.party; assert.throws(() => e.partyNext()); play(e, go, x => x.stage === 'stopped'); assert.equal(p.stage, 'stopped'); go(60000); e.tick(go(0)); assert.equal(p.stage, 'stopped');
   e.partyNext(); assert.equal(p.stage, 'music'); assert.throws(() => e.partyRank({ order: [ids[0]] })); e.partyRank({ order: [ids[2], ids[0], ids[3]] });
-  const pts = id => e.g.round.answers.find(a => a.playerId === id)?.points; assert.equal(pts(ids[2]), 10); assert.ok(pts(ids[0]) > pts(ids[3])); assert.equal(pts(ids[1]), undefined);
+  const pts = id => e.g.round.answers.find(a => a.playerId === id)?.points; assert.equal(pts(ids[2]), 100); assert.ok(pts(ids[0]) > pts(ids[3])); assert.equal(pts(ids[1]), undefined);
 }));
 test('red light: let go in time and you stay in, keep holding and you are out', () => clock(go => {
   const e = mk(0, 4), [a, b] = e.g.players.map(p => p.id); load(e, 'pl-1'); e.startRound(); const p = e.g.round.party, hold = (id, on) => e.submitAnswer(id, { party: { hold: on } });

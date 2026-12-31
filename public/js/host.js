@@ -82,7 +82,7 @@ function ManualPanel({ s, act }) {
     if (await act('round.manualScores', { scores }, 'Scores saved') !== undefined) setVals({});
   };
   return html`<div class="card"><h3>Enter the results</h3>
-    ${r.inGame && s.settings.placementMode ? html`<p class="small"><b>${r.lower ? '⏱ Timed game: enter each ' + (byTeam && mode === 'team' ? 'team' : 'player') + '\'s time in seconds — the fastest gets the most points.' : 'Enter each result as points (e.g. darts total). A team\'s result is the sum of its members\'. The best result gets the 10 placement points.'}</b> The placement points are added automatically when the game ends.</p>` : html`<p class="small muted">Points you enter are added on top of what's already there (use a minus to take points away). Everything shows up in the Scores ledger.</p>`}
+    ${r.inGame ? html`<p class="small"><b>${r.lower ? '⏱ Timed game: enter each ' + (byTeam && mode === 'team' ? 'team' : 'player') + '\'s time in seconds — the fastest gets the most points.' : 'Enter each result as points (e.g. darts total). A team\'s result is the sum of its members\'. The best result gets 100 points.'}</b> The points for the places are added automatically when the game ends.</p>` : html`<p class="small muted">Points you enter are added on top of what's already there (use a minus to take points away). Everything shows up in the Scores ledger.</p>`}
     ${byTeam && html`<div class="seg"><button class=${mode === 'team' ? 'on' : ''} onClick=${() => setMode('team')}>Per team</button><button class=${mode === 'player' ? 'on' : ''} onClick=${() => setMode('player')}>Per player</button></div>`}
     ${timedMode && html`<p class="small muted mt">One stopwatch per ${byTeam && mode === 'team' ? 'team' : 'player'}, one after another: tap ▶ Start when they go and ⏹ Stop when they finish — the time is saved right away. Tap Start again to redo a time.</p>`}
     <div class="list mt">${targets.map(t => { const mine = run?.key === t.key, saved = sofar(t.key); return html`<div class="row gap" key=${t.key}><${Avatar} p=${t} size=${34} ring=${t.color} /><div class="grow"><b>${t.name}</b><div class="small muted">${timedMode ? (saved ? 'saved: ' + fmtPts(saved) + ' s' : 'no time yet') : 'this round: ' + fmtPts(saved)}</div></div>
@@ -145,7 +145,7 @@ const SORTED = { ids: [] };
 const OPEN = (() => { try { return JSON.parse(sessionStorage.getItem('gn-cats') || '{}'); } catch { return {}; } })();
 function Category({ c, act, children }) {
   const n = c.games.filter(g => g.enabled !== false && (g.rounds === undefined || g.rounds > 0)).length, keep = e => { OPEN[c.id] = e.currentTarget.open; try { sessionStorage.setItem('gn-cats', JSON.stringify(OPEN)); } catch { /* private window */ } };
-  return html`<details class="cat" open=${!!OPEN[c.id]} onToggle=${keep}><summary><span class="ico">${c.icon}</span><div class="grow"><b>${c.name}</b><div class="small muted">${n} <span>of</span> ${c.games.length} <span>switched on</span></div></div><label class="switch" onClick=${e => e.stopPropagation()}><input type="checkbox" aria-label=${tt(c.name)} checked=${n > 0} onChange=${e => act('game.all', { ids: c.games.map(g => g.id), enabled: e.target.checked })} /><i></i></label></summary><div>${children}</div></details>`;
+  return html`<details class="cat" open=${OPEN[c.id] !== false} onToggle=${keep}><summary><span class="ico">${c.icon}</span><div class="grow"><b>${c.name}</b><div class="small muted">${n} <span>of</span> ${c.games.length} <span>switched on</span></div></div><label class="switch" onClick=${e => e.stopPropagation()}><input type="checkbox" aria-label=${tt(c.name)} checked=${n > 0} onChange=${e => act('game.all', { ids: c.games.map(g => g.id), enabled: e.target.checked })} /><i></i></label></summary><div>${children}</div></details>`;
 }
 
 // German general knowledge: the German collection, the questions translated from English, or both. Asked once, changed in the row of the game.
@@ -190,7 +190,7 @@ function Planner({ s, act, openSort }) {
 
 function GameResult({ s, act }) {
   const g = s.gameResult;
-  return html`<div class="card"><div class="row"><h3 class="grow mb0">🏁 ${g.name}: placement points</h3><button class="xs sec" onClick=${() => act('game.settle', {}, 'Recalculated')}>Recalculate</button></div>
+  return html`<div class="card"><div class="row"><h3 class="grow mb0">🏁 ${g.name}: <span>${tt('points')}</span></h3><button class="xs sec" onClick=${() => act('game.settle', {}, 'Recalculated')}>Recalculate</button></div>
     <div class="list mt">${g.rows.map(r => html`<div class="rank" key=${r.id}><span class="n">${r.rank}</span><${Avatar} p=${r} size=${30} ring=${r.color} /><span class="grow">${r.name} <span class="muted small">${r.raw === null ? '–' : fmtPts(r.raw) + (g.lower ? ' s' : ' pts')}</span></span><span class="sc">+${fmtPts(r.points)}</span></div>`)}</div>
     <p class="small muted mt">Ties share the better place; the next one skips ahead. Fix a result and these update by themselves (the ledger shows the difference).</p></div>`;
 }
@@ -293,7 +293,7 @@ function BlinkSlider({ r, act }) {
     <div class="blink-marks">${[[1, 'hard'], [3, 'medium'], [5, 'easy']].map(([n, t]) => html`<button type="button" key=${n} class=${v === n ? 'on' : ''} onClick=${() => set(n)}><b>${n} s</b> <span>${t}</span></button>`)}</div></div>`;
 }
 
-function Live({ s, act, st }) {
+function Live({ s, act, st, step, setStep }) {
   useTick(200); const [ask, setAsk] = useState(false), [sorting, setSorting] = useState(false);
   const r = s.round, ph = s.phase, c = r ? clock(r) : null;
   const pl = s.playlist.id ? s.library.playlists.find(p => p.id === s.playlist.id) : null;
@@ -301,12 +301,13 @@ function Live({ s, act, st }) {
   const ev = s.evening, gr = s.gameResult, needTable = ph === 'revealed' && !!gr && !!r && gr.roundNo === r.no && !gr.shown;
   const running = !!ev && !ev.done, sort = { on: sorting && !running, open: () => setSorting(true) };
   useEffect(() => { if (running) { setSorting(false); setAsk(false); } }, [running]);
+  if (ph === 'lobby' && !running && !s.practice && step !== 'games') return step === 'join' ? html`<div><${JoinStep} s=${s} act=${act} /><${MoreOptions} s=${s} act=${act} /><div class="action"><button class="block good" disabled=${!s.players.length} onClick=${() => { vibrate(20); setStep('games'); scrollTo(0, 0); }}>${s.players.length ? html`${tt('Everybody is in')} →` : tt('Waiting for the first player …')}</button></div></div>` : html`<${StartHere} setStep=${setStep} />`;
   if (sort.on) return html`<div><${SortGames} s=${s} act=${act} ask=${ask} setAsk=${setAsk} close=${() => setSorting(false)} /><${ActionBar} s=${s} act=${act} sort=${sort} openAsk=${() => { setAsk(true); setTimeout(() => document.querySelector('.music-ask')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }} /></div>`;
   return html`<div>
     ${s.practice && html`<div class="card" style="border:2px solid var(--warn)"><b>${s.evening && !s.evening.done ? '🧪 Test round — no points are awarded.' : '🧪 Practice round — no points are awarded.'}</b><p class="small muted">Use the big button at the bottom (start, close, reveal). When everybody knows how it works:</p>
       <div class="grid2"><button class="sec" onClick=${() => act('practice.start')}>${s.evening && !s.evening.done ? '🔁 Another test round' : '🔁 Another practice round'}</button><button class="good" onClick=${() => act('practice.end', {}, 'Practice finished — points count again')}>✔ <span>${s.evening && !s.evening.done ? 'Test done, now for real' : 'Finish practice'}</span></button></div></div>`}
     <${StageHint} st=${st} />
-    ${ph === 'lobby' && html`<${JoinCard} s=${s} />`}
+    ${ph === 'lobby' && !s.practice && html`<${StepHead} n=${2} title="Let's choose today's games" /><button type="button" class="xs ghost" onClick=${() => setStep('join')}>◀ ${s.players.length} <span>${s.players.length === 1 ? 'player' : 'players'}</span></button>`}
     ${!s.practice && !s.evening && ph === 'revealed' && html`<div class="card"><b>🧪 Practice round</b><p class="small muted">Let everybody test their phone before the real game starts. Nothing is scored.</p><button class="block sec" onClick=${() => act('practice.start')}>▶ Play a practice round (no points)</button></div>`}
     ${ph === 'finale' && html`<${FinaleHost} s=${s} act=${act} />`}
     ${ph === 'intro' && (s.show ? html`<${JourneyHost} s=${s} act=${act} />` : html`<${Intro} s=${s} act=${act} />`)}
@@ -369,14 +370,17 @@ function WifiCard({ s, act }) {
       <p class="small muted">Use the Wi-Fi this computer is in. The password stays on this computer, but everybody who scans the code gets on your Wi-Fi.</p>${err && html`<div class="err">${tt(err)}</div>`}
       <div class="row gap"><button class="grow good" disabled=${!name.trim()}>Show it on the TV</button>${w && html`<button type="button" class="sec" onClick=${async () => { await act('settings.set', { wifi: null }); setOpen(false); }}>Remove</button>`}<button type="button" class="sec" onClick=${() => setOpen(false)}>Cancel</button></div></form>`}</div>`;
 }
-// Two QR codes, one for the players and one for the game master. One tap shows one of them.
-// Before the evening the page shows only: who is in, which games, start. The rest waits in here.
-function JoinCard({ s }) {
+// Before the evening, one thing at a time: start here -> everybody joins -> choose the games -> go
+function StartHere({ setStep, info }) {
+  return html`<div class="starter"><div class="st-ico">🎲</div><h1>${tt('Game Night')}</h1><button type="button" class="big good" onClick=${() => { vibrate(20); setStep('join'); }}>▶ ${tt('Start game here')}</button></div>`;
+}
+const StepHead = ({ n, title, sub }) => html`<div class="st-head"><span>${n}/2</span><h1>${tt(title)}</h1>${sub && html`<p class="muted">${sub}</p>`}</div>`;
+function JoinStep({ s, act }) {
   const n = s.players.length, here = !s.settings.stage && !s.displays;
-  return html`<div class="card joincard"><div class="row"><h3 class="grow mb0">📱 <span>Everybody joins</span></h3><span class=${'pill ' + (n ? 'good' : '')}>${n} <span>${n === 1 ? 'player' : 'players'}</span></span></div>
-    <p class="small muted mb0">${here ? 'Scan this code with the phone camera and tap the link.' : 'Scan the code on the big screen with the phone camera and tap the link.'}</p>
-    ${here && html`<div class="center mt"><img class="qr" src=${'/api/qr.png?u=' + encodeURIComponent(s.info.joinUrl)} alt="QR" /><p class="mt mb0"><b>${s.info.joinUrl}</b></p></div>`}
-    ${n > 0 && html`<p class="names mb0">${s.players.map(p => p.name).join(', ')}</p>`}</div>`;
+  return html`<div class="starter join"><${StepHead} n=${1} title="Everybody joins first" sub=${tt(here ? 'Scan this code with the phone camera and tap the link.' : 'Scan the code on the big screen with the phone camera and tap the link.')} />
+    ${here && html`<img class="qr" src=${'/api/qr.png?u=' + encodeURIComponent(s.info.joinUrl)} alt="QR" /><p class="mt mb0"><b>${s.info.joinUrl}</b></p>`}
+    <div class="st-count"><b>${n}</b> <span>${n === 1 ? 'player' : 'players'}</span></div>
+    <div class="st-names">${s.players.map(p => html`<span key=${p.id} class=${p.connected === false && !p.bot ? 'gone' : ''}><${Avatar} p=${p} size=${58} /><b>${p.name}</b></span>`)}</div></div>`;
 }
 function MoreOptions({ s, act }) {
   const free = !s.evening || s.evening.done;
@@ -574,8 +578,8 @@ function Game({ s, act, toast, go }) {
   return html`<div>
     <div class="card"><h3>This game</h3><label>Name</label><div class="row gap"><input value=${nm} onInput=${e => setNm(e.target.value)} /><button class="sm" onClick=${() => act('settings.set', { name: nm })}>Save</button></div></div>
     <div class="card"><h3>Points per game</h3>
-      <label class="inl"><input type="checkbox" checked=${s.settings.placementMode} onChange=${e => act('settings.set', { placementMode: e.target.checked })} /> Placement points: every game gives the winner 10 points, 2nd place 9 …</label>
-      <p class="small muted">${s.settings.placementMode ? 'Round points only decide each game\'s ranking; the placement points are what counts in the total. Ties share the better place. Winner always gets 10 (or as many points as there are entries when more than 10); last place always gets at least 1.' : 'Off: all round points are simply added up.'}</p>
+      <label class="inl"><input type="checkbox" checked=${s.settings.placementMode} onChange=${e => act('settings.set', { placementMode: e.target.checked })} /> <span>${tt('Only the place in every game counts: 100 points for the winner, fewer for the others')}</span></label>
+      <p class="small muted">${tt(s.settings.placementMode ? 'On: the points of the rounds only decide who wins the game.' : 'Off: the points of every round are added up. In games played for real the place counts: 100 points for the winner.')}</p>
       ${s.placementTable?.length > 0 && html`<p class="small">With ${s.placementTable.length} ${s.placementWho}: <b>${s.placementTable.join(' · ')}</b></p>`}</div>
     <div class="card"><h3>Finish the evening</h3>
       ${s.phase !== 'ended' ? html`<button class="block bad" onClick=${() => confirm('End the game and archive the results?') && act('game.end')}>End game</button>`
@@ -618,12 +622,14 @@ function HostApp() {
   const go = t => { setTab(t); try { sessionStorage.setItem('gn-tab', t); } catch {} window.scrollTo(0, 0); };
   const act = async (op, args = {}, ok) => { try { const r = await rpc(op, args); if (ok) toast(ok); return r; } catch (e) { toast(e.message); } };
   useEffect(() => { if (s?.gameResult?.key) toast('🏁 ' + tt('Game finished') + ': ' + s.gameResult.name); }, [s?.gameResult?.key]);
+  const [step, setS] = useState(() => { try { return sessionStorage.getItem('gn-step') || 'start'; } catch { return 'start'; } }), setStep = x => { setS(x); try { sessionStorage.setItem('gn-step', x); } catch { /* only for now */ } };
+  useEffect(() => { if (s && s.phase !== 'lobby' && step !== 'start') setStep('start'); }, [s?.phase]);
   const st = useStage(s), [help, setHelp] = useState(null);   // null = not decided yet
   useEffect(() => { if (s && help === null) setHelp(welcomeFirst(s)); }, [!!s]);
   useEffect(() => { if (st.big && tab !== 'live') go('live'); }, [st.big]);
   if (!s || s.role !== 'host') return html`<p class="boot">${conn.status === 'denied' ? 'Session expired' : 'Connecting…'}</p>`;
   const tabs = [['live', '🎮', 'Live'], ['people', '👥', 'People'], ['library', '📚', 'Library'], ['scores', '🏆', 'Scores'], ['game', '⚙️', 'Game']];
-  const props = { s, act, toast, st, go }, snd = !s.settings.sfxMuted, voice = s.settings.narrator !== 'off';
+  const props = { s, act, toast, st, go, step, setStep }, snd = !s.settings.sfxMuted, voice = s.settings.narrator !== 'off';
   return html`<div class=${'host-wide' + (st.show ? ' staged' : '') + (st.big ? ' big' : '')}>${st.show && html`<${Stage} st=${st} />`}<div class=${"wrap" + (tab === "live" ? " has-action" : "")}>
     <div class="sticky headbar"><div class="top"><${ConnBadge} /><div class="grow"><b>${s.phase === 'finale' ? `👑 ${s.finale?.duel ? DUEL() : NAME()}` : s.evening?.current && !s.evening.done && s.phase !== 'ended' ? `${s.evening.current.icon} ${s.evening.current.name}` : nightName(s.gameName)}</b><span class="muted small">${s.phase !== 'finale' && s.roundNo > 0 ? html`<span>Round</span> ${s.roundNo} · ` : ''}${s.phase === 'finale' ? '' : tt(PHASE[s.phase])}</span></div><button type="button" class="askb" aria-label=${tt('How it works')} title=${tt('How it works')} onClick=${() => setHelp(true)}>?</button></div>
     <div class="tools">
@@ -633,7 +639,7 @@ function HostApp() {
       <button class=${s.settings.showTotals ? 'on' : ''} title="Totals are hidden from players and the TV until you show them" onClick=${() => act('settings.set', { showTotals: !s.settings.showTotals }, s.settings.showTotals ? 'Totals hidden' : 'Totals visible to everyone')}>${s.settings.showTotals ? '👁' : '🙈'}<small>${s.settings.showTotals ? 'Totals on' : 'Totals off'}</small></button>
       <button class=${sheet === 'notes' ? 'on' : ''} onClick=${() => setSheet(sheet === 'notes' ? '' : 'notes')}>📝<small>Notes</small></button></div></div>
     ${help && html`<${Welcome} s=${s} act=${act} first=${s.phase === 'lobby' && welcomeFirst(s)} onClose=${() => setHelp(false)} />`}
-    ${help === false && !sheet && askDe(s) && html`<${DeAsk} s=${s} act=${act} />`}
+    ${help === false && !sheet && step === 'games' && askDe(s) && html`<${DeAsk} s=${s} act=${act} />`}
     ${sheet === 'notes' && html`<${Notes} s=${s} onClose=${() => setSheet('')} />`}
     ${sheet === 'look' && html`<div class="sheet" onClick=${e => e.target === e.currentTarget && setSheet('')}><div><${LookCard} s=${s} act=${act} onClose=${() => setSheet('')} /></div></div>`}
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting to the laptop…</div>`}

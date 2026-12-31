@@ -1,7 +1,8 @@
 import { JourneyTV, Say } from './journey.js';
+import { SceneTV, hasScene } from './intro.js';
 import { Explain, AnyLang } from './about.js';
 import { ruleText } from './draw.js';
-import { html, render, offBy, nightName, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
+import { Extras, EXTRA, html, render, offBy, nightName, useState, useEffect, useRef, connect, conn, useGame, Avatar, TimerBar, AfterFlash, Hold, Media, clock, useTick, fmtPts, medals, Confetti, CountUp, sounds, rankPlayers, rankTeams, OPT_COLORS, optStyle, Doodle, yearText, EVENT_MS, now, OPT_SHAPES, Shape, optClass, soundUnlocked, StopClock, Fit, taskText, gameHue, revealStage, hasSuspense, AWARDS, tt, RoundTable } from './lib.js';
 import { Outline, Letters } from './map.js';
 import { BluffTV, BluffVoteTV, BluffReveal } from './bluff.js';
 import { HiloTV } from './hilo.js';
@@ -89,7 +90,7 @@ function Revealed({ s }) {
   if (s.gameResult && s.gameResult.shown && s.gameResult.roundNo === r.no) {
     const g = s.gameResult;
     return html`<div class="tv-main table-in"><div class="tv-sub">Game result</div><div class="tv-title">${g.name}</div>
-      <div ...${two(g.rows.length)}>${g.rows.map(x => html`<div class="rank" key=${x.id} style="font-size:clamp(18px,2.6vw,44px)"><span class="n">${x.rank}</span><${Avatar} p=${x} size=${56} /><span class="grow">${x.name}</span><span class="muted" style="margin-right:2vw">${x.raw === null ? '' : fmtPts(x.raw) + (g.lower ? ' s' : '')}</span><span class="sc" style="color:var(--good)">+${fmtPts(x.points)}</span></div>`)}</div></div>`;
+      <div ...${two(g.rows.length)}>${g.rows.map(x => html`<div class="rank" key=${x.id} style="font-size:clamp(18px,2.6vw,44px)"><span class="n">${x.rank}</span><${Avatar} p=${x} size=${56} /><span class="grow">${x.name}</span>${(g.extra || []).filter(q => q.id === x.id).map(q => html`<span class="streak" style="margin-right:1.5vw">${EXTRA[q.x]} ${q.x === 'dom' ? tt('The Dominator') : tt('Streak breaker')} +${q.p}</span>`)}<span class="muted" style="margin-right:2vw">${x.raw === null || !g.byPlace ? '' : fmtPts(x.raw) + (g.lower ? ' s' : '')}</span><span class="sc" style="color:var(--good)">+${fmtPts(x.points)}</span></div>`)}</div></div>`;
   }
   if (r.kind === 'manual') {
     const aw = [...(r.awards || [])].sort((a, b) => b.points - a.points);
@@ -165,7 +166,7 @@ function Suspense({ s }) {
     ${r.kind !== 'reaction' && html`<div class="tv-sub">${r.kind === 'stopclock' ? 'The target' : 'The answer'}</div><div class="tv-title" style="color:var(--good)">${right}${unit}</div>`}
     ${r.explanation && !photo && html`<div class="tv-sub" style="max-width:80vw;font-size:clamp(14px,1.7vw,30px)">${r.explanation}</div>`}
     <div class=${'tv-rows c' + (rows.length > 14 ? 3 : rows.length > 5 ? 2 : 1)}>${rows.map((a, i) => { const ok = a.status === 'correct' || (guess && a.points > 0), n = r.streaks?.[a.playerId] || 0; return html`<div class=${'trow' + (ok ? ' ok' : '')} key=${a.playerId} style=${`animation-delay:${Math.min(i * 0.05, 0.6)}s`}>
-      <${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.fast ? html` <i class="streak">⚡+${a.fast}</i>` : a.playerId === fast ? ' ⚡' : ''}${ok && n >= 3 ? html` <i class="streak">🔥${n}</i>` : ''}</span>
+      <${Avatar} p=${byId[a.playerId]} size=${44} /><span class="nm">${byId[a.playerId]?.name}${a.extra ? html`<${Extras} a=${a} />` : a.playerId === fast ? ' ⚡' : ''}${ok && n >= 3 ? html` <i class="streak">🔥${n}</i>` : ''}</span>
       <span class="tx">${a.text || ''}${guess && a.text && a.status !== 'none' ? unit : ''}${r.kind === 'stopclock' && a.status !== 'none' ? html` <b class="off-by">${offBy(r, a, true)}</b>` : ''}</span><b>${guess ? (a.rank ? '#' + a.rank : '') : a.status === 'correct' ? '✓' : a.status === 'review' ? '…' : a.status === 'none' ? '–' : '✗'}</b></div>`; })}</div>
   </div>`;
 }
@@ -260,14 +261,16 @@ function Display() {
   const f = s.final, winTop = f && !f.drumroll && f.revealed.length ? Math.min(...f.revealed.map(r => r.rank)) : 0, party = winTop > 0 && winTop <= 3 ? 4 - winTop : 0;
   const table = s.phase !== 'finale' && s.tvTable && s.allTime && !['playing', 'paused'].includes(s.phase);
   const showBoard = s.settings.showTotals && !['playing', 'paused', 'ended', 'intro', 'finale'].includes(s.phase);
+  const film = s.phase === 'intro' && !s.show && !table && s.evening?.current && !s.evening.current.own && hasScene(s.evening.current.id);
   const says = s.phase === 'revealed' && s.round?.react && !table && !showBoard && !(s.gameResult?.shown && s.gameResult.roundNo === s.round.no);   // room for his sentence from the start, so nothing jumps
-  return html`<div class=${'tv-stage' + (says ? ' has-say' : '') + (isWide(s, table, showBoard) ? ' wide-stage' : '') + (isShow(s) ? ' show-stage' : '')} data-phase=${s.phase} data-show=${s.show && !table ? s.show.stage : undefined} style=${`--hue:${gameHue(gid)}`}>
+  return html`<div class=${'tv-stage' + (says ? ' has-say' : '') + (isWide(s, table, showBoard) ? ' wide-stage' : '') + (isShow(s) ? ' show-stage' : '')} data-phase=${s.phase} data-show=${film ? 'film' : s.show && !table ? s.show.stage : undefined} style=${`--hue:${gameHue(gid)}`}>
     <${Decor} />
     <div class="backdrop" key=${gid + icon}>${Array.from({ length: 14 }, (_, i) => html`<span key=${i} style=${`left:${(i * 37 + 5) % 96}%;font-size:${4 + (i * 7) % 7}vh;animation-duration:${26 + (i * 11) % 22}s;animation-delay:-${(i * 17) % 40}s`}>${icon || '🎲'}</span>`)}</div>
     <div class="tv-head"><b>GAME NIGHT</b>${s.practice && html`<span class="practice-pill">🧪 PRACTICE — no points count</span>`}<span>${nightName(s.gameName)}</span><span class="grow"></span>${s.finale ? s.finale.q > 0 && s.finale.stage !== 'over' && html`<span>${s.finale.duel ? DUEL() : FINALE()} · ${s.finale.q}</span>` : s.roundNo > 0 && html`<span>Round ${s.roundNo}</span>`}<span class=${'dot ' + conn.status}></span></div>
     ${(s.phase === 'paused' || s.finale?.pausedAt) && html`<div class="tv-paused">${tt('⏸ Paused')}</div>`}
     ${s.show && !table ? html`<${JourneyTV} s=${s} />` : ''}
-    <${Fit}>${s.show && !table ? '' : table ? html`<${AllTimeTV} t=${s.allTime} />` : showBoard ? html`<${Board} s=${s} />`
+    ${film ? html`<${SceneTV} key=${s.evening.current.id + s.evening.gi} s=${s} />` : ''}
+    <${Fit}>${film || (s.show && !table) ? '' : table ? html`<${AllTimeTV} t=${s.allTime} />` : showBoard ? html`<${Board} s=${s} />`
       : s.phase === 'finale' ? html`<${FinaleTV} s=${s} />`
       : s.phase === 'lobby' ? html`<${Lobby} s=${s} />`
       : s.phase === 'intro' && s.evening?.current ? html`<${IntroTV} s=${s} />`

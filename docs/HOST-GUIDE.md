@@ -21,9 +21,11 @@
 
 ## During the evening
 
-1. **Live tab → Choose the games:** at first only the trivia games are on. Switch on what you want to play. Tap a row to see its games and to set the number of rounds.
-2. Press the **big button** at the bottom of the Live tab: start, close, reveal, next.
-3. Before the programme starts you can play a **practice round** without points (*More options*).
+1. Close the note about the Wi-Fi and press **Start game here**.
+2. **First everybody joins:** the players scan the code, and you see them appear. Then press **Everybody is in**.
+3. **Let's choose today's games:** all games are listed, at first only General knowledge is on. Switch on what you want and set the number of rounds.
+4. Press **Start the evening**. From now on it is always the **big button** at the bottom: start, close, reveal, next.
+5. Before the programme starts you can play a **practice round** without points (*More options*).
 
 Good to know:
 
@@ -32,7 +34,8 @@ Good to know:
 - **Pressed too early?** *Back one step* undoes it, as long as nobody has answered.
 - **Wrong decision?** Scores tab → *Review all answers*. You can accept any answer or give any number of points, also later.
 - **Notes:** 📝 at the top opens your notepad on every page, wherever you have scrolled.
-- **Totals are secret** until you press *Totals* at the top.
+- **All points** are shown after every game, with arrows for everybody who went up or down. *Totals* at the top keeps them on the TV in between.
+- **George introduces every game** with a short film while he explains it. The games in the room, Bad tooth, Stop the clock, Red light green light and Musical chairs only have the text. *Next* skips the film.
 - **A phone lost the connection?** Open the page again and type the same name.
 - **A bad question?** Press **🚩 Bad question** after the round. It never comes back. You find these questions again under Library → Questions.
 - **A round went wrong?** Scores tab → *Rounds of tonight* → 🗑 removes the round and all its points.
@@ -64,8 +67,8 @@ After the last game you are asked: *Ready for the real final?*
 | 🤥 Who is lying? | Find the lie. |
 | 🧩 Word intruder | Find the word that doesn't belong. |
 | 📜 What came first? | Choose the older one. |
-| ⏳ Timeline | Drag 5 events into the right order. 2 points for every event in the right place. |
-| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, 1 point for every right answer. |
+| ⏳ Timeline | Drag 5 events into the right order. 20 points for every event in the right place. |
+| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, 100 points for getting all of them right. |
 | 🔤 Word scramble | Unscramble the letters. |
 
 ### 🔍 Guessing
@@ -88,8 +91,8 @@ After the last game you are asked: *Ready for the real final?*
 | Game | What you do |
 |---|---|
 | 😂 Funniest answer | Write something funny, then everybody votes. |
-| ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3 (3, 2 and 1 points). The dark and dirty sentences can be switched off in the Game tab. |
-| 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. 3 points if you find it, 2 for everybody who falls for yours. |
+| ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3. The favourite gets 100 points, the others their share. The dark and dirty sentences can be switched off in the Game tab. |
+| 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. 40 points if you find it, 20 for everybody who falls for yours (100 at most). |
 | 🎨 Draw it! | Draw on the phone, then everybody votes. |
 | 🤫 Secret majority | You only score if you are with the majority. |
 
@@ -97,7 +100,7 @@ After the last game you are asked: *Ready for the real final?*
 
 | Game | What you do |
 |---|---|
-| 🪑 Musical chairs | On the phones or for real, the host chooses. The music stops: grab a chair. Placement points. |
+| 🪑 Musical chairs | On the phones or for real, the host chooses. The music stops: grab a chair. Points for the place. |
 | 🚦 Red light, green light | Hold the button to run, let go when the butler turns around. First at the finish wins. |
 | 🐊 Bad tooth | One after the other presses a tooth. The bad one and you are out. The last one left wins. |
 | ⏱️ Stop the clock | Stop at the target time. The clock disappears after 3 seconds. |
@@ -166,9 +169,15 @@ A question that was played doesn't come back until you move it back with the **�
 ## Teams and points
 
 - **Teams:** People tab → Team mode. A team's result is the **average** of its members, so big teams have no advantage. You can change this to the sum.
-- **Every game counts the same.** The winner gets 10 points, the others get fewer. With more than 10 players or teams, the winner gets as many points as there are participants.
+- **Every round counts.** All points of all rounds go straight to the table. A right answer gives 100 points at once and fewer every moment, but never less than 10. A wrong one gives 0. For the games in the room the places count: 100 points for the winner, then 90, 80 and so on.
+- If you would rather have every game count the same, only by place: Game tab → *Only the place in every game counts*.
 - **Ties** share the better place.
-- **Speed:** in the question games you start with 10 points and lose one every few seconds. The first right answer gets 2 points on top (⚡).
+- **Extra points:**
+  - ⚡ **Fastest right answer:** 1 point. Again in the next round 2, then 3 and so on, until somebody else is faster.
+  - 🔨 **Streak breaker:** 1 point for whoever ends such a streak.
+  - 🎓 **The Professor:** 10 points for 10 right answers in a row, and 10 for each one after that until one is wrong.
+  - 👑 **The Dominator:** 10 points for winning 3 games in a row, and 10 for each one after that until somebody else wins.
+  - 🎲 **Secret gambler:** once per evening every player can press a button on the phone before a game starts. Then every right answer in that game counts double. Nobody knows until the first double points appear. Not in games with voting or guessing.
 - **Bonus or penalty:** Scores tab → *Adjust points*.
 - **All-time table:** Scores tab. It shows who has won the most evenings, and you can put it on the TV. Players are recognised by their name, so always use the same one. In team mode everybody in the winning team wins. Evenings that were not finished don't count.
 - **Clean up:** Game tab → *History*. Tap an evening to delete it, to remove one game, or to take it out of the all-time table.
