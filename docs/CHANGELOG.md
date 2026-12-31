@@ -4,6 +4,15 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## Next version
+- **Fair points:** every game is worth about the same, 800 to 1,000 points. Games with few rounds count more per round, the winner of a game in the room gets 900. The TV and the phones show it before the game. General knowledge and the music quizzes have 10 rounds now.
+- **Reins instead of choosing the next game:** once per evening whoever is last can put reins on the leader and ride along. In the next game the points of the leader count for both. You see it on the trail, with a sledge.
+- **Skipping:** the game master can skip every film and every walk at once, the players when more than half of the phones want it. The films can also be shown only when they are new, or not at all.
+- **A real ending:** somebody climbs the mountain in the dark, then the light goes on and the winner stands at the flag. George has a word for the winner and says good night.
+- **Wooden signs:** the answers are signs on the trail, on the TV and on the phones.
+- **One look:** the button for the looks is gone until the others have their own journeys.
+- Awards: "1 place up" instead of "1 places up".
+
 ## v1.4.0
 - **New look, now the standard: Expedition.** All games look like the journey: behind every question lies the place on the trail where you are, the mountain comes closer with every game, and everybody stands at the bottom, thinks, and hops when they have answered. The other looks are still there under 🎨 *Look*.
 - **Easier to start:** *Start game here*, everybody joins, choose the games, go. All games are listed, and only General knowledge is on at first.

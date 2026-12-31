@@ -156,9 +156,11 @@ export function makeDirector() {
       else if (G) narrate(null);
       const r = s.round, pr = p.round, same = r && pr && r.id === pr.id;
       this.lines(s);
-      if (s.phase === 'intro' && s.show) { if (p.show && p.show.stage !== s.show.stage) { if (s.show.stage === 'pick') sounds.ding(); if (s.show.stage === 'picked') { sounds.reveal(); narrate(null); } } }
+      if (s.phase === 'intro' && s.show) { if (p.show && p.show.stage !== s.show.stage) { if (s.show.stage === 'reins') sounds.ding(); if (s.show.stage === 'tied') { narrate(null); sounds.reveal(); } } }
       else if (s.phase === 'intro' && (p.phase !== 'intro' || p.show || p.evening?.gi !== s.evening?.gi)) this.tell(400);   // only the voice, no tune before it
+      else if (s.phase === 'intro' && p.evening?.current?.film && !s.evening?.current?.film) narrate(null);   // the film was skipped
       else if (p.phase === 'intro' && s.phase !== 'intro') narrate(null);
+      if (p.phase === 'ended' && s.phase !== 'ended') narrate(null);
       if (s.phase === 'playing' && p.phase !== 'playing' && p.phase !== 'paused' && !musicRound(r)) sounds.start();
       if (same && s.phase !== 'revealed' && !['manual', 'stopclock'].includes(r.kind)) { const had = new Set(pr.answeredIds); if (rang.id !== r.id) rang = { id: r.id, who: new Set() }; for (const id of r.answeredIds) if (!had.has(id) && (r.hilo || !rang.who.has(id))) { rang.who.add(id); const q = byId.get(id); if (musicRound(r) || r.hilo) sounds.pling(true); else if (s.settings.buzzers && q?.buzzer) sounds.buzz(q.buzzer); else sounds.pling(); } }
       if (same && s.phase === 'closed' && ['playing', 'paused'].includes(p.phase) && r.kind !== 'manual' && !r.hilo && !r.party) sounds.timeUp();
@@ -167,11 +169,11 @@ export function makeDirector() {
     },
     // The sentences of the show and after a round: each one once, at its moment. In the opening everybody comes in with their own noise.
     lines(s) {
-      const S = s.show, R = s.phase === 'revealed' && s.round?.react, all = [...(S ? S.lines : R ? [R] : []).map(l => ({ k: l.id + l.at, id: l.id, at: l.at, end: l.at + l.ms, run: () => narrate(l.id, { off: s.settings.narrator === 'off' }) })), ...(S?.stage === 'opening' ? S.who.map((w, i) => ({ k: w.id + S.at, at: S.enter + i * S.each + 150, end: S.enter + i * S.each + 700, run: () => { const q = s.players.find(p => p.id === w.id); if (q?.buzzer) sounds.buzz(q.buzzer, { queue: false }); } })) : [])];
+      const S = s.show, R = s.phase === 'revealed' && s.round?.react, all = [...(S ? S.lines : R ? [R] : s.final?.line ? [s.final.line] : []).map(l => ({ k: l.id + l.at, id: l.id, at: l.at, end: l.at + l.ms, run: () => narrate(l.id, { off: s.settings.narrator === 'off' }) })), ...(S?.stage === 'opening' ? S.who.map((w, i) => ({ k: w.id + S.at, at: S.enter + i * S.each + 150, end: S.enter + i * S.each + 700, run: () => { const q = s.players.find(p => p.id === w.id); if (q?.buzzer) sounds.buzz(q.buzzer, { queue: false }); } })) : [])];
       const keys = new Set(all.map(x => x.k)); for (const [k, h] of cues) if (!keys.has(k)) { clearTimeout(h.t); if (h.voice && performance.now() < h.until) narrate(null); cues.delete(k); }
       for (const x of all) if (!cues.has(x.k)) { const w = x.at - at(), late = -w > 1500; cues.set(x.k, { voice: x.k[0] === 'x', until: performance.now() + x.end - at(), t: late ? 0 : setTimeout(x.run, Math.max(0, w)) }); if (x.k[0] === 'x' && soundUnlocked()) clip('/voice/' + x.id + '.mp3'); }
     },
-    tell(wait = 0) { const s = prev, c = s?.evening?.current; if (s?.finale?.stage === 'intro') return narrate('finale', { off: s.settings.narrator === 'off', wait }); if (s?.phase === 'intro' && !s.show && c) narrate(c.id, { off: s.settings.narrator === 'off', pace: c.pace, wait }); },
+    tell(wait = 0, again = false) { const s = prev, c = s?.evening?.current; if (s?.finale?.stage === 'intro') return narrate('finale', { off: s.settings.narrator === 'off', wait }); if (s?.phase === 'intro' && !s.show && c && (c.film || again)) narrate(c.id, { off: s.settings.narrator === 'off', pace: c.pace, wait }); },
     // Rounds of 20 seconds and more: one signal at 10 seconds, another one at 5, then every second. During songs only the two signals.
     clock(s, remaining) {
       const r = s?.round; if (!r || s.phase !== 'playing' || remaining == null || remaining <= 0 || remaining > 10000 || r.kind === 'stopclock') return;

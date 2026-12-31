@@ -1,4 +1,5 @@
 import { JourneyHost, JourneySwitch } from './journey.js';
+import { Worth } from './intro.js';
 import { NAME, DUEL, Crown, FinaleHost, VersionLine, finaleAction } from './finale.js';
 import { html, render, nightName, useState, useEffect, useRef, useMemo, connect, rpc, conn, useGame, useTick, useToast, Toast, Avatar, ConnBadge, Media, AfterFlash, Hold, clock, fmtSec, fmtPts, sgn, rankPlayers, rankTeams , tt, sounds, AWARDS, vibrate, now, showMs, screenText } from './lib.js';
 import { BluffHost } from './bluff.js';
@@ -125,6 +126,7 @@ function SortList({ list, onChange }) {
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const SortButtons = ({ list, onChange }) => html`<div class="grid2 mt"><button type="button" class="sec" onClick=${() => { vibrate(20); let l = mix(list); for (let i = 0; i < 9 && list.length > 1 && l.every((g, k) => g === list[k]); i++) l = mix(list); onChange(l); }}>🎲 <span>Shuffle</span></button>
   ${list.some(g => g.live) && html`<button type="button" class="sec" onClick=${() => onChange([...list.filter(g => g.live), ...list.filter(g => !g.live)])}>☀️ <span>Real-life games first</span></button>`}</div>`;
+// v1.5: only the expedition is ready. The other looks and their button come back with their own journeys (lib/themes.js: LOOKS)
 export const chosenGames = s => (s.gameOrder || []).map(id => (s.programme || []).find(p => p.id === id)).filter(g => g?.enabled && g.rounds > 0).map(g => ({ ...g, key: g.id, rounds: g.roundsToPlay > 0 ? Math.min(g.roundsToPlay, g.rounds) : g.rounds }));
 
 // Second step before the evening starts: the order of the chosen games.
@@ -210,10 +212,13 @@ function Ceremony({ s, act }) {
     ${!done && html`<button class="block ghost mt" onClick=${() => closeCeremony(act)}>✕ <span>Close the ceremony</span></button>`}</div>`;
 }
 
+// The films before the games: always, only the ones nobody has seen here, or none
+const Films = ({ s, act }) => html`<div class="seg films mt" role="group" aria-label=${tt('Films before the games')}>${[['all', '🎬 ' + tt('All films')], ['new', tt('Only new ones')], ['off', tt('No films')]].map(([k, t]) => html`<button type="button" key=${k} class=${s.settings.films === k ? 'on' : ''} aria-pressed=${s.settings.films === k} onClick=${() => act('settings.set', { films: k })}>${t}</button>`)}</div>`;
 function Intro({ s, act }) {
   const c = s.evening?.current; if (!c) return null;
-  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><div class="intro-about"><${Explain} g=${c} /></div><${AnyLang} g=${c} /><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · <span>${screenText('everyone sees the text above on the TV and their phone')}</span></p>
+  return html`<div class="card center"><div style="font-size:56px">${c.icon}</div><h2>${c.name}</h2><div class="intro-about"><${Explain} g=${c} /></div><${AnyLang} g=${c} /><p class="mb0"><${Worth} c=${c} /></p><p class="small muted">${c.rounds} <span>${c.rounds === 1 ? 'round' : 'rounds'}</span> · <span>${screenText('everyone sees the text above on the TV and their phone')}</span></p>
     ${s.settings.timeMode !== 'normal' && html`<p class="small">⏱ <b>${tt(s.settings.timeMode === 'off' ? 'No timer' : 'More time than usual')}</b></p>`}
+    ${c.film && s.skip && html`<button class="block sec mt" onClick=${() => act('film.skip')}>⏩ <span>${tt('Skip the film')}</span></button>`}<${Films} s=${s} act=${act} />
     ${s.settings.narrator !== 'off' && html`<button class="block sec mt" onClick=${() => act('narrator.again')}>🎙 <span>Read the rules aloud again</span></button>`}
     ${c.canTest && html`<button class="block sec mt" onClick=${() => act('practice.start')}>🧪 Play a test round first (no points)</button>`}
     ${c.hostNote && html`<div class="card" style="background:var(--bg);text-align:left;border:1px solid var(--accent,#7c6cff)"><b class="small">📣 Read aloud (only you see this)</b><p style="font-size:1.05rem;line-height:1.5;margin:6px 0 0">${c.hostNote}</p></div>`}
@@ -249,7 +254,7 @@ function nextAction(s, act, openAsk, sort) {
     return { label: '▶ ' + tt('Start the evening'), cls: 'good', sure: !s.players.length, sureText: 'Nobody has joined yet. Tap again to start anyway', run: () => { if (s.spotifySongs > 0) { sort.open(); openAsk(); } else act('evening.start', { order: sort.on ? SORTED.ids : on.map(g => g.id) }); } };
   };
   if (ph === 'finale') return finaleAction(s, act);
-  if (s.show) return { ...go(s.show.stage === 'trail' && s.show.choose ? '▶ ' + tt('Next') : '▶ ' + tt('Skip'), 'show.next'), cls: 'sec' };
+  if (s.show) return { ...go(s.show.stage === 'trail' && s.show.choose ? '▶ ' + tt('Next') : '⏩ ' + tt('Skip'), 'show.next'), cls: 'sec' };
   if (ph === 'intro') return go('▶ ' + tt('Start') + ' ' + (ev?.current?.name || ''), 'evening.next');
   if (ph === 'ready' && r.party && !r.party.mode) return { label: '👆 ' + tt('Choose: on the phones or for real?'), cls: 'sec', wait: true, run: () => {} };
   if (ph === 'ready') return go('▶ ' + tt('Start round'), 'round.start');
@@ -618,7 +623,7 @@ function HostApp() {
   const [msg, toast] = useToast(); const [sheet, setSheet] = useState(''), dir = useRef(null);
   // no TV connected: the sound effects come from this device
   useEffect(() => { if (!s || s.role !== 'host' || s.displays > 0) { if (dir.current) music(''); dir.current = null; return; } const was = dir.current?.phase; if (!dir.current) dir.current = { d: makeDirector() }; dir.current.d.state(s); if (s.phase === 'revealed' && was && was !== 'revealed') sounds.reveal(); dir.current.phase = s.phase; }, [s]);
-  useEffect(() => { const f = m => { if (m.fx === 'narrate') dir.current?.d.tell(); }; conn.fx.add(f); return () => conn.fx.delete(f); }, []);
+  useEffect(() => { const f = m => { if (m.fx === 'narrate') dir.current?.d.tell(0, true); }; conn.fx.add(f); return () => conn.fx.delete(f); }, []);
   const go = t => { setTab(t); try { sessionStorage.setItem('gn-tab', t); } catch {} window.scrollTo(0, 0); };
   const act = async (op, args = {}, ok) => { try { const r = await rpc(op, args); if (ok) toast(ok); return r; } catch (e) { toast(e.message); } };
   useEffect(() => { if (s?.gameResult?.key) toast('🏁 ' + tt('Game finished') + ': ' + s.gameResult.name); }, [s?.gameResult?.key]);
@@ -633,7 +638,7 @@ function HostApp() {
   return html`<div class=${'host-wide' + (st.show ? ' staged' : '') + (st.big ? ' big' : '')}>${st.show && html`<${Stage} st=${st} />`}<div class=${"wrap" + (tab === "live" ? " has-action" : "")}>
     <div class="sticky headbar"><div class="top"><${ConnBadge} /><div class="grow"><b>${s.phase === 'finale' ? `👑 ${s.finale?.duel ? DUEL() : NAME()}` : s.evening?.current && !s.evening.done && s.phase !== 'ended' ? `${s.evening.current.icon} ${s.evening.current.name}` : nightName(s.gameName)}</b><span class="muted small">${s.phase !== 'finale' && s.roundNo > 0 ? html`<span>Round</span> ${s.roundNo} · ` : ''}${s.phase === 'finale' ? '' : tt(PHASE[s.phase])}</span></div><button type="button" class="askb" aria-label=${tt('How it works')} title=${tt('How it works')} onClick=${() => setHelp(true)}>?</button></div>
     <div class="tools">
-      <button class=${sheet === 'look' ? 'on' : ''} onClick=${() => setSheet(sheet === 'look' ? '' : 'look')}>🎨<small>Look</small></button>
+      ${s.settings.looks && html`<button class=${sheet === 'look' ? 'on' : ''} onClick=${() => setSheet(sheet === 'look' ? '' : 'look')}>🎨<small>Look</small></button>`}
       <button class=${snd ? '' : 'off'} aria-pressed=${snd} title="Buzzers and sound effects on or off" onClick=${() => act('settings.set', { sfxMuted: snd }, snd ? 'Sounds off' : 'Sounds on')}>${snd ? '🔊' : '🔇'}<small>${snd ? 'Sounds on' : 'Sounds off'}</small></button>
       <button class=${voice ? '' : 'off'} aria-pressed=${voice} title="The narrator on or off" onClick=${() => { act('settings.set', { narrator: voice ? 'off' : 'on' }, voice ? 'Narrator off' : 'Narrator on'); if (voice) narrate(null); }}>${voice ? '🎙' : '🤐'}<small>${voice ? 'Voice on' : 'Voice off'}</small></button>
       <button class=${s.settings.showTotals ? 'on' : ''} title="Totals are hidden from players and the TV until you show them" onClick=${() => act('settings.set', { showTotals: !s.settings.showTotals }, s.settings.showTotals ? 'Totals hidden' : 'Totals visible to everyone')}>${s.settings.showTotals ? '👁' : '🙈'}<small>${s.settings.showTotals ? 'Totals on' : 'Totals off'}</small></button>

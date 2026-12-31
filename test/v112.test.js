@@ -1,4 +1,4 @@
-// The expedition: opening, trail, "the last one chooses", George's comments
+// The expedition: opening, trail, the reins, George's comments
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), os = require('os'), path = require('path');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), { TEXT, MS } = require('../lib/show');
 const mk = (n = 4, games = ['game-gk', 'game-emoji', 'game-intruder', 'game-first', 'game-lying'], rounds = 1) => {
@@ -21,32 +21,32 @@ test('opening: everybody walks in once, then the first game; the game master can
 test('switched off: nothing changes, no opening, no trail, no comments', () => {
   const { e } = mk(); e.setSettings({ journey: false }); e.startEvening(); assert.ok(!sh(e)); const r = play(e, [0, 0, 0, 0]); assert.ok(!r.react); e.nextStep(); assert.equal(sh(e).stage, 'table', 'the points are always shown'); e.showNext(); assert.ok(!sh(e)); assert.equal(e.g.phase, 'intro');
 });
-test('the trail: the leader is at the camp, the others behind; whoever is last chooses from three games, nobody else can', () => {
+test('the trail: the leader is at the camp, the others behind; whoever is last finds the reins, nobody else can use them', () => {
   const { e, ps } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); go(e); let s = sh(e); assert.equal(s.stage, 'trail'); const at = id => s.walk.find(w => w.id === id);
   assert.equal(at(ps[0].id).pos, 1); assert.equal(at(ps[3].id).pos, 0.2); assert.equal(at(ps[3].id).rank, 4); assert.ok(s.walk.every(w => w.from === 0)); assert.ok(s.choose); assert.equal(e.g.evening.gi, 1);
-  e.showNext(); s = sh(e); assert.equal(s.stage, 'pick'); assert.equal(s.picker, ps[3].id); assert.equal(s.options.length, 3); const key = s.options[2], total = e.g.evening.queue.length;
-  assert.throws(() => e.pickGame({ playerId: ps[0].id, key }), /Somebody else/); assert.throws(() => e.pickGame({ playerId: ps[3].id, key: 'x' }), /No such/); e.pickGame({ playerId: ps[3].id, key }); assert.equal(sh(e).stage, 'picked'); assert.equal(e.g.evening.queue[1].key, key); assert.equal(e.g.evening.queue.length, total); assert.equal(new Set(e.g.evening.queue.map(q => q.key)).size, total);
-  assert.throws(() => e.pickGame({ playerId: ps[3].id, key }), /already/); assert.equal(viewFor(e, 'player', { playerId: ps[0].id }, {}).show.choice.key, key); e.showNext(); assert.equal(sh(e), null); assert.equal(viewFor(e, 'host', {}, {}).evening.current.key ?? viewFor(e, 'host', {}, {}).evening.games[1].key, key);
+  e.showNext(); s = sh(e); assert.equal(s.stage, 'reins'); assert.equal(s.picker, ps[3].id); const first = s.reins.to; assert.ok([0, 1, 2].some(i => ps[i].id === first)); const key = e.g.evening.queue[1].key;
+  assert.throws(() => e.putReins({ playerId: ps[0].id, on: true }), /Somebody else/); e.putReins({ playerId: ps[3].id, on: true }); assert.equal(sh(e).stage, 'tied'); assert.deepEqual(e.g.reins.list, [{ id: ps[3].id, to: first, key }]);
+  assert.throws(() => e.putReins({ playerId: ps[3].id, on: true }), /already/); assert.equal(viewFor(e, 'player', { playerId: ps[0].id }, {}).show.reins.to, first); e.showNext(); assert.equal(sh(e), null); assert.equal(e.g.evening.queue[1].key, key);
 });
-test('no answer from the last one: a game is taken by itself; the game master can choose too; without the switch nobody chooses', () => {
-  const { e } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); go(e); e.showNext(); assert.equal(sh(e).stage, 'pick'); e.showNext(); assert.equal(sh(e).stage, 'picked'); assert.ok(sh(e).options.includes(sh(e).choice)); e.showNext();
+test('no answer from the last one: the reins are put on; without the switch there are none', () => {
+  const { e } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); go(e); e.showNext(); assert.equal(sh(e).stage, 'reins'); e.showNext(); assert.equal(sh(e).stage, 'tied'); assert.equal(e.g.reins.list.length, 1); e.showNext();
   play(e, [1, 1, 1, 0]); e.setSettings({ lastPicks: false }); go(e); assert.ok(!sh(e).choose); e.showNext(); assert.ok(!sh(e)); assert.equal(e.g.phase, 'intro');
 });
-test('phone of the last one is gone: somebody else in last place or nobody chooses, the evening goes on', () => {
+test('phone of the last one is gone: somebody else in last place or nobody gets the reins, the evening goes on', () => {
   const { e, ps } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); e.setConnected(ps[3].id, false); go(e); e.showNext(); assert.ok(!sh(e)); assert.equal(e.g.phase, 'intro');
 });
-test('teams walk as teams, one of the last team chooses', () => {
+test('teams walk as teams, one of the last team holds the reins', () => {
   const { e, ps } = mk(); e.setSettings({ teamsEnabled: true }); const t = (e.createTeams({ count: 2 }), e.g.teams); ps.forEach((p, i) => { p.teamId = t[i % 2].id; }); e.startEvening(); e.nextStep(); play(e, [1, 0, 1, 0]); go(e); const s = sh(e); assert.deepEqual(s.walk.map(w => w.id), [t[0].id, t[1].id]); e.showNext(); assert.ok([ps[1].id, ps[3].id].includes(sh(e).picker));
 });
 test('after the last game: to the foot of the mountain, then the finale', () => {
-  const { e } = mk(4, ['game-gk', 'game-first']); e.startEvening(); e.nextStep(); play(e, [1, 1, 0, 0]); go(e); assert.ok(!sh(e).choose, 'only one game is left'); e.showNext(); play(e, [1, 0, 0, 1]); go(e); const s = sh(e); assert.ok(s.end); assert.equal(s.done, 2); assert.match(s.lines[0].id, /^x-top/); assert.equal(e.g.phase, 'intro'); e.nextStep(); assert.equal(e.g.phase, 'finale'); assert.equal(e.g.finale.stage, 'offer');
+  const { e } = mk(4, ['game-gk', 'game-first']); e.startEvening(); e.nextStep(); play(e, [1, 1, 0, 0]); go(e); assert.ok(sh(e).choose); e.showNext(); e.showNext(); e.showNext(); play(e, [1, 0, 0, 1]); go(e); const s = sh(e); assert.ok(s.end); assert.equal(s.done, 2); assert.match(s.lines[0].id, /^x-top/); assert.equal(e.g.phase, 'intro'); e.nextStep(); assert.equal(e.g.phase, 'finale'); assert.equal(e.g.finale.stage, 'offer');
 });
 test('back one step, jumping, a test round and leaving the programme all work in the middle of a scene', () => {
   const { e } = mk(); e.startEvening(); e.startPractice(); assert.ok(!sh(e)); assert.equal(e.g.phase, 'ready'); e.endPractice(); play(e, [1, 1, 0, 0]); go(e); assert.ok(sh(e)); e.goBack(); assert.equal(e.g.phase, 'revealed'); assert.ok(!sh(e)); e.nextStep(); assert.ok(sh(e)); e.jumpToGame({ index: 2 }); assert.ok(!sh(e)); assert.equal(e.g.evening.gi, 2); play(e, [1, 1, 0, 0]); go(e); e.stopEvening(); assert.equal(e.g.evening, null);
 });
 test('the program was closed in the middle of a scene: it goes on', () => {
-  const { e, dir } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); go(e); e.showNext(); assert.equal(sh(e).stage, 'pick'); e.store.dirty = true; e.store.saveNow ? e.store.saveNow() : e.store.flush?.(); fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify(e.store.state));
-  const e2 = new Engine(new Store(dir), () => {}); e2.syncSeed(); e2.shows = true; assert.equal(sh(e2).stage, 'pick'); assert.ok(sh(e2).until > Date.now() + 10000); e2.showNext(); e2.showNext(); assert.equal(e2.g.phase, 'intro'); assert.ok(!sh(e2));
+  const { e, dir } = mk(); e.startEvening(); e.nextStep(); play(e, [1, 1, 1, 0]); go(e); e.showNext(); assert.equal(sh(e).stage, 'reins'); e.store.dirty = true; e.store.saveNow ? e.store.saveNow() : e.store.flush?.(); fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify(e.store.state));
+  const e2 = new Engine(new Store(dir), () => {}); e2.syncSeed(); e2.shows = true; assert.equal(sh(e2).stage, 'reins'); assert.ok(sh(e2).until > Date.now() + 10000); e2.showNext(); e2.showNext(); assert.equal(e2.g.phase, 'intro'); assert.ok(!sh(e2));
 });
 test('George comments only when something happened, not after every round, and does not repeat himself', () => {
   const { e, ps } = mk(4, ['game-gk'], 14); e.setSettings({ narrator: 'on' }); e.startEvening(); e.nextStep(); const got = [];

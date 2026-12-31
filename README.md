@@ -11,9 +11,7 @@ A party game for your living room. The laptop runs the game, the TV is the big s
 
 ![Everybody joins with a QR code](docs/images/tv-lobby.jpg)
 
-Pick the look of the evening: the expedition with its trail and mountain (the standard), quiz show in a tux, 1920s, seventies, steampunk, cyberpunk, light grid or classic.
-
-![Six of the other looks](docs/images/looks.jpg)
+The evening is an expedition: after every game all of you walk along a trail towards the mountain, the leader in front. At the end the winner stands at the summit.
 
 ## 💾 Installation, step by step
 

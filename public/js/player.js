@@ -1,4 +1,5 @@
-import { JourneyPad } from './journey.js';
+import { JourneyPad, SkipVote } from './journey.js';
+import { Worth } from './intro.js';
 import { FinalePad, Crown } from './finale.js';
 import { FinalCard } from './finaltable.js';
 import { DrawingPad } from './draw.js';
@@ -9,7 +10,7 @@ import { Explain, AnyLang } from './about.js';
 import { PartyPad, PartyResult } from './party.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, Fill, HiloResult, kmText } from './newgames.js';
-import { Extras, EXTRA, html, render, offBy, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Hold, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText, earlyBird } from './lib.js';
+import { unitOf, Extras, EXTRA, html, render, offBy, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Hold, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText, earlyBird } from './lib.js';
 import { SouvenirCard } from './souvenir.js';
 
 const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
@@ -225,7 +226,7 @@ function OrderResult({ s }) {
   const r = s.round, m = (r.results || []).find(x => x.playerId === s.me.id);
   useEffect(() => { vibrate(m?.perfect ? [50, 50, 50, 50, 120] : m ? 80 : 0); }, [r.id]);
   return html`<div class="card"><div class=${'result pop ' + (!m ? 'neutral' : m.perfect ? 'good' : m.points > 0 ? 'neutral' : 'bad')}>${!m ? 'No answer' : m.perfect ? 'Perfect order! 🎉' : html`<span>In the right place:</span> ${m.hit}/${r.order.length}`}</div>
-    ${m?.perfect && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt center">${m.points ? '+' : ''}${fmtPts(m.points || 0)} points</p>`}<p class="small muted center">20 points for every event in the right place</p>
+    ${m?.perfect && html`<${Confetti} power=${1} />`}${m && html`<p class="mid mt center">${m.points ? '+' : ''}${fmtPts(m.points || 0)} points</p>`}<p class="small muted center">Points for every event in the right place</p>
     <div class="tl-res mt">${r.order.map((o, k) => html`<div key=${o} class=${m ? (m.order[k] === o ? 'y' : 'n') : ''} style=${'--c:' + OC[o % 6]}><b>${yearText(r.years[o])}</b><span class="grow">${r.options[o]}</span>${m && html`<i>${m.order[k] === o ? '✓' : html`<span>your place:</span> ${m.order.indexOf(o) + 1}`}</i>`}</div>`)}</div></div>`;
 }
 
@@ -330,7 +331,7 @@ function Final({ s }) {
   const f = s.final; if (!f) return null;
   const won = f.revealed.some(r => r.rank === 1), aw = f.awards?.length && !f.revealed.length ? f.awards[f.awards.length - 1] : null, A = aw && (AWARDS[aw.key] || {}), mine = !!aw?.ids.includes(s.me.id);
   useEffect(() => { if (mine) vibrate([80, 60, 80, 60, 200]); }, [aw?.key]);
-  if (aw) return html`<div class=${'card center award-ph' + (mine ? ' mine' : '')} key=${aw.key}>${mine && html`<${Confetti} power=${1} />`}<div class="ph-icon" style="font-size:72px;line-height:1.1">${A.icon}</div><h2>${tt(A.title)}</h2><p class="muted">${tt(A.text)}</p><div class="mid mt">${mine ? 'That is you! 🎉' : aw.ids.map(id => s.players.find(p => p.id === id)?.name).filter(Boolean).join(' & ')}</div><p class="small muted"><b>${aw.value}</b> ${tt(A.unit)}</p></div>`;
+  if (aw) return html`<div class=${'card center award-ph' + (mine ? ' mine' : '')} key=${aw.key}>${mine && html`<${Confetti} power=${1} />`}<div class="ph-icon" style="font-size:72px;line-height:1.1">${A.icon}</div><h2>${tt(A.title)}</h2><p class="muted">${tt(A.text)}</p><div class="mid mt">${mine ? 'That is you! 🎉' : aw.ids.map(id => s.players.find(p => p.id === id)?.name).filter(Boolean).join(' & ')}</div><p class="small muted"><b>${aw.value}</b> ${unitOf(aw)}</p></div>`;
   if (f.table) return html`<div>${won && html`<${Confetti} power=${1} />`}${s.tiebreak && html`<div class="banner">🍌 Tie-break: banana in the box! <b>${s.tiebreak.starter}</b> starts.</div>`}<${FinalCard} s=${s} /></div>`;
   return html`<div><div class="card center">${won && html`<${Confetti} power=${2} />`}<h2>${won ? '🏆 ' : ''}Final results</h2>${f.drumroll && html`<div class="banner">🥁 And the winner is…</div>`}
     ${s.tiebreak && html`<div class="banner">🍌 Tie-break: banana in the box! <b>${s.tiebreak.starter}</b> starts.</div>`}
@@ -362,7 +363,7 @@ function PlayerApp({ onLeave }) {
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
     ${s.phase === 'finale' && s.finale && html`<${FinalePad} s=${s} />`}
     ${s.show && html`<${JourneyPad} key=${s.show.stage} s=${s} />`}
-    ${s.phase === 'intro' && !s.show && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><div class="intro-about"><${Explain} players g=${s.evening.current} /></div><${AnyLang} g=${s.evening.current} /><${Gamble} s=${s} /><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
+    ${s.phase === 'intro' && !s.show && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><p class="mb0"><${Worth} c=${s.evening.current} /></p><div class="intro-about">${s.evening.current.film ? html`<${Explain} players g=${s.evening.current} />` : html`<p>${s.evening.current.short}</p>`}</div><${AnyLang} g=${s.evening.current} /><${Gamble} s=${s} /><${SkipVote} s=${s} /><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.phase === 'paused' && html`<div class="ph-paused">⏸ <span>Short break. The clock has stopped.</span></div>`}
     ${s.practice && html`<div class="banner">🧪 <span>Test round: no points yet!</span></div>`}
     ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>${screenText('Look at the TV! You see the country only there.')}</b></div>`}${TYPED(s.round) && html`<button type="button" class="block sec mt" onClick=${() => document.getElementById('kb')?.focus()}>⌨️ <span>Open my keyboard already</span></button>`}</div>`}

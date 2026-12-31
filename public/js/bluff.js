@@ -35,12 +35,12 @@ export function BluffPad({ s, Thinking }) {
   useDraft(r, t.trim() ? { text: t } : null); const el = useKeyboard(!mine && r.canAnswer && s.phase !== 'paused' ? r.id : '');
   if (mine && was.current.id !== mine.id) was.current = { id: mine.id, text: t.trim() };
   return html`<${TypePad} r=${r} s=${s} top=${html`<h2 class="q">${r.prompt}</h2>`} el=${el} value=${t} onInput=${e => { setT(e.target.value); setErr(''); }} onSend=${send} sent=${mine?.text} same=${!!mine && [was.current.text, mine.text].includes(t.trim())} disabled=${lock || busy || !t.trim()} err=${err} maxlength="60"
-    placeholder="Your invented title" body=${html`<div>📺 <span>${screenText('The picture is only on the TV!')}</span><small>Make it sound real. You get 20 points for everybody who falls for it.</small></div>`} who=${html`<${Thinking} s=${s} />`} />`;
+    placeholder="Your invented title" body=${html`<div>📺 <span>${screenText('The picture is only on the TV!')}</span><small>Make it sound real. You get points for everybody who falls for it.</small></div>`} who=${html`<${Thinking} s=${s} />`} />`;
 }
 export function BluffVote({ s }) {
   const r = s.round, b = r.bluff, [err, setErr] = useState(''), [pick, setPick] = useState(null), cur = pick || b?.myVote; if (!b) return null;
   const vote = async id => { setPick(id); vibrate(20); try { setErr(''); await rpc('bluffVote', { id }); } catch (e) { setErr(e.message); setPick(null); } };
-  return html`<div class="card art-ph"><h3 class="mb0">🗳 Which title is real?</h3><p class="small muted">40 points if you find it.</p>
+  return html`<div class="card art-ph"><h3 class="mb0">🗳 Which title is real?</h3><p class="small muted">Points if you find it.</p>
     <div class="stack">${b.opts.map((o, i) => html`<button key=${o.id} type="button" disabled=${o.own} class=${'quip-opt ' + (cur === o.id ? 'picked' : '') + (o.own ? ' own' : '')} onClick=${() => vote(o.id)}><span class="medal">${o.own ? '✍️' : cur === o.id ? '✓' : LET(i)}</span><span>${o.text}${o.own ? html` <span class="small muted">(your title)</span>` : ''}</span></button>`)}</div>
     <p class="small muted center mt">${cur ? tt('You can still change your vote.') + ' ' : ''}${b.votedIds.length}/${s.players.length} ${tt('have voted')}</p>${err && html`<div class="err center">${err}</div>`}</div>`;
 }

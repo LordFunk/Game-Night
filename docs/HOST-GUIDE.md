@@ -14,10 +14,11 @@
 - **Try it alone:** People tab → *Add 4 test players*. They play like real people and are done at most 3 seconds after you. Remove them before the real evening.
 - **Short test:** Live → *More options* → *2 rounds per game*.
 - **Test evenings leave nothing behind.** With the quick test or with test players, nothing is saved: no history, no all-time table, no played questions. A yellow line on the host screen says so.
-- **Expedition:** at the start everybody walks in (about 45 seconds), and between the games all of you walk towards the mountain, the leader in front. Whoever is last chooses the next game on the phone. Everything goes on by itself; the button *Skip* goes on at once. If the phone is gone, tap the game on the host page. Switch it off in the Game tab, card *Expedition*.
+- **Expedition:** at the start everybody walks in (about 45 seconds), and between the games all of you walk towards the mountain, the leader in front. Everything goes on by itself. Switch it off in the Game tab, card *Expedition*.
+- **Reins** 🐎: whoever is last finds reins and gets a question on the phone. *Giddy up!* puts them on the leader: in the next game the last one gets the own points **and** all points of the leader. The leader loses nothing. *Save it for later* keeps them. Everybody can use them once per evening, and only from the last place. No answer after a few seconds counts as *Giddy up!*
+- **Skipping:** *Skip* on your page goes on at once. The phones have the button too: when more than half of them press it, the film or the walk is over. With the three buttons on the page of each game you choose *All films*, *Only new ones* (films you have not seen on this laptop) or *No films*. Then the TV shows the rules in one or two sentences.
 - **Narrator:** before every game the TV reads the rules aloud, always in English, also when the game is in German or Swedish. 🎙 *Voice on/off* at the top switches it, without touching the other sounds.
 - **More time or no timer:** Game tab → *Time for all games*.
-- **Look of the evening** 🎨: tap **🎨 Look** at the top and choose a picture: Expedition (the standard), 1920s, quiz show in a tux, seventies, steampunk, cyberpunk, light grid or classic. The TV and all phones change at once; your own screen stays as it is. You can also change it between two games.
 
 ## During the evening
 
@@ -36,7 +37,7 @@ Good to know:
 - **Notes:** 📝 at the top opens your notepad on every page, wherever you have scrolled.
 - **All points** are shown after every game, with arrows for everybody who went up or down. *Totals* at the top keeps them on the TV in between.
 - **How it works:** before the first game George explains the evening in about a minute. *Skip* goes on at once. Off: Game tab → *Expedition* → *George explains the rules at the start*.
-- **George introduces every game** with a short film while he explains it. The games in the room only have the text. *Next* skips the film.
+- **George introduces every game** with a short film while he explains it. The games in the room only have the text. *Skip the film* shows the short rules.
 - **A phone lost the connection?** Open the page again and type the same name.
 - **A bad question?** Press **🚩 Bad question** after the round. It never comes back. You find these questions again under Library → Questions.
 - **A round went wrong?** Scores tab → *Rounds of tonight* → 🗑 removes the round and all its points.
@@ -68,8 +69,8 @@ After the last game you are asked: *Ready for the real final?*
 | 🤥 Who is lying? | Find the lie. |
 | 🧩 Word intruder | Find the word that doesn't belong. |
 | 📜 What came first? | Choose the older one. |
-| ⏳ Timeline | Drag 5 events into the right order. 20 points for every event in the right place. |
-| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, 100 points for getting all of them right. |
+| ⏳ Timeline | Drag 5 events into the right order. Points for every event in the right place. |
+| 📈 Higher or lower | First one country and its number, then a second one: is its number higher or lower? 15 questions, the more you get right, the more points. |
 | 🔤 Word scramble | Unscramble the letters. |
 
 ### 🔍 Guessing
@@ -92,8 +93,8 @@ After the last game you are asked: *Ready for the real final?*
 | Game | What you do |
 |---|---|
 | 😂 Funniest answer | Write something funny, then everybody votes. |
-| ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3. The favourite gets 100 points, the others their share. The dark and dirty sentences can be switched off in the Game tab. |
-| 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. 40 points if you find it, 20 for everybody who falls for yours (100 at most). |
+| ✍️ Fill in the blank | Write your funniest words into the gap. Everybody votes for places 1 to 3. The favourite gets the most points, the others their share. The dark and dirty sentences can be switched off in the Game tab. |
+| 🖼️ What is it called? | You see a strange old picture. Invent a title for it, then find the real one. Points if you find it, and for everybody who falls for yours. |
 | 🎨 Draw it! | Draw on the phone, then everybody votes. |
 | 🤫 Secret majority | You only score if you are with the majority. |
 
@@ -152,7 +153,9 @@ A question that was played doesn't come back until you move it back with the **�
 ## Teams and points
 
 - **Teams:** People tab → Team mode. A team's result is the **average** of its members, so big teams have no advantage. You can change this to the sum.
-- **Every round counts.** All points of all rounds go straight to the table. A right answer gives 100 points at once and fewer every moment, but never less than 10. A wrong one gives 0. For the games in the room the places count: 100 points for the winner, then 90, 80 and so on.
+- **Every game is worth about the same:** 800 to 1,000 points, for a quiz with 10 rounds and for darts with one. Every round still counts. In a game with 10 rounds a right answer gives 100 points at once and fewer every moment, but never less than 10. A game with few rounds counts more per round: 6 or 7 rounds ×1.5, 4 or 5 rounds ×2, 3 rounds ×3, 2 rounds ×5, 1 round ×9. With 12 rounds or more every round counts a little less. A wrong answer gives 0.
+- **Games in the room:** the places count. 900 points for the winner, the others in equal steps below (with 6 players 720, 540, 360, 180 and 90).
+- **Before every game** the TV and the phones show how many points it can bring.
 - If you would rather have every game count the same, only by place: Game tab → *Only the place in every game counts*.
 - **Ties** share the better place.
 - **Extra points:**

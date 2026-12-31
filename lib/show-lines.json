@@ -30,9 +30,9 @@
 "En gång i kväll får var och en av er bli den hemliga spelaren. Tryck på knappen före ett spel, så räknas varje rätt svar dubbelt. Berätta det inte för någon. Naturen belönar tystnad."
 ],
 "x-guide-4": [
-"After every game, the herd moves on. The leader walks in front. And whoever is last, chooses the next game. It is the only kindness you will find out here.",
-"Nach jedem Spiel zieht die Herde weiter. Wer führt, läuft vorne. Und wer Letzter ist, wählt das nächste Spiel. Es ist die einzige Freundlichkeit, die ihr hier draußen findet.",
-"Efter varje spel drar hjorden vidare. Den som leder går främst. Och den som ligger sist väljer nästa spel. Det är den enda vänlighet ni hittar här ute."
+"After every game, the herd moves on. The leader walks in front. And whoever is last may, once tonight, put reins on the leader, and ride along on its points. It is the only kindness you will find out here.",
+"Nach jedem Spiel zieht die Herde weiter. Wer führt, läuft vorne. Und wer Letzter ist, darf dem Anführer einmal heute Abend Zügel anlegen und auf seinen Punkten mitreiten. Es ist die einzige Freundlichkeit, die ihr hier draußen findet.",
+"Efter varje spel drar hjorden vidare. Den som leder går främst. Och den som ligger sist får, en gång i kväll, lägga tyglar på ledaren och rida med på dess poäng. Det är den enda vänlighet ni hittar här ute."
 ],
 "x-guide-5": [
 "At the end of the trail waits the mountain, and on it, the great finale. The more points you bring, the higher you start. And now, to work. May the cleverest animal win.",
@@ -224,21 +224,6 @@
 "Der Anführer ist fast außer Sicht. Die anderen können nur noch dem Geruch folgen.",
 "Ledaren är nästan utom synhåll. De andra kan bara följa lukten."
 ],
-"x-pick-1": [
-"And at the very back, the weakest of the group. But nature is kind tonight. This one may choose where the journey goes.",
-"Und ganz hinten das schwächste Tier der Gruppe. Aber die Natur ist heute gnädig. Dieses hier darf entscheiden, wohin die Reise geht.",
-"Och längst bak, den svagaste i gruppen. Men naturen är snäll i kväll. Den här får välja vart resan går."
-],
-"x-pick-2": [
-"The last one has very little left to lose. So let it choose the path.",
-"Der Letzte hat kaum noch etwas zu verlieren. Also soll er den Weg wählen.",
-"Den sista har inte mycket kvar att förlora. Så låt den välja vägen."
-],
-"x-pick-3": [
-"Far behind the others, one small creature stops, and looks at the paths ahead. The choice is yours. Choose something that you can do.",
-"Weit hinter den anderen bleibt ein kleines Wesen stehen und schaut auf die Wege vor sich. Du hast die Wahl. Nimm etwas, das du kannst.",
-"Långt bakom de andra stannar en liten varelse och ser på stigarna framför sig. Valet är ditt. Välj något som du kan."
-],
 "x-top-1": [
 "The mountain. After a long evening, they have reached its foot. From here on, the air is very thin.",
 "Der Berg. Nach einem langen Abend haben sie seinen Fuß erreicht. Ab hier wird die Luft sehr dünn.",
@@ -288,5 +273,65 @@
 "While the others slept, this one made a bet. And it was a good one.",
 "Während die anderen schliefen, hat dieses Exemplar gewettet. Und es war eine gute Wette.",
 "Medan de andra sov slog den här vad. Och det var ett bra vad."
+],
+"x-reins-1": [
+"And at the very back, the weakest of the group. But it has found something in the grass. A pair of reins.",
+"Und ganz hinten der Schwächste der Gruppe. Aber er hat etwas im Gras gefunden. Ein Paar Zügel.",
+"Och längst bak, den svagaste i gruppen. Men den har hittat något i gräset. Ett par tyglar."
+],
+"x-reins-2": [
+"The last one looks at its own legs. Then it looks at the legs of the leader. And it has an idea.",
+"Der Letzte schaut auf seine eigenen Beine. Dann schaut er auf die Beine des Anführers. Und er hat eine Idee.",
+"Den sista tittar på sina egna ben. Sedan tittar den på ledarens ben. Och den får en idé."
+],
+"x-reins-3": [
+"Far behind the others, one small creature has stopped walking. It has understood that others can do this for you.",
+"Weit hinter den anderen ist ein kleines Wesen stehen geblieben. Es hat verstanden, dass andere das für einen erledigen können.",
+"Långt bakom de andra har en liten varelse slutat gå. Den har förstått att andra kan göra det åt en."
+],
+"x-tied-1": [
+"The reins are on. The leader has noticed nothing. It believes that it is simply getting older.",
+"Die Zügel sitzen. Der Anführer hat nichts gemerkt. Er glaubt, er wird einfach nur älter.",
+"Tyglarna sitter. Ledaren har inte märkt något. Den tror att den bara börjar bli gammal."
+],
+"x-tied-2": [
+"And so, the leader becomes a horse. Nobody has asked the leader.",
+"Und so wird der Anführer zum Pferd. Den Anführer hat niemand gefragt.",
+"Och så blir ledaren en häst. Ingen har frågat ledaren."
+],
+"x-ride-1": [
+"There it goes, past the others, without moving a leg. The leader is sweating. The passenger waves.",
+"Da zieht er vorbei, ohne ein Bein zu bewegen. Der Anführer schwitzt. Der Fahrgast winkt.",
+"Där far den förbi, utan att röra ett ben. Ledaren svettas. Passageraren vinkar."
+],
+"x-ride-2": [
+"One pulls. One sits. In nature, we call this a parasite. At a party, we call it clever.",
+"Einer zieht. Einer sitzt. In der Natur nennen wir das einen Parasiten. Auf einer Party nennen wir es schlau.",
+"En drar. En sitter. I naturen kallar vi det en parasit. På en fest kallar vi det smart."
+],
+"x-win-1": [
+"Alone at the top. The wind is cold, the view is magnificent, and nobody down there can deny it any more. We have a winner.",
+"Allein ganz oben. Der Wind ist kalt, die Aussicht ist großartig, und niemand da unten kann es noch leugnen. Wir haben einen Sieger.",
+"Ensam på toppen. Vinden är kall, utsikten är magnifik, och ingen där nere kan förneka det längre. Vi har en vinnare."
+],
+"x-win-2": [
+"Many set out tonight. One has reached the summit. It will talk about this for weeks.",
+"Viele sind heute Abend losgezogen. Einer hat den Gipfel erreicht. Er wird noch wochenlang davon erzählen.",
+"Många gav sig av i kväll. En har nått toppen. Den kommer att prata om det i veckor."
+],
+"x-win-3": [
+"The flag is taken. Far below, the others clap politely, and are already looking for excuses.",
+"Die Fahne ist erobert. Weit unten klatschen die anderen höflich und suchen schon nach Ausreden.",
+"Flaggan är tagen. Långt där nere klappar de andra artigt och letar redan efter ursäkter."
+],
+"x-bye-1": [
+"The lights go out. The snacks are gone. Slowly, the herd returns to its dens. By tomorrow, it will only remember the wrong answers. Good night.",
+"Die Lichter gehen aus. Die Snacks sind weg. Langsam kehrt die Herde in ihre Höhlen zurück. Morgen wird sie sich nur noch an die falschen Antworten erinnern. Gute Nacht.",
+"Ljusen släcks. Snacksen är slut. Sakta återvänder hjorden till sina lyor. I morgon minns den bara de felaktiga svaren. God natt."
+],
+"x-bye-2": [
+"And so, we leave them here. Tired, loud, and a little wiser. We thank them for letting us watch. Sleep well, strange creatures.",
+"Und so lassen wir sie hier zurück. Müde, laut und ein bisschen klüger. Wir danken ihnen, dass wir zuschauen durften. Schlaft gut, ihr seltsamen Wesen.",
+"Och så lämnar vi dem här. Trötta, högljudda och lite klokare. Vi tackar för att vi fick titta på. Sov gott, underliga varelser."
 ]
 }

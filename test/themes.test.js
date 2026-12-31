@@ -1,4 +1,5 @@
 // The looks: chosen by the host, seen by TV and phones, kept for the next evening.
+process.env.ALL_LOOKS = '1';   // the other looks are resting until they have their own journeys
 const test = require('node:test'), assert = require('node:assert'), fs = require('fs'), path = require('path'), os = require('os');
 const { Store } = require('../lib/store'), { Engine } = require('../lib/engine'), { viewFor } = require('../lib/views'), { THEMES, DEFAULT, themeOf } = require('../lib/themes');
 const PUB = path.join(__dirname, '..', 'public');

@@ -12,7 +12,7 @@ test('after the opening George explains the evening, once, then the first game; 
 test('only what is true tonight: no timer, no choosing, voting games only, alone, switched off', () => {
   const go = (e, s = {}) => { e.setSettings({ journey: false, ...s }); e.startEvening(); return sh(e) ? parts(e) : null; };
   assert.deepEqual(go(mk()), [1, 2, 3, 5]); assert.deepEqual(go(mk(), { timeMode: 'off' }), [1, 3, 5]); assert.deepEqual(go(mk(['game-quip', 'game-map', 'game-draw'])), [1, 5]); assert.deepEqual(go(mk(['game-gk'], 1)), [1, 2, 3]); assert.equal(go(mk(), { guide: false }), null);
-  const e = mk(['game-gk', 'game-first']); e.startEvening(); e.nextStep(); assert.deepEqual(parts(e), [1, 2, 3, 5], 'with two games nobody chooses'); const f = mk(); f.setSettings({ guide: false }); f.startEvening(); f.nextStep(); assert.ok(!sh(f));
+  const e = mk(['game-gk', 'game-first']); e.startEvening(); e.nextStep(); assert.deepEqual(parts(e), [1, 2, 3, 4, 5], 'with two games the reins count'); const f = mk(); f.setSettings({ guide: false }); f.startEvening(); f.nextStep(); assert.ok(!sh(f));
 });
 test('the program was closed while George explained: straight to the first game', () => { const e = mk(); e.startEvening(); e.nextStep(); e.recover(); assert.ok(!sh(e)); assert.equal(e.g.phase, 'intro'); });
 test('every sentence of the film has its time and every part its picture', () => {

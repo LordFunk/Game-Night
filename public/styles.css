@@ -429,3 +429,9 @@ html[data-theme=gatsby] .fin .tv-opts div{--sx:.9vw;--sy:.7vh;padding-left:2.6vw
 .jn[data-stage=table] .jn-sign{opacity:0}
 
 .gd-row{display:flex;gap:12px;align-items:center;padding:9px 0;text-align:left;line-height:1.35}.gd-row i{font-style:normal;font-size:1.7em;flex:none;width:1.4em;text-align:center}
+
+/* skip, films, worth, reins, summit */
+.skip-v{margin-bottom:0}.films{display:grid!important;grid-template-columns:repeat(3,1fr);gap:6px}.worth{white-space:nowrap}.sc-top .worth{color:var(--gold,#ffd98a);opacity:1}.tv-sub .worth{margin-left:1.4vw;font-size:1em}
+.summit,.summit canvas{position:absolute;inset:0;width:100%;height:100%}.summit{z-index:0}.last-say{position:absolute;inset:0;z-index:3;pointer-events:none}
+.tv-stage[data-summit] .ceremony,.tv-stage[data-summit] .drum{align-items:flex-start;text-align:center;padding-left:1vw}.tv-stage[data-summit=climb] .drum{justify-content:flex-start;padding-top:4vh}.tv-stage[data-summit] .rest{display:none}
+.tv-stage[data-summit] .last-say{left:46%;right:2vw}.tv-stage[data-summit] .last-say .jn-say{left:0;right:0;transform:none;width:auto;max-width:none;animation:none}.tv-stage[data-phase=intro] .intro-about{text-align:center}

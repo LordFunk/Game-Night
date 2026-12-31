@@ -517,7 +517,11 @@ export function roundRows(s) {
   const rows = s.players.map(p => ({ p, pts: sum[p.id] || 0 })).sort((a, b) => b.pts - a.pts); for (const x of rows) x.rank = 1 + rows.filter(y => y.pts > x.pts).length; return rows;
 }
 // The extra points of one answer as little signs (lib/bonus.js)
-export const EXTRA = { fast: '⚡', prof: '🎓', breaker: '🔨', gamble: '🎲', dom: '👑' };
+export const EXTRA = { fast: '⚡', prof: '🎓', breaker: '🔨', gamble: '🎲', dom: '👑', reins: '🐎' };
+export const exName = x => tt({ dom: 'The Dominator', breaker: 'Streak breaker', reins: 'Pulled along' }[x] || '');
+// "1 wrong answer", "2 wrong answers"
+const ONE = { 'wrong answers': 'wrong answer', 'places up': 'place up', 'laugh points': 'laugh point', 'art points': 'art point', 'people fooled': 'person fooled', 'extra points': 'extra point', 'streaks broken': 'streak broken', 'right answers': 'right answer', 'times in the majority': 'time in the majority' };
+export const unitOf = a => tt((a.value === 1 && ONE[AWARDS[a.key]?.unit]) || AWARDS[a.key]?.unit || '');
 export const Extras = ({ a, only }) => (a?.extra ? html`${Object.entries(a.extra).filter(([k]) => EXTRA[k] && (!only || only.includes(k))).map(([k, p]) => html` <i class=${'streak x-' + k} key=${k}>${EXTRA[k]}${k === 'gamble' ? '×2' : '+' + p}</i>`)}` : null);
 // Always on top after a round: how it went.
 export function RoundTable({ s }) {
