@@ -9,7 +9,7 @@ test('George reads: the question is not on any screen, but everybody can write a
   at(t, () => e.submitAnswer(ps[1].id, { text: '21', roundId: r.id })); at(t + 300, () => e.submitAnswer(ps[0].id, { text: '21', roundId: r.id }));
   assert.throws(() => at(s - 5000, () => e.submitAnswer(ps[2].id, { text: '21', roundId: r.id })), /countdown/);
   at(s + 100, () => { const v = viewFor(e, 'player', { playerId: ps[0].id }, {}); assert.equal(v.round.prompt, r.prompt); assert.ok(!v.round.hearing); });
-  at(s + 2000, () => e.closeRound()); const p = id => r.answers.find(a => a.playerId === id).points; assert.deepEqual([p(ps[1].id), p(ps[0].id)], [101, 100]);   // whoever was first gets the bonus, also while he reads
+  at(s + 2000, () => e.closeRound()); const p = id => r.answers.find(a => a.playerId === id).points; assert.deepEqual([p(ps[1].id), p(ps[0].id)], [105, 100]);   // whoever was first gets the bonus, also while he reads
   const { e: e2 } = mk(); e2.loadItem('tr-1' in {} ? 'tr-1' : e2.lib.playlists.find(x => x.id === 'game-gk').itemIds[0]); e2.startRound(); at(e2.g.round.startAt - 500, () => { assert.ok(viewFor(e2, 'display', {}, {}).round.prompt); });   // other games stay as they were
 });
 test('Blurry reveal is Picture reveal now, also in a game that is already installed; an own name stays', () => {
@@ -40,10 +40,10 @@ test('only a right answer can be the fastest: quick and wrong gets nothing, no s
     const { e, ps } = mk(); e.setSettings({ autoRevealSec: 0, narrator: 'off' }); const id = e.lib.playlists.find(p => p.id === 'game-' + k).itemIds.find(i => e.item(i)); if (!id) continue; n++;
     e.loadItem(id); e.startRound(); const r = e.g.round, s = r.startAt + e.openMs(r), ans = ok => r.kind === 'choice' ? { optionIndex: ok ? r.correctIndex : (r.correctIndex + 1) % r.options.length } : { text: ok ? r.answer : 'Qwertz' };
     const go = (i, ms, ok) => at(s + ms, () => e.submitAnswer(ps[i].id, { ...ans(ok), roundId: r.id })); go(0, 300, false); go(1, 900, true); go(2, 1500, true); at(s + 3000, () => { e.closeRound(); e.revealRound(); });
-    const v = viewFor(e, 'display', {}, {}).round.results, f = i => v.find(a => a.playerId === ps[i].id); assert.equal(f(0).fast, undefined, k); assert.equal(f(1).fast, 1, k); assert.equal(f(2).fast, undefined, k); assert.equal(e.g.ledger.filter(x => x.playerId === ps[0].id && x.points > 0).length, 0, k);
+    const v = viewFor(e, 'display', {}, {}).round.results, f = i => v.find(a => a.playerId === ps[i].id); assert.equal(f(0).fast, undefined, k); assert.equal(f(1).fast, 5, k); assert.equal(f(2).fast, undefined, k); assert.equal(e.g.ledger.filter(x => x.playerId === ps[0].id && x.points > 0).length, 0, k);
     if (k !== 'gk') continue; const no = r.no, a = i => r.answers.find(x => x.playerId === ps[i].id); e.loadItem(e.lib.playlists.find(p => p.id === 'game-gk').itemIds[3]);
-    e.reviewAnswer({ answerId: a(1).id, correct: false, roundNo: no }); assert.equal(a(1).points, 0); assert.ok(!a(1).fast); assert.equal(a(2).fast, 1);
-    e.reviewAnswer({ answerId: a(1).id, correct: true, roundNo: no }); assert.equal(a(1).fast, 1); assert.ok(!a(2).fast);
+    e.reviewAnswer({ answerId: a(1).id, correct: false, roundNo: no }); assert.equal(a(1).points, 0); assert.ok(!a(1).fast); assert.equal(a(2).fast, 5);
+    e.reviewAnswer({ answerId: a(1).id, correct: true, roundNo: no }); assert.equal(a(1).fast, 5); assert.ok(!a(2).fast);
   }
   assert.ok(n >= 12);
 });

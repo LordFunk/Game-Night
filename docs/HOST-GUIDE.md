@@ -173,9 +173,9 @@ A question that was played doesn't come back until you move it back with the **�
 - If you would rather have every game count the same, only by place: Game tab → *Only the place in every game counts*.
 - **Ties** share the better place.
 - **Extra points:**
-  - ⚡ **Fastest right answer:** 1 point. Again in the next round 2, then 3 and so on, until somebody else is faster.
-  - 🔨 **Streak breaker:** 1 point for whoever ends such a streak.
-  - 🎓 **The Professor:** 10 points for 10 right answers in a row, and 10 for each one after that until one is wrong.
+  - ⚡ **Fastest right answer:** 5 points. Again in the next round 10, then 15, 20 and 25 at most, until somebody else is faster.
+  - 🔨 **Streak breaker:** whoever ends the streak of somebody else gets what it was worth: the last ⚡ bonus (10 to 25), 10 for stopping a Professor, 10 for stopping a Dominator.
+  - 🎓 **The Professor:** 50 points for 10 right answers in a row, and 10 for each one after that until one is wrong.
   - 👑 **The Dominator:** 10 points for winning 3 games in a row, and 10 for each one after that until somebody else wins.
   - 🎲 **Secret gambler:** once per evening every player can press a button on the phone before a game starts. Then every right answer in that game counts double. Nobody knows until the first double points appear. Not in games with voting or guessing.
 - **Bonus or penalty:** Scores tab → *Adjust points*.

@@ -20,26 +20,26 @@ test('games played for real give points for the place, never the seconds', () =>
   const e = mk(3, [['game-chop', 1], ['game-gk', 1]]); e.startEvening(); e.nextStep(); e.startRound(); e.manualScores({ scores: [{ playerId: P(e, 0), points: 61 }, { playerId: P(e, 1), points: 40 }] }); e.closeRound(); e.revealRound(); assert.deepEqual([0, 1, 2].map(i => e.scores().players[P(e, i)]), [60, 100, 30]); assert.ok(e.g.lastSettle.byPlace);
   play(e, [1, -1, -1]); const sc = e.scores().players; assert.ok(sc[P(e, 0)] > 150 && sc[P(e, 0)] < 170); assert.equal(sc[P(e, 1)], 100);
 });
-test('fastest right answer: 1 point, in a row 2, 3 …; the one who ends it gets 1 more', () => {
-  const e = mk(); e.startEvening(); const [a, b] = [P(e, 0), P(e, 1)]; assert.equal(ex(play(e, [1, 2, 3]), a).fast, 1); assert.equal(ex(play(e, [1, 2, 3]), a).fast, 2); assert.equal(ex(play(e, [2, -1, 3]), a).fast, 3, 'quick and wrong does not end it');
-  const r = play(e, [3, 1, 4]); assert.deepEqual(ex(r, b), { fast: 1, breaker: 1 }); assert.equal(ex(r, a).fast, undefined); assert.deepEqual(ex(play(e, [1, 2, 3]), a), { fast: 1 }, 'one in a row is no streak yet'); assert.equal(e.g.feats[b].broke, 1);
-  play(e, [-1, -1, null]); assert.equal(ex(play(e, [1, 2, 3]), a).fast, 1, 'nobody was right: it starts again');
-  const v = viewFor(e, 'display', {}, {}).round.results.find(x => x.playerId === a); assert.equal(v.extra.fast, 1);
+test('fastest right answer: 5 points, in a row 10, 15 … 25 at most; the one who ends it gets what it was worth', () => {
+  const e = mk(); e.startEvening(); const [a, b] = [P(e, 0), P(e, 1)]; assert.equal(ex(play(e, [1, 2, 3]), a).fast, 5); assert.equal(ex(play(e, [1, 2, 3]), a).fast, 10); assert.equal(ex(play(e, [2, -1, 3]), a).fast, 15, 'quick and wrong does not end it');
+  const r = play(e, [3, 1, 4]); assert.deepEqual(ex(r, b), { fast: 5, breaker: 15 }); assert.equal(ex(r, a).fast, undefined); assert.deepEqual(ex(play(e, [1, 2, 3]), a), { fast: 5 }, 'one in a row is no streak yet'); assert.equal(e.g.feats[b].broke, 1);
+  play(e, [-1, -1, null]); assert.equal(ex(play(e, [1, 2, 3]), a).fast, 5, 'nobody was right: it starts again'); assert.deepEqual([1, 2, 3, 4, 5].map(() => ex(play(e, [1, 2, 3]), a).fast), [10, 15, 20, 25, 25]); assert.deepEqual(ex(play(e, [3, 1, 4]), b), { fast: 5, breaker: 25 }); play(e, [1, 2, 3]);
+  const v = viewFor(e, 'display', {}, {}).round.results.find(x => x.playerId === a); assert.equal(v.extra.fast, 5);
 });
-test('The Professor: from the 10th right answer in a row 10 points each time, until the first wrong one; that is also a streak to break', () => {
-  const e = mk(); e.startEvening(); const a = P(e, 0), c = P(e, 2); for (let i = 1; i <= 9; i++) assert.equal(ex(play(e, [5, -1, null]), a).prof, undefined, i); assert.equal(ex(play(e, [5, -1, null]), a).prof, 10); assert.equal(ex(play(e, [5, -1, null]), a).prof, 10); assert.equal(sum(e, a, 'prof'), 20);
-  const r = play(e, [-2, -1, 4]); assert.equal(ex(r, a).prof, undefined); assert.equal(ex(r, c).breaker, 1); assert.equal(ex(play(e, [5, -1, null]), a).prof, undefined, 'starts from zero');
-  const { computeAwards } = require('../lib/awards'), w = computeAwards(e.g); assert.deepEqual(w.find(x => x.key === 'professor'), { key: 'professor', ids: [a], value: 20 }); assert.deepEqual(w.find(x => x.key === 'breaker').ids, [c]);
+test('The Professor: 50 points for 10 right answers in a row, then 10 each time, until the first wrong one; that is also a streak to break', () => {
+  const e = mk(); e.startEvening(); const a = P(e, 0), c = P(e, 2); for (let i = 1; i <= 9; i++) assert.equal(ex(play(e, [5, -1, null]), a).prof, undefined, i); assert.equal(ex(play(e, [5, -1, null]), a).prof, 50); assert.equal(ex(play(e, [5, -1, null]), a).prof, 10); assert.equal(sum(e, a, 'prof'), 60);
+  const r = play(e, [-2, -1, 4]); assert.equal(ex(r, a).prof, undefined); assert.equal(ex(r, c).breaker, 35, "25 for the fastest row, 10 for the Professor"); assert.equal(ex(play(e, [5, -1, null]), a).prof, undefined, 'starts from zero');
+  const { computeAwards } = require('../lib/awards'), w = computeAwards(e.g); assert.deepEqual(w.find(x => x.key === 'professor'), { key: 'professor', ids: [a], value: 60 }); assert.deepEqual(w.find(x => x.key === 'breaker').ids, [c]);
 });
 test('a decision of the host about an earlier round moves everything that follows', () => {
-  const e = mk(); e.startEvening(); const [a, b] = [P(e, 0), P(e, 1)]; play(e, [1, 2, 3]); const r = play(e, [1, 2, 3]), r3 = play(e, [1, 2, 3]); assert.equal(ex(r3, a).fast, 3);
-  e.reviewAnswer({ answerId: r.answers.find(x => x.playerId === a).id, correct: false, roundNo: r.no }); assert.deepEqual(ex(r3, a), { fast: 1 }); const r2 = e.g.rounds[1].snap; assert.equal(ex(r2, b).fast, 1);
-  const total = id => e.g.ledger.filter(l => l.playerId === id).reduce((n, l) => n + l.points, 0); assert.equal(e.scores().players[a], total(a)); assert.equal(r3.answers.find(x => x.playerId === a).points, pointsFor(1000, r3.scoring) + 1);
+  const e = mk(); e.startEvening(); const [a, b] = [P(e, 0), P(e, 1)]; play(e, [1, 2, 3]); const r = play(e, [1, 2, 3]), r3 = play(e, [1, 2, 3]); assert.equal(ex(r3, a).fast, 15);
+  e.reviewAnswer({ answerId: r.answers.find(x => x.playerId === a).id, correct: false, roundNo: r.no }); assert.deepEqual(ex(r3, a), { fast: 5 }); const r2 = e.g.rounds[1].snap; assert.equal(ex(r2, b).fast, 5);
+  const total = id => e.g.ledger.filter(l => l.playerId === id).reduce((n, l) => n + l.points, 0); assert.equal(e.scores().players[a], total(a)); assert.equal(r3.answers.find(x => x.playerId === a).points, pointsFor(1000, r3.scoring) + 5);
   const n = e.g.ledger.length; e.extras(); e.extras(); assert.equal(e.g.ledger.length, n, 'working it out again changes nothing');
 });
-test('The Dominator: the third won game in a row gives 10, the fourth 10 more; whoever ends it gets 1', () => {
+test('The Dominator: the third won game in a row gives 10, the fourth 10 more; whoever ends it gets 10', () => {
   const games = ['game-gk', 'game-lying', 'game-first', 'game-intruder', 'game-sound', 'game-doodle'].map(g => [g, 1]), e = mk(3, games); e.startEvening(); const [a, b] = [P(e, 0), P(e, 1)], dom = id => sum(e, id, 'dom');
-  play(e, [1, 3, 5]); play(e, [1, 3, 5]); assert.equal(dom(a), 0); play(e, [1.5, 3, 5]); assert.equal(dom(a), 10); assert.deepEqual(e.g.lastSettle.extra, [{ id: a, x: 'dom', p: 10 }]); play(e, [1.5, 3, 5]); assert.equal(dom(a), 20); play(e, [9, 2, 5]); assert.equal(dom(a), 20); assert.ok(e.g.ledger.some(l => l.playerId === b && l.x === 'breaker' && l.xk)); play(e, [1.5, 3, 5]); assert.equal(dom(a), 20, 'starts again');
+  play(e, [1, 3, 5]); play(e, [1, 3, 5]); assert.equal(dom(a), 0); play(e, [1.5, 3, 5]); assert.equal(dom(a), 10); assert.deepEqual(e.g.lastSettle.extra, [{ id: a, x: 'dom', p: 10 }]); play(e, [1.5, 3, 5]); assert.equal(dom(a), 20); play(e, [9, 2, 5]); assert.equal(dom(a), 20); assert.ok(e.g.ledger.some(l => l.playerId === b && l.x === 'breaker' && l.xk && l.points === 10)); play(e, [1.5, 3, 5]); assert.equal(dom(a), 20, 'starts again');
   assert.equal(require('../lib/awards').computeAwards(e.g).find(x => x.key === 'dominator').value, 20);
   const s = e.scores().players[a]; assert.equal(s, e.g.ledger.filter(l => l.playerId === a).reduce((n, l) => n + l.points, 0));
 });

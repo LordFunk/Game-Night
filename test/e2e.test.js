@@ -87,7 +87,7 @@ test('flyover round: individual timing, shared team score, typo handling, hidden
   assert.equal(host.state.phase, 'closed', 'auto-closes when everyone has answered');
   const a = host.state.round.answers;
   const pts = id => a.find(x => x.playerId === id).points;
-  const P = players.map(p => pts(p.hello.playerId)); assert.ok(P[0] > 90 && P[0] <= 101, 'the first right answer: 1 more'); assert.ok(P[1] > 80 && P[1] < P[0], String(P));
+  const P = players.map(p => pts(p.hello.playerId)); assert.ok(P[0] > 90 && P[0] <= 105, 'the first right answer: 5 more'); assert.ok(P[1] > 80 && P[1] < P[0], String(P));
   assert.equal(pts(players[2].hello.playerId), 0);
   assert.equal(a.find(x => x.text === 'Otalien').method, 'typo');
   const t = host.state.teams;
