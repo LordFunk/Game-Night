@@ -103,6 +103,7 @@ export const sounds = {
   reveal: safe(() => { [N.C5, N.E5, N.G5, N.C6].forEach((f, i) => tone(f, i * 0.05, 0.75, { type: 'triangle', vol: 0.13 })); noise(0, 0.5, 0.1, 4500); }),
   points: safe(() => [N.G5, N.C6].forEach((f, i) => tone(f, i * 0.09, 0.22, { type: 'triangle', vol: 0.13 }))),
   nobody: safe(() => buzz('trombone', { vol: 0.5, queue: false })),
+  step: safe(() => { noise(0, 0.05, 0.035, 1400); noise(0.045, 0.07, 0.022, 2600); }), skid: safe((k = 0.5) => noise(0, 0.32, 0.018 + 0.03 * k, 1800)), chop: safe(() => { noise(0, 0.05, 0.09, 2600); tone(1500, 0, 0.05, { type: 'triangle', vol: 0.03, to: 700 }); }), plop: safe(() => { noise(0, 0.28, 0.2, 180); tone(120, 0, 0.18, { type: 'sine', vol: 0.18, to: 55 }); }),   // boots, ice and snow in the 3D world
   climb: safe(() => tone(420, 0, 0.7, { type: 'triangle', vol: 0.12, to: 1250 })),
   rise: safe(() => { for (let i = 0; i < 14; i++) noise(i * 0.06, 0.1, 0.05 + i * 0.012, 500 + i * 420); tone(110, 0, 0.9, { type: 'sawtooth', vol: 0.05, to: 440 }); }),   // the speed goes up
   fall: safe(() => { tone(620, 0, 0.75, { type: 'triangle', vol: 0.2, to: 70 }); noise(0.72, 0.35, 0.35, 120); tone(62, 0.72, 0.4, { type: 'sine', vol: 0.4 }); }),

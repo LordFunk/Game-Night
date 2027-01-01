@@ -24,7 +24,7 @@ test('finale: question, answer with time to look up, 3 seconds, next question; f
   const { e } = mk(4); e.g.phase = 'revealed'; e.openFinale(); e.finaleYes(); e.finaleStart(); const f = e.g.finale, rates = []; let t = f.askAt + 1;
   for (let q = 1; q <= 7; q++) {
     at(t, () => e.finaleTick(t)); assert.equal(f.stage, 'ask'); assert.equal(f.q, q); rates.push(f.rate); at(t + 100, () => { for (const x of f.ents) if (!x.out) e.finaleAnswer(x.members[0], { optionIndex: f.right }); });
-    assert.equal(f.stage, 'show'); const v = e.finaleView('display'); assert.equal(v.right, f.right); const next = f.next; assert.ok(next - (t + 100) >= 7000 - 5); assert.ok(F.show >= 7000);
+    assert.equal(f.stage, 'show'); const v = e.finaleView('display'); assert.equal(v.right, f.right); const next = f.next; assert.ok(next - (t + 100) >= 6000 - 5); assert.ok(F.show >= 6000);
     at(next, () => e.finaleTick(next)); assert.equal(f.stage, 'count'); assert.equal(f.askAt - next, 3000); assert.equal(e.finaleView('display').prompt, undefined); t = f.askAt + 1;
   }
   assert.ok(rates[0] === rates[2] && rates[3] > rates[2] && rates[6] > rates[5]);

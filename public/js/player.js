@@ -12,6 +12,7 @@ import { PartyPad, PartyResult } from './party.js';
 import { Outline } from './map.js';
 import { PinPad, PinResult, Fill, HiloResult, kmText } from './newgames.js';
 import { EmojiRow, Scramble, unitOf, Extras, EXTRA, html, render, offBy, useState, useEffect, useRef, connect, rpc, conn, useGame, Avatar, ConnBadge, Toast, useToast, TimerBar, Hold, Media, Doodle, yearText, answerAfterMs, OPT_COLORS as OC, clock, useTick, fmtPts, medals, Confetti, rankPlayers, rankTeams, OPT_COLORS, optStyle, OPT_SHAPES, Shape, optClass, resizeImage, StopClock, PhotoCropper, sounds, taskText, vibrate, now, hasSuspense, REVEAL_ANSWER_MS, AWARDS, tt, useDraft, useKeyboard, roundRows, screenText, earlyBird } from './lib.js';
+import { SnowPad } from './snow.js';
 import { SouvenirCard } from './souvenir.js';
 
 const BUZZERS = await fetch('/js/buzzer-list.json').then(r => r.json()).catch(() => []);
@@ -135,7 +136,6 @@ function Lobby({ s }) {
   </div><${Look} s=${s} />`;
 }
 
-const TYPED = r => !!r && (['text', 'guess', 'list', 'bluff'].includes(r.kind) || (r.kind === 'quip' && !r.draw));
 const EMOJI_ONLY = /^[\p{Extended_Pictographic}\p{Regional_Indicator}\u200d\ufe0f\s]+$/u;
 function Round({ s }) {
   const r = s.round, [text, setText] = useState(''), [sent, setSent] = useState(null), [err, setErr] = useState(''), [flash, setFlash] = useToast();
@@ -189,7 +189,7 @@ function Round({ s }) {
     ${typed && !flashHide && !r.canAnswer && html`<div class="card">${mine.length > 0 ? html`<div class="result good">Answer received ✓</div>` : html`<div class="result neutral">You're out for this round</div>`}</div>`}
     ${r.kind === 'manual' && html`<div class="card center"><div class="mid">🎲 Playing live!</div><p class="muted">Look up — no phone needed. The host will enter the scores.</p></div>`}
     ${r.kind === 'choice' && html`<div class=${'answers' + optClass(r) + (compact ? ' compact' : '')}>${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span><${Shape} i=${i} /></span><em>${o}</em></button>`)}</div>
-      ${(mine.length > 0 || sent !== null) && html`<div class="result neutral mt">Answer received ✓ — you can still change it until time is up</div>`}`}
+      ${(mine.length > 0 || sent !== null) && html`<div class="result neutral mt">${r.once ? 'Answer locked in ✓' : 'Answer received ✓ — you can still change it until time is up'}</div>`}`}
     ${r.kind === 'pin' && html`<${PinPad} key=${r.id} r=${r} paused=${paused} before=${before} mine=${mine[0]} send=${send} remaining=${c.remaining} />`}
     ${r.kind === 'order' && html`<${OrderPad} key=${r.id} r=${r} paused=${paused} before=${before} mine=${mine[0]} send=${send} remaining=${c.remaining} />`}
     ${r.kind === 'majority' && html`<div class=${'answers' + optClass(r)}>${r.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${((sent ?? mine[0]?.optionIndex) === i) ? 'picked' : ''} disabled=${lock || !r.canAnswer} onClick=${() => send({ optionIndex: i })}><span><${Shape} i=${i} /></span><em>${o}</em></button>`)}</div>
@@ -363,13 +363,13 @@ function PlayerApp({ onLeave }) {
     ${conn.status === 'offline' && html`<div class="banner">Reconnecting… your answers are safe.</div>`}
     <${ScoreStrip} s=${s} />
     ${s.phase === 'lobby' && html`<${Lobby} s=${s} />`}
-    ${s.phase === 'finale' && s.finale && html`<${FinalePad} s=${s} />`}
+    ${s.phase === 'finale' && s.finale && html`<${FinalePad} s=${s} /><${SnowPad} s=${s} />`}
+    ${s.phase !== 'finale' && !(s.show?.stage === 'reins' && s.show.picker === s.me.id) && html`<${SnowPad} key="snow" s=${s} />`}
     ${s.show && html`<${JourneyPad} key=${s.show.stage} s=${s} />`}
     ${s.phase === 'intro' && !s.show && s.evening?.current && html`<div class="card center"><div class="ph-icon" style="font-size:64px">${s.evening.current.icon}</div><h2>${s.evening.current.name}</h2><p class="mb0"><${Worth} c=${s.evening.current} /></p><p class="muted">${screenText('Look at the TV!')}</p><${AnyLang} g=${s.evening.current} /><${Gamble} s=${s} /><${SkipVote} s=${s} /><p class="muted small">Game ${s.evening.gi + 1} of ${s.evening.total} · ${s.evening.current.rounds} <span>${s.evening.current.rounds === 1 ? 'round' : 'rounds'}</span></p></div>`}
     ${s.phase === 'paused' && html`<div class="ph-paused">⏸ <span>Short break. The clock has stopped.</span></div>`}
     ${s.practice && html`<div class="banner">🧪 <span>Test round: no points yet!</span></div>`}
-    ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>${screenText('Look at the TV! You see the country only there.')}</b></div>`}${TYPED(s.round) && html`<button type="button" class="block sec mt" onClick=${() => document.getElementById('kb')?.focus()}>⌨️ <span>Open my keyboard already</span></button>`}</div>`}
-    <input id="kb" class="kb" aria-hidden="true" tabindex="-1" autocomplete="off" inputmode=${s.round?.kind === 'guess' ? 'decimal' : 'text'} />
+    ${s.phase === 'ready' && html`<div class="card center"><h2>Round ${s.round?.no} is next</h2>${s.round?.flashSec > 0 && html`<p class="mid">👀 ${s.round.flashSec} <span>${s.round.flashSec === 1 ? 'second' : 'seconds'}</span></p>`}<p class="muted">Get ready!</p>${s.round?.gameId === 'game-outline' && html`<div class="tv-only mt"><span>📺</span><b>${screenText('Look at the TV! You see the country only there.')}</b></div>`}</div>`}
     ${live && ['playing', 'paused'].includes(s.phase) && (CAMP.includes(s.round.party?.game) ? html`<${CampPad} s=${s} />` : s.round.party ? html`<${PartyPad} s=${s} />` : s.round.hilo ? html`<${HiloPad} s=${s} />` : s.round.kind === 'bluff' ? html`<${BluffPad} key=${s.round.id} s=${s} Thinking=${Thinking} />` : html`<${Round} s=${s} />`)}
     ${live && s.phase === 'closed' && (s.round.kind === 'quip' ? html`<${QuipVote} s=${s} />` : s.round.bluff ? html`<${BluffVote} key=${s.round.id} s=${s} />` : html`<div class="card center"><h2>${s.round.hilo || s.round.party ? 'The round is over' : 'Time\'s up'}</h2><p class="muted">Waiting for the host to reveal the answer…</p></div>`)}
     ${live && s.phase === 'revealed' && html`<${Results} s=${s} />`}

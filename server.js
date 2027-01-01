@@ -35,7 +35,7 @@ const engine = new Engine(store, scheduleBroadcast);
 store.onProblem = () => { log.add(store.problem ? 'PROBLEM: the game cannot be saved' : 'saving works again'); scheduleBroadcast(); };
 engine.log = t => log.add(t);
 engine.syncSeed(); if (engine.freshStart()) log.add('new start: the players of last time have left');
-engine.onFx = m => sendFx(m); if (!process.env.NO_READING) engine.recording = require('./lib/reading').recording; engine.shows = !process.env.NO_SHOW; engine.even = !process.env.NO_EVEN; if (!process.env.NO_AUTO) engine.auto = 5;
+engine.onFx = m => sendFx(m); if (!process.env.NO_READING) engine.recording = require('./lib/reading').recording; engine.shows = !process.env.NO_SHOW; engine.even = !process.env.NO_EVEN; if (!process.env.NO_AUTO) engine.auto = 3;
 const spotify = new Spotify(DATA_DIR);
 engine.music = c => { spotify.command(c).then(() => scheduleBroadcast(), e => engine.musicFailed(e.message)); };
 
@@ -109,7 +109,7 @@ const hostOps = {
   'game.configure': a => engine.configureGame(a), 'game.quickTest': a => engine.quickTest(a), 'game.quickTestOff': () => engine.quickTestOff(), 'game.order': a => engine.setGameOrder(a), 'evening.reorder': a => engine.reorderEvening(a), 'answer.reviewItem': a => engine.reviewItem(a),
   'game.settle': () => engine.settleNow(), 'tiebreak.flip': () => engine.flipCoin(), 'tiebreak.clear': () => engine.clearTiebreak(), 'library.starter': () => engine.loadStarterPack(),
   'bots.add': a => engine.addBots(a.count), 'bots.remove': () => engine.removeBots(),
-  'game.all': a => engine.switchAllGames(a), 'item.flag': a => engine.flagItem(a), 'item.usuk': a => engine.usukItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'show.next': () => { engine.showNext(); return null; }, 'show.reins': a => engine.putReins({ on: a.on !== false, host: true }), 'film.skip': () => engine.skipFilm(), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
+  'game.all': a => engine.switchAllGames(a), 'item.flag': a => engine.flagItem(a), 'item.usuk': a => engine.usukItem(a), 'round.swap': () => engine.swapRound(), 'evening.addRounds': a => engine.addRounds(a), 'round.remove': a => engine.removeRound(a), 'table.show': a => engine.showTable(a), 'show.next': () => { engine.showNext(); return null; }, 'show.reins': a => engine.putReins({ on: a.on !== false, host: true, to: a.to }), 'film.skip': () => engine.skipFilm(), 'narrator.again': () => { sendFx({ fx: 'narrate' }); return null; },
   'history.delete': a => engine.historyDelete(a), 'history.count': a => engine.historyCount(a), 'history.removeGame': a => engine.historyRemoveGame(a),
   'finale.yes': () => engine.finaleYes(), 'finale.start': () => engine.finaleStart(), 'finale.length': a => engine.finaleLength(a), 'finale.skip': () => engine.finaleSkip(), 'finale.pause': () => engine.finalePause(), 'finale.resume': () => engine.finaleResume(), 'finale.test': a => engine.finaleTest(a), 'lab.game': a => engine.labGame(a), 'finale.testDuel': () => engine.finaleTestDuel(),
   'awards.skip': () => engine.skipAwards(),
@@ -119,7 +119,9 @@ const hostOps = {
   'playlist.save': a => engine.savePlaylist(a), 'playlist.delete': a => engine.deletePlaylist(a.id),
   'preset.save': a => engine.savePreset(a), 'preset.delete': a => engine.deletePreset(a.id)
 };
-const playerOps = { gamble: (ws, a) => engine.setGamble(ws.playerId, a || {}), reins: (ws, a) => engine.putReins({ playerId: ws.playerId, on: !!a?.on }), skip: ws => engine.voteSkip(ws.playerId), voteGame: (ws, a) => engine.voteGame(ws.playerId, a), profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), draft: (ws, a) => engine.saveDraft(ws.playerId, a), bluffVote: (ws, a) => engine.bluffVote(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
+// a snowball: the TV shows it, the phone that is hit shakes. Test players throw back, so one person alone can try it
+function snowball(from, to) { const r = engine.throwSnow(from, { to }); if (!r) return; const m = { fx: 'snow', ...r }; sendFx(m); for (const ws of sockets) if (ws.role === 'player' && ws.playerId === r.to) send(ws, { type: 'fx', ...m }); if (engine.g.players.find(p => p.id === r.to)?.bot && Math.random() < 0.6) setTimeout(() => { try { snowball(r.to, r.from); } catch { /* the snow is gone */ } }, 1700 + Math.random() * 900).unref(); }
+const playerOps = { snow: (ws, a) => snowball(ws.playerId, a?.to), gamble: (ws, a) => engine.setGamble(ws.playerId, a || {}), reins: (ws, a) => engine.putReins({ playerId: ws.playerId, on: !!a?.on, to: a?.to }), skip: ws => engine.voteSkip(ws.playerId), voteGame: (ws, a) => engine.voteGame(ws.playerId, a), profile: (ws, a) => engine.setProfile(ws.playerId, a), react: (ws, a) => { const r = engine.react(ws.playerId, a); if (r) sendFx({ fx: 'react', ...r }); }, answer: (ws, a) => engine.submitAnswer(ws.playerId, a), draft: (ws, a) => engine.saveDraft(ws.playerId, a), bluffVote: (ws, a) => engine.bluffVote(ws.playerId, a), quipVote: (ws, a) => engine.quipVote(ws.playerId, a) };
 
 const replies = new Map(), QUIET = new Set(['notes.save', 'scoring.preview', 'item.save', 'playlist.save', 'preset.save', 'items.import']);
 

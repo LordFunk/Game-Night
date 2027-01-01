@@ -256,7 +256,6 @@ body.tv{overflow:hidden;cursor:none}
 .lobby-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:14px 8px;margin-top:12px}.lobby-grid>div{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}.lobby-grid span:not(.avatar){width:100%;text-align:center;font-size:.85rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tv-pl .nm{display:block;max-width:100%;text-align:center;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tv-players.lob{gap:3vh 1.5vw;align-items:flex-start}.lob .tv-pl{width:clamp(110px,11.5vw,220px);font-size:clamp(15px,1.7vw,30px)}
 .step{display:inline-flex;align-items:center;gap:5px}.gctl .step{gap:3px}.gctl .step button{width:34px;min-height:40px;padding:0;font-size:1.3rem;line-height:1}.gctl .step input{width:46px;min-height:40px;padding:4px;text-align:center}
-.kb{position:fixed;left:50%;top:40%;width:1px;height:1px;min-height:0;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none}
 .tv-only{display:flex;align-items:center;justify-content:center;gap:10px;font-size:1.1rem}.tv-only span{font-size:2rem}
 .hl-ask{text-align:center;font-size:1.2rem;font-weight:700;margin:12px 0 8px;min-height:1.4em}.hl-ask b{color:var(--gold2)}.hl-ask .nb{white-space:nowrap}.hl-ask.up{color:var(--ok3)}.hl-ask.down{color:var(--no3)}.tv .hl-ask{font-size:clamp(24px,3.4vw,66px);margin:0}.hl-card.soon{background:transparent!important;border:3px dashed #ffffff30;animation:none}.hl-btns small{font-size:.8rem;font-weight:600;opacity:.9}
 .tv .hl-tv{gap:1.8vh}.tv .hl-tv .hl-card{min-height:28vh}.tv .hl-tv .tv-prompt{font-size:clamp(20px,2.6vw,50px)}
@@ -471,3 +470,16 @@ html[data-kit] .std:has(>:is(.emo-row,.tiles))>.tv-time{grid-column:2!important}
 .emo-row span{background:#1a2650}
 .blink-tv~.tv-sub{background:#0b1436cc;border-radius:16px;padding:.8vh 1.6vw}
 .tv-opts.reveal>.lng{flex-wrap:wrap!important;row-gap:.6vh}.tv-opts.reveal>.lng .grow{flex:1 1 100%!important}
+.jn-horses{display:flex;flex-wrap:wrap;gap:2.2vh 2.6vw;justify-content:center;margin:1.6vh 0}.jn-horses>div{position:relative;text-align:center;font-size:2.6vh}.jn-horses b{display:block}.jn-horses i{position:absolute;left:0;top:0;background:#ffd27a;color:#2b1a08;border-radius:50%;width:3.6vh;height:3.6vh;line-height:3.6vh;font-style:normal;font-weight:800;font-size:2.2vh}
+.jn-list{display:grid;gap:8px;max-height:46dvh;overflow:auto}.jn-horse{display:flex;align-items:center;gap:12px;text-align:left;padding:3px 14px;margin:0;min-height:52px}.jn-horse b{flex:1}.jn-horse.on{outline:3px solid #ffd27a}
+/* the paper world of the expedition (public/js/paper-world.js) */
+.deco.w3{position:absolute;inset:0;z-index:0;background:#0f2b66}.deco.w3 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+[data-show]:not([data-show=film]) .deco.w3 .veil,[data-phase=finale] .deco.w3 .veil,[data-summit] .deco.w3 .veil{opacity:0}
+.fin-over.on3{justify-content:flex-start!important;padding-top:3vh}.fin-over.on3 .tv-title{text-shadow:0 .05em .3em #0008}
+.tv-stage:has(.deco.w3)[data-phase=finale] :is(.fin-right>.tv-sub,.fin-over>.tv-sub){background:#0b1436d9!important;border-radius:1em;padding:.35em 1em;width:fit-content;max-width:88vw;margin-inline:auto;color:#fff}
+.tv-stage:has(.deco.w3)[data-phase=finale] :is(.fin-count,.fin-tease,.fin-vs,.fin-over .tv-title){color:#fff;-webkit-text-stroke:.09em #0b1436;paint-order:stroke fill;text-shadow:0 .05em .25em #000a}
+.tv-stage:has(.deco.w3) .fin-intro{justify-content:flex-start!important;background:#0b1436e0;border-radius:28px;padding:2.4vh 2.6vw!important;flex:none!important;height:auto!important;margin:1vh auto auto!important;width:fit-content!important}.tv-stage:has(.deco.w3) .fin-intro .ped-stage{display:none}
+.tv-stage:has(.deco.w3)[data-phase=finale] .tv-main:not(.fin){background:#0b1436d0;border-radius:28px;padding:4vh 5vw!important;flex:none!important;height:auto!important;width:fit-content!important;margin:6vh auto auto!important}
+.jn-horses+.jn-both{display:inline-block;font-size:2.7vh;background:#0b1436c9;border-radius:1em;padding:.3em .9em;margin:0 0 1.2vh;color:#fff}
+.figure{width:clamp(84px,8.2vw,168px);aspect-ratio:180/282;display:block;margin:-2vh 0 -.4vh}.lob:has(.figure){gap:1vh .6vw}.lob:has(.figure) .tv-pl{width:clamp(96px,9.6vw,190px);gap:.2vh}
+.snow-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}.snow-list button{display:flex;align-items:center;gap:8px;min-width:0;min-height:52px;padding:6px 10px;text-align:left;touch-action:manipulation}.snow-list b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.snow-list button.on{opacity:1;background:#e8f2ff;color:#14204a}.snow-list button.back{box-shadow:0 0 0 3px #8fd0ff}

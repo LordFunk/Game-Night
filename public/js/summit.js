@@ -2,6 +2,7 @@
 import { html, useEffect, useRef, now } from './lib.js';
 import { kit } from './scenes-kit.js';
 import { Say } from './journey.js';
+import { w3 } from './w3.js';
 
 const PATH = [[250, 760], [470, 640], [640, 560], [780, 480], [900, 380], [1010, 290], [1100, 205]];   // the way up, in a picture of 1600 x 900
 const way = p => { const q = Math.max(0, Math.min(0.9999, p)) * (PATH.length - 1), i = Math.floor(q), f = q - i, [a, b] = PATH[i], [c, d] = PATH[i + 1]; return [a + (c - a) * f, b + (d - b) * f]; };
@@ -26,5 +27,5 @@ export function SummitTV({ s }) {
     };
     raf = requestAnimationFrame(frame); return () => cancelAnimationFrame(raf);
   }, []);
-  return html`<div class="summit"><canvas ref=${cv} aria-hidden="true"></canvas></div><div class="last-say"><${Say} line=${f.line} s=${s} late=${3500} /></div>`;
+  return html`${w3.on ? '' : html`<div class="summit"><canvas ref=${cv} aria-hidden="true"></canvas></div>`}<div class="last-say"><${Say} line=${f.line} s=${s} late=${3500} /></div>`;
 }

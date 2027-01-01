@@ -2,6 +2,7 @@
 import { html, rpc, useState, useEffect, useRef, useTick, now, Avatar, tt, vibrate, sounds, Confetti, Shape, optStyle, optClass, getLang } from './lib.js';
 import { Stage, Rise } from './pedestals.js';
 import { says } from './about.js';
+import { w3 } from './w3.js';
 
 const T3 = (en, de, sv) => ({ de, sv })[getLang()] || en;
 export const NAME = () => T3('Last one standing', 'Wer bleibt stehen?', 'Sist kvar');
@@ -9,25 +10,25 @@ export const NAME = () => T3('Last one standing', 'Wer bleibt stehen?', 'Sist kv
 export const DUEL = () => T3('Winner of the winners', 'Sieger der Sieger', 'Vinnarnas vinnare');
 const TEASE = () => T3("But who's the winner of the winners?", 'Aber wer ist der Sieger der Sieger?', 'Men vem är vinnarnas vinnare?');
 const ONLY = () => T3('Only the winning team answers.', 'Nur das Gewinnerteam antwortet.', 'Bara det vinnande laget svarar.');
-const DID = () => T3('The more you did for the win, the higher you stand.', 'Je mehr du zum Sieg beigetragen hast, desto höher stehst du.', 'Ju mer du bidrog till vinsten, desto högre står du.');
+const DID = () => T3('The more you did for the win, the higher you start.', 'Je mehr du zum Sieg beigetragen hast, desto höher startest du.', 'Ju mer du bidrog till vinsten, desto högre startar du.');
 const toGo = f => Math.max(1, Math.ceil((f.goAt - (f.pausedAt || now())) / 1000));
 const WINS = f => (f.duel ? T3('is the winner of the winners!', 'ist Sieger der Sieger!', 'är vinnarnas vinnare!') : T3('wins the evening!', 'gewinnt den Abend!', 'vinner kvällen!'));
 // George says it (public/george.json), below are only the exact numbers
 const NUMBERS = f => [
-  ['⚡', T3('First right answer +3 seconds, second +2, third +1. Wrong: −3, and you sink until the last one has answered.', 'Erste richtige Antwort +3 Sekunden, zweite +2, dritte +1. Falsch: −3, und du sinkst, bis der Letzte geantwortet hat.', 'Första rätta svaret +3 sekunder, andra +2, tredje +1. Fel: −3, och du sjunker tills den sista har svarat.')],
-  ...(f.ents.some(e => e.n > 1) ? [['👥', T3('A team is right when all of you are right, and wrong when all are wrong. It sinks until the last one has answered.', 'Ein Team liegt richtig, wenn alle richtig liegen, und falsch, wenn alle falsch liegen. Es sinkt, bis der Letzte geantwortet hat.', 'Ett lag har rätt när alla har rätt, och fel när alla har fel. Det sjunker tills den sista har svarat.')]] : [])
+  ['⚡', T3('First right answer +3 seconds, second +2, third +1. Wrong: −3, and you slide until the last one has answered.', 'Erste richtige Antwort +3 Sekunden, zweite +2, dritte +1. Falsch: −3, und du rutschst, bis der Letzte geantwortet hat.', 'Första rätta svaret +3 sekunder, andra +2, tredje +1. Fel: −3, och du glider tills den sista har svarat.')],
+  ...(f.ents.some(e => e.n > 1) ? [['👥', T3('A team is right when all of you are right, and wrong when all are wrong. It slides until the last one has answered.', 'Ein Team liegt richtig, wenn alle richtig liegen, und falsch, wenn alle falsch liegen. Es rutscht, bis der Letzte geantwortet hat.', 'Ett lag har rätt när alla har rätt, och fel när alla har fel. Det glider tills den sista har svarat.')]] : [])
 ];
 const ASK = () => T3('Ready for the real final?', 'Bereit für das echte Finale?', 'Redo för den riktiga finalen?');
 const Rules = ({ f }) => html`<p class="says fin-says">${says('finale')}</p><div class="fin-rules">${NUMBERS(f).map(([i, t]) => html`<div key=${i}><span>${i}</span><p>${t}</p></div>`)}</div>`;
 
 // What is left of a pedestal right now, in ms. After the answer is shown it first stays where it was, then it jumps.
-const level = (f, e, moved) => { if (f.stage === 'show') return moved ? e.ms : e.from ?? e.ms; if (e.out || f.stage !== 'ask') return e.ms; const t = f.pausedAt || now(); return Math.max(0, e.ms - Math.max(0, Math.min(e.at ?? t, t, f.endAt) - f.askAt) * f.rate); };
+export const level = (f, e, moved) => { if (f.stage === 'show') return moved ? e.ms : e.from ?? e.ms; if (e.out || f.stage !== 'ask') return e.ms; const t = f.pausedAt || now(); return Math.max(0, e.ms - Math.max(0, Math.min(e.at ?? t, t, f.endAt) - f.askAt) * f.rate); };
 const secs = ms => Math.ceil(ms / 1000);
 function useMoved(f) { const [m, set] = useState(''); useEffect(() => { if (f.stage !== 'show') return; const t = setTimeout(() => set(f.id), 1900); return () => clearTimeout(t); }, [f.id, f.stage]); return m === f.id; }
 const left = f => Math.max(0, f.endAt - Math.max(f.askAt, f.pausedAt || now()));
 
-const isOut = (f, e, moved) => !!e.out && (f.stage !== 'show' || moved || e.from === undefined || e.from === null || e.from <= 0);
-const Pedestals = ({ f, moved, className }) => html`<${Stage} f=${f} moved=${moved} className=${className} level=${e => level(f, e, moved)} falls=${e => isOut(f, e, moved)} />`;
+export const isOut = (f, e, moved) => !!e.out && (f.stage !== 'show' || moved || e.from === undefined || e.from === null || e.from <= 0);
+const Pedestals = ({ f, moved, className }) => w3.on ? html`<div class=${'ped-stage ' + (className || '')}></div>` : html`<${Stage} f=${f} moved=${moved} className=${className} level=${e => level(f, e, moved)} falls=${e => isOut(f, e, moved)} />`;
 const PLACE = n => T3(`${n}${n === 2 ? 'nd' : n === 3 ? 'rd' : n > 20 && n % 10 === 1 ? 'st' : 'th'} place`, `Platz ${n}`, `Plats ${n}`), OUT = () => T3('is out!', 'ist raus!', 'är ute!'), PAIR = () => T3('Only two are left!', 'Nur noch zwei!', 'Bara två kvar!');
 // Goodbye to whoever is out, between the answer and the next question
 function Bye({ f }) {
@@ -47,7 +48,7 @@ export function FinaleTV({ s }) {
   if (f.stage === 'intro') return html`<div class="tv-main fin fin-intro"><div class="tv-sub">${T3('The finale', 'Das Finale', 'Finalen')}</div><div class="tv-title">${NAME()}</div><${Rules} f=${f} /><${Pedestals} f=${f} className="small" /></div>`;
   if (f.stage === 'count' && f.news) return html`<div class="tv-main fin"><div class="fin-head"><div class="tv-title fin-tease">${PAIR()}</div><div class="fin-vs">${f.ents.filter(e => !e.out).map((e, i) => html`${i ? html`<i>⚡</i>` : ''}<b>${e.name}</b>`)}</div></div><${Pedestals} f=${f} /></div>`;
   if (f.stage === 'count') { const c = Math.ceil((f.askAt - (f.pausedAt || now())) / 1000); return html`<div class="tv-main fin"><div class="fin-head"><div class="tv-title fin-count">${c > 0 ? c : ''}</div></div><${Pedestals} f=${f} /></div>`; }
-  if (f.stage === 'over') { const w = f.ents.filter(e => !e.out); return html`<div class="tv-main fin fin-over"><${Confetti} power=${3} /><div class="tv-title">${w.map(e => e.name).join(' & ')}</div><div class="tv-sub">${WINS(f)}</div><${Rise} winners=${w} /></div>`; }
+  if (f.stage === 'over') { const w = f.ents.filter(e => !e.out); return html`<div class=${'tv-main fin fin-over' + (w3.on ? ' on3' : '')}><${Confetti} power=${3} /><div class="tv-title">${w.map(e => e.name).join(' & ')}</div><div class="tv-sub">${WINS(f)}</div>${w3.on ? '' : html`<${Rise} winners=${w} />`}</div>`; }
   if (f.byeAt && (f.pausedAt || now()) >= f.byeAt) return html`<${Bye} f=${f} />`;
   const r = { options: f.options };
   if (f.stage === 'show') return html`<div class="tv-main fin"><div class="fin-head fin-right" key=${f.id + 's'}><div class="tv-sub">${f.prompt}</div><div class="fin-answer">✓ ${f.options[f.right]}</div></div><${Pedestals} f=${f} moved=${moved} /></div>`;
@@ -78,7 +79,7 @@ export function FinalePad({ s }) {
   return html`<div class=${'fin-ph' + (hot ? ' hot' : '')} style=${hot ? `--beat:${pace}ms` : ''}>${f.pausedAt ? html`<div class="banner center">⏸ ${T3('Paused. It goes on in a moment.', 'Pausiert. Gleich geht es weiter.', 'Pausat. Det fortsätter strax.')}</div>` : ''}${e && !out ? html`<div class=${'fin-me' + (ms < 10000 ? ' low' : '')}><div><i style=${`width:${Math.min(100, ms / f.cap * 100)}%`}></i></div><b>${secs(ms)} s</b></div>` : html`<div class="banner center">${e ? (e.out?.place ? PLACE(e.out.place) + '. ' : '') + T3('You are out. Play on for fun!', 'Du bist raus. Spiel zum Spaß weiter!', 'Du är ute. Spela vidare för skojs skull!') : f.duel ? ONLY() : T3('You are watching. Play along for fun!', 'Du schaust zu. Spiel zum Spaß mit!', 'Du tittar på. Spela med för skojs skull!')}</div>`}
     <div class="card tight"><h2 class="q" style="margin:0">${f.prompt}</h2></div>
     <div class=${'answers' + optClass(r)}>${f.options.map((o, i) => html`<button key=${i} style=${optStyle(r, i)} class=${pick === i ? 'picked' : ''} disabled=${!!f.pausedAt || (!!f.duel && !e) || (pick !== null && pick !== undefined)} onClick=${() => tap(i)}><span><${Shape} i=${i} /></span><em>${o}</em></button>`)}</div>
-    ${pick !== null && pick !== undefined ? html`<div class="result neutral mt">${m.wait?.length ? `${T3('You are still sinking! Waiting for', 'Ihr sinkt noch! Es fehlt', 'Ni sjunker fortfarande! Väntar på')} ${m.wait.join(', ')}` : T3('Answer locked ✓ Look up!', 'Antwort steht ✓ Schau hoch!', 'Svaret är låst ✓ Titta upp!')}</div>` : ''}
+    ${pick !== null && pick !== undefined ? html`<div class="result neutral mt">${m.wait?.length ? `${T3('You are still sliding! Waiting for', 'Ihr rutscht noch! Es fehlt', 'Ni glider fortfarande! Väntar på')} ${m.wait.join(', ')}` : T3('Answer locked ✓ Look up!', 'Antwort steht ✓ Schau hoch!', 'Svaret är låst ✓ Titta upp!')}</div>` : ''}
     ${err && html`<div class="err center">${tt(err)}</div>`}</div>`;
 }
 

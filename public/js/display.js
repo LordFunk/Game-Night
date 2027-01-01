@@ -13,8 +13,12 @@ import { PartyTV, PartyReadyTV, PartyResultTV, PartySound } from './party.js';
 import { FinalTable } from './finaltable.js';
 import { FinaleTV, Crown, DUEL, NAME as FINALE } from './finale.js';
 import { Decor } from './looks.js';
+import { w3 } from './w3.js';
 import { PinTV, PinReveal, CardsTV, Fill, HiloResultTV } from './newgames.js';
 import { makeDirector, probeSound } from './sounds.js';
+
+// In the lobby everybody stands there as a figure of the journey; without the paper world as a face
+function Face({ p, no, size }) { const [, go] = useState(0); useEffect(() => { if (w3.Figure) return undefined; const id = setInterval(() => { if (w3.Figure) { clearInterval(id); go(1); } }, 200); return () => clearInterval(id); }, []); return w3.Figure ? html`<${w3.Figure} p=${p} no=${no} />` : html`<${Avatar} p=${p} size=${size} />`; }
 
 function Lobby({ s }) {
   const info = s.info;
@@ -28,9 +32,9 @@ function Lobby({ s }) {
       <img class="tv-qr" src=${'/api/qr.png?u=' + encodeURIComponent(info.joinUrl)} alt="" />
       <div style="text-align:left"><div class="tv-sub">Scan to join</div><div class="tv-prompt" style="font-size:clamp(20px,3vw,52px)">${info.base.replace('http://', '')}</div>${info.code && html`<div class="tv-sub">Code <b class="hi">${info.code}</b></div>`}</div></div>`}
     ${s.settings.lobbyLocked && html`<div class="tv-sub">Lobby locked — game starting soon</div>`}
-    ${byTeam ? html`<div class="row" style="gap:3vw;align-items:flex-start;flex-wrap:wrap;justify-content:center">${s.teams.map(t => html`<div key=${t.id}><div class="tv-sub" style=${'color:' + t.color}>${t.name}</div><div class="tv-players lob" style="max-width:40vw">${s.players.filter(p => p.teamId === t.id).map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${72} /><span class="nm">${p.name}</span></div>`)}</div></div>`)}</div>
-      ${s.players.some(p => !p.teamId) && html`<div class="tv-players lob">${s.players.filter(p => !p.teamId).map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${72} /><span class="nm">${p.name}</span></div>`)}</div>`}`
-      : html`<div class="tv-players lob">${s.players.map(p => html`<div class="tv-pl" key=${p.id}><${Avatar} p=${p} size=${96} /><span class="nm">${p.name}</span></div>`)}</div>`}
+    ${byTeam ? html`<div class="row" style="gap:3vw;align-items:flex-start;flex-wrap:wrap;justify-content:center">${s.teams.map(t => html`<div key=${t.id}><div class="tv-sub" style=${'color:' + t.color}>${t.name}</div><div class="tv-players lob" style="max-width:40vw">${s.players.filter(p => p.teamId === t.id).map(p => html`<div class="tv-pl" key=${p.id}><${Face} p=${p} no=${s.players.indexOf(p)} size=${72} /><span class="nm">${p.name}</span></div>`)}</div></div>`)}</div>
+      ${s.players.some(p => !p.teamId) && html`<div class="tv-players lob">${s.players.filter(p => !p.teamId).map(p => html`<div class="tv-pl" key=${p.id}><${Face} p=${p} no=${s.players.indexOf(p)} size=${72} /><span class="nm">${p.name}</span></div>`)}</div>`}`
+      : html`<div class="tv-players lob">${s.players.map(p => html`<div class="tv-pl" key=${p.id}><${Face} p=${p} no=${s.players.indexOf(p)} size=${96} /><span class="nm">${p.name}</span></div>`)}</div>`}
   </div>`;
 }
 

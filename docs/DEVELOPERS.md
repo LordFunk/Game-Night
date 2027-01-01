@@ -52,3 +52,5 @@ The game's data is in `data/` (with the Windows program: in the Windows user pro
 GitHub then builds the installer, tries it out on a real Windows (`tools/try-installer.ps1`: install, start, connect, update, remove) and only then puts it into the releases. The download button always gives the newest release. The branch `installer-test` does the same without a release.
 
 The game is made for the home network. Don't open its port to the internet.
+
+The expedition is drawn on a canvas without any library: `public/js/paper.js` (paper, puppets, souvenirs), `paper-land.js` (the places), `paper-world.js` (walks, reins, finale, summit), `paper-zoo.js` (animals and things) and `scenes-jokes.js` (the jokes in the films).

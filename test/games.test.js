@@ -406,7 +406,7 @@ test('automatic flow: no dispute means the next question starts by itself', asyn
   e.nextStep(); e.g.round.startAt = Date.now();
   const r = e.g.round;
   e.submitAnswer(id(0), { optionIndex: r.correctIndex }, r.startAt + 500); e.submitAnswer(id(1), { optionIndex: r.correctIndex }, r.startAt + 600);
-  await new Promise(res => setTimeout(res, 300)); assert.equal(e.g.phase, 'revealed'); assert.ok(r.autoContinueAt > r.revealedAt + 4000, 'first everybody sees the answers'); e.flow(r.autoContinueAt + 1);
+  await new Promise(res => setTimeout(res, 300)); assert.equal(e.g.phase, 'revealed'); assert.ok(r.autoContinueAt > r.revealedAt + 3200, 'first everybody sees the answers'); e.flow(r.autoContinueAt + 1);
   assert.notEqual(e.g.round, r); assert.equal(e.g.round.no, r.no + 1); assert.ok(['playing', 'ready'].includes(e.g.phase));
 });
 
@@ -470,7 +470,7 @@ test('host can correct list items of an earlier round, even after the game moved
   assert.ok((e.scores().raw?.players?.[id(1)] ?? 0) > before, 'points rise after the host accepts the item');
 });
 
-test('v0.9.13: no countdown, anagram alternatives, 16 emojis, misheard is read, stop-clock has no phone timer data', () => {
+test('v0.9.13: no countdown, anagram alternatives, 12 emojis, misheard is read, stop-clock has no phone timer data', () => {
   const { e, id } = mk(2);
   const r = open(e, e.lib.items.find(i => i.answer === 'parrot').id);
   assert.equal(r.countdownSec, 0);
@@ -480,7 +480,7 @@ test('v0.9.13: no countdown, anagram alternatives, 16 emojis, misheard is read, 
   e.submitAnswer(id(0), { text: 'hantelep' }, r2.startAt + 1000);
   assert.equal(r2.answers[0].status, 'review');
   const seg = new Intl.Segmenter('en', { granularity: 'grapheme' });
-  for (const it of e.lib.items.filter(i => /^e-\d+$/.test(i.id))) assert.equal([...seg.segment(it.prompt)].length, 16, it.title);
+  for (const it of e.lib.items.filter(i => /^e-\d+$/.test(i.id))) assert.equal([...seg.segment(it.prompt)].length, 12, it.title);
   for (const it of e.lib.items.filter(i => i.kind === 'choice' && i.id.startsWith('gq-'))) { const c = it.options[it.correctIndex].toLowerCase(); assert.ok(!(c.length > 5 && it.prompt.toLowerCase().includes(c)), 'answer in question: ' + it.prompt); }
 });
 

@@ -6,9 +6,10 @@ function useVisible() {
   const box = useRef(null);
   useEffect(() => {
     const vv = window.visualViewport, root = document.documentElement; root.classList.add('typing'); scrollTo(0, 0);
-    const fit = () => { const e = box.current; if (!e) return; const h = Math.round(vv ? vv.height : innerHeight); e.style.top = Math.max(0, Math.round(vv ? vv.offsetTop : 0)) + 'px'; e.style.height = h + 'px'; e.classList.toggle('low', h < 330); e.classList.toggle('tall', h > 540); };
-    fit(); const t = setInterval(fit, 400); for (const o of [vv, window]) for (const k of ['resize', 'scroll']) o?.addEventListener(k, fit);
-    return () => { root.classList.remove('typing'); clearInterval(t); for (const o of [vv, window]) for (const k of ['resize', 'scroll']) o?.removeEventListener(k, fit); };
+    const fit = () => { const e = box.current; if (!e) return; const h = Math.round(vv ? vv.height : innerHeight); e.style.top = Math.max(0, Math.round(vv ? vv.offsetTop : 0)) + 'px'; e.style.height = h + 'px'; const off = Math.round(e.getBoundingClientRect().top - (vv ? vv.offsetTop : 0)); if (Math.abs(off) > 1) e.style.top = parseFloat(e.style.top) - off + 'px'; e.classList.toggle('low', h < 330); e.classList.toggle('tall', h > 540); };
+    const opens = () => { let n = 0; const go = () => { if (root.scrollTop || document.body.scrollTop) scrollTo(0, 0); fit(); if (++n < 30) setTimeout(go, 60); }; go(); };   // the keyboard slides in: Android tells its size late, above all the first time
+    opens(); const t = setInterval(fit, 400); addEventListener('focusin', opens); for (const o of [vv, window]) for (const k of ['resize', 'scroll']) o?.addEventListener(k, fit);
+    return () => { root.classList.remove('typing'); clearInterval(t); removeEventListener('focusin', opens); for (const o of [vv, window]) for (const k of ['resize', 'scroll']) o?.removeEventListener(k, fit); };
   }, []);
   return box;
 }

@@ -3,6 +3,7 @@ import { html, now, useEffect, useRef, useState } from './lib.js';
 import { says, AnyLang } from './about.js';
 import { kit, T3 } from './scenes-kit.js';
 import { SCENES, hasScene } from './scenes.js';
+import { JOKES } from './scenes-jokes.js';
 export { hasScene };
 
 const TYPED = ['write', 'knew', 'emoji', 'outline', 'quip', 'cards'];   // here answers in every language count
@@ -31,7 +32,7 @@ export function GuideTV({ s }) {
 const stage = (C, players) => { const W = C.clientWidth, H = C.clientHeight; if (!W || !H) return null; const R = Math.min(1.5, devicePixelRatio || 1); if (C.width !== Math.round(W * R) || C.height !== Math.round(H * R)) { C.width = Math.round(W * R); C.height = Math.round(H * R); } const x = C.getContext('2d'), k = Math.max(W / 1600, H / 900) * R; x.setTransform(k, 0, 0, k, (W * R - 1600 * k) / 2, (H * R - 900 * k) / 2); return { x, list: [...players, ...FRIENDS].slice(0, Math.max(players.length, 4)) }; };
 function paint(C, id, at, t, players, oops, mult = 1) {
   const q = stage(C, players); if (!q) return; const { x, list } = q, d = kit(x, at, t, list); d.mult = mult; d.friend = i => list[i % list.length]; d.at2 = at[2]; d.at3 = at[3]; d.pix = C.pix ||= document.createElement('canvas');
-  try { x.save(); SCENES[id](d); x.restore(); } catch (e) { oops(e); }
+  try { x.save(); SCENES[id](d); if (d.paper) JOKES[id === 'spotify' ? 'music' : id]?.(d); x.restore(); } catch (e) { oops(e); }
 }
 export function SceneTV({ s }) {
   const c = s.evening.current, id = c.id.replace(/^game-/, ''), cv = useRef(null), t0 = useRef(performance.now() + 900), ref = useRef(null), [i, setI] = useState(0), P = lines(c.id, c.pace); ref.current = { P, players: s.players, mult: c.mult };

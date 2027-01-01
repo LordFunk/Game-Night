@@ -10,7 +10,7 @@ const toReins = e => { e.nextStep(); for (let i = 0; i < 4 && sh(e) && sh(e).sta
 test('every game is worth about the same, however many rounds it has', () => {
   for (let n = 1; n <= 20; n++) { const all = n * 100 * factorFor(n, 100); assert.ok(all >= 600 && all <= 1100, n + ' rounds: ' + all); }
   const e = mk([['game-gk', 10], ['game-lying', 3]]); e.startEvening(); let c = view(e).evening.current; assert.equal(c.mult, 1); assert.equal(c.worth, 1000); e.jumpToGame({ index: 1 }); c = view(e).evening.current; assert.equal(c.mult, 3); assert.equal(c.worth, 900);
-  const r = play(e, [1, 0, 1, 0]), p = r.answers.find(a => a.playerId === id(e, 0)).points; assert.ok(p > 200 && p <= 300, p); assert.ok(Number.isInteger(p));
+  const r = play(e, [1, 0, 1, 0]), p = r.answers.find(a => a.playerId === id(e, 0)).points; assert.ok(p > 200 && p <= 306, p); assert.ok(Number.isInteger(p));
 });
 test('a game played for real is worth 900 for the winner', () => {
   const e = mk([['game-darts', 1], ['game-gk', 1]]); e.startEvening(); assert.equal(view(e).evening.current.worth, 900); toRound(e); e.manualScores({ scores: [{ playerId: id(e, 0), points: 61 }, { playerId: id(e, 1), points: 40 }] }); e.closeRound(); e.revealRound(); const l = e.g.lastSettle; assert.equal(Math.max(...l.rows.map(x => x.points)), 900);

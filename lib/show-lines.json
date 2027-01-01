@@ -280,9 +280,9 @@
 "Och längst bak, den svagaste i gruppen. Men den har hittat något i gräset. Ett par tyglar."
 ],
 "x-reins-2": [
-"The last one looks at its own legs. Then it looks at the legs of the leader. And it has an idea.",
-"Der Letzte schaut auf seine eigenen Beine. Dann schaut er auf die Beine des Anführers. Und er hat eine Idee.",
-"Den sista tittar på sina egna ben. Sedan tittar den på ledarens ben. Och den får en idé."
+"The last one looks at its own legs. Then it looks at the legs of the others. And it has an idea.",
+"Der Letzte schaut auf seine eigenen Beine. Dann schaut er auf die Beine der anderen. Und er hat eine Idee.",
+"Den sista tittar på sina egna ben. Sedan tittar den på de andras ben. Och den får en idé."
 ],
 "x-reins-3": [
 "Far behind the others, one small creature has stopped walking. It has understood that others can do this for you.",
@@ -488,5 +488,15 @@
 "One rope, two animals, and only one of them is walking.",
 "Ein Seil, zwei Tiere, und nur eines davon läuft.",
 "Ett rep, två djur, och bara ett av dem går."
+],
+"x-tied-4": [
+"It has chosen its horse with care. The horse was not asked.",
+"Es hat sein Pferd mit Bedacht gewählt. Das Pferd wurde nicht gefragt.",
+"Den har valt sin häst med omsorg. Hästen blev inte tillfrågad."
+],
+"x-tied-5": [
+"It did not take the strongest. It took the one who is good at this. Out here, we call that hunting with your head.",
+"Es hat nicht den Stärksten genommen, sondern den, der genau das gut kann. Hier draußen nennen wir das: mit dem Kopf jagen.",
+"Den tog inte den starkaste. Den tog den som är bra på just det här. Här ute kallar vi det att jaga med huvudet."
 ]
 }

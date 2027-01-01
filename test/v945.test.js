@@ -15,7 +15,7 @@ test('the answer always comes by itself: time up, closed by hand, and when a tim
 });
 test('last round: everybody reads the answers first, then the table of the game comes by itself, and it never jumps to the next game', () => {
   const e = mk(['game-outline', 'game-map'], 1); e.updateRound({ countdownSec: 0 }); e.startRound(); const r = e.g.round; e.submitAnswer(P(e, 'Anna'), { text: r.answer }); e.closeRound('x', true); e.tick(r.autoRevealAt + 1);
-  assert.equal(e.g.phase, 'revealed'); assert.ok(r.autoTable && r.autoContinueAt - Date.now() > 7000); e.tick(r.autoContinueAt - 100); assert.ok(!e.g.lastSettle.shown);
+  assert.equal(e.g.phase, 'revealed'); assert.ok(r.autoTable && r.autoContinueAt - Date.now() > 5000); e.tick(r.autoContinueAt - 100); assert.ok(!e.g.lastSettle.shown);
   e.tick(r.autoContinueAt + 1); assert.ok(e.g.lastSettle.shown); assert.equal(e.g.round, r); e.tick(Date.now() + 1e6); assert.equal(e.g.round, r); assert.equal(e.g.phase, 'revealed');
   const h = mk(['game-outline'], 1); h.updateRound({ countdownSec: 0 }); h.startRound(); h.closeRound('x', true); h.revealRound(); h.holdRound(); h.tick(Date.now() + 1e6); assert.ok(!h.g.lastSettle?.shown, 'the host can hold it');
 });

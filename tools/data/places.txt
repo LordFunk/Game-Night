@@ -60,7 +60,7 @@ E|41.158|-8.629|PT|Porto|Porto|Porto
 E|45.464|9.190|IT|Milan|Mailand|Milano
 E|45.438|12.336|IT|Venice|Venedig|Venedig
 E|40.852|14.268|IT|Naples|Neapel|Neapel
-E|35.899|14.514|MT|Valletta, the capital of Malta|Valletta, die Hauptstadt von Malta|Valletta, Maltas huvudstad
+E|35.899|14.514|MT|Valletta|Valletta|Valletta
 E|46.948|7.447|CH|Bern|Bern|Bern
 E|48.208|16.373|AT|Vienna|Wien|Wien
 E|47.269|11.404|AT|Innsbruck|Innsbruck|Innsbruck
@@ -89,8 +89,8 @@ W|43.879|-103.459|US|Mount Rushmore|der Mount Rushmore|Mount Rushmore
 W|34.134|-118.322|US|the Hollywood Sign|das Hollywood-Schild|Hollywoodskylten
 W|36.115|-115.173|US|Las Vegas|Las Vegas|Las Vegas
 W|28.573|-80.649|US|the Kennedy Space Center|das Kennedy Space Center|Kennedy Space Center
-W|21.307|-157.858|US|Honolulu, Hawaii|Honolulu, Hawaii|Honolulu, Hawaii
-W|61.218|-149.900|US|Anchorage, Alaska|Anchorage, Alaska|Anchorage, Alaska
+W|21.307|-157.858|US|Honolulu|Honolulu|Honolulu
+W|61.218|-149.900|US|Anchorage|Anchorage|Anchorage
 W|41.878|-87.630|US|Chicago|Chicago|Chicago
 W|25.762|-80.192|US|Miami|Miami|Miami
 W|44.460|-110.828|US|Yellowstone's Old Faithful geyser|der Geysir Old Faithful im Yellowstone|gejsern Old Faithful i Yellowstone
@@ -110,7 +110,7 @@ W|-33.449|-70.669|CL|Santiago de Chile|Santiago de Chile|Santiago de Chile
 W|-27.113|-109.350|CL|Easter Island|die Osterinsel|Påskön
 W|-0.829|-90.982|EC|the Galápagos Islands|die Galápagos-Inseln|Galápagosöarna
 W|4.711|-74.072|CO|Bogotá|Bogotá|Bogotá
-W|64.176|-51.736|GL|Nuuk, the capital of Greenland|Nuuk, die Hauptstadt von Grönland|Nuuk, Grönlands huvudstad
+W|64.176|-51.736|GL|Nuuk|Nuuk|Nuuk
 W|78.223|15.647|SJ|Longyearbyen on Svalbard|Longyearbyen auf Spitzbergen|Longyearbyen på Svalbard
 W|28.272|-16.642|ES|the volcano Teide on Tenerife|der Vulkan Teide auf Teneriffa|vulkanen Teide på Teneriffa
 W|32.650|-16.908|PT|Funchal on Madeira|Funchal auf Madeira|Funchal på Madeira
@@ -122,7 +122,7 @@ W|-3.067|37.355|TZ|Kilimanjaro|der Kilimandscharo|Kilimanjaro
 W|-6.165|39.202|TZ|Zanzibar|Sansibar|Zanzibar
 W|-17.924|25.857|ZW|the Victoria Falls|die Victoriafälle|Victoriafallen
 W|-33.925|18.424|ZA|Cape Town|Kapstadt|Kapstaden
-W|-18.879|47.508|MG|Antananarivo, the capital of Madagascar|Antananarivo, die Hauptstadt von Madagaskar|Antananarivo, Madagaskars huvudstad
+W|-18.879|47.508|MG|Antananarivo|Antananarivo|Antananarivo
 W|30.043|32.570|EG|the Suez Canal|der Suezkanal|Suezkanalen
 W|30.329|35.444|JO|the rock city of Petra|die Felsenstadt Petra|klippstaden Petra
 W|31.778|35.235|IL|Jerusalem|Jerusalem|Jerusalem
@@ -155,7 +155,7 @@ W|-31.953|115.857|AU|Perth|Perth|Perth
 W|-16.919|145.778|AU|Cairns at the Great Barrier Reef|Cairns am Great Barrier Reef|Cairns vid Stora barriärrevet
 W|-42.882|147.327|AU|Hobart on Tasmania|Hobart auf Tasmanien|Hobart på Tasmanien
 W|-36.849|174.763|NZ|Auckland|Auckland|Auckland
-W|-18.142|178.442|FJ|Suva, the capital of Fiji|Suva, die Hauptstadt von Fidschi|Suva, Fijis huvudstad
+W|-18.142|178.442|FJ|Suva|Suva|Suva
 W|-17.535|-149.569|PF|Papeete on Tahiti|Papeete auf Tahiti|Papeete på Tahiti
 E|41.901|12.483|IT|the Trevi Fountain in Rome|der Trevi-Brunnen in Rom|Fontana di Trevi i Rom
 E|43.773|11.256|IT|Florence|Florenz|Florens
@@ -180,7 +180,7 @@ E|38.541|-0.123|ES|Benidorm|Benidorm|Benidorm
 E|37.019|-7.930|PT|Faro on the Algarve|Faro an der Algarve|Faro på Algarvekusten
 E|53.480|-2.243|GB|Manchester|Manchester|Manchester
 E|55.861|-4.251|GB|Glasgow|Glasgow|Glasgow
-E|51.481|-3.179|GB|Cardiff, the capital of Wales|Cardiff, die Hauptstadt von Wales|Cardiff, Wales huvudstad
+E|51.481|-3.179|GB|Cardiff|Cardiff|Cardiff
 E|54.597|-5.930|GB|Belfast|Belfast|Belfast
 E|51.128|1.313|GB|the white cliffs of Dover|die Kreidefelsen von Dover|Dovers vita klippor
 E|50.066|-5.715|GB|Land's End|Land's End|Land's End
@@ -222,7 +222,7 @@ E|39.624|19.922|GR|the island of Corfu|die Insel Korfu|ön Korfu
 E|40.085|22.359|GR|Mount Olympus|der Olymp|berget Olympos
 E|35.186|33.382|CY|Nicosia on Cyprus|Nikosia auf Zypern|Nicosia på Cypern
 E|43.204|27.911|BG|Varna on the Black Sea|Varna am Schwarzen Meer|Varna vid Svarta havet
-E|47.011|28.864|MD|Chișinău, the capital of Moldova|Chișinău, die Hauptstadt der Republik Moldau|Chișinău, Moldaviens huvudstad
+E|47.011|28.864|MD|Chișinău|Chișinău|Chișinău
 E|46.482|30.724|UA|Odesa|Odessa|Odessa
 E|49.840|24.030|UA|Lviv|Lwiw (Lemberg)|Lviv
 E|53.904|27.562|BY|Minsk|Minsk|Minsk
@@ -240,13 +240,13 @@ E|58.970|5.733|NO|Stavanger|Stavanger|Stavanger
 E|57.048|9.922|DK|Aalborg|Aalborg|Ålborg
 E|56.163|10.204|DK|Aarhus|Aarhus|Århus
 E|55.146|14.916|DK|the island of Bornholm|die Insel Bornholm|ön Bornholm
-E|57.721|10.584|DK|Skagen, the tip of Denmark|Skagen, die Spitze Dänemarks|Skagen, Danmarks spets
+E|57.721|10.584|DK|Skagen|Skagen|Skagen
 E|63.826|20.263|SE|Umeå|Umeå|Umeå
 E|59.858|17.639|SE|Uppsala|Uppsala|Uppsala
 E|56.879|16.656|SE|the island of Öland|die Insel Öland|Öland
 E|56.031|14.154|SE|Kristianstad|Kristianstad|Kristianstad
 E|61.005|14.537|SE|Mora, the finish of the Vasaloppet|Mora, das Ziel des Wasalaufs|Mora, Vasaloppets mål
-E|67.903|18.523|SE|Kebnekaise, Sweden's highest mountain|der Kebnekaise, Schwedens höchster Berg|Kebnekaise
+E|67.903|18.523|SE|Kebnekaise|der Kebnekaise|Kebnekaise
 E|64.265|-21.130|IS|Thingvellir, where two continents meet|Thingvellir, wo zwei Kontinente zusammentreffen|Thingvellir, där två kontinenter möts
 W|29.976|-90.070|US|New Orleans|New Orleans|New Orleans
 W|29.760|-95.370|US|Houston|Houston|Houston

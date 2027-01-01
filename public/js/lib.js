@@ -511,7 +511,7 @@ export function PhotoCropper({ file, onDone, onCancel }) {
 
 // ---------- TV helpers ----------
 // Reveal on the TV: first what everybody picked, then the right answer, then the points. The phones wait until the TV shows the right answer.
-export const REVEAL_ANSWER_MS = 2600, REVEAL_POINTS_MS = 4400;
+export const REVEAL_ANSWER_MS = 1900, REVEAL_POINTS_MS = 3300;
 export const hasSuspense = r => !!r && ['text', 'choice', 'guess', 'stopclock'].includes(r.kind) && (r.results || []).length > 0;
 // The phones wait until the TV has shown the answer (the timeline shows one event after the other).
 export const EVENT_MS = 1300;

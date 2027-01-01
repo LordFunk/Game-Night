@@ -1,8 +1,14 @@
 // The look "Expedition": behind every game lies the place on the trail where the group is right now. The same landscape as on the walk between the games (journey.js).
-import { html, useEffect, useRef, conn, now } from './lib.js';
+import { html, useEffect, useRef, useState, conn, now } from './lib.js';
+import { w3 } from './w3.js';
 import { LOOK, land } from './journey.js';
 
+// The paper world, or the old painted landscape if it cannot start
 export function Camp() {
+  const [B, set] = useState(null); useEffect(() => { import('./paper-world.js').then(m => { w3.on = true; w3.Figure = m.Figure; set({ C: m.Backdrop }); }).catch(e => { console.error(e); set({ flat: true }); }); }, []);
+  return !B ? null : B.flat ? html`<${Flat} />` : html`<${B.C} fail=${() => { w3.on = false; w3.Figure = null; set({ flat: true }); }} />`;
+}
+function Flat() {
   const cv = useRef(null);
   useEffect(() => {
     let raf, last = 0, cam = null; const frame = t => {

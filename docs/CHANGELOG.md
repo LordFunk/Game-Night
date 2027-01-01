@@ -4,6 +4,21 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v1.7.0
+
+- **The expedition is cut from paper:** everybody is a little explorer with the own face in the hood, a coat, a backpack and a thing of their own. The first one struts, the last one drags the backpack. You cross a meadow, a forest at dusk, a river in the mist, snow under northern lights and the heights at dawn. Who overtakes does it where everybody can see it.
+- **Souvenirs:** what you have lived through hangs on your backpack for the rest of the evening: a tortoise for an answer in the last second, dice for the gambler, a horseshoe for pulling somebody, and six more. At the end there is a group photo on the summit.
+- **Snowball fights:** whenever the figures stand in the snow and no game is running, every phone shows the names of the others. Tap one, and your figure throws a snowball at them on the TV. Whoever is hit by several people in a short time disappears under a heap of snow and has to dig themselves out. That is in the second half of the way, before the finale and on the summit.
+- **The films of the games are cut from paper too**, with drawn animals, and every film has a small joke at the edge.
+- **A new finale:** everybody hangs on an icy wall and slides until they have answered. A right answer lets you climb, at zero you land in the snow, and the winner climbs to the summit while the sun comes up. The rules are the same.
+- **The last one chooses who pulls:** whoever finds the reins picks any other player, not always the leader.
+- **The first tap counts** in Picture reveal and Guess the doodle.
+- **Long answers** get five seconds more in every quiz with answers to choose from, and the points wait, too.
+- **Everything that goes on by itself is faster.** The game master can still stop it at any time.
+- **Pin it on the map** no longer says in which state or country a place is.
+- **Emoji movies** have 12 emojis.
+- **Typing on the phone:** the writing field is always above the keyboard, also the first time. The button for the keyboard is gone.
+
 ## v1.6.0
 - **The evening runs by itself:** press once to start a game, then every question comes on its own, 5 seconds after the answer. In the games where you write or draw, the answers appear one after the other, and the voting opens and ends by itself. A big ✋ *Hold* button stops it whenever you want to talk about something.
 - **New game: From memory.** A shape is on the TV for five seconds, a country or a drawing. Then everybody draws it on the phone, and the program measures in percent how close you are.
