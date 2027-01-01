@@ -11,6 +11,7 @@ export function PartySound({ s }) {
   useTick(200); const r = s.round, p = r?.party, on = !!p && s.phase === 'playing' && now() >= r.startAt, song = useRef(null), tip = useRef(null), last = useRef('');
   const music = on && p.game === 'chairs' && p.stage === 'music' && p.song, walk = on && p.game === 'light' && p.stage === 'green';
   useEffect(() => { song.current = new Audio(); tip.current = new Audio('/sounds/party/tiptoe.mp3'); tip.current.preload = 'auto'; ['snap', 'turn', 'caught', 'tooth-1', 'tooth-2', 'tooth-3'].forEach(sounds.party.load); return () => { song.current.pause(); tip.current.pause(); }; }, []);
+  useEffect(() => { song.current.muted = tip.current.muted = s.sound === false; }, [s.sound]);
   // the song: starts somewhere in the middle and is cut off the moment the server says stop
   const key = music ? p.stop + '|' + p.song.url : '';
   useEffect(() => { const a = song.current; if (!key) { a.pause(); return; } const go = () => { const want = p.song.at + Math.max(0, now() - p.from) / 1000; a.loop = !!p.song.loop; try { a.currentTime = a.duration && want > a.duration - 1 ? want % Math.max(1, a.duration) : want; } catch { /* not loaded yet */ } a.play().catch(() => {}); }; if (a.dataset.k !== p.song.url) { a.dataset.k = p.song.url; a.src = p.song.url; a.onloadedmetadata = go; } else go(); return () => a.pause(); }, [key]);

@@ -4,6 +4,12 @@
 
 Newest first. Older entries describe the game as it was then.
 
+## v1.7.1
+
+- **Sound from one place only:** from the TV when one is connected, otherwise only from the laptop. Before, both played when the TV screen was also open on the laptop.
+- **The download is the installer itself.** No ZIP file any more, nothing to unpack: download, double-click, done.
+- **Write the answer:** the German and Swedish explanation no longer says that the question is read aloud. George reads only in English.
+
 ## v1.7.0
 
 - **The expedition is cut from paper:** everybody is a little explorer with the own face in the hood, a coat, a backpack and a thing of their own. The first one struts, the last one drags the backpack. You cross a meadow, a forest at dusk, a river in the mist, snow under northern lights and the heights at dawn. Who overtakes does it where everybody can see it.

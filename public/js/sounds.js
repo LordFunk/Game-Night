@@ -1,11 +1,11 @@
 // All sound effects. They come from the TV (or from the host's device when no TV is connected). Volume and mute are set by the host.
 import { now as at } from './lib.js';
 // The buzzers are real recordings in /sounds/buzzers (sources: docs/SOUND-CREDITS.md).
-let ctx = null, master = null, voice = null, volume = 0.7, muted = false, tapped = false;
+let ctx = null, master = null, voice = null, out = null, on = true, volume = 0.7, muted = false, tapped = false;
 function ac() {
   if (!ctx) {
     ctx = new (window.AudioContext || window.webkitAudioContext)(); master = ctx.createGain(); master.gain.value = muted ? 0 : volume;
-    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 12; master.connect(lim); lim.connect(ctx.destination); voice = ctx.createGain(); voice.gain.value = volume; voice.connect(lim);   // the narrator has its own switch
+    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 12; master.connect(lim); out = ctx.createGain(); out.gain.value = on ? 1 : 0; lim.connect(out); out.connect(ctx.destination); voice = ctx.createGain(); voice.gain.value = volume; voice.connect(lim);   // the narrator has its own switch
   }
   if (ctx.state === 'suspended') ctx.resume().catch(() => {});
   return ctx;
@@ -14,6 +14,9 @@ addEventListener('pointerdown', () => { tapped = true; try { ac(); } catch {} },
 // The TV window of the Windows program may play sound at once; a browser needs one click first.
 export const soundUnlocked = () => tapped || ctx?.state === 'running';
 export function probeSound() { try { ac(); } catch {} }
+// Only one screen is heard: the TV, or the laptop when there is no TV. The server decides (lib/speaker.js). Everything goes on silently here, so the sound can come back at any moment
+export function setOutput(v) { on = v !== false; if (out) { out.gain.cancelScheduledValues(ctx.currentTime); out.gain.value = on ? 1 : 0; } }
+export const hasOutput = () => on;
 export function setSfx(vol, mute) { volume = Math.max(0, Math.min(1, (vol ?? 70) / 100)); muted = !!mute; if (master) { master.gain.setTargetAtTime(muted ? 0 : volume, ctx.currentTime, 0.02); voice.gain.setTargetAtTime(volume, ctx.currentTime, 0.02); } }
 
 function tone(freq, at, dur, { type = 'sawtooth', vol = 0.12, attack = 0.02, to = 0, cut = 2600 } = {}) {
@@ -168,6 +171,7 @@ export function makeDirector() {
       if (same && s.phase === 'closed' && r.quip && (r.quip.shown > (pr.quip?.shown || 0))) sounds.pop();
       if (s.gameResult?.shown && !(p.gameResult?.shown && p.gameResult.key === s.gameResult.key)) sounds.fanfare(1);
     },
+    stop() { for (const h of [...cues.values()]) clearTimeout(h.t); for (const t of settle.values()) clearTimeout(t); cues.clear(); settle.clear(); music(''); narrate(null); readQuestion({ phase: '' }); prev = null; },
     // The sentences of the show and after a round: each one once, at its moment. In the opening everybody comes in with their own noise.
     lines(s) {
       const S = s.show, R = s.phase === 'revealed' && s.round?.react, all = [...(S ? S.lines : R ? [R] : s.final?.line ? [s.final.line] : []).map(l => ({ k: l.id + l.at, id: l.id, at: l.at, end: l.at + l.ms, run: () => narrate(l.id, { off: s.settings.narrator === 'off' }) })), ...(S?.stage === 'opening' ? S.who.map((w, i) => ({ k: w.id + S.at, at: S.enter + i * S.each + 150, end: S.enter + i * S.each + 700, run: () => { const q = s.players.find(p => p.id === w.id); if (q?.buzzer) sounds.buzz(q.buzzer, { queue: false }); } })) : [])];

@@ -17,12 +17,12 @@ jobs:
       - name: Try it out like a guest would
         shell: pwsh
         run: ./tools/try-installer.ps1
-      - name: Pack
+      - name: Name for the download   # without spaces: GitHub would turn them into dots
         shell: pwsh
-        run: Compress-Archive -Path "dist/Install Game Night.exe" -DestinationPath dist/GameNight-Windows.zip -CompressionLevel Fastest; Get-Item dist/*.zip | Select-Object Name, Length
+        run: Copy-Item "dist/Install Game Night.exe" dist/Install-Game-Night.exe; Get-Item dist/*.exe | Select-Object Name, Length
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: windows, path: "dist/*.zip\ndist/*.png", if-no-files-found: ignore }
+        with: { name: windows, path: "dist/Install-Game-Night.exe\ndist/*.png", if-no-files-found: ignore }
       - name: Show the pictures
         if: always() && github.ref == 'refs/heads/installer-test'
         shell: bash
@@ -35,6 +35,7 @@ jobs:
         run: |   # the release may be there already, when the tag was made on the Releases page
           T="Game Night ${TAG#[vV]}"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" dist/GameNight-Windows.zip --clobber
+            gh release upload "$TAG" dist/Install-Game-Night.exe --clobber
+            gh release delete-asset "$TAG" GameNight-Windows.zip --yes 2>/dev/null || true   # up to 1.7.0 the installer was packed in a ZIP file
             gh release edit "$TAG" --title "$T" --notes-file docs/RELEASE-NOTES.md --draft=false --latest
-          else gh release create "$TAG" dist/GameNight-Windows.zip --title "$T" --notes-file docs/RELEASE-NOTES.md --latest; fi
+          else gh release create "$TAG" dist/Install-Game-Night.exe --title "$T" --notes-file docs/RELEASE-NOTES.md --latest; fi

@@ -175,7 +175,7 @@ A question that was played doesn't come back until you move it back with the **�
 ## Sound
 
 - While people think, every game has its own relaxed music. Off: Game tab → Sound effects → *Relaxed music while people think*. The music quizzes and Guess the sound have none, there you need your ears.
-- The sound effects come from the TV. Without a TV they come from the host's device.
+- All sound comes from one place: from the TV when one is connected, otherwise only from the laptop. That is also true when the TV screen (F2) is still open on the laptop. Is the TV connected with a cable? Then Windows decides: click the speaker at the bottom right of the screen and choose the TV. Spotify always plays on the laptop.
 - **George reads the questions** (only in English): the tick is on the Live tab in every round, and in the Game tab. While he reads, the answers and the clock wait. Without the tick everything starts together. He reads General knowledge, Write the answer, Crap, I knew that, Pin it on the map, Funniest answer, Draw it! and Fill in the blank. The other games ask nearly the same thing in every round, so he is silent there. Questions you added or changed yourself are not read.
 - 🔊 at the top switches the buzzers and sound effects off and on, 🎙 the narrator. The volume is in the Game tab. Songs keep their own volume.
 - Every player picks one of 20 buzzer noises. You can switch them off in the Game tab.

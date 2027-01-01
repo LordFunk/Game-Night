@@ -1,9 +1,9 @@
 # 🎲 Game Night
 
-<a href="https://github.com/LordFunk/Game-Night/releases/latest/download/GameNight-Windows.zip"><img src="docs/images/download.svg" alt="Download Game Night for Windows" width="520"></a>
+<a href="https://github.com/LordFunk/Game-Night/releases/latest/download/Install-Game-Night.exe"><img src="docs/images/download.svg" alt="Download Game Night for Windows" width="520"></a>
 
 > [!IMPORTANT]
-> The download is a **ZIP file**. Unpack it first: **right-click** it, then click **Extract All...** Every click is in the [installation steps](#-installation-step-by-step).
+> The download is the **installer itself**. Nothing to unpack: download it, then **double-click** it. Every click is in the [installation steps](#-installation-step-by-step).
 
 **You have a Mac?** Use the [guide for the Mac](README-MAC.md) instead.
 
@@ -21,17 +21,11 @@ The evening is an expedition: after every game all of you walk along a trail tow
 
 Click the **[green download button](#-game-night)** at the top. The file is about 390 MB. Wait until the download is finished.
 
-### Step 2: Unpack
+**The browser warns you?** That can happen, because few people have downloaded this file so far. It may say that the file *isn't commonly downloaded*. Point at the file in the list of downloads, click the three dots **⋯**, then **Keep**. In Edge, then click **Show more** and **Keep anyway**. The words can be a little different in your browser.
 
-1. Open your **Downloads** folder.
-2. **Right-click** the file **GameNight-Windows**.
-3. Click **Extract All...**, then **Extract**.
+### Step 2: Install
 
-A folder opens. In it is one file: **Install Game Night**.
-
-### Step 3: Install
-
-1. **Double-click** the file **Install Game Night**.
+1. Open your **Downloads** folder and **double-click** the file **Install-Game-Night**.
 2. Windows asks you a few things:
 
 | Windows says | You click |
@@ -70,7 +64,7 @@ New songs appear after a few seconds. The folder is in your Windows **Music** fo
 
 ## 🔄 Update to a new version
 
-Close the game and do steps 1 to 3 again. Your songs, players and points stay.
+Close the game and do steps 1 and 2 again. Your songs, players and points stay.
 
 **You had version 1.0 or an older one?** Your songs are taken along into the folder **GameNightSongs** when you start the game for the first time. When everything works, you can delete the old folder (`Music\Game Night`, or the folder you had unpacked).
 

@@ -15,7 +15,7 @@ import { FinaleTV, Crown, DUEL, NAME as FINALE } from './finale.js';
 import { Decor } from './looks.js';
 import { w3 } from './w3.js';
 import { PinTV, PinReveal, CardsTV, Fill, HiloResultTV } from './newgames.js';
-import { makeDirector, probeSound } from './sounds.js';
+import { makeDirector, probeSound, setOutput, hasOutput } from './sounds.js';
 
 // In the lobby everybody stands there as a figure of the journey; without the paper world as a face
 function Face({ p, no, size }) { const [, go] = useState(0); useEffect(() => { if (w3.Figure) return undefined; const id = setInterval(() => { if (w3.Figure) { clearInterval(id); go(1); } }, 200); return () => clearInterval(id); }, []); return w3.Figure ? html`<${w3.Figure} p=${p} no=${no} />` : html`<${Avatar} p=${p} size=${size} />`; }
@@ -158,7 +158,7 @@ function TimelineTV({ s }) {
 
 const Pic = ({ r, className = '', caption }) => (r.mediaType === 'outline' ? html`<${Outline} round=${r} className=${className} flag=${true} />` : r.mediaType === 'doodle' ? html`<${Doodle} round=${r} className=${className} caption=${caption} />` : html`<img class=${className} src=${r.mediaUrl} alt="" />`);
 // Guess the sound: with the answer everybody hears it once more
-function Again({ url }) { useEffect(() => { const a = new Audio(url); a.volume = 0.7; const t = setTimeout(() => a.play().catch(() => {}), 900), u = setTimeout(() => a.pause(), 5200); return () => { clearTimeout(t); clearTimeout(u); a.pause(); }; }, []); return null; }
+function Again({ url }) { useEffect(() => { const a = new Audio(url); a.volume = 0.7; a.muted = !hasOutput(); const t = setTimeout(() => a.play().catch(() => {}), 900), u = setTimeout(() => a.pause(), 5200); return () => { clearTimeout(t); clearTimeout(u); a.pause(); }; }, []); return null; }
 // 1. what everybody picked  2. the right answer  3. the points
 function Suspense({ s }) {
   useTick(120);
@@ -291,7 +291,7 @@ function Display() {
   const s = useGame();
   const [, setSnd] = useState(0);
   useEffect(() => { document.body.classList.add('tv'); probeSound(); const f = () => setSnd(x => x + 1); addEventListener('pointerdown', f, { once: true }); }, []);
-  useEffect(() => { if (s) director.state(s); }, [s]);
+  useEffect(() => { if (s) { setOutput(s.sound); director.state(s); } }, [s]);
   if (!s) return html`<p class="boot">Connecting to the game…</p>`;
   const inGame = !s.show && !['lobby', 'ended', 'finale'].includes(s.phase), gid = inGame ? (s.phase !== 'intro' && s.round?.gameId) || s.evening?.current?.id || '' : '', icon = inGame ? s.evening?.current?.icon : s.phase === 'finale' ? '👑' : s.phase === 'ended' ? '🏆' : '🎲';
   const f = s.final, winTop = f && !f.drumroll && f.revealed.length ? Math.min(...f.revealed.map(r => r.rank)) : 0, party = winTop > 0 && winTop <= 3 ? 4 - winTop : 0;
@@ -322,7 +322,7 @@ function Display() {
     ${s.phase === 'ended' && !table && !s.final?.tableOn && party > 0 && html`<${Confetti} key=${winTop} power=${party} />`}
     ${says ? html`<${Say} line=${s.round.react} s=${s} />` : s.phase === 'ended' && !summit && s.final?.line ? html`<${Say} line=${s.final.line} s=${s} late=${3500} />` : ''}
     <${PartySound} s=${s} /><${JoinSplash} s=${s} /><${Flying} /><${TickSound} s=${s} />
-    ${!soundUnlocked() && html`<div class="tv-sound">Click once anywhere to enable sound</div>`}
+    ${!soundUnlocked() && s.sound !== false && html`<div class="tv-sound">Click once anywhere to enable sound</div>`}
   </div>`;
 }
 export function start() { connect({ role: 'display', stage: new URLSearchParams(location.search).has('stage') }); render(html`<${Display} />`, document.getElementById('app')); }

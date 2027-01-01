@@ -65,6 +65,7 @@ rescanSongs();
 try { let t; fs.watch(SONGS_DIR, { recursive: true }, () => { clearTimeout(t); t = setTimeout(rescanSongs, 2500); }); } catch { /* watching is optional: the Rescan button still works */ }
 
 // ---------- network info (QR + address) ----------
+const { speakers, isLocal } = require('./lib/speaker');
 const lanAddress = () => pickLanAddress(os.networkInterfaces());
 const VERSION = require('./package.json').version;
 function info() {
@@ -80,13 +81,14 @@ function send(ws, msg, compress = false) { if (ws.readyState === 1) ws.send(JSON
 const HEAVY = ['usukBox', 'items', 'library', 'programme', 'ledger', 'rounds', 'reviewRounds', 'history', 'allTime'];
 function sendState(ws, nfo = info()) {
   if (!ws.role || ws.readyState !== 1) return;
-  const state = viewFor(engine, ws.role, ws, { ...nfo, drawUrls: true });
+  const state = viewFor(engine, ws.role, ws, { ...nfo, drawUrls: true }); if (ws.role !== 'player') state.sound = loud().includes(ws);
   if (ws.role !== 'host' || !ws.delta) return send(ws, { type: 'state', state });
   const { items, ...library } = state.library; Object.assign(state, { items, library });
   const keep = []; ws.sent ||= {};
   for (const k of HEAVY) { if (k === 'items' && ws.sentItems === items) { keep.push(k); delete state[k]; continue; } if (k === 'items') ws.sentItems = items; const s = JSON.stringify(state[k]); if (ws.sent[k] === s) { keep.push(k); delete state[k]; } else ws.sent[k] = s; }
   send(ws, { type: 'state', state, keep }, !!state.items);
 }
+const loud = () => speakers([...sockets].filter(s => s.readyState === 1));
 function oops(where, e) { console.error(where, e); log.add(`ERROR in ${where}: ${e?.stack || e}`); }
 function broadcast() { const n = info(); for (const ws of sockets) try { sendState(ws, n); } catch (e) { oops('state for ' + ws.role, e); } }   // one broken screen must never stop the others
 function sendFx(msg) { for (const ws of sockets) if (ws.role === 'display' || ws.role === 'host') send(ws, { type: 'fx', ...msg }); }
@@ -130,18 +132,18 @@ const server = http.createServer(app);
 server.on('upgrade', (req, socket, head) => wss.handleUpgrade(req, socket, head, ws => wss.emit('connection', ws, req)));
 
 wss.on('connection', (ws, req) => {
-  ws.own = ownPage(req);
+  ws.own = ownPage(req); ws.local = isLocal(req.socket.remoteAddress, os.networkInterfaces());
   ws.role = null; sockets.add(ws);
   ws.on('error', e => console.warn('Connection dropped:', e.message));   // e.g. a message that is too big; without this handler the whole server would stop
   ws.on('pong', () => { ws.missed = 0; });
   const who = () => (ws.role === 'player' ? engine.g.players.find(p => p.id === ws.playerId)?.name || 'a player' : ws.role === 'display' ? (ws.stage ? 'the picture on the laptop' : 'TV') : ws.role || '?');
-  ws.on('close', code => { if (ws.role) log.add(`${who()} disconnected (${ws.why || code})`); sockets.delete(ws); if (ws.role === 'display') broadcast(); if (ws.role === 'player') engine.setConnected(ws.playerId, [...sockets].some(s => s.playerId === ws.playerId)); });
+  ws.on('close', code => { if (ws.role) log.add(`${who()} disconnected (${ws.why || code})`); sockets.delete(ws); if (ws.role === 'display' || ws.role === 'host') broadcast(); if (ws.role === 'player') engine.setConnected(ws.playerId, [...sockets].some(s => s.playerId === ws.playerId)); });
   ws.on('message', raw => {
     let m; try { m = JSON.parse(raw); } catch { return; }
     if (!m || typeof m !== 'object') return;
     if (m.type === 'hello') {
       ws.delta = !!m.delta; ws.sent = {}; ws.sentItems = null; ws.stage = !!m.stage;
-      if (m.role === 'host' && ws.own) ws.role = 'host';
+      if (m.role === 'host' && ws.own) { ws.role = 'host'; setTimeout(broadcast, 50); }
       else if (m.role === 'player' && engine.authPlayer(m.playerId, m.secret)) { ws.role = 'player'; ws.playerId = m.playerId; engine.setConnected(m.playerId, true); }
       else if (m.role === 'display') { ws.role = 'display'; setTimeout(broadcast, 50); }
       else return send(ws, { type: 'denied' });

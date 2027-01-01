@@ -1,10 +1,12 @@
-**Download `GameNight-Windows.zip` below** (Windows 10 and 11). The other two files, "Source code", are not the game.
+**Download `Install-Game-Night.exe` below** (Windows 10 and 11). Nothing to unpack. The two files called "Source code" are not the game.
 
-1. **Right-click** the downloaded file, click **Extract All...**, then **Extract**.
-2. **Double-click** **Install Game Night**.
+1. *The browser warns you about the file?* Click the three dots **⋯** next to it, then **Keep**.
+2. **Double-click** **Install-Game-Night**.
 3. *Windows protected your PC?* Click **More info**, then **Run anyway**. Then click **Yes**.
 
 The game starts by itself. Every step in detail, and how the players join: [installation](https://github.com/LordFunk/Game-Night#-installation-step-by-step). For a Mac: [guide for the Mac](https://github.com/LordFunk/Game-Night/blob/main/README-MAC.md).
+
+**New in 1.7.1:** the download is the installer itself, there is nothing to unpack any more. And the sound comes from one place only: from the TV when one is connected, otherwise from the laptop.
 
 **New in 1.7:** the expedition is cut from paper. Everybody is a little explorer with the own face in the hood and a backpack, and what you live through in the games hangs on it for the rest of the evening. You cross a meadow, a forest, a river, snow under northern lights and the heights at dawn. In the finale everybody hangs on an icy slope: a right answer lets you climb, and the last one left climbs to the summit. The films of the games have drawn animals and a small joke each. In the snow you can throw snowballs at each other with the phone, and whoever is hit by many disappears under a heap of snow. The last one now chooses who pulls them with the reins, long answers get five seconds more, and everything that goes on by itself is faster.
 

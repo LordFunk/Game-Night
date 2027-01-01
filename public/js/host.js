@@ -624,7 +624,7 @@ function HostApp() {
   const s = useGame(); const [tab, setTab] = useState(() => { try { return sessionStorage.getItem('gn-tab') || 'live'; } catch { return 'live'; } });
   const [msg, toast] = useToast(); const [sheet, setSheet] = useState(''), dir = useRef(null);
   // no TV connected: the sound effects come from this device
-  useEffect(() => { if (!s || s.role !== 'host' || s.displays > 0) { if (dir.current) music(''); dir.current = null; return; } const was = dir.current?.phase; if (!dir.current) dir.current = { d: makeDirector() }; dir.current.d.state(s); if (s.phase === 'revealed' && was && was !== 'revealed') sounds.reveal(); dir.current.phase = s.phase; }, [s]);
+  useEffect(() => { if (!s || s.role !== 'host' || s.displays > 0 || s.sound === false) { dir.current?.d.stop(); dir.current = null; return; } const was = dir.current?.phase; if (!dir.current) dir.current = { d: makeDirector() }; dir.current.d.state(s); if (s.phase === 'revealed' && was && was !== 'revealed') sounds.reveal(); dir.current.phase = s.phase; }, [s]);
   useEffect(() => { const f = m => { if (m.fx === 'narrate') dir.current?.d.tell(0, true); }; conn.fx.add(f); return () => conn.fx.delete(f); }, []);
   const go = t => { setTab(t); try { sessionStorage.setItem('gn-tab', t); } catch {} window.scrollTo(0, 0); };
   const act = async (op, args = {}, ok) => { try { const r = await rpc(op, args); if (ok) toast(ok); return r; } catch (e) { toast(e.message); } };
@@ -656,7 +656,7 @@ function HostApp() {
     ${tab === 'scores' && html`<${Scores} ...${props} />`}${tab === 'game' && html`<${Game} ...${props} />`}
   </div>
   ${s.closeCall && html`<div class="card" style="border:2px solid var(--warn,#f5b942);margin:8px"><b>⚠ Close call in "${s.closeCall.game}"</b><p class="small"><span>${s.closeCall.names.join(' / ')}</span> <span>finished within</span> <span>${s.closeCall.gap}</span> <span>s of each other.</span><br/><span>Consider a decider round (e.g. banana in the box). Then add a bonus point in Scores → Adjust points if you like.</span></p><button class="sm" onClick=${() => act('closecall.dismiss')}>OK, no decider</button></div>`}
-  ${s.displays === 0 && html`<${PartySound} s=${s} />`}
+  ${s.displays === 0 && s.sound !== false && html`<${PartySound} s=${s} />`}
   <nav class="tabs">${tabs.map(([k, i, l]) => html`<button key=${k} class=${tab === k ? 'on' : ''} onClick=${() => go(k)}><b>${i}</b>${tt(l)}${k === 'live' && s.pendingReviews > 0 ? ' •' : ''}</button>`)}</nav><${Toast} msg=${msg} /></div>`;
 }
 

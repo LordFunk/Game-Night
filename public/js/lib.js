@@ -211,6 +211,7 @@ export const AWARDS = {
   brain: { icon: '🧠', title: 'The brain', text: 'The most right answers', unit: 'right answers' }, herd: { icon: '🐑', title: 'Herd animal', text: 'Always with the majority', unit: 'times in the majority' }, slow: { icon: '🐌', title: 'Sleepyhead', text: 'Took the longest to answer', unit: 's on average' }
 };
 
+const heard = () => conn.state?.sound !== false;   // is this the screen that plays the sound? Phones of the players do not get this answer
 // ---------- synchronised media (video / audio / image) ----------
 // Reversed playback: decode once, reverse the samples, start at the matching position.
 const revCache = new Map();
@@ -234,11 +235,11 @@ function useReverse(round, phase, on) {
       const c = clock(round), b = buf.current; if (!b || !actx) return;
       if (phase === 'playing' && c.sinceStart >= 0 && soundUnlocked()) {
         if (actx.state === 'suspended') actx.resume();
-        const key = round.id + ':' + round.startAt + ':' + round.pausedTotalMs;
+        if (src.gain) src.gain.gain.value = heard() ? 1 : 0; const key = round.id + ':' + round.startAt + ':' + round.pausedTotalMs;
         if (sig.current !== key) {
           stop(); sig.current = key;
           const tau = Math.min(b.duration, (round.mediaOffsetSec || 0) + c.sinceStart / 1000), from = b.duration - tau;
-          if (from > 0) { const s = actx.createBufferSource(); s.buffer = b; s.connect(actx.destination); s.start(0, from); src.current = s; }
+          if (from > 0) { const s = actx.createBufferSource(); s.buffer = b; const g = actx.createGain(); g.gain.value = heard() ? 1 : 0; s.connect(g); g.connect(actx.destination); s.start(0, from); src.gain = g; src.current = s; }
         }
       } else stop();
     };
@@ -256,7 +257,7 @@ export function Media({ round, phase, className = '', reversible = false }) {
     const off = round.mediaOffsetSec || 0;
     const loop = () => {
       const v = ref.current; if (!v) return;
-      const c = clock(round); v.muted = !soundUnlocked();
+      const c = clock(round); v.muted = !soundUnlocked() || !heard();
       const target = Math.max(0, c.sinceStart / 1000) + off;
       if (phase === 'playing' && c.sinceStart >= 0) {
         if (v.paused) v.play().catch(() => {});
