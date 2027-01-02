@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="104" viewBox="0 0 520 104" role="img" aria-label="Download Game Night for Windows">
-<rect width="520" height="104" rx="22" fill="#1f9d55"/>
-<g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M64 24v38M46 46l18 18 18-18M38 80h52"/></g>
-<text x="122" y="50" fill="#fff" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="700">Download Game Night</text>
-<text x="122" y="80" fill="#e3f8ea" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-size="19">for Windows 10 and 11, free</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="116" viewBox="0 0 540 116" role="img" aria-label="Download Game Night for Windows">
+  <path d="M16 20 L150 15 L330 18 L520 14 L528 56 L523 101 L340 105 L170 102 L18 106 L12 60 Z" transform="translate(4 7)" fill="#1b1638" opacity=".3"/>
+  <path d="M16 16 L150 11 L330 14 L520 10 L528 52 L523 97 L340 101 L170 98 L18 102 L12 56 Z" fill="#2c9b60" stroke="#fff6e2" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M66 32 V62 M50 50 L66 67 L82 50 M46 80 H86" fill="none" stroke="#fff6e2" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="110" y="52" font-family="Segoe UI, Arial, sans-serif" font-size="31" font-weight="700" fill="#ffffff">Download Game Night</text>
+  <text x="110" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="20" fill="#e2f7ea">for Windows 10 and 11 · free</text>
 </svg>

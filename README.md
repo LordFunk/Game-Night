@@ -1,5 +1,7 @@
 # 🎲 Game Night
 
+![Five paper explorers walk through the snow towards a mountain](docs/images/banner.jpg)
+
 <a href="https://github.com/LordFunk/Game-Night/releases/latest/download/Install-Game-Night.exe"><img src="docs/images/download.svg" alt="Download Game Night for Windows" width="520"></a>
 
 > [!IMPORTANT]
@@ -7,11 +9,19 @@
 
 **You have a Mac?** Use the [guide for the Mac](README-MAC.md) instead.
 
-A party game for your living room. The laptop runs the game, the TV is the big screen, and everybody plays on their own phone. Quizzes, guess the sound, guess the doodle, a map game, funny cards, drawing, funniest answers, darts with the weak hand and more, in **English, German and Swedish**.
+A party game for your living room. The laptop runs the game, the TV is the big screen, and everybody plays on their own phone. Quizzes, guess the sound, guess the doodle, a map game, drawing, funny cards, darts with the weak hand and more, in **English, German and Swedish**.
 
-![Everybody joins with a QR code](docs/images/tv-lobby.jpg)
+## 🏔️ The evening is an expedition
 
-The evening is an expedition: after every game all of you walk along a trail towards the mountain, the leader in front. At the end the winner stands at the summit.
+Everybody is a little explorer, cut out of paper. After every game you all walk a bit further towards the mountain, the leader in front.
+
+- ❄️ **Snowball fights.** As soon as there is snow, you throw snowballs at each other with your phone. Hit somebody often enough and they disappear in a pile of snow.
+- 🎒 **Souvenirs.** The winner of a game gets something to carry for the rest of the evening.
+- 🐴 **Reins.** The last player can find reins and choose who has to pull them through the next game.
+- 🎬 **Short films.** Before every game a narrator explains it like in a nature film. In English he speaks, in German and Swedish you read along.
+- 🧊 **The finale.** All of you hang on an icy slope. Wrong answers make you slip. The last one left climbs to the summit.
+
+![A snowball fight on the way to the mountain](docs/images/snowball-fight.webp)
 
 ## 💾 Installation, step by step
 
@@ -95,15 +105,20 @@ More help: **[the host guide](docs/HOST-GUIDE.md)**
 
 | | |
 |---|---|
-| ![What is it called?](docs/images/tv-art.jpg) | ![The right answer is revealed](docs/images/tv-answer.jpg) |
-| ![Pin it on the map](docs/images/tv-map.jpg) | ![Higher or lower](docs/images/tv-hilo.jpg) |
-| ![Guess the country](docs/images/tv-country.jpg) | ![Fill in the blank](docs/images/tv-cards.jpg) |
-| ![Guess the doodle](docs/images/tv-doodle.jpg) | ![Timeline](docs/images/tv-timeline.jpg) |
-| ![The scoreboard](docs/images/tv-scoreboard.jpg) | ![The winner](docs/images/tv-winner.jpg) |
+| ![The lobby: everybody joins with a QR code](docs/images/tv-lobby.jpg)<br>The lobby: everybody joins with a QR code | ![A question with wooden signs as answers](docs/images/tv-question.jpg)<br>A question with wooden signs as answers |
+| ![Who chose what](docs/images/tv-answer.jpg)<br>Who chose what | ![Pin it on the map](docs/images/tv-map.jpg)<br>Pin it on the map |
+| ![Timeline: put the events in order](docs/images/tv-timeline.jpg)<br>Timeline: put the events in order | ![Blink quiz: look carefully](docs/images/tv-blink.jpg)<br>Blink quiz: look carefully |
+| ![A squirrel explains the lists](docs/images/tv-squirrel.jpg)<br>A squirrel explains the lists | ![A frog explains the blink quiz](docs/images/tv-frog.jpg)<br>A frog explains the blink quiz |
+| ![The walk after the first game](docs/images/tv-walk.jpg)<br>The walk after the first game | ![Across the bridge, with all points](docs/images/tv-river.jpg)<br>Across the bridge, with all points |
+| ![One player pulls another on the reins](docs/images/tv-reins.jpg)<br>One player pulls another on the reins | ![The finale on the icy slope](docs/images/tv-finale.jpg)<br>The finale on the icy slope |
 
-On the phones (left) and on the host's phone (right):
+And at the very top, the winner:
 
-![Phone screens](docs/images/phones.jpg)
+![The winner on the summit, the others around the peak](docs/images/tv-summit.jpg)
+
+On the phones:
+
+![Phone screens: answer, find the place, put in order, throw snowballs, lead the game](docs/images/phones.jpg)
 
 ## 📚 More
 
